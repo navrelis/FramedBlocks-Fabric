@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "P": "framedblocks_fabric:framed_half_pillar",
+    "S": "framedblocks_fabric:framed_slab"
+  },
+  "pattern": [
+    "P",
+    "S"
+  ],
+  "result": {
+    "count": 1,
+    "id": "framedblocks_fabric:framed_pillar_socket"
+  }
+}

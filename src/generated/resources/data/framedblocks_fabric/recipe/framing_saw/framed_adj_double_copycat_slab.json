@@ -1,0 +1,14 @@
+{
+  "type": "framedblocks_fabric:frame",
+  "additives": [
+    {
+      "count": 1,
+      "ingredient": "#c:ingots/copper"
+    }
+  ],
+  "material": 6144,
+  "result": {
+    "count": 1,
+    "id": "framedblocks_fabric:framed_adj_double_copycat_slab"
+  }
+}

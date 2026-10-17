@@ -1,0 +1,5 @@
+{
+  "solid_face": "all",
+  "solid_texture": "framedblocks_fabric:block/overlay/moss",
+  "source_item": "minecraft:moss_carpet"
+}

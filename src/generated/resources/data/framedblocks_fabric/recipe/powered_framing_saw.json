@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "F": "framedblocks_fabric:framed_cube",
+    "I": "#c:ingots/iron",
+    "R": "#c:dusts/redstone"
+  },
+  "pattern": [
+    "RIR",
+    "FFF"
+  ],
+  "result": {
+    "count": 1,
+    "id": "framedblocks_fabric:powered_framing_saw"
+  }
+}

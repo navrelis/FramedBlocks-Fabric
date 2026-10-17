@@ -1,0 +1,14 @@
+{
+  "type": "framedblocks_fabric:frame",
+  "additives": [
+    {
+      "count": 1,
+      "ingredient": "#c:obsidians"
+    }
+  ],
+  "material": 1536,
+  "result": {
+    "count": 1,
+    "id": "framedblocks_fabric:framed_obsidian_pressure_plate"
+  }
+}

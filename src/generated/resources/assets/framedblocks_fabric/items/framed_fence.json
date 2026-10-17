@@ -1,0 +1,8 @@
+{
+  "model": {
+    "type": "framedblocks_fabric:block",
+    "base_model": "minecraft:block/fence_inventory",
+    "block": "framedblocks_fabric:framed_fence",
+    "model_provider": "framedblocks_fabric:fence"
+  }
+}

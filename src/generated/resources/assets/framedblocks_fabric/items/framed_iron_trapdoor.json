@@ -1,0 +1,7 @@
+{
+  "model": {
+    "type": "framedblocks_fabric:block",
+    "base_model": "minecraft:block/template_orientable_trapdoor_bottom",
+    "block": "framedblocks_fabric:framed_iron_trapdoor"
+  }
+}

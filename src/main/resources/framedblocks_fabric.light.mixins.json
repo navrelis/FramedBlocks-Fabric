@@ -1,0 +1,11 @@
+{
+    "required": false,
+    "package": "io.github.xfacthd.framedblocks.mixin.light",
+    "compatibilityLevel": "JAVA_21",
+    "mixins": [],
+    "client": [],
+    "injectors": {
+        "defaultRequire": 1
+    },
+    "minVersion": "0.8"
+}

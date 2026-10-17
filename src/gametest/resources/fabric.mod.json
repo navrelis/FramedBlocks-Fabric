@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "framedblocks_fabric_gametest",
+  "version": "1.0.0",
+  "name": "FramedBlocks Fabric Game Tests",
+  "environment": "*",
+  "entrypoints": {
+    "preLaunch": [
+      "io.github.xfacthd.framedblocks.gametest.clienttest.ClientTestPreLaunch"
+    ],
+    "main": [
+      "io.github.xfacthd.framedblocks.gametest.FramedBlocksTestMod"
+    ],
+    "client": [
+      "io.github.xfacthd.framedblocks.gametest.FramedBlocksTestClient"
+    ],
+    "fabric-gametest": [
+      "io.github.xfacthd.framedblocks.gametest.FramedBlocksSmokeTest",
+      "io.github.xfacthd.framedblocks.gametest.tests.BeaconTintTests",
+      "io.github.xfacthd.framedblocks.gametest.tests.IntangibilityTests",
+      "io.github.xfacthd.framedblocks.gametest.tests.InteractionTests",
+      "io.github.xfacthd.framedblocks.gametest.tests.LightSourceTests",
+      "io.github.xfacthd.framedblocks.gametest.tests.OcclusionTests",
+      "io.github.xfacthd.framedblocks.gametest.BlockEntityLoadTests",
+      "io.github.xfacthd.framedblocks.gametest.TransferTests",
+      "io.github.xfacthd.framedblocks.gametest.TestCommandTests",
+      "io.github.xfacthd.framedblocks.gametest.EnergyTests",
+      "io.github.xfacthd.framedblocks.gametest.AuxLightStoreTests"
+    ]
+  },
+  "depends": {
+    "framedblocks_fabric": "*"
+  }
+}

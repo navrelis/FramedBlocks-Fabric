@@ -1,0 +1,14 @@
+{
+  "type": "framedblocks_fabric:frame",
+  "additives": [
+    {
+      "count": 3,
+      "ingredient": "minecraft:book"
+    }
+  ],
+  "material": 12288,
+  "result": {
+    "count": 1,
+    "id": "framedblocks_fabric:framed_bookshelf"
+  }
+}

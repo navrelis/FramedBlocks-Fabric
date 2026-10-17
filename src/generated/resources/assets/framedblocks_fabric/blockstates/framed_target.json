@@ -1,0 +1,11 @@
+{
+  "neoforge:definition_type": "framedblocks_fabric:wrapper",
+  "aux_models": {
+    "overlay": {
+      "model": "framedblocks_fabric:block/target_overlay"
+    }
+  },
+  "base_model": {
+    "model": "framedblocks_fabric:block/framed_cube"
+  }
+}

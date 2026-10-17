@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "F": "framedblocks_fabric:framed_cube",
+    "S": "minecraft:stick"
+  },
+  "pattern": [
+    "F F",
+    "FSF",
+    "F F"
+  ],
+  "result": {
+    "count": 3,
+    "id": "framedblocks_fabric:framed_ladder"
+  }
+}

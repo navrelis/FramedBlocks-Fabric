@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "H": "framedblocks_fabric:framed_hammer",
+    "P": "framedblocks_fabric:framed_slope_panel"
+  },
+  "pattern": [
+    "PP",
+    "PH"
+  ],
+  "result": {
+    "count": 1,
+    "id": "framedblocks_fabric:framed_small_inner_corner_slope_panel"
+  }
+}

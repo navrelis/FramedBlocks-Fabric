@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "B": "minecraft:book",
+    "F": "framedblocks_fabric:framed_cube"
+  },
+  "pattern": [
+    "FFF",
+    "BBB",
+    "FFF"
+  ],
+  "result": {
+    "count": 1,
+    "id": "framedblocks_fabric:framed_bookshelf"
+  }
+}

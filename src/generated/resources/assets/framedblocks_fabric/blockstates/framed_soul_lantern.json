@@ -1,0 +1,51 @@
+{
+  "neoforge:definition_type": "framedblocks_fabric:wrapper",
+  "multipart": [
+    {
+      "apply": {
+        "model": "framedblocks_fabric:block/framed_soul_lantern"
+      },
+      "when": {
+        "hanging": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "framedblocks_fabric:block/framed_soul_lantern_hanging"
+      },
+      "when": {
+        "hanging": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "framedblocks_fabric:block/framed_lantern_chain_standing"
+      },
+      "when": {
+        "AND": [
+          {
+            "chain": "metal"
+          },
+          {
+            "hanging": "false"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "framedblocks_fabric:block/framed_lantern_chain_hanging"
+      },
+      "when": {
+        "AND": [
+          {
+            "chain": "metal"
+          },
+          {
+            "hanging": "true"
+          }
+        ]
+      }
+    }
+  ]
+}

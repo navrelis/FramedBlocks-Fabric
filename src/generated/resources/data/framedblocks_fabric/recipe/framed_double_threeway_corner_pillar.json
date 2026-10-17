@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "F": "framedblocks_fabric:framed_threeway_corner_pillar"
+  },
+  "pattern": [
+    "F",
+    "F"
+  ],
+  "result": {
+    "count": 1,
+    "id": "framedblocks_fabric:framed_double_threeway_corner_pillar"
+  }
+}

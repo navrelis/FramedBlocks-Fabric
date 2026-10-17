@@ -1,0 +1,18 @@
+{
+  "type": "framedblocks_fabric:frame",
+  "additives": [
+    {
+      "count": 1,
+      "ingredient": "#minecraft:coals"
+    },
+    {
+      "count": 1,
+      "ingredient": "minecraft:copper_nugget"
+    }
+  ],
+  "material": 1536,
+  "result": {
+    "count": 4,
+    "id": "framedblocks_fabric:framed_copper_torch"
+  }
+}

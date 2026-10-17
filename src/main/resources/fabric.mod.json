@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "id": "framedblocks_fabric",
+  "version": "${version}",
+  "name": "FramedBlocks Fabric (Unofficial)",
+  "description": "Unofficial Fabric port of FramedBlocks by XFactHD. Building blocks in many shapes that take on the look of any block.",
+  "authors": [
+    "XFactHD"
+  ],
+  "contributors": [
+    "navrelis (Fabric port)"
+  ],
+  "contact": {
+    "homepage": "https://github.com/navrelis/FramedBlocks-Fabric",
+    "sources": "https://github.com/navrelis/FramedBlocks-Fabric",
+    "issues": "https://github.com/navrelis/FramedBlocks-Fabric/issues"
+  },
+  "license": "LGPL-3.0-only",
+  "icon": "assets/framedblocks_fabric/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "io.github.xfacthd.framedblocks.FramedBlocks"
+    ],
+    "client": [
+      "io.github.xfacthd.framedblocks.client.FBClient"
+    ],
+    "jei_mod_plugin": [
+      "io.github.xfacthd.framedblocks.common.compat.jei.FramedJeiPlugin"
+    ],
+    "jade": [
+      "io.github.xfacthd.framedblocks.common.compat.jade.FramedJadePlugin"
+    ],
+    "additional-placements-generators": [
+      "io.github.xfacthd.framedblocks.common.compat.additionalplacements.AdditionalPlacementsCompat"
+    ]
+  },
+  "mixins": [
+    "framedblocks_fabric.mixins.json",
+    "framedblocks_fabric.render.mixins.json",
+    "framedblocks_fabric.light.mixins.json",
+    "framedblocks_fabric.client.mixins.json"
+  ],
+  "accessWidener": "framedblocks_fabric.accesswidener",
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": "*",
+    "forgeconfigapiport": "*"
+  },
+  "suggests": {
+    "jei": "*",
+    "jade": "*",
+    "diagonalblocks": "*",
+    "searchables": "*",
+    "additionalplacements": "*",
+    "atlasviewer": "*",
+    "team_reborn_energy": "*"
+  },
+  "custom": {
+    "loom:injected_interfaces": {
+      "net/minecraft/class_636": [
+        "io/github/xfacthd/framedblocks/client/util/duck/DefaultedAccessorMultiPlayerGameMode"
+      ],
+      "net/minecraft/class_773": [
+        "io/github/xfacthd/framedblocks/client/util/duck/DefaultedAccessorBlockModelShaper"
+      ],
+      "net/minecraft/class_1092": [
+        "io/github/xfacthd/framedblocks/client/util/duck/DefaultedAccessorModelManager"
+      ],
+      "net/minecraft/class_4970$class_4971": [
+        "io/github/xfacthd/framedblocks/api/internal/duck/StateCacheAccessor"
+      ],
+      "net/minecraft/class_2689$class_2690": [
+        "io/github/xfacthd/framedblocks/api/internal/duck/StateDefinitionBuilderAccessor"
+      ]
+    }
+  }
+}

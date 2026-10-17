@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "F": "framedblocks_fabric:framed_cube",
+    "I": "#c:ingots/iron"
+  },
+  "pattern": [
+    "FF",
+    "II"
+  ],
+  "result": {
+    "count": 1,
+    "id": "framedblocks_fabric:framed_iron_pressure_plate"
+  }
+}

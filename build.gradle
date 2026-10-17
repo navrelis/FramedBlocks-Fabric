@@ -1,300 +1,189 @@
 plugins {
     id 'java-library'
     id 'maven-publish'
-    id 'net.neoforged.moddev' version '2.0.134'
+    id 'net.fabricmc.fabric-loom-remap' version "${loom_version}"
 }
 
 version = mod_version
 group = 'xfacthd.framedblocks'
 
 base {
-    archivesName = 'FramedBlocks'
+    archivesName = 'FramedBlocksFabric'
 }
 
-java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(21)
+    withSourcesJar()
+}
+
+// Set showcase=true to make the clientTest run build the showcase scenes and save screenshots for the project page
+// instead of running the smoke test. Optional: showcase_only=hero_cottage,glow_night limits the shots, showcase_variants=true
+// additionally saves alternative camera angles of every shot to a debug folder
+var showcaseRun = findProperty('showcase')?.toString()?.toLowerCase() == 'true'
+var showcaseOnly = findProperty('showcase_only')?.toString() ?: ''
+var showcaseVariants = findProperty('showcase_variants')?.toString()?.toLowerCase() == 'true'
+
+loom {
+    accessWidenerPath = file('src/main/resources/framedblocks_fabric.accesswidener')
+
+    runs {
+        // runClient only loads the main mod, this additionally loads the game test mod including the self-test and /fbtest commands
+        clientDev {
+            inherit client
+            source 'gametest'
+            ideConfigGenerated true
+        }
+
+        // Automated client smoke test, run via the runClientTest task. Only active with the framedblocks.clienttest property
+        // set, never part of the build. Use -Pcompat_runtime=sodium to run it with Sodium instead of Indigo
+        clientTest {
+            inherit client
+            source 'gametest'
+            runDir 'run/clienttest'
+            vmArg '-Dframedblocks.clienttest=true'
+            if (showcaseRun)
+            {
+                vmArg '-Dframedblocks.clienttest.showcase=true'
+                if (!showcaseOnly.isEmpty())
+                {
+                    vmArg "-Dframedblocks.clienttest.showcase.only=${showcaseOnly}"
+                }
+                if (showcaseVariants)
+                {
+                    vmArg '-Dframedblocks.clienttest.showcase.variants=true'
+                }
+            }
+            programArg '--width'
+            programArg showcaseRun ? '1920' : '1600'
+            programArg '--height'
+            programArg showcaseRun ? '1080' : '900'
+            ideConfigGenerated false
+        }
+    }
+}
+
+fabricApi {
+    configureTests {
+        createSourceSet = true
+        modId = 'framedblocks_fabric_gametest'
+        enableGameTests = true
+        enableClientGameTests = false
+    }
+}
 
 sourceSets {
     main.resources {
         srcDir 'src/generated/resources'
     }
-
-    datagen {
-        java {
-            srcDir "src/datagen/java"
-            compileClasspath += main.output
-            runtimeClasspath += main.output
-        }
-    }
-
-    test {
-        java {
-            srcDir "src/test/java"
-        }
-        resources {
-            srcDir "src/test/resources"
-        }
-    }
-}
-
-neoForge {
-    version = project.neoforge_version
-
-    validateAccessTransformers = true
-
-    interfaceInjectionData = files('src/main/resources/injected_interfaces.json')
-
-    parchment {
-        minecraftVersion = project.parchment_minecraft_version
-        mappingsVersion = project.parchment_mappings_version
-    }
-
-    runs {
-        configureEach {
-            // systemProperty  'neoforge.logging.markers', 'SCAN,REGISTRIES,REGISTRYDUMP'
-            systemProperty 'neoforge.enabledGameTestNamespaces', 'framedblocks'
-            systemProperty 'terminal.ansi', 'true'
-
-            logLevel = org.slf4j.event.Level.DEBUG
-
-            sourceSet = project.sourceSets.test
-        }
-
-        client {
-            client()
-            gameDirectory = project.file('run')
-        }
-
-        server {
-            server()
-            gameDirectory = project.file('run_server')
-
-            programArgument '--nogui'
-        }
-
-        data {
-            clientData()
-            gameDirectory = project.file('run')
-
-            programArguments.addAll(
-                    '--mod', 'framedblocks',
-                    '--all',
-                    '--output', file('src/generated/resources/').getAbsolutePath(),
-                    '--existing', file('src/main/resources/').getAbsolutePath()
-            )
-
-            sourceSet = project.sourceSets.datagen
-        }
-
-        gameTestServer {
-            type = "gameTestServer"
-            gameDirectory = project.file('run_gametest')
-        }
-    }
-
-    mods {
-        framedblocks {
-            sourceSet(project.sourceSets.main)
-            sourceSet(project.sourceSets.datagen)
-            sourceSet(project.sourceSets.test)
-        }
-    }
-
-    addModdingDependenciesTo(project.sourceSets.datagen)
-    addModdingDependenciesTo(project.sourceSets.test)
 }
 
 repositories {
-    exclusiveContent {
-        forRepository {
-            maven {
-                name = 'CurseMaven'
-                url = 'https://www.cursemaven.com'
-            }
-        }
-        filter {
-            includeGroup('curse.maven')
+    maven {
+        name = 'ParchmentMC'
+        url = 'https://maven.parchmentmc.org'
+    }
+    maven {
+        name = 'Fuzs Mod Resources'
+        url = 'https://raw.githubusercontent.com/Fuzss/modresources/main/maven/'
+        content {
+            includeGroupByRegex('fuzs.*')
         }
     }
-    exclusiveContent {
-        forRepository {
-            maven {
-                name = 'tterrag\'s maven'
-                url = 'https://maven.tterrag.com/'
-            }
-        }
-        filter {
-            includeGroup('team.chisel.ctm')
-        }
-    }
-    exclusiveContent {
-        forRepository {
-            maven {
-                name = 'Create maven'
-                url = 'https://maven.createmod.net/'
-            }
-        }
-        filter {
-            includeGroup('com.simibubi.create')
-            includeGroup('net.createmod.ponder')
-            includeGroup('dev.engine-room.flywheel')
-        }
-    }
-    exclusiveContent {
-        forRepository {
-            maven {
-                name = 'DevOS maven'
-                url = 'https://mvn.devos.one/snapshots'
-            }
-        }
-        filter {
-            includeGroup('com.tterrag.registrate')
-        }
-    }
-    exclusiveContent {
-        forRepository {
-            maven {
-                name = 'Jared\'s maven'
-                url = 'https://maven.blamejared.com/'
-            }
-        }
-        filter {
-            includeGroup('org.embeddedt')
+    maven {
+        name = "Jared's maven"
+        url = 'https://maven.blamejared.com/'
+        content {
             includeGroup('mezz.jei')
+            includeGroup('net.mezzdev.config')
             includeGroup('com.blamejared.searchables')
         }
     }
     exclusiveContent {
         forRepository {
             maven {
-                name = 'TerraformersMC maven'
-                url = 'https://maven.terraformersmc.com/'
+                name = 'Modrinth maven'
+                url = 'https://api.modrinth.com/maven'
             }
         }
         filter {
-            includeGroup('dev.emi')
+            includeGroup('maven.modrinth')
         }
     }
-    exclusiveContent {
-        forRepository {
-            maven {
-                name = 'ResourcefulBees maven'
-                url = 'https://maven.resourcefulbees.com/repository/maven-public/'
-            }
-        }
-        filter {
-            includeGroup('com.teamresourceful')
-            includeGroup('com.teamresourceful.resourcefullib')
-            includeGroup('earth.terrarium.athena')
-            includeGroup('earth.terrarium.chipped')
-        }
-    }
-    exclusiveContent {
-        forRepository {
-            maven {
-                name = 'Fuzs Mod Resources'
-                url = 'https://raw.githubusercontent.com/Fuzss/modresources/main/maven/'
-            }
-        }
-        filter {
-            includeGroup('fuzs.diagonalblocks')
-        }
-    }
-}
-
-// Sets up a dependency configuration called 'localRuntime'.
-// This configuration should be used instead of 'runtimeOnly' to declare
-// a dependency that will be present for runtime testing but that is
-// "optional", meaning it will not be pulled by dependents of this mod.
-// The dependency is so local that the used classpath must be from the
-// sourceset specified in the run config and not a parent thereof
-configurations {
-    testRuntimeClasspath.extendsFrom localRuntime
 }
 
 dependencies {
-    compileOnly("fuzs.diagonalblocks:diagonalblocks-neoforge:${diag_blocks_version}") { transitive = false }
-    //localRuntime("curse.maven:puzzleslib-495476:${puzzles_lib_coord}")
-    //localRuntime("curse.maven:diagonalfences-458048:${diagonal_fences_coord}")
-    //localRuntime("curse.maven:diagonalwindows-891328:${diagonal_windows_coord}")
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    mappings loom.layered {
+        officialMojangMappings()
+        parchment("org.parchmentmc.data:parchment-${minecraft_version}:${parchment_version}@zip")
+    }
 
-    //compileOnly("curse.maven:buildinggadgets-298187:${buildinggadgets_coord}")
-    //localRuntime("curse.maven:buildinggadgets-298187:${buildinggadgets_coord}")
+    modImplementation "net.fabricmc:fabric-loader:${loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
 
-    compileOnly("mezz.jei:jei-${jei_mc_version}-common-api:${jei_version}")
-    compileOnly("mezz.jei:jei-${jei_mc_version}-neoforge-api:${jei_version}")
-    localRuntime("mezz.jei:jei-${jei_mc_version}-neoforge:${jei_version}")
+    modImplementation "fuzs.forgeconfigapiport:forgeconfigapiport-fabric:${forgeconfigapiport_version}"
+    include "fuzs.forgeconfigapiport:forgeconfigapiport-fabric:${forgeconfigapiport_version}"
 
-    compileOnly("dev.emi:emi-neoforge:${emi_version}+${emi_mc_version}:api")
-    //localRuntime("dev.emi:emi-neoforge:${emi_version}+${emi_mc_version}")
+    // Optional integrations, none of these are required at runtime
+    modCompileOnly "mezz.jei:jei-${jei_mc_version}-fabric-api:${jei_version}"
 
-    compileOnly("com.simibubi.create:create-${create_mc_version}:${create_version}-${create_build_number}") { transitive = false }
-    compileOnly("net.createmod.ponder:Ponder-NeoForge-${create_mc_version}:${ponder_version}")
-    // Only needed when Create and Ponder are switched to implementation
-    //localRuntime("dev.engine-room.flywheel:flywheel-neoforge-${create_mc_version}:${flywheel_version}")
-    //localRuntime("com.tterrag.registrate:Registrate:${registrate_version}")
+    modCompileOnly "maven.modrinth:jade:${jade_version}"
 
-    //localRuntime("curse.maven:moonlight-499980:${moonlight_coord}")
-    compileOnly("curse.maven:amendments-896746:${amendments_coord}")
-    //localRuntime("curse.maven:amendments-896746:${amendments_coord}")
+    modCompileOnly("fuzs.diagonalblocks:diagonalblocks-fabric:${diag_blocks_version}") { transitive = false }
 
-    compileOnly("org.appliedenergistics:appliedenergistics2:${ae2_version}:api")
-    //localRuntime("org.appliedenergistics:appliedenergistics2:${ae2_version}")
+    modCompileOnly "com.blamejared.searchables:Searchables-fabric-${searchables_mc_version}:${searchables_version}"
 
-    compileOnly("curse.maven:jade-324717:${jade_coord}")
-    //localRuntime("curse.maven:jade-324717:${jade_coord}")
+    modCompileOnly "maven.modrinth:additional-placements-fabric:${additionalplacements_version}"
 
-    compileOnly("curse.maven:atlasviewer-633577:${atlasviewer_coord}")
-    localRuntime("curse.maven:atlasviewer-633577:${atlasviewer_coord}")
+    modCompileOnly "maven.modrinth:atlasviewer:${atlasviewer_version}"
 
-    compileOnly("com.blamejared.searchables:Searchables-neoforge-${searchables_mc_version}:${searchables_version}")
-    //localRuntime("com.blamejared.searchables:Searchables-neoforge-${searchables_mc_version}:${searchables_version}")
+    modCompileOnly "teamreborn:energy:${team_reborn_energy_version}"
 
-    compileOnly("curse.maven:additionalplacements-674852:${additionalplacements_coord}")
-    //localRuntime("curse.maven:additionalplacements-674852:${additionalplacements_coord}")
+    // Only for the game tests of the Team Reborn Energy integration, never bundled or part of the main runtime
+    modGametestImplementation "teamreborn:energy:${team_reborn_energy_version}"
+
+    // Set compat_runtime=true to run JEI and Jade in the dev client, or a comma-separated subset (e.g. jei,jade).
+    // Sodium is not part of "true" and has to be requested explicitly (e.g. sodium or jei,sodium)
+    var compatRuntime = findProperty('compat_runtime')?.toString()?.toLowerCase() ?: 'false'
+    var compatRuntimeAll = compatRuntime == 'true'
+    var compatRuntimeSet = compatRuntime.split(',').collect { it.trim() }
+    if (compatRuntimeAll || compatRuntimeSet.contains('jei'))
+    {
+        modLocalRuntime "mezz.jei:jei-${jei_mc_version}-fabric:${jei_version}"
+        // JEI needs mezz_config at runtime, it is a separate artifact on the same maven
+        modLocalRuntime "net.mezzdev.config:mezz_config-${jei_mc_version}-fabric:${mezz_config_version}"
+    }
+    if (compatRuntimeAll || compatRuntimeSet.contains('jade'))
+    {
+        modLocalRuntime "maven.modrinth:jade:${jade_version}"
+    }
+    if (compatRuntimeSet.contains('sodium'))
+    {
+        modLocalRuntime "maven.modrinth:sodium:${sodium_version}"
+    }
 }
 
 tasks.withType(ProcessResources).configureEach {
     var replaceProperties = [
-            minecraft_version: minecraft_version,
-            minecraft_version_range: minecraft_version_range,
-            neoforge_version: neoforge_version,
-            neoforge_version_range: neoforge_version_range,
-            mod_version: mod_version,
-            jei_version: jei_version,
-            emi_version: emi_version,
-            diag_blocks_version: diag_blocks_version,
-            buildinggadgets_version: buildinggadgets_version,
-            atlasviewer_version: atlasviewer_version,
-            amendments_version: amendments_version,
-            create_version: create_version,
-            ae2_version: ae2_version,
-            jade_version: jade_version,
-            searchables_version: searchables_version,
-            additionalplacements_version: additionalplacements_version
+            version: project.version
     ]
     inputs.properties replaceProperties
 
-    filesMatching(['META-INF/neoforge.mods.toml']) {
-        expand replaceProperties
+    // Plain token replacement instead of expand: the injected interface keys in fabric.mod.json contain a literal $ (nested class names)
+    filesMatching('fabric.mod.json') {
+        filter { String line -> line.replace('${version}', replaceProperties.version.toString()) }
     }
 }
 
-processTestResources {
-    duplicatesStrategy = DuplicatesStrategy.INCLUDE
-}
-
-jar {
-    exclude("/.cache")
-}
-
-test {
-    // The test sourceset is being (mis)used for non-standard tests
-    failOnNoDiscoveredTests = false
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 21
+    options.compilerArgs << '-Xmaxerrs' << '10000'
 }
 
 publishing {
     publications {
-        register ('mavenJava', MavenPublication) {
+        register('mavenJava', MavenPublication) {
             from components.java
         }
     }
@@ -303,9 +192,4 @@ publishing {
             url = "file://${project.projectDir}/mcmodsrepo"
         }
     }
-}
-
-tasks.withType(JavaCompile).configureEach {
-    options.encoding = 'UTF-8' // Use the UTF-8 charset for Java compilation
-    options.compilerArgs << "-Xmaxerrs" << "10000"
 }

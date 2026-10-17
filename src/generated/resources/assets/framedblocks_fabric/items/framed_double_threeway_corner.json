@@ -1,0 +1,8 @@
+{
+  "model": {
+    "type": "framedblocks_fabric:block",
+    "base_model": "framedblocks_fabric:block/framed_cube",
+    "block": "framedblocks_fabric:framed_double_threeway_corner",
+    "tint_provider": "framedblocks_fabric:double"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "neoforge:definition_type": "framedblocks_fabric:wrapper",
+  "variants": {
+    "lit=false": {
+      "model": "framedblocks_fabric:block/framed_redstone_torch_off"
+    },
+    "lit=true": {
+      "model": "framedblocks_fabric:block/framed_redstone_torch"
+    }
+  }
+}

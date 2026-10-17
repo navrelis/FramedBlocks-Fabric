@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "R": "framedblocks_fabric:framed_fancy_detector_rail",
+    "S": "framedblocks_fabric:framed_slope"
+  },
+  "pattern": [
+    "R",
+    "S"
+  ],
+  "result": {
+    "count": 1,
+    "id": "framedblocks_fabric:framed_fancy_detector_rail_slope"
+  }
+}

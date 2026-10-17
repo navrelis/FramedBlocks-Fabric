@@ -1,0 +1,7 @@
+{
+  "model": {
+    "type": "framedblocks_fabric:block",
+    "base_model": "framedblocks_fabric:item/framed_corner_strip",
+    "block": "framedblocks_fabric:framed_corner_strip"
+  }
+}

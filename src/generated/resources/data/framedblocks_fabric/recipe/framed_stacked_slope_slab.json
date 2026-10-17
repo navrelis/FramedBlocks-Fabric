@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "F": "framedblocks_fabric:framed_slab",
+    "H": "framedblocks_fabric:framed_hammer",
+    "S": "framedblocks_fabric:framed_slope_slab"
+  },
+  "pattern": [
+    "H",
+    "S",
+    "F"
+  ],
+  "result": {
+    "count": 1,
+    "id": "framedblocks_fabric:framed_stacked_slope_slab"
+  }
+}

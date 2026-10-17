@@ -1,0 +1,18 @@
+{
+  "type": "framedblocks_fabric:frame",
+  "additives": [
+    {
+      "count": 1,
+      "ingredient": "#c:leathers"
+    },
+    {
+      "count": 1,
+      "ingredient": "minecraft:glow_ink_sac"
+    }
+  ],
+  "material": 1536,
+  "result": {
+    "count": 1,
+    "id": "framedblocks_fabric:framed_glowing_item_frame"
+  }
+}

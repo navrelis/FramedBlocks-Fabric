@@ -1,0 +1,11 @@
+{
+  "neoforge:definition_type": "framedblocks_fabric:wrapper",
+  "aux_models": {
+    "frame": {
+      "model": "framedblocks_fabric:block/slime_frame"
+    }
+  },
+  "base_model": {
+    "model": "framedblocks_fabric:block/framed_bouncy_cube"
+  }
+}

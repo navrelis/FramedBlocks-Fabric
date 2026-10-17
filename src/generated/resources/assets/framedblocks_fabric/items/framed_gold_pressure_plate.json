@@ -1,0 +1,7 @@
+{
+  "model": {
+    "type": "framedblocks_fabric:block",
+    "base_model": "minecraft:block/thin_block",
+    "block": "framedblocks_fabric:framed_gold_pressure_plate"
+  }
+}

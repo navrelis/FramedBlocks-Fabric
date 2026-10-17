@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "C": "#minecraft:coals",
+    "F": "framedblocks_fabric:framed_cube",
+    "N": "minecraft:copper_nugget"
+  },
+  "pattern": [
+    "N",
+    "C",
+    "F"
+  ],
+  "result": {
+    "count": 4,
+    "id": "framedblocks_fabric:framed_copper_torch"
+  }
+}

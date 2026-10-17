@@ -1,0 +1,6 @@
+{
+  "edge_texture": "framedblocks_fabric:block/overlay/mycelium_edge",
+  "solid_face": "top",
+  "solid_texture": "minecraft:block/mycelium_top",
+  "source_item": "minecraft:brown_mushroom"
+}

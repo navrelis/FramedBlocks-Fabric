@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "F": "framedblocks_fabric:framed_cube",
+    "N": "#c:nuggets/iron",
+    "S": "#c:rods/wooden"
+  },
+  "pattern": [
+    "SSF",
+    "NN "
+  ],
+  "result": {
+    "count": 1,
+    "id": "framedblocks_fabric:framed_key"
+  }
+}

@@ -7,7 +7,7 @@ import net.minecraft.resources.ResourceKey;
 
 public final class FramedConstants
 {
-    public static final String MOD_ID = "framedblocks";
+    public static final String MOD_ID = "framedblocks_fabric";
     public static final ResourceKey<Registry<CamoContainerFactory<?>>> CAMO_CONTAINER_FACTORY_REGISTRY_KEY = registry("camo_container");
     public static final ResourceKey<Registry<BlockOverlay>> BLOCK_OVERLAY_REGISTRY_KEY = registry("block_overlay");
 

@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "framedblocks_fabric:block/framing_saw"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "neoforge:definition_type": "framedblocks_fabric:wrapper",
+  "aux_models": {
+    "alt_base": {
+      "model": "framedblocks_fabric:block/framed_collapsible_copycat_block_alt"
+    }
+  },
+  "base_model": {
+    "model": "framedblocks_fabric:block/framed_collapsible_copycat_block"
+  }
+}

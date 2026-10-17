@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "F": "framedblocks_fabric:framed_cube",
+    "R": "#c:dusts/redstone"
+  },
+  "pattern": [
+    "R",
+    "F"
+  ],
+  "result": {
+    "count": 4,
+    "id": "framedblocks_fabric:framed_redstone_torch"
+  }
+}
