@@ -30,6 +30,8 @@ import io.github.xfacthd.framedblocks.client.model.overlaygen.OverlayModelPartGe
 import io.github.xfacthd.framedblocks.common.FBContent;
 import io.github.xfacthd.framedblocks.common.config.ClientConfig;
 import io.github.xfacthd.framedblocks.common.data.PropertyHolder;
+import io.github.xfacthd.framedblocks.platform.model.ModelData;
+import io.github.xfacthd.framedblocks.platform.model.ModelDataHelper;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import it.unimi.dsi.fastutil.objects.ObjectList;
 import net.minecraft.client.renderer.block.model.BakedQuad;
@@ -42,7 +44,6 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.util.TriState;
 import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.model.data.ModelData;
 import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -105,7 +106,7 @@ public final class FramedBlockModel extends AbstractFramedBlockModel
     @SuppressWarnings("ForLoopReplaceableByForEach")
     public void collectParts(BlockAndTintGetter level, BlockPos pos, BlockState unusedState, RandomSource random, List<BlockModelPart> partsOut)
     {
-        ModelData extraData = level.getModelData(pos);
+        ModelData extraData = ModelDataHelper.get(level, pos);
         FramedBlockData fbData = AbstractFramedBlockData.getOrDefault(extraData, this.state, DEFAULT_DATA);
         CamoContent<?> camoContent = fbData.getCamoContent();
 

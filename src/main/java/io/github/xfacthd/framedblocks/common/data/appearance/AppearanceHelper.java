@@ -10,12 +10,13 @@ import io.github.xfacthd.framedblocks.api.predicate.contex.ConTexMode;
 import io.github.xfacthd.framedblocks.api.util.DirUtils;
 import io.github.xfacthd.framedblocks.api.util.Utils;
 import io.github.xfacthd.framedblocks.common.config.ClientConfig;
+import io.github.xfacthd.framedblocks.platform.model.ModelData;
+import io.github.xfacthd.framedblocks.platform.model.ModelDataHelper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.model.data.ModelData;
 import org.jetbrains.annotations.UnknownNullability;
 import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
@@ -347,7 +348,7 @@ public final class AppearanceHelper
     @Nullable
     private static FramedBlockData getModelData(BlockGetter level, BlockPos pos, BlockState componentState)
     {
-        ModelData data = level.getModelData(pos);
+        ModelData data = ModelDataHelper.get(level, pos);
         if (data == ModelData.EMPTY)
         {
             return null;

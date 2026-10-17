@@ -2,6 +2,7 @@ package io.github.xfacthd.framedblocks.api.block;
 
 import io.github.xfacthd.framedblocks.api.model.data.AbstractFramedBlockData;
 import io.github.xfacthd.framedblocks.api.util.ConfigView;
+import io.github.xfacthd.framedblocks.platform.model.ModelDataHelper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.TriState;
 import net.minecraft.world.level.BlockGetter;
@@ -11,17 +12,17 @@ final class FramedBlockInternals
 {
     static boolean isEmissiveRendering(@SuppressWarnings("unused") BlockState state, BlockGetter level, BlockPos pos)
     {
-        AbstractFramedBlockData fbData = level.getModelData(pos).get(AbstractFramedBlockData.PROPERTY);
+        AbstractFramedBlockData fbData = ModelDataHelper.get(level, pos).get(AbstractFramedBlockData.PROPERTY);
         return fbData != null && fbData.isCamoEmissive();
     }
 
     static boolean isViewBlocking(BlockState state, BlockGetter level, BlockPos pos)
     {
-        AbstractFramedBlockData fbData = level.getModelData(pos).get(AbstractFramedBlockData.PROPERTY);
+        AbstractFramedBlockData fbData = ModelDataHelper.get(level, pos).get(AbstractFramedBlockData.PROPERTY);
         TriState viewBlocking;
         if (fbData != null && (viewBlocking = fbData.isViewBlocking()) != TriState.DEFAULT)
         {
-            return viewBlocking.isTrue();
+            return viewBlocking == TriState.TRUE;
         }
         return isSuffocatingDefault(state, level, pos);
     }

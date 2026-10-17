@@ -1,13 +1,11 @@
 package io.github.xfacthd.framedblocks.api.model.item.tint;
 
 import net.minecraft.resources.Identifier;
-import net.neoforged.bus.api.Event;
-import net.neoforged.fml.event.IModBusEvent;
 import org.jetbrains.annotations.ApiStatus;
 
 import java.util.function.BiConsumer;
 
-public final class RegisterItemTintProvidersEvent extends Event implements IModBusEvent
+public final class RegisterItemTintProvidersEvent
 {
     private final BiConsumer<Identifier, DynamicItemTintProvider> registrar;
 

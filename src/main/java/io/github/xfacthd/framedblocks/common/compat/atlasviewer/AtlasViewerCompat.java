@@ -4,11 +4,12 @@ import io.github.xfacthd.framedblocks.FramedBlocks;
 import io.github.xfacthd.framedblocks.api.util.Utils;
 import io.github.xfacthd.framedblocks.client.render.util.AnimationSplitterSource;
 import io.github.xfacthd.framedblocks.client.render.util.AreaMaskSource;
+import io.github.xfacthd.framedblocks.platform.Platform;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.ModList;
 import xfacthd.atlasviewer.client.api.RegisterSpriteSourceDetailsEvent;
+import xfacthd.atlasviewer.client.api.RegisterSpriteSourceDetailsEvent.PrimaryResourceGetterRegistrar;
+import xfacthd.atlasviewer.client.api.RegisterSpriteSourceDetailsEvent.TooltipAppenderRegistrar;
 
 public final class AtlasViewerCompat
 {
@@ -21,15 +22,15 @@ public final class AtlasViewerCompat
     public static final Component LABEL_MASK_OFFSET = Utils.translate("label", "source_tooltip.area_mask.offset");
     public static final String VALUE_MASK_OFFSET = Utils.translationKey("value", "source_tooltip.area_mask.offset");
 
-    public static void init(IEventBus modBus)
+    public static void init()
     {
-        if (ModList.get().isLoaded("atlasviewer"))
+        if (Platform.isModLoaded("atlasviewer"))
         {
             try
             {
                 if (Utils.CLIENT_DIST)
                 {
-                    GuardedClientAccess.init(modBus);
+                    GuardedClientAccess.init();
                 }
             }
             catch (Throwable e)
@@ -43,18 +44,20 @@ public final class AtlasViewerCompat
 
     private static final class GuardedClientAccess
     {
-        public static void init(IEventBus modBus)
+        public static void init()
         {
-            modBus.addListener(GuardedClientAccess::onRegisterSpriteSourceDetails);
+            RegisterSpriteSourceDetailsEvent.EVENT.register((resourceGetters, stringifiers, spriteStringifiers, descriptions, tooltipAppenders) ->
+                    onRegisterSpriteSourceDetails(resourceGetters, tooltipAppenders)
+            );
         }
 
-        private static void onRegisterSpriteSourceDetails(RegisterSpriteSourceDetailsEvent event)
+        private static void onRegisterSpriteSourceDetails(PrimaryResourceGetterRegistrar resourceGetters, TooltipAppenderRegistrar tooltipAppenders)
         {
-            event.registerPrimaryResourceGetter(
+            resourceGetters.register(
                     AnimationSplitterSource.FrameInstance.class,
                     AnimationSplitterSource.FrameInstance::resource
             );
-            event.registerSourceTooltipAppender(AnimationSplitterSource.class, (src, consumer) ->
+            tooltipAppenders.register(AnimationSplitterSource.class, (src, consumer) ->
             {
                 consumer.accept(AtlasViewerCompat.LABEL_TEXTURE, Component.literal(src.resource().toString()));
                 consumer.accept(AtlasViewerCompat.LABEL_FRAMES, Component.empty());
@@ -66,11 +69,11 @@ public final class AtlasViewerCompat
                 ));
             });
 
-            event.registerPrimaryResourceGetter(
+            resourceGetters.register(
                     AreaMaskSource.AreaMaskInstance.class,
                     AreaMaskSource.AreaMaskInstance::srcRes
             );
-            event.registerSourceTooltipAppender(AreaMaskSource.class, (src, appender) ->
+            tooltipAppenders.register(AreaMaskSource.class, (src, appender) ->
             {
                 appender.accept(AtlasViewerCompat.LABEL_MASK_TEXTURE, Component.literal(src.resource().toString()));
                 appender.accept(AtlasViewerCompat.LABEL_MASK_SPRITE, Component.literal(src.sprite().toString()));

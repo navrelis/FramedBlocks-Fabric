@@ -3,13 +3,13 @@ package io.github.xfacthd.framedblocks.api.datagen.loot.objects;
 import com.mojang.serialization.MapCodec;
 import io.github.xfacthd.framedblocks.api.block.blockentity.IFramedBlockEntity;
 import io.github.xfacthd.framedblocks.api.util.Utils;
+import io.github.xfacthd.framedblocks.platform.registry.DeferredHolder;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemConditionType;
-import net.neoforged.neoforge.registries.DeferredHolder;
 
 public final class RetainCamoLootCondition implements LootItemCondition
 {

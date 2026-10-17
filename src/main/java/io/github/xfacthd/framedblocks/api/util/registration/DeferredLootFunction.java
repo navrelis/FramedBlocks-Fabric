@@ -1,11 +1,11 @@
 package io.github.xfacthd.framedblocks.api.util.registration;
 
+import io.github.xfacthd.framedblocks.platform.registry.DeferredHolder;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.storage.loot.functions.LootItemFunction;
 import net.minecraft.world.level.storage.loot.functions.LootItemFunctionType;
-import net.neoforged.neoforge.registries.DeferredHolder;
 
 public final class DeferredLootFunction<T extends LootItemFunction> extends DeferredHolder<LootItemFunctionType<?>, LootItemFunctionType<T>>
 {

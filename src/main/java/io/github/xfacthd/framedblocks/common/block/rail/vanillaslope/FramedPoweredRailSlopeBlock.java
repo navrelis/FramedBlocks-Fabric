@@ -61,7 +61,8 @@ public class FramedPoweredRailSlopeBlock<BE extends FramedBlockEntity> extends P
 
     protected FramedPoweredRailSlopeBlock(BlockType type, Properties props, boolean isPoweredRail, BlockEntityType.BlockEntitySupplier<BE> beFactory)
     {
-        super(IFramedBlock.applyDefaultProperties(props, type), isPoweredRail);
+        // NeoForge's additional isPoweredRail constructor argument has no vanilla counterpart, vanilla distinguishes rails by block identity
+        super(IFramedBlock.applyDefaultProperties(props, type));
         this.type = type;
         this.shapes = ShapeLookup.of(this);
         this.beFactory = beFactory;
@@ -69,7 +70,6 @@ public class FramedPoweredRailSlopeBlock<BE extends FramedBlockEntity> extends P
         registerDefaultState(defaultBlockState().setValue(POWERED, false));
     }
 
-    @Override
     protected void registerDefaultState() { }
 
     @Override
@@ -153,7 +153,6 @@ public class FramedPoweredRailSlopeBlock<BE extends FramedBlockEntity> extends P
         return PropertyHolder.ASCENDING_RAIL_SHAPE;
     }
 
-    @Override
     public boolean isValidRailShape(RailShape shape)
     {
         return shape.isSlope();

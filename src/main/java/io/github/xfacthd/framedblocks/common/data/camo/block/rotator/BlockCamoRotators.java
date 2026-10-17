@@ -9,6 +9,8 @@ import io.github.xfacthd.framedblocks.api.camo.block.rotator.RegisterBlockCamoRo
 import io.github.xfacthd.framedblocks.api.camo.block.rotator.SinglePropertyBlockCamoRotator;
 import io.github.xfacthd.framedblocks.common.data.DataMapsSetup;
 import io.github.xfacthd.framedblocks.common.data.camo.CamoContainerFactories;
+import io.github.xfacthd.framedblocks.platform.datamap.DataMapAccess;
+import io.github.xfacthd.framedblocks.platform.event.ModEvents;
 import it.unimi.dsi.fastutil.objects.Reference2ObjectMap;
 import it.unimi.dsi.fastutil.objects.Reference2ObjectOpenHashMap;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -20,7 +22,6 @@ import net.minecraft.world.level.block.InfestedRotatedPillarBlock;
 import net.minecraft.world.level.block.RedstoneLampBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.state.properties.Property;
-import net.neoforged.neoforge.common.NeoForge;
 import org.apache.commons.lang3.mutable.MutableInt;
 import org.slf4j.Logger;
 
@@ -76,14 +77,14 @@ public final class BlockCamoRotators
         int defaultCount = ROTATORS.size();
 
         MutableInt customCount = new MutableInt();
-        NeoForge.EVENT_BUS.post(new RegisterBlockCamoRotatorsEvent((key, value) ->
+        ModEvents.post(new RegisterBlockCamoRotatorsEvent((key, value) ->
         {
             ROTATORS.put(key, value);
             customCount.increment();
         }));
 
         MutableInt datapackCount = new MutableInt();
-        BuiltInRegistries.BLOCK.getDataMap(DataMapsSetup.BLOCK_CAMO_ROTATORS).forEach((key, prototype) ->
+        DataMapAccess.getDataMap(BuiltInRegistries.BLOCK, DataMapsSetup.BLOCK_CAMO_ROTATORS).forEach((key, prototype) ->
         {
             Block block = BuiltInRegistries.BLOCK.getValueOrThrow(key);
             if (!prototype.isApplicableTo(block))

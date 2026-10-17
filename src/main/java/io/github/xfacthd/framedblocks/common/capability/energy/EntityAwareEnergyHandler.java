@@ -1,6 +1,6 @@
 package io.github.xfacthd.framedblocks.common.capability.energy;
 
-import net.neoforged.neoforge.transfer.energy.SimpleEnergyHandler;
+import io.github.xfacthd.framedblocks.platform.transfer.SimpleEnergyHandler;
 
 public class EntityAwareEnergyHandler extends SimpleEnergyHandler
 {

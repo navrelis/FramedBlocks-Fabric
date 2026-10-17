@@ -1,14 +1,15 @@
 package io.github.xfacthd.framedblocks.common.item;
 
 import io.github.xfacthd.framedblocks.common.data.FramedToolType;
+import io.github.xfacthd.framedblocks.platform.util.ItemAbility;
+import io.github.xfacthd.framedblocks.platform.util.ItemAbilityProvider;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.LevelReader;
-import net.neoforged.neoforge.common.ItemAbility;
 
-public class FramedToolItem extends Item
+public class FramedToolItem extends Item implements ItemAbilityProvider
 {
     private final FramedToolType type;
 
@@ -19,12 +20,11 @@ public class FramedToolItem extends Item
     }
 
     @Override
-    public ItemStack getCraftingRemainder(ItemStack stack)
+    public ItemStack getRecipeRemainder(ItemStack stack)
     {
         return stack.copyWithCount(1);
     }
 
-    @Override
     public boolean doesSneakBypassUse(ItemStack stack, LevelReader level, BlockPos pos, Player player)
     {
         return true;

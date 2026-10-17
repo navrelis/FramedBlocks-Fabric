@@ -2,11 +2,10 @@ package io.github.xfacthd.framedblocks.common.net;
 
 import io.github.xfacthd.framedblocks.common.net.payload.clientbound.ClientboundCullingUpdatePayload;
 import io.github.xfacthd.framedblocks.common.net.payload.clientbound.ClientboundOpenSignScreenPayload;
-import io.github.xfacthd.framedblocks.common.net.payload.serverbound.ServerboundEncodeFramingSawPatternPayload;
 import io.github.xfacthd.framedblocks.common.net.payload.serverbound.ServerboundSelectFramingSawRecipePayload;
-import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
-import net.neoforged.neoforge.network.registration.HandlerThread;
-import net.neoforged.neoforge.network.registration.PayloadRegistrar;
+import io.github.xfacthd.framedblocks.platform.net.HandlerThread;
+import io.github.xfacthd.framedblocks.platform.net.PayloadRegistrar;
+import io.github.xfacthd.framedblocks.platform.net.RegisterPayloadHandlersEvent;
 
 public final class NetworkHandler
 {
@@ -28,11 +27,6 @@ public final class NetworkHandler
                         ServerboundSelectFramingSawRecipePayload.TYPE,
                         ServerboundSelectFramingSawRecipePayload.CODEC,
                         ServerboundSelectFramingSawRecipePayload::handle
-                )
-                .playToServer(
-                        ServerboundEncodeFramingSawPatternPayload.TYPE,
-                        ServerboundEncodeFramingSawPatternPayload.STREAM_CODEC,
-                        ServerboundEncodeFramingSawPatternPayload::handle
                 );
     }
 

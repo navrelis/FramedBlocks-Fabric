@@ -36,7 +36,7 @@ public record FramedBlockModelPart(
     @Override
     public boolean useAmbientOcclusion()
     {
-        return !ambientOcclusion.isFalse();
+        return ambientOcclusion != TriState.FALSE;
     }
 
     @Override

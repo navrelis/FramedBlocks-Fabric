@@ -1,5 +1,6 @@
 package io.github.xfacthd.framedblocks.api.util;
 
+import io.github.xfacthd.framedblocks.platform.model.ModelData;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.BlockAndTintGetter;
@@ -12,7 +13,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.lighting.LevelLightEngine;
 import net.minecraft.world.level.lighting.LightEngine;
 import net.minecraft.world.level.material.FluidState;
-import net.neoforged.neoforge.model.data.ModelData;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -98,7 +98,8 @@ public record SingleBlockFakeLevel(
     }
 
     @Override
-    public ModelData getModelData(BlockPos pos)
+    @Nullable
+    public Object getBlockEntityRenderData(BlockPos pos)
     {
         if (pos.equals(fakePos))
         {
@@ -111,12 +112,6 @@ public record SingleBlockFakeLevel(
     public float getShade(Direction side, boolean shade)
     {
         return realLevel.getShade(side, shade);
-    }
-
-    @Override
-    public float getShade(float normalX, float normalY, float normalZ, boolean shade)
-    {
-        return realLevel.getShade(normalX, normalY, normalZ, shade);
     }
 
     @Override

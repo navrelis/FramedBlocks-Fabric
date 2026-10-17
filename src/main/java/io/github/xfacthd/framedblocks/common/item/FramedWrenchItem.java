@@ -23,7 +23,7 @@ public final class FramedWrenchItem extends FramedToolItem
 
     public FramedWrenchItem(FramedToolType type, Properties props)
     {
-        super(type, props.component(FBContent.DC_TYPE_WRENCH_MODE, WrenchRotationMode.PRIMARY));
+        super(type, props.component(FBContent.DC_TYPE_WRENCH_MODE.value(), WrenchRotationMode.PRIMARY));
     }
 
     @Override
@@ -32,7 +32,7 @@ public final class FramedWrenchItem extends FramedToolItem
         if (player.isShiftKeyDown())
         {
             ItemStack stack = player.getItemInHand(hand).copy();
-            stack.update(FBContent.DC_TYPE_WRENCH_MODE, WrenchRotationMode.PRIMARY, WrenchRotationMode::getNext);
+            stack.update(FBContent.DC_TYPE_WRENCH_MODE.value(), WrenchRotationMode.PRIMARY, WrenchRotationMode::getNext);
             return InteractionResult.SUCCESS.heldItemTransformedTo(stack);
         }
         return InteractionResult.PASS;
@@ -42,7 +42,7 @@ public final class FramedWrenchItem extends FramedToolItem
     @SuppressWarnings("deprecation")
     public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> appender, TooltipFlag flag)
     {
-        WrenchRotationMode mode = stack.getOrDefault(FBContent.DC_TYPE_WRENCH_MODE, WrenchRotationMode.PRIMARY);
+        WrenchRotationMode mode = stack.getOrDefault(FBContent.DC_TYPE_WRENCH_MODE.value(), WrenchRotationMode.PRIMARY);
         appender.accept(Component.translatable(LABEL_MODE, mode.getTranslatedName()));
         appender.accept(LABEL_TOGGLE);
     }

@@ -6,6 +6,7 @@ import io.github.xfacthd.framedblocks.api.camo.CamoContent;
 import io.github.xfacthd.framedblocks.api.util.ClientUtils;
 import io.github.xfacthd.framedblocks.api.util.Utils;
 import io.github.xfacthd.framedblocks.common.particle.FluidParticleOptions;
+import io.github.xfacthd.framedblocks.platform.transfer.FluidType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleOptions;
@@ -56,7 +57,7 @@ public final class FluidCamoContent extends CamoContent<FluidCamoContent>
     @Override
     public float getExplosionResistance(BlockGetter level, BlockPos pos, Explosion explosion)
     {
-        return fluid.getExplosionResistance(fluid.defaultFluidState(), level, pos, explosion);
+        return fluid.defaultFluidState().createLegacyBlock().getBlock().getExplosionResistance();
     }
 
     @Override
@@ -92,7 +93,7 @@ public final class FluidCamoContent extends CamoContent<FluidCamoContent>
     @Override
     public int getLightEmission()
     {
-        return fluid.getFluidType().getLightLevel();
+        return fluid.defaultFluidState().createLegacyBlock().getLightEmission();
     }
 
     @Override
@@ -110,7 +111,7 @@ public final class FluidCamoContent extends CamoContent<FluidCamoContent>
     @Override
     public boolean shouldDisplayFluidOverlay(BlockAndTintGetter level, BlockPos pos, FluidState fluidState)
     {
-        return fluidState.getFluidType() != fluid.getFluidType();
+        return !fluidState.getType().isSame(fluid);
     }
 
     @Override
@@ -224,7 +225,7 @@ public final class FluidCamoContent extends CamoContent<FluidCamoContent>
     @Override
     public MutableComponent getCamoName()
     {
-        return (MutableComponent) fluid.getFluidType().getDescription();
+        return FluidType.getDescription(fluid);
     }
 
     @Override

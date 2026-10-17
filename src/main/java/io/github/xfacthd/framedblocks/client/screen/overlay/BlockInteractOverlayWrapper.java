@@ -111,7 +111,8 @@ final class BlockInteractOverlayWrapper
         int width = textWidth + tex.width() + PADDING;
         int height = Math.max(contentHeight, tex.height());
         int minY = screenHeight / 2 + tex.height() / 2;
-        int maxY = screenHeight - Math.min(gui.leftHeight, gui.rightHeight);
+        // TODO N-E1: NeoForge tracks the height of the left and right HUD stacks in Gui#leftHeight/rightHeight, use the vanilla default (39)
+        int maxY = screenHeight - 39;
         int x = centerX - (width / 2);
         int y = Math.max(screenHeight - DEFAULT_Y_OFF - height, minY + TOOLTIP_MARGIN);
         if (y + height > maxY - TOOLTIP_MARGIN)

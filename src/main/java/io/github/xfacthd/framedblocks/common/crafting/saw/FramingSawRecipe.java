@@ -78,7 +78,7 @@ public final class FramingSawRecipe implements Recipe<RecipeInput>
         {
             return FramingSawRecipeMatchResult.MATERIAL_VALUE;
         }
-        if (!input.getOrDefault(FBContent.DC_TYPE_CAMO_LIST, CamoList.EMPTY).isEmptyOrContentsEmpty())
+        if (!input.getOrDefault(FBContent.DC_TYPE_CAMO_LIST.value(), CamoList.EMPTY).isEmptyOrContentsEmpty())
         {
             return FramingSawRecipeMatchResult.CAMO_PRESENT;
         }

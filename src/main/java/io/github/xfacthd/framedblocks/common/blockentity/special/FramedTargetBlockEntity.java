@@ -5,6 +5,8 @@ import io.github.xfacthd.framedblocks.api.block.blockentity.NetworkValueInput;
 import io.github.xfacthd.framedblocks.api.blueprint.BlueprintData;
 import io.github.xfacthd.framedblocks.common.FBContent;
 import io.github.xfacthd.framedblocks.common.data.component.TargetColor;
+import io.github.xfacthd.framedblocks.platform.model.ModelData;
+import io.github.xfacthd.framedblocks.platform.model.ModelProperty;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.component.DataComponentMap;
@@ -14,8 +16,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import net.neoforged.neoforge.model.data.ModelData;
-import net.neoforged.neoforge.model.data.ModelProperty;
 
 import java.util.Optional;
 
@@ -108,13 +108,13 @@ public class FramedTargetBlockEntity extends FramedBlockEntity
     @Override
     protected void collectMiscComponents(DataComponentMap.Builder builder)
     {
-        builder.set(FBContent.DC_TYPE_TARGET_COLOR, new TargetColor(overlayColor));
+        builder.set(FBContent.DC_TYPE_TARGET_COLOR.value(), new TargetColor(overlayColor));
     }
 
     @Override
     protected void applyMiscComponents(DataComponentGetter input)
     {
-        TargetColor color = input.getOrDefault(FBContent.DC_TYPE_TARGET_COLOR, TargetColor.DEFAULT);
+        TargetColor color = input.getOrDefault(FBContent.DC_TYPE_TARGET_COLOR.value(), TargetColor.DEFAULT);
         overlayColor = color.color();
     }
 

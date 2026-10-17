@@ -3,13 +3,14 @@ package io.github.xfacthd.framedblocks.common.item.block;
 import io.github.xfacthd.framedblocks.api.block.item.FramedBlockItem;
 import io.github.xfacthd.framedblocks.api.util.Utils;
 import io.github.xfacthd.framedblocks.common.FBContent;
+import io.github.xfacthd.framedblocks.platform.transfer.FluidType;
+import io.github.xfacthd.framedblocks.platform.transfer.SimpleFluidContent;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.level.block.Block;
-import net.neoforged.neoforge.fluids.SimpleFluidContent;
 
 import java.util.function.Consumer;
 
@@ -20,7 +21,7 @@ public class FramedTankBlockItem extends FramedBlockItem
 
     public FramedTankBlockItem(Block block, Properties props)
     {
-        super(block, props.component(FBContent.DC_TYPE_TANK_CONTENTS, SimpleFluidContent.EMPTY));
+        super(block, props.component(FBContent.DC_TYPE_TANK_CONTENTS.value(), SimpleFluidContent.EMPTY));
     }
 
     @Override
@@ -29,10 +30,10 @@ public class FramedTankBlockItem extends FramedBlockItem
         super.appendHoverText(stack, ctx, display, appender, flag);
 
         Component name = EMPTY_FLUID;
-        SimpleFluidContent content = stack.getOrDefault(FBContent.DC_TYPE_TANK_CONTENTS, SimpleFluidContent.EMPTY);
+        SimpleFluidContent content = stack.getOrDefault(FBContent.DC_TYPE_TANK_CONTENTS.value(), SimpleFluidContent.EMPTY);
         if (!content.isEmpty())
         {
-            name = content.getFluid().getFluidType().getDescription().copy().withStyle(ChatFormatting.WHITE);
+            name = FluidType.getDescription(content.getFluid()).withStyle(ChatFormatting.WHITE);
         }
         appender.accept(Component.translatable(TANK_CONTENTS, name).withStyle(ChatFormatting.GOLD));
     }

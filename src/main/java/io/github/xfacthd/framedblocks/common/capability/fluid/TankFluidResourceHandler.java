@@ -1,13 +1,13 @@
 package io.github.xfacthd.framedblocks.common.capability.fluid;
 
 import io.github.xfacthd.framedblocks.common.blockentity.special.FramedTankBlockEntity;
+import io.github.xfacthd.framedblocks.platform.transfer.FluidResource;
+import io.github.xfacthd.framedblocks.platform.transfer.FluidStack;
+import io.github.xfacthd.framedblocks.platform.transfer.FluidStacksResourceHandler;
+import io.github.xfacthd.framedblocks.platform.transfer.FluidType;
+import io.github.xfacthd.framedblocks.platform.transfer.SimpleFluidContent;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.FluidType;
-import net.neoforged.neoforge.fluids.SimpleFluidContent;
-import net.neoforged.neoforge.transfer.fluid.FluidResource;
-import net.neoforged.neoforge.transfer.fluid.FluidStacksResourceHandler;
 
 public final class TankFluidResourceHandler extends FluidStacksResourceHandler
 {

@@ -55,7 +55,6 @@ import io.github.xfacthd.framedblocks.common.crafting.rotation.ShapeRotationReci
 import io.github.xfacthd.framedblocks.common.crafting.saw.FramingSawRecipe;
 import io.github.xfacthd.framedblocks.common.crafting.saw.FramingSawRecipeDisplay;
 import io.github.xfacthd.framedblocks.common.data.BlockType;
-import io.github.xfacthd.framedblocks.common.data.FramedRegistries;
 import io.github.xfacthd.framedblocks.common.data.FramedToolType;
 import io.github.xfacthd.framedblocks.common.data.camo.block.BlockCamoContainerFactory;
 import io.github.xfacthd.framedblocks.common.data.camo.fluid.FluidCamoContainerFactory;
@@ -73,6 +72,10 @@ import io.github.xfacthd.framedblocks.common.particle.BlockOverlayParticleOption
 import io.github.xfacthd.framedblocks.common.particle.FluidParticleOptions;
 import io.github.xfacthd.framedblocks.common.util.FramedCreativeTab;
 import io.github.xfacthd.framedblocks.common.util.registration.*;
+import io.github.xfacthd.framedblocks.platform.registry.DeferredHolder;
+import io.github.xfacthd.framedblocks.platform.registry.DeferredRegister;
+import io.github.xfacthd.framedblocks.platform.transfer.SimpleFluidContent;
+import net.fabricmc.fabric.api.recipe.v1.ingredient.CustomIngredientSerializer;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
@@ -92,12 +95,6 @@ import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemConditionType;
 import net.minecraft.world.level.storage.loot.providers.number.LootNumberProviderType;
 import net.minecraft.world.level.storage.loot.providers.number.NumberProvider;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.common.crafting.IngredientType;
-import net.neoforged.neoforge.fluids.SimpleFluidContent;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredRegister;
-import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
 import java.util.Arrays;
 import java.util.Collection;
@@ -121,7 +118,6 @@ public final class FBContent
     private static final DeferredRecipeSerializerRegister RECIPE_SERIALIZERS = DeferredRecipeSerializerRegister.create(FramedConstants.MOD_ID);
     private static final DeferredRegister<RecipeBookCategory> RECIPE_BOOK_CATEGORIES = register(Registries.RECIPE_BOOK_CATEGORY);
     private static final DeferredRegister<RecipeDisplay.Type<?>> RECIPE_DISPLAY_TYPES = register(Registries.RECIPE_DISPLAY);
-    private static final DeferredRegister<IngredientType<?>> INGREDIENT_TYPES = register(NeoForgeRegistries.Keys.INGREDIENT_TYPES);
     private static final DeferredRegister<CreativeModeTab> CREATIVE_TABS = register(Registries.CREATIVE_MODE_TAB);
     private static final DeferredParticleTypeRegister PARTICLE_TYPES = DeferredParticleTypeRegister.create(FramedConstants.MOD_ID);
     private static final DeferredRegister<LootItemConditionType> LOOT_CONDITIONS = register(Registries.LOOT_CONDITION_TYPE);
@@ -719,12 +715,6 @@ public final class FBContent
     );
     // endregion
 
-    // region IngredientTypes
-    public static final Holder<IngredientType<?>> INGREDIENT_TYPE_JEI_CAMO_DUMMY = INGREDIENT_TYPES.register(
-            "jei_camo_dummy", () -> new IngredientType<>(JeiCamoApplicationDummyIngredient.CODEC, JeiCamoApplicationDummyIngredient.STREAM_CODEC)
-    );
-    // endregion
-
     // region CreativeModeTabs
     public static final Holder<CreativeModeTab> MAIN_TAB = CREATIVE_TABS.register(
             "framed_blocks", FramedCreativeTab::makeTab
@@ -773,26 +763,27 @@ public final class FBContent
     );
     // endregion
 
-    public static void init(IEventBus modBus)
+    public static void init()
     {
-        modBus.addListener(FramedRegistries::onRegisterNewRegistries);
+        // Order matters: items reference data components and blocks, block entity types reference blocks
+        DATA_COMPONENTS.registerAll();
+        CAMO_CONTAINER_FACTORIES.registerAll();
+        BLOCKS.registerAll();
+        ITEMS.registerAll();
+        BE_TYPES.registerAll();
+        MENU_TYPES.registerAll();
+        RECIPE_TYPES.registerAll();
+        RECIPE_SERIALIZERS.registerAll();
+        RECIPE_BOOK_CATEGORIES.registerAll();
+        RECIPE_DISPLAY_TYPES.registerAll();
+        CREATIVE_TABS.registerAll();
+        PARTICLE_TYPES.registerAll();
+        LOOT_CONDITIONS.registerAll();
+        LOOT_FUNCTIONS.registerAll();
+        LOOT_NUMBER_PROVIDERS.registerAll();
 
-        BLOCKS.register(modBus);
-        DATA_COMPONENTS.register(modBus);
-        ITEMS.register(modBus);
-        BE_TYPES.register(modBus);
-        MENU_TYPES.register(modBus);
-        RECIPE_TYPES.register(modBus);
-        RECIPE_SERIALIZERS.register(modBus);
-        RECIPE_BOOK_CATEGORIES.register(modBus);
-        RECIPE_DISPLAY_TYPES.register(modBus);
-        INGREDIENT_TYPES.register(modBus);
-        CREATIVE_TABS.register(modBus);
-        PARTICLE_TYPES.register(modBus);
-        LOOT_CONDITIONS.register(modBus);
-        LOOT_FUNCTIONS.register(modBus);
-        LOOT_NUMBER_PROVIDERS.register(modBus);
-        CAMO_CONTAINER_FACTORIES.register(modBus);
+        // Replaces the NeoForge ingredient type registration
+        CustomIngredientSerializer.register(JeiCamoApplicationDummyIngredient.SERIALIZER);
     }
 
     public static Collection<DeferredHolder<Block, ? extends Block>> getRegisteredBlocks()

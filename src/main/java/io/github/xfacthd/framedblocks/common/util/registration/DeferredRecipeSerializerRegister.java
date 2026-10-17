@@ -3,17 +3,17 @@ package io.github.xfacthd.framedblocks.common.util.registration;
 import com.mojang.serialization.MapCodec;
 import io.github.xfacthd.framedblocks.api.util.registration.DeferredRecipeSerializer;
 import io.github.xfacthd.framedblocks.common.util.SimpleRecipeSerializer;
+import io.github.xfacthd.framedblocks.platform.registry.DeferredHolder;
+import io.github.xfacthd.framedblocks.platform.registry.DeferredRegister;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredRegister;
 
 public final class DeferredRecipeSerializerRegister extends DeferredRegister<RecipeSerializer<?>>
 {

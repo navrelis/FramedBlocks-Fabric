@@ -2,14 +2,14 @@ package io.github.xfacthd.framedblocks.common.util.registration;
 
 import com.mojang.serialization.MapCodec;
 import io.github.xfacthd.framedblocks.api.util.registration.DeferredLootFunction;
+import io.github.xfacthd.framedblocks.platform.registry.DeferredHolder;
+import io.github.xfacthd.framedblocks.platform.registry.DeferredRegister;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.storage.loot.functions.LootItemFunction;
 import net.minecraft.world.level.storage.loot.functions.LootItemFunctionType;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredRegister;
 
 public final class DeferredLootFunctionRegister extends DeferredRegister<LootItemFunctionType<?>>
 {

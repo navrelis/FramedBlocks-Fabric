@@ -50,8 +50,8 @@ public final class FramedSignScreen extends AbstractSignEditScreen
         int x0 = centerX - 48;
         int x1 = centerX + 48;
         float yRot = signBlock.getYRotationDegrees(sign.getBlockState());
-        graphics.submitPictureInPictureRenderState(SignBlockPictureInPictureRenderer.RenderState.create(
-                (FramedSignBlockEntity) sign, yRot, x0, signTopY, x1, signBottomY, signScale, graphics.peekScissorStack()
+        graphics.guiRenderState.submitPicturesInPictureState(SignBlockPictureInPictureRenderer.RenderState.create(
+                (FramedSignBlockEntity) sign, yRot, x0, signTopY, x1, signBottomY, signScale, graphics.scissorStack.peek()
         ));
     }
 

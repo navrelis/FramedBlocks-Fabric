@@ -11,41 +11,75 @@ import io.github.xfacthd.framedblocks.api.util.Utils;
 import io.github.xfacthd.framedblocks.common.FBContent;
 import io.github.xfacthd.framedblocks.common.block.pane.FramedPaneBlock;
 import io.github.xfacthd.framedblocks.common.block.pillar.FramedFenceBlock;
+import io.github.xfacthd.framedblocks.common.data.BlockType;
+import io.github.xfacthd.framedblocks.platform.Platform;
+import io.github.xfacthd.framedblocks.platform.client.ClientBlockEffects;
+import io.github.xfacthd.framedblocks.platform.event.ModEvents;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
+import net.fabricmc.fabric.api.client.rendering.v1.ColorProviderRegistry;
+import net.fabricmc.fabric.api.event.registry.RegistryEntryAddedCallback;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.ModList;
-import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
-import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
-import net.neoforged.neoforge.event.BlockEntityTypeAddBlocksEvent;
 
 import java.util.Optional;
 
+// TODO N-K: verify against Diagonal Blocks 21.11.1
 public final class DiagonalBlocksCompat
 {
     private static boolean loaded = false;
 
-    public static void init(IEventBus modBus)
+    /**
+     * Must run before any framed block is registered because Diagonal Blocks decides whether to create a diagonal
+     * variant of a block at the time the block is added to the registry. Must not load {@code FBContent}
+     */
+    public static void initEarly()
     {
-        if (ModList.get().isLoaded("diagonalblocks"))
+        if (Platform.isModLoaded("diagonalblocks"))
         {
             try
             {
-                GuardedAccess.init(modBus);
-                if (Utils.CLIENT_DIST)
-                {
-                    GuardedClientAccess.init(modBus);
-                }
+                GuardedAccess.initEarly();
                 loaded = true;
             }
             catch (Throwable t)
             {
-                FramedBlocks.LOGGER.error("Failed to initialized Diagonal Blocks integration");
+                FramedBlocks.LOGGER.error("Failed to initialized Diagonal Blocks integration", t);
+            }
+        }
+    }
+
+    public static void init()
+    {
+        if (loaded && Platform.isClient())
+        {
+            try
+            {
+                GuardedClientAccess.init();
+            }
+            catch (Throwable t)
+            {
+                loaded = false;
+                FramedBlocks.LOGGER.error("Failed to initialized Diagonal Blocks integration", t);
+            }
+        }
+    }
+
+    public static void commonSetup()
+    {
+        if (loaded)
+        {
+            try
+            {
+                GuardedAccess.commonSetup();
+            }
+            catch (Throwable t)
+            {
+                FramedBlocks.LOGGER.error("Failed to add Diagonal Blocks variants to the framed block entity type", t);
             }
         }
     }
@@ -62,30 +96,41 @@ public final class DiagonalBlocksCompat
 
     private static final class GuardedAccess
     {
-        public static void init(IEventBus modBus)
+        public static void initEarly()
         {
+            // FBContent must not be touched here, its static initializer registers the blocks
             DiagonalBlockTypes.FENCE.registerBlockFactory(
-                    Utils.getKeyOrThrow(FBContent.BLOCK_FRAMED_FENCE).identifier(),
+                    Utils.id(BlockType.FRAMED_FENCE.getName()),
                     block -> FramedDiagonalFenceBlock::new
             );
             DiagonalBlockTypes.WINDOW.registerBlockFactory(
-                    Utils.getKeyOrThrow(FBContent.BLOCK_FRAMED_PANE).identifier(),
+                    Utils.id(BlockType.FRAMED_PANE.getName()),
                     block -> FramedDiagonalGlassPaneBlock::new
             );
-            DiagonalBlockTypes.WINDOW.disableBlockFactory(Utils.getKeyOrThrow(FBContent.BLOCK_FRAMED_BARS).identifier());
-            DiagonalBlockTypes.WALL.disableBlockFactory(Utils.getKeyOrThrow(FBContent.BLOCK_FRAMED_WALL).identifier());
-
-            modBus.addListener(GuardedAccess::onBlockEntityTypeAddBlocks);
+            DiagonalBlockTypes.WINDOW.disableBlockFactory(Utils.id(BlockType.FRAMED_BARS.getName()));
+            DiagonalBlockTypes.WALL.disableBlockFactory(Utils.id(BlockType.FRAMED_WALL.getName()));
         }
 
-        private static void onBlockEntityTypeAddBlocks(BlockEntityTypeAddBlocksEvent event)
+        public static void commonSetup()
         {
-            getBlock(DiagonalBlockTypes.FENCE, FBContent.BLOCK_FRAMED_FENCE).ifPresent(
-                    holder -> event.modify(FBContent.BE_TYPE_FRAMED_BLOCK.value(), holder.value())
-            );
-            getBlock(DiagonalBlockTypes.WINDOW, FBContent.BLOCK_FRAMED_PANE).ifPresent(
-                    holder -> event.modify(FBContent.BE_TYPE_FRAMED_BLOCK.value(), holder.value())
-            );
+            // Diagonal Blocks may register its blocks before or after this mod, so handle both already registered
+            // and future entries. Replaces NeoForge's BlockEntityTypeAddBlocksEvent
+            RegistryEntryAddedCallback.allEntries(BuiltInRegistries.BLOCK, GuardedAccess::onBlockAdded);
+        }
+
+        private static void onBlockAdded(Holder.Reference<Block> holder)
+        {
+            Identifier id = holder.key().identifier();
+            if (isDiagonalVariant(DiagonalBlockTypes.FENCE, FBContent.BLOCK_FRAMED_FENCE, id) ||
+                isDiagonalVariant(DiagonalBlockTypes.WINDOW, FBContent.BLOCK_FRAMED_PANE, id))
+            {
+                FBContent.BE_TYPE_FRAMED_BLOCK.value().addSupportedBlock(holder.value());
+            }
+        }
+
+        private static boolean isDiagonalVariant(DiagonalBlockType type, Holder<Block> srcBlock, Identifier id)
+        {
+            return id.equals(getBlockName(type, srcBlock));
         }
 
         public static boolean isFramedFence(BlockState state)
@@ -98,11 +143,15 @@ public final class DiagonalBlocksCompat
             return state.getBlock() instanceof FramedDiagonalGlassPaneBlock;
         }
 
-        private static Optional<Holder.Reference<Block>> getBlock(DiagonalBlockType type, Holder<Block> srcBlock)
+        private static Identifier getBlockName(DiagonalBlockType type, Holder<Block> srcBlock)
         {
             Identifier srcName = Utils.getKeyOrThrow(srcBlock).identifier();
-            Identifier destName = type.id(srcName.getNamespace() + "/" + srcName.getPath());
-            return BuiltInRegistries.BLOCK.get(ResourceKey.create(Registries.BLOCK, destName));
+            return type.id(srcName.getNamespace() + "/" + srcName.getPath());
+        }
+
+        private static Optional<Holder.Reference<Block>> getBlock(DiagonalBlockType type, Holder<Block> srcBlock)
+        {
+            return BuiltInRegistries.BLOCK.get(ResourceKey.create(Registries.BLOCK, getBlockName(type, srcBlock)));
         }
 
         private GuardedAccess() { }
@@ -110,11 +159,10 @@ public final class DiagonalBlocksCompat
 
     private static final class GuardedClientAccess
     {
-        public static void init(IEventBus modBus)
+        public static void init()
         {
-            modBus.addListener(GuardedClientAccess::onRegisterModelWrappers);
-            modBus.addListener(GuardedClientAccess::onRegisterBlockColors);
-            modBus.addListener(GuardedClientAccess::onRegisterClientExtensions);
+            ModEvents.addListener(RegisterModelWrappersEvent.class, GuardedClientAccess::onRegisterModelWrappers);
+            ClientLifecycleEvents.CLIENT_STARTED.register(client -> registerBlockColorsAndEffects());
         }
 
         private static void onRegisterModelWrappers(RegisterModelWrappersEvent event)
@@ -127,24 +175,18 @@ public final class DiagonalBlocksCompat
             );
         }
 
-        private static void onRegisterBlockColors(RegisterColorHandlersEvent.Block event)
+        private static void registerBlockColorsAndEffects()
         {
-            GuardedAccess.getBlock(DiagonalBlockTypes.FENCE, FBContent.BLOCK_FRAMED_FENCE).ifPresent(
-                    holder -> event.register(FramedBlockColor.INSTANCE, holder.value())
-            );
-            GuardedAccess.getBlock(DiagonalBlockTypes.WINDOW, FBContent.BLOCK_FRAMED_PANE).ifPresent(
-                    holder -> event.register(FramedBlockColor.INSTANCE, holder.value())
-            );
-        }
-
-        private static void onRegisterClientExtensions(RegisterClientExtensionsEvent event)
-        {
-            GuardedAccess.getBlock(DiagonalBlockTypes.FENCE, FBContent.BLOCK_FRAMED_FENCE).ifPresent(
-                    holder -> event.registerBlock(FramedClientBlockExtensions.INSTANCE, holder.value())
-            );
-            GuardedAccess.getBlock(DiagonalBlockTypes.WINDOW, FBContent.BLOCK_FRAMED_PANE).ifPresent(
-                    holder -> event.registerBlock(FramedClientBlockExtensions.INSTANCE, holder.value())
-            );
+            GuardedAccess.getBlock(DiagonalBlockTypes.FENCE, FBContent.BLOCK_FRAMED_FENCE).ifPresent(holder ->
+            {
+                ColorProviderRegistry.BLOCK.register(FramedBlockColor.INSTANCE, holder.value());
+                ClientBlockEffects.register(FramedClientBlockExtensions.INSTANCE, holder.value());
+            });
+            GuardedAccess.getBlock(DiagonalBlockTypes.WINDOW, FBContent.BLOCK_FRAMED_PANE).ifPresent(holder ->
+            {
+                ColorProviderRegistry.BLOCK.register(FramedBlockColor.INSTANCE, holder.value());
+                ClientBlockEffects.register(FramedClientBlockExtensions.INSTANCE, holder.value());
+            });
         }
     }
 

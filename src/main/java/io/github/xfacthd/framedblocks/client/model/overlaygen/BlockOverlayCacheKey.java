@@ -3,6 +3,9 @@ package io.github.xfacthd.framedblocks.client.model.overlaygen;
 import io.github.xfacthd.framedblocks.api.block.overlay.BlockOverlay;
 import io.github.xfacthd.framedblocks.api.util.DirUtils;
 import io.github.xfacthd.framedblocks.client.model.wrapping.ModelWrappingManager;
+import io.github.xfacthd.framedblocks.platform.model.BakedNormals;
+import io.github.xfacthd.framedblocks.platform.model.BakedQuadHelper;
+import io.github.xfacthd.framedblocks.platform.model.ModelHelper;
 import it.unimi.dsi.fastutil.objects.Object2ObjectMap;
 import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
 import net.minecraft.client.renderer.block.model.BakedQuad;
@@ -11,7 +14,6 @@ import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 import net.minecraft.core.Direction;
 import net.minecraft.util.TriState;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.client.model.quad.BakedNormals;
 import org.joml.Vector3fc;
 import org.jspecify.annotations.Nullable;
 
@@ -69,7 +71,7 @@ record BlockOverlayCacheKey(
         }
         for (BlockModelPart part : parts)
         {
-            if (part.getRenderType(state) == ChunkSectionLayer.TRANSLUCENT)
+            if (ModelHelper.getRenderType(part, state) == ChunkSectionLayer.TRANSLUCENT)
             {
                 return ChunkSectionLayer.TRANSLUCENT;
             }
@@ -81,7 +83,7 @@ record BlockOverlayCacheKey(
     {
         for (BlockModelPart part : parts)
         {
-            TriState ao = part.ambientOcclusion();
+            TriState ao = ModelHelper.ambientOcclusion(part);
             if (ao != TriState.DEFAULT)
             {
                 return ao;
@@ -105,7 +107,7 @@ record BlockOverlayCacheKey(
                         continue;
                     }
 
-                    int normal = quad.bakedNormals().normal(0);
+                    int normal = BakedQuadHelper.normals(quad).normal(0);
                     if (BakedNormals.isUnspecified(normal))
                     {
                         normal = BakedNormals.computeQuadNormal(quad.position0(), quad.position1(), quad.position2(), quad.position3());

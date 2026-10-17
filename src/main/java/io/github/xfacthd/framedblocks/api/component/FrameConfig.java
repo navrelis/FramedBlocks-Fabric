@@ -35,7 +35,7 @@ public record FrameConfig(boolean glowing, boolean intangible, boolean reinforce
         FrameConfig cfg = new FrameConfig(be.isGlowing(), be.isMarkedIntangible(), be.isReinforced(), be.isEmissive());
         if (!cfg.equals(FrameConfig.DEFAULT))
         {
-            builder.set(Utils.DC_TYPE_FRAME_CONFIG, cfg);
+            builder.set(Utils.DC_TYPE_FRAME_CONFIG.value(), cfg);
         }
     }
 

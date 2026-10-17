@@ -1,8 +1,8 @@
 package io.github.xfacthd.framedblocks.client.render.util;
 
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import io.github.xfacthd.framedblocks.platform.model.VertexConsumerWrapper;
 import net.minecraft.util.ARGB;
-import net.neoforged.neoforge.client.model.pipeline.VertexConsumerWrapper;
 
 public final class GhostVertexConsumer extends VertexConsumerWrapper
 {

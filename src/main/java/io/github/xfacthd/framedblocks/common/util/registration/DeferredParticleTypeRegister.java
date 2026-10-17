@@ -3,16 +3,16 @@ package io.github.xfacthd.framedblocks.common.util.registration;
 import com.mojang.serialization.MapCodec;
 import io.github.xfacthd.framedblocks.api.util.registration.DeferredParticleType;
 import io.github.xfacthd.framedblocks.common.particle.BasicParticleType;
+import io.github.xfacthd.framedblocks.platform.registry.DeferredHolder;
+import io.github.xfacthd.framedblocks.platform.registry.DeferredRegister;
 import net.minecraft.core.Registry;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import net.minecraft.resources.ResourceKey;
 
 public final class DeferredParticleTypeRegister extends DeferredRegister<ParticleType<?>>
 {

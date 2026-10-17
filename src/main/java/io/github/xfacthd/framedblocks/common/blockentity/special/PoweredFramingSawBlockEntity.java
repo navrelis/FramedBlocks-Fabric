@@ -13,10 +13,14 @@ import io.github.xfacthd.framedblocks.common.crafting.saw.FramingSawRecipeCalcul
 import io.github.xfacthd.framedblocks.common.crafting.saw.FramingSawRecipeMatchResult;
 import io.github.xfacthd.framedblocks.common.data.PropertyHolder;
 import io.github.xfacthd.framedblocks.common.menu.FramingSawMenu;
+import io.github.xfacthd.framedblocks.platform.transfer.EnergyHandler;
+import io.github.xfacthd.framedblocks.platform.transfer.ItemResource;
+import io.github.xfacthd.framedblocks.platform.transfer.ResourceHandler;
+import io.github.xfacthd.framedblocks.platform.transfer.Transaction;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -27,10 +31,6 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.energy.EnergyHandler;
-import net.neoforged.neoforge.transfer.item.ItemResource;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
 import org.jetbrains.annotations.UnknownNullability;
 import org.jspecify.annotations.Nullable;
 
@@ -316,11 +316,9 @@ public class PoweredFramingSawBlockEntity extends BlockEntity
         return true;
     }
 
-    @Override
     @SuppressWarnings("unchecked")
     public void onLoad()
     {
-        super.onLoad();
         cache = FramingSawRecipeCache.get(level().isClientSide());
         if (level() instanceof ServerLevel serverLevel && selectedRecipeId != null)
         {

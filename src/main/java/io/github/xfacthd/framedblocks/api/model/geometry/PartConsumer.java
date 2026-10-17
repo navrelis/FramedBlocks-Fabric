@@ -1,5 +1,6 @@
 package io.github.xfacthd.framedblocks.api.model.geometry;
 
+import io.github.xfacthd.framedblocks.platform.model.ModelHelper;
 import net.minecraft.client.renderer.block.model.BlockModelPart;
 import net.minecraft.client.renderer.block.model.BlockStateModel;
 import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
@@ -60,7 +61,7 @@ public interface PartConsumer
             @Nullable QuadListModifier modifier
     )
     {
-        for (BlockModelPart part : model.collectParts(level, pos, state, random))
+        for (BlockModelPart part : ModelHelper.collectParts(model, level, pos, state, random))
         {
             accept(part, state, includeNull, reclaimFromNull, cullNonNull, camoModel, shaderState, modifier);
         }

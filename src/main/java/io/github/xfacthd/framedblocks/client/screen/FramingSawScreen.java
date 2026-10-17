@@ -6,7 +6,6 @@ import io.github.xfacthd.framedblocks.api.util.Utils;
 import io.github.xfacthd.framedblocks.client.screen.widget.BlockPreviewTooltipComponent;
 import io.github.xfacthd.framedblocks.client.screen.widget.SearchEditBox;
 import io.github.xfacthd.framedblocks.common.FBContent;
-import io.github.xfacthd.framedblocks.common.compat.ae2.AppliedEnergisticsCompat;
 import io.github.xfacthd.framedblocks.common.compat.searchables.SearchablesCompat;
 import io.github.xfacthd.framedblocks.common.crafting.saw.FramingSawRecipe;
 import io.github.xfacthd.framedblocks.common.crafting.saw.FramingSawRecipeAdditive;
@@ -16,6 +15,7 @@ import io.github.xfacthd.framedblocks.common.crafting.saw.FramingSawRecipeMatchR
 import io.github.xfacthd.framedblocks.common.menu.FramingSawMenu;
 import io.github.xfacthd.framedblocks.common.net.payload.serverbound.ServerboundSelectFramingSawRecipePayload;
 import io.github.xfacthd.framedblocks.common.util.CachingIngredientResolver;
+import io.github.xfacthd.framedblocks.platform.net.ClientPacketDistributor;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -29,8 +29,8 @@ import net.minecraft.client.renderer.item.TrackingItemStackRenderState;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
@@ -43,7 +43,6 @@ import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeInput;
 import net.minecraft.world.level.Level;
-import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 import org.jetbrains.annotations.UnknownNullability;
 import org.jspecify.annotations.Nullable;
 
@@ -317,7 +316,7 @@ public class FramingSawScreen extends AbstractContainerScreen<FramingSawMenu> im
             }
         }
 
-        graphics.setTooltipForNextFrame(font, components, tooltip, stack, mouseX, mouseY);
+        graphics.setTooltipForNextFrame(font, components, tooltip, mouseX, mouseY);
     }
 
     private void appendRecipeFailure(List<Component> components, FramingSawMenu.FramedRecipeHolder recipeHolder)
@@ -718,10 +717,6 @@ public class FramingSawScreen extends AbstractContainerScreen<FramingSawMenu> im
 
     public static FramingSawScreen create(FramingSawMenu menu, Inventory inv, Component title)
     {
-        if (AppliedEnergisticsCompat.isLoaded())
-        {
-            return new FramingSawWithEncoderScreen(menu, inv, title);
-        }
         return new FramingSawScreen(menu, inv, title);
     }
 

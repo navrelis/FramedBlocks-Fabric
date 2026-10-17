@@ -9,6 +9,10 @@ import io.github.xfacthd.framedblocks.api.util.SingleBlockFakeLevel;
 import io.github.xfacthd.framedblocks.api.util.Triangle;
 import io.github.xfacthd.framedblocks.api.util.Utils;
 import io.github.xfacthd.framedblocks.common.config.DevToolsConfig;
+import io.github.xfacthd.framedblocks.platform.client.RenderStateData;
+import io.github.xfacthd.framedblocks.platform.model.ModelData;
+import io.github.xfacthd.framedblocks.platform.model.ModelDataHelper;
+import io.github.xfacthd.framedblocks.platform.model.ModelHelper;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.player.LocalPlayer;
@@ -26,7 +30,6 @@ import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.model.data.ModelData;
 import org.joml.Vector3f;
 
 import java.util.Arrays;
@@ -52,16 +55,16 @@ public class QuadWindingDebugRenderer implements BlockDebugRenderer<IFramedBlock
         Vec3 viewVector = player.getViewVector(partialTick).normalize();
         boolean sneak = player.isShiftKeyDown();
 
-        ModelData modelData = Objects.requireNonNull(be.getLevel()).getModelData(pos);
+        ModelData modelData = ModelDataHelper.get(Objects.requireNonNull(be.getLevel()), pos);
         BlockAndTintGetter level = SingleBlockFakeLevel.withoutRealLevel(state, modelData);
 
-        renderState.setRenderData(DATA_KEY, new QuadWindingRenderState(level, state, pos, model, eyePos, viewVector, sneak));
+        RenderStateData.set(renderState, DATA_KEY, new QuadWindingRenderState(level, state, pos, model, eyePos, viewVector, sneak));
     }
 
     @Override
     public void render(LevelRenderState renderState, PoseStack poseStack, MultiBufferSource buffer, int light, int overlay)
     {
-        QuadWindingRenderState renderData = renderState.getRenderData(DATA_KEY);
+        QuadWindingRenderState renderData = RenderStateData.get(renderState, DATA_KEY);
         if (renderData == null) return;
 
         Vec3 eyePos = renderData.eyePos;
@@ -69,7 +72,7 @@ public class QuadWindingDebugRenderer implements BlockDebugRenderer<IFramedBlock
         boolean sneak = renderData.sneak;
         Vector3f vertPos = new Vector3f();
         Vector3f vertNorm = new Vector3f();
-        for (BlockModelPart part : renderData.model.collectParts(renderData.level, renderData.pos, renderData.state, RANDOM))
+        for (BlockModelPart part : ModelHelper.collectParts(renderData.model, renderData.level, renderData.pos, renderData.state, RANDOM))
         {
             for (Direction side : DIRECTIONS)
             {

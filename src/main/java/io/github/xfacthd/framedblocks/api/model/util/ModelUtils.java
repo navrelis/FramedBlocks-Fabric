@@ -6,6 +6,11 @@ import io.github.xfacthd.framedblocks.api.model.data.QuadMapBuilder;
 import io.github.xfacthd.framedblocks.api.model.geometry.DefaultAO;
 import io.github.xfacthd.framedblocks.api.model.quad.QuadData;
 import io.github.xfacthd.framedblocks.api.util.DirUtils;
+import io.github.xfacthd.framedblocks.platform.model.ModelEvent;
+import io.github.xfacthd.framedblocks.platform.model.ModelHelper;
+import io.github.xfacthd.framedblocks.platform.model.StandaloneModelKey;
+import io.github.xfacthd.framedblocks.platform.model.UnbakedStandaloneModel;
+import io.github.xfacthd.framedblocks.platform.util.Lazy;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.block.model.BlockModelPart;
@@ -24,10 +29,6 @@ import net.minecraft.util.Unit;
 import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.EmptyBlockAndTintGetter;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.client.event.ModelEvent;
-import net.neoforged.neoforge.client.model.standalone.StandaloneModelKey;
-import net.neoforged.neoforge.client.model.standalone.UnbakedStandaloneModel;
-import net.neoforged.neoforge.common.util.Lazy;
 import org.joml.Vector3fc;
 import org.jspecify.annotations.Nullable;
 
@@ -125,8 +126,8 @@ public final class ModelUtils
 
     public static ExtendedBlockModelPart makeModelPart(BlockModelPart srcPart, QuadMapBuilder quadMap, BlockState state, DefaultAO defaultAO, @Nullable BlockState shaderState)
     {
-        TriState partAO = defaultAO.apply(srcPart.ambientOcclusion());
-        ChunkSectionLayer chunkLayer = srcPart.getRenderType(state);
+        TriState partAO = defaultAO.apply(ModelHelper.ambientOcclusion(srcPart));
+        ChunkSectionLayer chunkLayer = ModelHelper.getRenderType(srcPart, state);
         return makeModelPart(quadMap, partAO, srcPart.particleIcon(), chunkLayer, shaderState);
     }
 
@@ -142,7 +143,7 @@ public final class ModelUtils
             level = EmptyBlockAndTintGetter.INSTANCE;
             pos = BlockPos.ZERO;
         }
-        return camoModel.collectParts(level, pos, state, random);
+        return ModelHelper.collectParts(camoModel, level, pos, state, random);
     }
 
     /**

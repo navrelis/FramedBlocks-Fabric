@@ -9,6 +9,7 @@ import io.github.xfacthd.framedblocks.api.model.item.ItemModelInfo;
 import io.github.xfacthd.framedblocks.api.model.quad.QuadModifier;
 import io.github.xfacthd.framedblocks.api.predicate.fullface.FullFacePredicate;
 import io.github.xfacthd.framedblocks.api.util.ConfigView;
+import io.github.xfacthd.framedblocks.platform.model.ModelData;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.block.model.BlockModelPart;
 import net.minecraft.client.renderer.block.model.BlockStateModel;
@@ -17,8 +18,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.client.extensions.BlockModelPartExtension;
-import net.neoforged.neoforge.model.data.ModelData;
 import org.jspecify.annotations.Nullable;
 
 @SuppressWarnings("MethodMayBeStatic")
@@ -155,7 +154,7 @@ public abstract class Geometry
 
     /**
      * Compute the default AO behavior which is used unless the source {@link BlockModelPart} specifies something else
-     * @see BlockModelPartExtension#ambientOcclusion()
+     * @see io.github.xfacthd.framedblocks.api.model.ExtendedBlockModelPart#ambientOcclusion()
      */
     public DefaultAO computeDefaultAmbientOcclusion(BlockState state, ModelData data)
     {

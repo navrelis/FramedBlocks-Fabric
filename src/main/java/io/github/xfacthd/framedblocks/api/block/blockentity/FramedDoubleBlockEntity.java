@@ -431,14 +431,14 @@ public class FramedDoubleBlockEntity extends FramedBlockEntity
     @Override
     protected void collectCamoComponents(DataComponentMap.Builder builder)
     {
-        builder.set(Utils.DC_TYPE_CAMO_LIST, CamoList.of(getCamo(), camoContainer));
+        builder.set(Utils.DC_TYPE_CAMO_LIST.value(), CamoList.of(getCamo(), camoContainer));
     }
 
     @Override
     protected void applyCamoComponents(DataComponentGetter input)
     {
         super.applyCamoComponents(input);
-        setCamo(input.getOrDefault(Utils.DC_TYPE_CAMO_LIST, CamoList.EMPTY).getCamo(1), true);
+        setCamo(input.getOrDefault(Utils.DC_TYPE_CAMO_LIST.value(), CamoList.EMPTY).getCamo(1), true);
     }
 
     /*

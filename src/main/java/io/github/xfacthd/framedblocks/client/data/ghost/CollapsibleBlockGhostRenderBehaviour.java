@@ -4,13 +4,13 @@ import io.github.xfacthd.framedblocks.api.ghost.GhostRenderBehaviour;
 import io.github.xfacthd.framedblocks.common.FBContent;
 import io.github.xfacthd.framedblocks.common.blockentity.PackedCollapsibleBlockOffsets;
 import io.github.xfacthd.framedblocks.common.data.component.CollapsibleBlockData;
+import io.github.xfacthd.framedblocks.platform.model.ModelData;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.BlockItemStateProperties;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
-import net.neoforged.neoforge.model.data.ModelData;
 import org.jspecify.annotations.Nullable;
 
 public final class CollapsibleBlockGhostRenderBehaviour implements GhostRenderBehaviour
@@ -45,7 +45,7 @@ public final class CollapsibleBlockGhostRenderBehaviour implements GhostRenderBe
             ModelData data
     )
     {
-        CollapsibleBlockData blockData = stack.get(FBContent.DC_TYPE_COLLAPSIBLE_BLOCK_DATA);
+        CollapsibleBlockData blockData = stack.get(FBContent.DC_TYPE_COLLAPSIBLE_BLOCK_DATA.value());
         if (blockData != null)
         {
             return data.derive().with(PackedCollapsibleBlockOffsets.PROPERTY, new PackedCollapsibleBlockOffsets.Single(blockData.offsets())).build();

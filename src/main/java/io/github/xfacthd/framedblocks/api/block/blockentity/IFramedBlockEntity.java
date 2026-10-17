@@ -5,6 +5,7 @@ import io.github.xfacthd.framedblocks.api.block.IFramedBlock;
 import io.github.xfacthd.framedblocks.api.block.overlay.BlockOverlay;
 import io.github.xfacthd.framedblocks.api.blueprint.BlueprintData;
 import io.github.xfacthd.framedblocks.api.camo.CamoContainer;
+import io.github.xfacthd.framedblocks.platform.model.ModelData;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
@@ -26,14 +27,12 @@ import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
-import net.neoforged.neoforge.common.extensions.IBlockEntityExtension;
-import net.neoforged.neoforge.model.data.ModelData;
 import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.Nullable;
 
 import java.util.function.Consumer;
 
-public sealed interface IFramedBlockEntity extends IBlockEntityExtension permits FramedBlockEntity, DelegatingFramedBlockEntity
+public sealed interface IFramedBlockEntity permits FramedBlockEntity, DelegatingFramedBlockEntity
 {
     InteractionResult handleInteraction(Player player, InteractionHand hand, BlockHitResult hit);
 

@@ -1,11 +1,11 @@
 package io.github.xfacthd.framedblocks.api.util;
 
+import io.github.xfacthd.framedblocks.platform.transfer.ItemResource;
 import net.minecraft.core.Holder;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ItemLike;
-import net.neoforged.neoforge.transfer.item.ItemResource;
 
 public interface ItemPredicate
 {

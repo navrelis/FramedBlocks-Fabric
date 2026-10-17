@@ -8,6 +8,12 @@ import io.github.xfacthd.framedblocks.api.camo.TriggerRegistrar;
 import io.github.xfacthd.framedblocks.api.util.CamoMessageVerbosity;
 import io.github.xfacthd.framedblocks.api.util.Utils;
 import io.github.xfacthd.framedblocks.common.config.ServerConfig;
+import io.github.xfacthd.framedblocks.platform.transfer.Capabilities;
+import io.github.xfacthd.framedblocks.platform.transfer.FluidResource;
+import io.github.xfacthd.framedblocks.platform.transfer.FluidType;
+import io.github.xfacthd.framedblocks.platform.transfer.ItemAccess;
+import io.github.xfacthd.framedblocks.platform.transfer.ResourceHandler;
+import io.github.xfacthd.framedblocks.platform.transfer.Transaction;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -22,12 +28,6 @@ import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.fluids.FluidType;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
-import net.neoforged.neoforge.transfer.fluid.FluidResource;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
 import org.jspecify.annotations.Nullable;
 
 public final class FluidCamoContainerFactory extends CamoContainerFactory<FluidCamoContainer>

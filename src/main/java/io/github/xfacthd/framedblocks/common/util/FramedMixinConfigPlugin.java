@@ -1,6 +1,6 @@
 package io.github.xfacthd.framedblocks.common.util;
 
-import net.neoforged.fml.loading.FMLEnvironment;
+import io.github.xfacthd.framedblocks.platform.Platform;
 import org.jspecify.annotations.Nullable;
 import org.objectweb.asm.tree.ClassNode;
 import org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin;
@@ -13,7 +13,7 @@ import java.util.Set;
 public final class FramedMixinConfigPlugin implements IMixinConfigPlugin
 {
     private static final Set<String> DEV_ONLY_MIXINS = Set.of(
-            "xfacthd.framedblocks.mixin.client.DevMixinLevelRenderer"
+            "io.github.xfacthd.framedblocks.mixin.client.DevMixinLevelRenderer"
     );
 
     @Override
@@ -31,7 +31,7 @@ public final class FramedMixinConfigPlugin implements IMixinConfigPlugin
     {
         if (DEV_ONLY_MIXINS.contains(mixinClassName))
         {
-            return !FMLEnvironment.isProduction();
+            return !Platform.isProduction();
         }
         return true;
     }

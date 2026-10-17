@@ -4,6 +4,8 @@ import io.github.xfacthd.framedblocks.api.blueprint.BlueprintCopyBehaviour;
 import io.github.xfacthd.framedblocks.api.blueprint.BlueprintData;
 import io.github.xfacthd.framedblocks.api.util.ItemPredicate;
 import io.github.xfacthd.framedblocks.api.util.Utils;
+import net.fabricmc.fabric.api.tag.convention.v2.ConventionalItemTags;
+import io.github.xfacthd.framedblocks.platform.transfer.ItemResource;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
@@ -11,8 +13,6 @@ import net.minecraft.util.ByIdMap;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.neoforged.neoforge.common.Tags;
-import net.neoforged.neoforge.transfer.item.ItemResource;
 import org.jspecify.annotations.Nullable;
 
 import java.util.List;
@@ -27,7 +27,7 @@ public enum FrameModifier implements StringRepresentable
     GLOWING(
             IFramedBlockEntity::isGlowing,
             IFramedBlockEntity::setGlowing,
-            ItemPredicate.ofTag(Tags.Items.DUSTS_GLOWSTONE),
+            ItemPredicate.ofTag(ConventionalItemTags.GLOWSTONE_DUSTS),
             () -> ItemResource.of(Items.GLOWSTONE_DUST),
             BlueprintCopyBehaviour::getGlowstoneCount
     ),

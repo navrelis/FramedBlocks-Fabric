@@ -1,11 +1,11 @@
 package io.github.xfacthd.framedblocks.client.model.overlaygen;
 
+import io.github.xfacthd.framedblocks.platform.model.BakedNormals;
+import io.github.xfacthd.framedblocks.platform.model.QuadBakingVertexConsumer;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.lighting.LightEngine;
-import net.neoforged.neoforge.client.model.pipeline.QuadBakingVertexConsumer;
-import net.neoforged.neoforge.client.model.quad.BakedNormals;
 import org.joml.Vector3f;
 import org.joml.Vector3fc;
 

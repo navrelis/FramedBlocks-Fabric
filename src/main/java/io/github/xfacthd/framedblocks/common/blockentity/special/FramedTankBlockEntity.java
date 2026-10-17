@@ -5,6 +5,12 @@ import io.github.xfacthd.framedblocks.api.block.blockentity.FramedBlockEntity;
 import io.github.xfacthd.framedblocks.api.block.blockentity.NetworkValueInput;
 import io.github.xfacthd.framedblocks.common.FBContent;
 import io.github.xfacthd.framedblocks.common.capability.fluid.TankFluidResourceHandler;
+import io.github.xfacthd.framedblocks.platform.transfer.FluidResource;
+import io.github.xfacthd.framedblocks.platform.transfer.FluidStack;
+import io.github.xfacthd.framedblocks.platform.transfer.FluidUtil;
+import io.github.xfacthd.framedblocks.platform.transfer.ResourceHandler;
+import io.github.xfacthd.framedblocks.platform.transfer.ResourceHandlerUtil;
+import io.github.xfacthd.framedblocks.platform.transfer.SimpleFluidContent;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.component.DataComponentMap;
@@ -15,12 +21,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.SimpleFluidContent;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.ResourceHandlerUtil;
-import net.neoforged.neoforge.transfer.fluid.FluidResource;
-import net.neoforged.neoforge.transfer.fluid.FluidUtil;
 
 public class FramedTankBlockEntity extends FramedBlockEntity
 {
@@ -90,7 +90,7 @@ public class FramedTankBlockEntity extends FramedBlockEntity
     @Override
     protected void applyMiscComponents(DataComponentGetter input)
     {
-        SimpleFluidContent content = input.getOrDefault(FBContent.DC_TYPE_TANK_CONTENTS, SimpleFluidContent.EMPTY);
+        SimpleFluidContent content = input.getOrDefault(FBContent.DC_TYPE_TANK_CONTENTS.value(), SimpleFluidContent.EMPTY);
         if (!content.isEmpty())
         {
             fluidHandler.setContent(content);
@@ -104,7 +104,7 @@ public class FramedTankBlockEntity extends FramedBlockEntity
         if (!contents.isEmpty())
         {
             int amount = fluidHandler.getAmountAsInt(0);
-            builder.set(FBContent.DC_TYPE_TANK_CONTENTS, SimpleFluidContent.copyOf(contents.toStack(amount)));
+            builder.set(FBContent.DC_TYPE_TANK_CONTENTS.value(), SimpleFluidContent.copyOf(contents.toStack(amount)));
         }
     }
 

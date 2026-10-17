@@ -81,7 +81,7 @@ public class FramedRedstoneWallTorchBlock extends RedstoneWallTorchBlock impleme
     @SuppressWarnings("deprecation")
     public int getLightEmission(BlockState state, BlockGetter level, BlockPos pos)
     {
-        return Math.max(state.getLightEmission(), super.getLightEmission(state, level, pos));
+        return Math.max(state.getLightEmission(), IFramedBlockInternal.super.getLightEmission(state, level, pos));
     }
 
     @Override

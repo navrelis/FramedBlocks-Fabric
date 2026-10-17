@@ -8,6 +8,7 @@ import io.github.xfacthd.framedblocks.api.model.standalone.CachingModel;
 import io.github.xfacthd.framedblocks.api.model.standalone.StandaloneModelFactory;
 import io.github.xfacthd.framedblocks.api.model.standalone.StandaloneWrapperKey;
 import io.github.xfacthd.framedblocks.api.model.util.ModelUtils;
+import io.github.xfacthd.framedblocks.platform.model.UnbakedStandaloneModel;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.block.model.BlockModelDefinition;
 import net.minecraft.client.renderer.block.model.BlockStateModel;
@@ -20,7 +21,6 @@ import net.minecraft.util.StrictJsonParser;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
-import net.neoforged.neoforge.client.model.standalone.UnbakedStandaloneModel;
 import org.slf4j.Logger;
 
 import java.io.Reader;

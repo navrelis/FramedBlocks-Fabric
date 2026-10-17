@@ -2,31 +2,32 @@ package io.github.xfacthd.framedblocks.common.data;
 
 import io.github.xfacthd.framedblocks.api.camo.CamoContainerFactory;
 import io.github.xfacthd.framedblocks.api.util.FramedConstants;
+import net.fabricmc.fabric.api.event.registry.FabricRegistryBuilder;
+import net.fabricmc.fabric.api.event.registry.RegistryAttribute;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceKey;
-import net.neoforged.neoforge.registries.NewRegistryEvent;
-import net.neoforged.neoforge.registries.RegistryBuilder;
-
-import java.util.function.Consumer;
 
 public final class FramedRegistries
 {
     public static final Registry<CamoContainerFactory<?>> CAMO_CONTAINER_FACTORIES = create(
             FramedConstants.CAMO_CONTAINER_FACTORY_REGISTRY_KEY,
-            builder -> builder.sync(true)
+            true
     );
 
-    private static <T> Registry<T> create(ResourceKey<Registry<T>> key, Consumer<RegistryBuilder<T>> consumer)
+    private static <T> Registry<T> create(ResourceKey<Registry<T>> key, boolean sync)
     {
-        RegistryBuilder<T> builder = new RegistryBuilder<>(key);
-        consumer.accept(builder);
-        return builder.create();
+        FabricRegistryBuilder<T, ?> builder = FabricRegistryBuilder.createSimple(key);
+        if (sync)
+        {
+            builder.attribute(RegistryAttribute.SYNCED);
+        }
+        return builder.buildAndRegister();
     }
 
-    public static void onRegisterNewRegistries(NewRegistryEvent event)
-    {
-        event.register(CAMO_CONTAINER_FACTORIES);
-    }
+    /**
+     * Creates the registries by loading the class, must be called before {@code FBContent.init()}
+     */
+    public static void init() { }
 
     private FramedRegistries() { }
 }

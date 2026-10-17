@@ -1,13 +1,13 @@
 package io.github.xfacthd.framedblocks.common.compat.jei;
 
-import net.neoforged.fml.ModList;
-import net.neoforged.neoforge.common.NeoForge;
+import io.github.xfacthd.framedblocks.platform.Platform;
+import net.fabricmc.fabric.api.client.recipe.v1.sync.ClientRecipeSynchronizedEvent;
 
 public final class JeiCompat
 {
     public static void init()
     {
-        if (ModList.get().isLoaded("jei"))
+        if (Platform.isModLoaded("jei"))
         {
             GuardedAccess.init();
         }
@@ -17,7 +17,10 @@ public final class JeiCompat
     {
         public static void init()
         {
-            NeoForge.EVENT_BUS.addListener(FramedJeiPlugin::onRecipesReceived);
+            if (Platform.isClient())
+            {
+                ClientRecipeSynchronizedEvent.EVENT.register((client, recipes) -> FramedJeiPlugin.onRecipesReceived(recipes));
+            }
         }
     }
 

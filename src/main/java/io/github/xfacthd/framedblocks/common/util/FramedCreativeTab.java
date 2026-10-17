@@ -3,19 +3,18 @@ package io.github.xfacthd.framedblocks.common.util;
 import io.github.xfacthd.framedblocks.common.FBContent;
 import io.github.xfacthd.framedblocks.common.data.BlockType;
 import io.github.xfacthd.framedblocks.common.data.FramedToolType;
+import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
-import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.ItemStack;
 
 public final class FramedCreativeTab
 {
     public static CreativeModeTab makeTab()
     {
-        return CreativeModeTab.builder()
+        return FabricItemGroup.builder()
                 .title(Component.translatable("itemGroup.framed_blocks"))
                 .icon(() -> new ItemStack(FBContent.BLOCK_FRAMED_CUBE.value()))
-                .withTabsBefore(CreativeModeTabs.SPAWN_EGGS)
                 .displayItems((params, output) ->
                 {
                     for (BlockType type : BlockType.values())

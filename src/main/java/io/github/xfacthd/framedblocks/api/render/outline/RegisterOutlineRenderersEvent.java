@@ -1,13 +1,11 @@
 package io.github.xfacthd.framedblocks.api.render.outline;
 
 import io.github.xfacthd.framedblocks.api.block.IBlockType;
-import net.neoforged.bus.api.Event;
-import net.neoforged.fml.event.IModBusEvent;
 import org.jetbrains.annotations.ApiStatus;
 
 import java.util.function.BiConsumer;
 
-public final class RegisterOutlineRenderersEvent extends Event implements IModBusEvent
+public final class RegisterOutlineRenderersEvent
 {
     private final BiConsumer<IBlockType, OutlineRenderer<?>> registrar;
 

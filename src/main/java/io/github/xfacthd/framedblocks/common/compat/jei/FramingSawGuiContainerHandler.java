@@ -8,7 +8,7 @@ import net.minecraft.world.item.ItemStack;
 
 import java.util.Optional;
 
-public sealed class FramingSawGuiContainerHandler<T extends FramingSawScreen> implements IGuiContainerHandler<T> permits FramingSawWithEncoderGuiContainerHandler
+public final class FramingSawGuiContainerHandler<T extends FramingSawScreen> implements IGuiContainerHandler<T>
 {
     @Override
     public Optional<IClickableIngredient<ItemStack>> getClickableIngredientUnderMouse(

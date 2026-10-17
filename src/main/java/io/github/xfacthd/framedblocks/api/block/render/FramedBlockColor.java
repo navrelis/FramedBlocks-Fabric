@@ -6,6 +6,8 @@ import io.github.xfacthd.framedblocks.api.model.data.AbstractFramedBlockData;
 import io.github.xfacthd.framedblocks.api.model.data.FramedBlockData;
 import io.github.xfacthd.framedblocks.api.model.util.ModelUtils;
 import io.github.xfacthd.framedblocks.api.util.ClientUtils;
+import io.github.xfacthd.framedblocks.platform.model.ModelData;
+import io.github.xfacthd.framedblocks.platform.model.ModelDataHelper;
 import net.minecraft.Optionull;
 import net.minecraft.client.color.block.BlockColor;
 import net.minecraft.core.BlockPos;
@@ -13,7 +15,6 @@ import net.minecraft.core.Holder;
 import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.model.data.ModelData;
 import org.jspecify.annotations.Nullable;
 
 public class FramedBlockColor implements BlockColor
@@ -25,7 +26,7 @@ public class FramedBlockColor implements BlockColor
     {
         if (level != null && pos != null)
         {
-            ModelData modelData = level.getModelData(pos);
+            ModelData modelData = ModelDataHelper.get(level, pos);
             if (tintIndex < -1 && state.getBlock() instanceof IFramedDoubleBlock)
             {
                 FramedBlockData fbData = unpackData(modelData, true);

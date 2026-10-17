@@ -88,7 +88,7 @@ public class FramedSlopeBlock extends FramedBlock implements ISlopeBlock, SlopeT
                 if (!level.isClientSide())
                 {
                     boolean fancy = railSlope instanceof IFramedDoubleBlock;
-                    CamoList camos = fancy ? stack.get(FBContent.DC_TYPE_CAMO_LIST) : null;
+                    CamoList camos = fancy ? stack.get(FBContent.DC_TYPE_CAMO_LIST.value()) : null;
                     BlockUtils.wrapInStateCopy(level, pos, player, stack, false, true, () ->
                             level.setBlockAndUpdate(pos, newState)
                     );

@@ -68,7 +68,6 @@ public class FramedDetectorRailSlopeBlock<BE extends FramedBlockEntity> extends 
         registerDefaultState(defaultBlockState().setValue(POWERED, false));
     }
 
-    @Override
     protected void registerDefaultState() { }
 
     @Override
@@ -133,7 +132,6 @@ public class FramedDetectorRailSlopeBlock<BE extends FramedBlockEntity> extends 
         return PropertyHolder.ASCENDING_RAIL_SHAPE;
     }
 
-    @Override
     public boolean isValidRailShape(RailShape shape)
     {
         return shape.isSlope();

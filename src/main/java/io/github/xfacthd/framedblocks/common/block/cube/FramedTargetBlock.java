@@ -5,6 +5,7 @@ import io.github.xfacthd.framedblocks.api.block.FramedProperties;
 import io.github.xfacthd.framedblocks.api.block.IBlockType;
 import io.github.xfacthd.framedblocks.api.block.IFramedBlock;
 import io.github.xfacthd.framedblocks.api.block.blockentity.FramedBlockEntity;
+import io.github.xfacthd.framedblocks.api.util.Utils;
 import io.github.xfacthd.framedblocks.common.block.IFramedBlockInternal;
 import io.github.xfacthd.framedblocks.common.blockentity.special.FramedTargetBlockEntity;
 import io.github.xfacthd.framedblocks.common.data.BlockType;
@@ -66,7 +67,7 @@ public class FramedTargetBlock extends TargetBlock implements IFramedBlockIntern
 
         if (!stack.isEmpty() && level.getBlockEntity(pos) instanceof FramedTargetBlockEntity be)
         {
-            DyeColor dye = DyeColor.getColor(stack);
+            DyeColor dye = Utils.getDyeColor(stack);
             if (dye != null && be.setOverlayColor(dye))
             {
                 level.playSound(player, pos, SoundEvents.DYE_USE, SoundSource.BLOCKS, 1.0F, 1.0F);

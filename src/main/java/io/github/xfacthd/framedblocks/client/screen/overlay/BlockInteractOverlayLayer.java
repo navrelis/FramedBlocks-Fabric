@@ -5,14 +5,18 @@ import io.github.xfacthd.framedblocks.api.screen.overlay.OverlayDisplayMode;
 import io.github.xfacthd.framedblocks.api.screen.overlay.RegisterBlockInteractOverlaysEvent;
 import io.github.xfacthd.framedblocks.api.util.Utils;
 import io.github.xfacthd.framedblocks.common.config.ClientConfig;
+import io.github.xfacthd.framedblocks.platform.event.ModEvents;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
+import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.Identifier;
+import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.resources.ResourceManager;
+import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
 import net.minecraft.world.entity.player.Player;
-import net.neoforged.fml.ModLoader;
-import net.neoforged.neoforge.client.gui.GuiLayer;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -21,7 +25,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 
-public final class BlockInteractOverlayLayer implements GuiLayer
+public final class BlockInteractOverlayLayer implements HudElement
 {
     public static final Identifier LISTENER_ID = Utils.id("block_interact_overlay");
     private static final List<BlockInteractOverlayWrapper> OVERLAYS = new ArrayList<>();
@@ -51,10 +55,20 @@ public final class BlockInteractOverlayLayer implements GuiLayer
         }
     }
 
-    public static void init()
+    public static void register()
+    {
+        init();
+        // TODO N-E1: verify the position in the HUD, NeoForge's registerAboveAll() puts the layer above all vanilla elements
+        HudElementRegistry.addLast(Utils.id("block_interact"), new BlockInteractOverlayLayer());
+        ResourceLoader.get(PackType.CLIENT_RESOURCES).registerReloader(
+                LISTENER_ID, (ResourceManagerReloadListener) BlockInteractOverlayLayer::onResourceReload
+        );
+    }
+
+    private static void init()
     {
         Map<String, BlockInteractOverlay> overlays = new HashMap<>();
-        ModLoader.postEvent(new RegisterBlockInteractOverlaysEvent((name, overlay) ->
+        ModEvents.post(new RegisterBlockInteractOverlaysEvent((name, overlay) ->
         {
             BlockInteractOverlay prevOverlay = overlays.put(name, overlay);
             if (prevOverlay != null)

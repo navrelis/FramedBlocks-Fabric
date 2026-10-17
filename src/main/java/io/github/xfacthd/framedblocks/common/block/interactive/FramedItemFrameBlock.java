@@ -147,11 +147,10 @@ public class FramedItemFrameBlock extends FramedBlock
     }
 
     @Override
-    @SuppressWarnings("deprecation")
     public SoundType getSoundType(BlockState state, LevelReader level, BlockPos pos, @Nullable Entity entity)
     {
         //No camo sounds here
-        return getSoundType(state);
+        return state.getSoundType();
     }
 
     @Override
@@ -176,13 +175,13 @@ public class FramedItemFrameBlock extends FramedBlock
     }
 
     @Override
-    public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData, Player player)
+    public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData)
     {
         if (level.getBlockEntity(pos) instanceof FramedItemFrameBlockEntity be && be.hasItem())
         {
             return be.getCloneItem();
         }
-        return super.getCloneItemStack(level, pos, state, includeData, player);
+        return super.getCloneItemStack(level, pos, state, includeData);
     }
 
     @Override

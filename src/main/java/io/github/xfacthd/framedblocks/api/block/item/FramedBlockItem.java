@@ -32,10 +32,9 @@ public class FramedBlockItem extends BlockItem implements IFramedBlockItem
         return handlePlace(context, super::place);
     }
 
-    @Override
     protected SoundEvent getPlaceSound(BlockState state, Level level, BlockPos pos, Player entity)
     {
-        return getCamoPlaceSound(state, level, pos, entity, super::getPlaceSound);
+        return getCamoPlaceSound(state, level, pos, entity, (s, l, p, e) -> super.getPlaceSound(s));
     }
 
     @Override

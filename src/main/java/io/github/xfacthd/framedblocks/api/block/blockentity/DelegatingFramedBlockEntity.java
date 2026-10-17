@@ -5,6 +5,7 @@ import io.github.xfacthd.framedblocks.api.block.IFramedBlock;
 import io.github.xfacthd.framedblocks.api.block.overlay.BlockOverlay;
 import io.github.xfacthd.framedblocks.api.blueprint.BlueprintData;
 import io.github.xfacthd.framedblocks.api.camo.CamoContainer;
+import io.github.xfacthd.framedblocks.platform.model.ModelData;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
@@ -32,8 +33,6 @@ import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
-import net.neoforged.neoforge.common.extensions.IBlockEntityExtension;
-import net.neoforged.neoforge.model.data.ModelData;
 import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.Nullable;
 
@@ -52,10 +51,10 @@ import java.util.function.Function;
  *     <li>{@link BlockEntity#setLevel(Level)}</li>
  *     <li>{@link BlockEntity#setBlockState(BlockState)}</li>
  *     <li>{@link BlockEntity#getUpdateTag(HolderLookup.Provider)} via {@link WrappedFramedBlockEntity#getUpdateTag(HolderLookup.Provider, Function)}</li>
- *     <li>{@link IBlockEntityExtension#handleUpdateTag(ValueInput)} via {@link WrappedFramedBlockEntity#handleUpdateTag(ValueInput, Consumer)}</li>
- *     <li>{@link IBlockEntityExtension#onDataPacket(Connection, ValueInput)} via {@link WrappedFramedBlockEntity#onDataPacket(Connection, ValueInput, BiConsumer)}</li>
- *     <li>{@link IBlockEntityExtension#getModelData()}</li>
- *     <li>{@link IBlockEntityExtension#onLoad()} via {@link WrappedFramedBlockEntity#onLoadInternal()} before calling the super method</li>
+ *     <li>{@code BlockEntity#handleUpdateTag(ValueInput)} via {@link WrappedFramedBlockEntity#handleUpdateTag(ValueInput, Consumer)}</li>
+ *     <li>{@code BlockEntity#onDataPacket(Connection, ValueInput)} via {@link WrappedFramedBlockEntity#onDataPacket(Connection, ValueInput, BiConsumer)}</li>
+ *     <li>{@link FramedBlockEntity#getModelData()}</li>
+ *     <li>{@code BlockEntity#onLoad()} via {@link WrappedFramedBlockEntity#onLoadInternal()} before calling the super method</li>
  *     <li>{@link BlockEntity#collectImplicitComponents(DataComponentMap.Builder)} via {@link WrappedFramedBlockEntity#collectImplicitComponentsForDelegate(DataComponentMap.Builder)}</li>
  *     <li>{@link BlockEntity#applyImplicitComponents(DataComponentGetter)} via {@link WrappedFramedBlockEntity#applyImplicitComponentsForDelegate(DataComponentGetter)}</li>
  *     <li>{@link BlockEntity#removeComponentsFromTag(ValueOutput)}</li>
@@ -63,7 +62,7 @@ import java.util.function.Function;
  *     <li>{@link BlockEntity#saveAdditional(ValueOutput)} via {@link WrappedFramedBlockEntity#saveAdditionalInternal(ValueOutput)}</li>
  * </ul>
  * If the BE being extended to implement this interface does not already override {@link BlockEntity#getUpdatePacket()} to return a non-null value,
- * then it has to be overridden to return {@link WrappedFramedBlockEntity#getUpdatePacket()} and {@link IBlockEntityExtension#onDataPacket(Connection, ValueInput)}
+ * then it has to be overridden to return {@link WrappedFramedBlockEntity#getUpdatePacket()} and {@code BlockEntity#onDataPacket(Connection, ValueInput)}
  * has to be overridden to only delegate to {@link WrappedFramedBlockEntity#onDataPacket(Connection, ValueInput)} without a super call.
  */
 @SuppressWarnings("deprecation")

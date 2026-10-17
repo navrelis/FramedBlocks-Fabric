@@ -12,6 +12,7 @@ import io.github.xfacthd.framedblocks.api.render.debug.BlockDebugRenderer;
 import io.github.xfacthd.framedblocks.api.util.Utils;
 import io.github.xfacthd.framedblocks.client.render.util.FramedRenderTypes;
 import io.github.xfacthd.framedblocks.common.config.DevToolsConfig;
+import io.github.xfacthd.framedblocks.platform.client.RenderStateData;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.state.LevelRenderState;
 import net.minecraft.core.Direction;
@@ -30,13 +31,13 @@ public class ConnectionPredicateDebugRenderer implements BlockDebugRenderer<IFra
     {
         Direction face = blockHit.getDirection();
         StateCache cache = be.getBlockState().framedblocks$getCache();
-        renderState.setRenderData(DATA_KEY, new ConnectionPredicateRenderState(face, cache));
+        RenderStateData.set(renderState, DATA_KEY, new ConnectionPredicateRenderState(face, cache));
     }
 
     @Override
     public void render(LevelRenderState renderState, PoseStack poseStack, MultiBufferSource buffer, int light, int overlay)
     {
-        ConnectionPredicateRenderState data = renderState.getRenderData(DATA_KEY);
+        ConnectionPredicateRenderState data = RenderStateData.get(renderState, DATA_KEY);
         if (data == null) return;
 
         poseStack.translate(.5, .5, .5);

@@ -20,6 +20,10 @@ import io.github.xfacthd.framedblocks.api.render.RenderUtils;
 import io.github.xfacthd.framedblocks.api.util.ConfigView;
 import io.github.xfacthd.framedblocks.api.util.SingleBlockFakeLevel;
 import io.github.xfacthd.framedblocks.api.util.Utils;
+import io.github.xfacthd.framedblocks.platform.model.BakedColors;
+import io.github.xfacthd.framedblocks.platform.model.ModelData;
+import io.github.xfacthd.framedblocks.platform.model.ModelHelper;
+import io.github.xfacthd.framedblocks.platform.util.Lazy;
 import it.unimi.dsi.fastutil.ints.Int2IntMap;
 import it.unimi.dsi.fastutil.ints.Int2IntOpenHashMap;
 import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
@@ -52,9 +56,6 @@ import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.EmptyBlockAndTintGetter;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.client.model.quad.BakedColors;
-import net.neoforged.neoforge.common.util.Lazy;
-import net.neoforged.neoforge.model.data.ModelData;
 import org.joml.Vector3fc;
 import org.jspecify.annotations.Nullable;
 
@@ -133,8 +134,8 @@ public final class FramedBlockItemModel extends AbstractFramedBlockItemModel
         }
 
         boolean showCamo = ConfigView.Client.INSTANCE.shouldRenderItemModelsWithCamo();
-        CamoList camos = showCamo ? stack.getOrDefault(Utils.DC_TYPE_CAMO_LIST, CamoList.EMPTY) : CamoList.EMPTY;
-        Holder<BlockOverlay> overlay = showCamo ? stack.get(Utils.DC_TYPE_BLOCK_OVERLAY) : null;
+        CamoList camos = showCamo ? stack.getOrDefault(Utils.DC_TYPE_CAMO_LIST.value(), CamoList.EMPTY) : CamoList.EMPTY;
+        Holder<BlockOverlay> overlay = showCamo ? stack.get(Utils.DC_TYPE_BLOCK_OVERLAY.value()) : null;
 
         ModelSet modelSet;
         try
@@ -191,7 +192,7 @@ public final class FramedBlockItemModel extends AbstractFramedBlockItemModel
             boolean animated = false;
 
             RANDOM.setSeed(42);
-            for (BlockModelPart modelPart : model.collectParts(level, BlockPos.ZERO, state, RANDOM))
+            for (BlockModelPart modelPart : ModelHelper.collectParts(model, level, BlockPos.ZERO, state, RANDOM))
             {
                 ArrayList<BakedQuad> allQuads = new ArrayList<>();
                 for (Direction face : DIRECTIONS)
@@ -212,11 +213,11 @@ public final class FramedBlockItemModel extends AbstractFramedBlockItemModel
                         animated = true;
                     }
                 }
-                ChunkSectionLayer chunkLayer = modelPart.getRenderType(state);
+                ChunkSectionLayer chunkLayer = ModelHelper.getRenderType(modelPart, state);
                 models.add(new ModelEntry(allQuads, RenderUtils.getEntityRenderType(chunkLayer)));
             }
 
-            ModelRenderProperties renderProps = new ModelRenderProperties(true, model.particleIcon(EmptyBlockAndTintGetter.INSTANCE, BlockPos.ZERO, state), itemTransforms);
+            ModelRenderProperties renderProps = new ModelRenderProperties(true, ModelHelper.particleIcon(model, EmptyBlockAndTintGetter.INSTANCE, BlockPos.ZERO, state), itemTransforms);
             modelSet = new ModelSet(models, renderProps, camos, overlay, userData, animated);
             itemModelCache.put(cacheKey, modelSet);
         }

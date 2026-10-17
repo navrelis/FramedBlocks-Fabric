@@ -3,6 +3,7 @@ package io.github.xfacthd.framedblocks.client.render.color;
 import io.github.xfacthd.framedblocks.api.block.render.FramedBlockColor;
 import io.github.xfacthd.framedblocks.api.model.util.ModelUtils;
 import io.github.xfacthd.framedblocks.common.blockentity.special.FramedFlowerPotBlockEntity;
+import io.github.xfacthd.framedblocks.platform.model.ModelDataHelper;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.BlockAndTintGetter;
@@ -22,7 +23,7 @@ public final class FramedFlowerPotColor extends FramedBlockColor
     {
         if (tintIndex < -1 && level != null && pos != null)
         {
-            Block plantBlock = level.getModelData(pos).get(FramedFlowerPotBlockEntity.FLOWER_BLOCK);
+            Block plantBlock = ModelDataHelper.get(level, pos).get(FramedFlowerPotBlockEntity.FLOWER_BLOCK);
             if (plantBlock != null && plantBlock != Blocks.AIR)
             {
                 BlockState plantState = plantBlock.defaultBlockState();

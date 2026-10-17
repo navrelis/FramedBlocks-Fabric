@@ -5,12 +5,12 @@ import io.github.xfacthd.framedblocks.api.datamaps.FramedDataMaps;
 import io.github.xfacthd.framedblocks.api.datamaps.SoundEventGroup;
 import io.github.xfacthd.framedblocks.api.util.Utils;
 import io.github.xfacthd.framedblocks.common.data.camo.block.rotator.BlockCamoRotators;
+import io.github.xfacthd.framedblocks.platform.datamap.DataMapType;
+import io.github.xfacthd.framedblocks.platform.datamap.DataMapsUpdatedEvent;
+import io.github.xfacthd.framedblocks.platform.datamap.RegisterDataMapTypesEvent;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.level.block.Block;
-import net.neoforged.neoforge.registries.datamaps.DataMapType;
-import net.neoforged.neoforge.registries.datamaps.DataMapsUpdatedEvent;
-import net.neoforged.neoforge.registries.datamaps.RegisterDataMapTypesEvent;
 
 public final class DataMapsSetup implements FramedDataMaps
 {

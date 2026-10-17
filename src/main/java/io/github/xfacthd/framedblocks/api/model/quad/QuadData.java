@@ -1,11 +1,12 @@
 package io.github.xfacthd.framedblocks.api.model.quad;
 
 import io.github.xfacthd.framedblocks.api.model.util.ModelUtils;
+import io.github.xfacthd.framedblocks.platform.model.BakedNormals;
+import io.github.xfacthd.framedblocks.platform.model.BakedQuadHelper;
 import net.minecraft.Optionull;
 import net.minecraft.client.model.geom.builders.UVPair;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.core.Direction;
-import net.neoforged.neoforge.client.model.quad.BakedNormals;
 import org.joml.Vector3f;
 import org.joml.Vector3fc;
 import org.jspecify.annotations.Nullable;
@@ -49,11 +50,11 @@ public final class QuadData
         this.uv1 = quad.packedUV1();
         this.uv2 = quad.packedUV2();
         this.uv3 = quad.packedUV3();
-        this.normals = quad.bakedNormals();
+        this.normals = BakedQuadHelper.normals(quad);
         this.tintIndex = quad.tintIndex();
         this.shade = quad.shade();
         this.lightEmission = quad.lightEmission();
-        this.ao = quad.hasAmbientOcclusion();
+        this.ao = BakedQuadHelper.hasAmbientOcclusion(quad);
         this.uvRotated = ModelUtils.isQuadRotated(this);
     }
 
@@ -239,7 +240,7 @@ public final class QuadData
 
     BakedQuad toQuad() {
         Direction normalDir = recomputeNormals();
-        return new BakedQuad(
+        return BakedQuadHelper.create(
                 pos(0),
                 pos(1),
                 pos(2),
@@ -254,7 +255,7 @@ public final class QuadData
                 shade,
                 lightEmission,
                 normals,
-                quad.bakedColors(),
+                BakedQuadHelper.colors(quad),
                 ao
         );
     }

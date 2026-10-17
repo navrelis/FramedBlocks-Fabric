@@ -2,7 +2,6 @@ package io.github.xfacthd.framedblocks.common.compat.jei;
 
 import io.github.xfacthd.framedblocks.api.util.Utils;
 import io.github.xfacthd.framedblocks.client.screen.FramingSawScreen;
-import io.github.xfacthd.framedblocks.client.screen.FramingSawWithEncoderScreen;
 import io.github.xfacthd.framedblocks.client.screen.PoweredFramingSawScreen;
 import io.github.xfacthd.framedblocks.common.FBContent;
 import io.github.xfacthd.framedblocks.common.compat.jei.camo.CamoCraftingHelper;
@@ -25,11 +24,11 @@ import mezz.jei.api.registration.IRecipeRegistration;
 import mezz.jei.api.registration.IRecipeTransferRegistration;
 import mezz.jei.api.registration.IVanillaCategoryExtensionRegistration;
 import mezz.jei.api.runtime.IIngredientManager;
+import net.fabricmc.fabric.api.recipe.v1.sync.SynchronizedRecipes;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeType;
-import net.neoforged.neoforge.client.event.RecipesReceivedEvent;
 import org.jspecify.annotations.Nullable;
 
 import java.util.Optional;
@@ -124,14 +123,6 @@ public final class FramedJeiPlugin implements IModPlugin
     public void registerGuiHandlers(IGuiHandlerRegistration registration)
     {
         IIngredientManager ingredientManager = registration.getJeiHelpers().getIngredientManager();
-        registration.addGhostIngredientHandler(
-                FramingSawWithEncoderScreen.class,
-                new FramingSawGhostIngredientHandler()
-        );
-        registration.addGuiContainerHandler(
-                FramingSawWithEncoderScreen.class,
-                new FramingSawWithEncoderGuiContainerHandler()
-        );
         registration.addGuiContainerHandler(
                 FramingSawScreen.class,
                 new FramingSawGuiContainerHandler<>()
@@ -171,12 +162,12 @@ public final class FramedJeiPlugin implements IModPlugin
         return ID;
     }
 
-    static void onRecipesReceived(RecipesReceivedEvent event)
+    static void onRecipesReceived(SynchronizedRecipes recipes)
     {
         if (!isCamoCraftingDisplayEnabled()) return;
 
-        Optional<CamoApplicationRecipe> camoRecipe = event.getRecipeMap()
-                .byType(RecipeType.CRAFTING)
+        Optional<CamoApplicationRecipe> camoRecipe = recipes
+                .getAllOfType(RecipeType.CRAFTING)
                 .stream()
                 .map(RecipeHolder::value)
                 .filter(CamoApplicationRecipe.class::isInstance)

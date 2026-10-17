@@ -1,6 +1,7 @@
 package io.github.xfacthd.framedblocks.api.util;
 
 import io.github.xfacthd.framedblocks.api.internal.InternalClientAPI;
+import io.github.xfacthd.framedblocks.platform.client.IClientFluidTypeExtensions;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.block.model.BakedQuad;
@@ -13,7 +14,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.FluidState;
-import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
 import org.jspecify.annotations.Nullable;
 
 public final class ClientUtils

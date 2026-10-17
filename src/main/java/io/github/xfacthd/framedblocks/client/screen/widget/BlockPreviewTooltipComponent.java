@@ -22,10 +22,10 @@ public final class BlockPreviewTooltipComponent implements TooltipComponent, Cli
     @Override
     public void renderImage(Font font, int x, int y, int width, int height, GuiGraphics graphics)
     {
-        graphics.submitPictureInPictureRenderState(new SpinningItemPictureInPictureRenderer.RenderState(
+        graphics.guiRenderState.submitPicturesInPictureState(new SpinningItemPictureInPictureRenderer.RenderState(
                 renderState,
                 (int) (System.currentTimeMillis() / 20 % 360),
-                x, y, x + SIZE, y + SIZE, STACK_SCALE, graphics.peekScissorStack()
+                x, y, x + SIZE, y + SIZE, STACK_SCALE, graphics.scissorStack.peek()
         ));
     }
 

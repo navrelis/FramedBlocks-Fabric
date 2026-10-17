@@ -1,8 +1,9 @@
 package io.github.xfacthd.framedblocks.common.blockentity.special;
 
-import io.github.xfacthd.framedblocks.api.block.blockentity.WrappedFramedBlockEntity;
 import io.github.xfacthd.framedblocks.api.block.blockentity.DelegatingFramedBlockEntity;
+import io.github.xfacthd.framedblocks.api.block.blockentity.WrappedFramedBlockEntity;
 import io.github.xfacthd.framedblocks.common.FBContent;
+import io.github.xfacthd.framedblocks.platform.model.ModelData;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponentGetter;
@@ -18,7 +19,6 @@ import net.minecraft.world.level.block.entity.SignBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import net.neoforged.neoforge.model.data.ModelData;
 
 public sealed class FramedSignBlockEntity extends SignBlockEntity implements DelegatingFramedBlockEntity
 {
@@ -70,17 +70,20 @@ public sealed class FramedSignBlockEntity extends SignBlockEntity implements Del
         delegate.setBlockState(state);
     }
 
-    @Override
     public ModelData getModelData()
     {
         return delegate.getModelData();
     }
 
     @Override
+    public Object getRenderData()
+    {
+        return getModelData();
+    }
+
     public void onLoad()
     {
         delegate.onLoadInternal();
-        super.onLoad();
     }
 
     @Override
@@ -89,16 +92,14 @@ public sealed class FramedSignBlockEntity extends SignBlockEntity implements Del
         return delegate.getUpdateTag(registries, super::getUpdateTag);
     }
 
-    @Override
     public void handleUpdateTag(ValueInput input)
     {
-        delegate.handleUpdateTag(input, super::handleUpdateTag);
+        delegate.handleUpdateTag(input, super::loadWithComponents);
     }
 
-    @Override
     public void onDataPacket(Connection net, ValueInput input)
     {
-        delegate.onDataPacket(net, input, super::onDataPacket);
+        delegate.onDataPacket(net, input, (con, in) -> super.loadWithComponents(in));
     }
 
     @Override

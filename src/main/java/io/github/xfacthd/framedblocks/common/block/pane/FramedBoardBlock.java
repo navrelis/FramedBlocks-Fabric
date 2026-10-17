@@ -81,7 +81,7 @@ public class FramedBoardBlock extends FramedBlock
     {
         if (ctx.getPlayer() != null && !ctx.getPlayer().isShiftKeyDown() && ctx.getItemInHand().is(asItem()))
         {
-            if (!ctx.getItemInHand().getOrDefault(FBContent.DC_TYPE_CAMO_LIST, CamoList.EMPTY).isEmpty())
+            if (!ctx.getItemInHand().getOrDefault(FBContent.DC_TYPE_CAMO_LIST.value(), CamoList.EMPTY).isEmpty())
             {
                 return false;
             }

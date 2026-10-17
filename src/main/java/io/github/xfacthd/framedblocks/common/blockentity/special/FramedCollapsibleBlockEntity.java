@@ -13,6 +13,7 @@ import io.github.xfacthd.framedblocks.common.data.collapsible.TargetCalculator;
 import io.github.xfacthd.framedblocks.common.data.collapsible.VertexMappings;
 import io.github.xfacthd.framedblocks.common.data.component.CollapsibleBlockData;
 import io.github.xfacthd.framedblocks.common.data.property.NullableDirection;
+import io.github.xfacthd.framedblocks.platform.model.ModelData;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponentGetter;
@@ -29,7 +30,6 @@ import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.model.data.ModelData;
 import org.jspecify.annotations.Nullable;
 
 public class FramedCollapsibleBlockEntity extends FramedBlockEntity implements ICollapsibleBlockEntity
@@ -281,7 +281,7 @@ public class FramedCollapsibleBlockEntity extends FramedBlockEntity implements I
     @Override
     protected void collectMiscComponents(DataComponentMap.Builder builder)
     {
-        builder.set(FBContent.DC_TYPE_COLLAPSIBLE_BLOCK_DATA, new CollapsibleBlockData(packedOffsets));
+        builder.set(FBContent.DC_TYPE_COLLAPSIBLE_BLOCK_DATA.value(), new CollapsibleBlockData(packedOffsets));
 
         BlockState state = getBlockState();
         BlockItemStateProperties stateProperties = BlockItemStateProperties.EMPTY
@@ -293,7 +293,7 @@ public class FramedCollapsibleBlockEntity extends FramedBlockEntity implements I
     @Override
     protected void applyMiscComponents(DataComponentGetter input)
     {
-        CollapsibleBlockData blockData = input.get(FBContent.DC_TYPE_COLLAPSIBLE_BLOCK_DATA);
+        CollapsibleBlockData blockData = input.get(FBContent.DC_TYPE_COLLAPSIBLE_BLOCK_DATA.value());
         if (blockData != null)
         {
             packedOffsets = blockData.offsets();

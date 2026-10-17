@@ -6,6 +6,15 @@ import io.github.xfacthd.framedblocks.api.camo.CamoList;
 import io.github.xfacthd.framedblocks.api.component.FrameConfig;
 import io.github.xfacthd.framedblocks.api.component.WrenchRotationMode;
 import io.github.xfacthd.framedblocks.api.util.registration.DeferredDataComponentType;
+import io.github.xfacthd.framedblocks.platform.Platform;
+import io.github.xfacthd.framedblocks.platform.registry.DeferredBlock;
+import io.github.xfacthd.framedblocks.platform.registry.DeferredItem;
+import io.github.xfacthd.framedblocks.platform.transfer.ItemAccess;
+import io.github.xfacthd.framedblocks.platform.transfer.ItemResource;
+import io.github.xfacthd.framedblocks.platform.transfer.ItemStacksResourceHandler;
+import io.github.xfacthd.framedblocks.platform.transfer.Transaction;
+import io.github.xfacthd.framedblocks.platform.util.ItemAbilities;
+import io.github.xfacthd.framedblocks.platform.util.ItemAbility;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -14,15 +23,14 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
-import net.minecraft.tags.BlockTags;
-import net.minecraft.tags.ItemTags;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.util.TriState;
 import net.minecraft.world.Containers;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -31,15 +39,6 @@ import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
-import net.neoforged.fml.loading.FMLEnvironment;
-import net.neoforged.neoforge.common.ItemAbility;
-import net.neoforged.neoforge.common.Tags;
-import net.neoforged.neoforge.registries.DeferredBlock;
-import net.neoforged.neoforge.registries.DeferredItem;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
-import net.neoforged.neoforge.transfer.item.ItemResource;
-import net.neoforged.neoforge.transfer.item.ItemStacksResourceHandler;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.Nullable;
@@ -55,8 +54,9 @@ import java.util.Set;
 public final class Utils
 {
     private static final Identifier RL_TEMPLATE = Utils.id(FramedConstants.MOD_ID, "");
-    public static final boolean PRODUCTION = FMLEnvironment.isProduction();
-    public static final boolean CLIENT_DIST = FMLEnvironment.getDist().isClient();
+    public static final boolean PRODUCTION = Platform.isProduction();
+    public static final boolean CLIENT_DIST = Platform.isClient();
+    private static final TagKey<Item>[] DYE_TAGS = makeDyeTags();
     public static final TagKey<Block> FRAMEABLE = blockTag("frameable");
     public static final TagKey<Block> BLOCK_BLACKLIST = blockTag("blacklisted");
     public static final TagKey<Fluid> FLUID_BLACKLIST = TagKey.create(Registries.FLUID, id("blacklisted"));
@@ -166,7 +166,9 @@ public final class Utils
 
     public static MutableComponent translateTag(TagKey<?> tag)
     {
-        String key = Tags.getTagTranslationKey(tag);
+        Identifier registry = tag.registry().identifier();
+        String registryName = registry.getNamespace().equals("minecraft") ? registry.getPath() : registry.getNamespace() + "." + registry.getPath();
+        String key = "tag." + registryName.replace('/', '.') + "." + tag.location().toString().replace(':', '.').replace('/', '.');
         return Component.translatableWithFallback(key, "#" + tag.location());
     }
 
@@ -209,6 +211,17 @@ public final class Utils
         return dest;
     }
 
+    @SuppressWarnings("unchecked")
+    private static TagKey<Item>[] makeDyeTags()
+    {
+        TagKey<Item>[] tags = new TagKey[DyeColor.values().length];
+        for (DyeColor color : DyeColor.values())
+        {
+            tags[color.getId()] = TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("c", "dyes/" + color.getName()));
+        }
+        return tags;
+    }
+
     public static TagKey<Block> blockTag(String name)
     {
         return blockTag(FramedConstants.MOD_ID, name);
@@ -216,7 +229,7 @@ public final class Utils
 
     public static TagKey<Block> blockTag(String modid, String name)
     {
-        return BlockTags.create(Utils.id(modid, name));
+        return TagKey.create(Registries.BLOCK, Utils.id(modid, name));
     }
 
     public static TagKey<Item> itemTag(String name)
@@ -226,7 +239,7 @@ public final class Utils
 
     public static TagKey<Item> itemTag(String modid, String name)
     {
-        return ItemTags.create(Utils.id(modid, name));
+        return TagKey.create(Registries.ITEM, Utils.id(modid, name));
     }
 
     public static Identifier id(String path)
@@ -317,12 +330,28 @@ public final class Utils
 
     public static boolean isWrenchRotationTool(ItemStack stack)
     {
-        return stack.canPerformAction(ACTION_WRENCH_ROTATE) || (stack.is(TOOL_WRENCH) && !stack.is(COMPLEX_WRENCH));
+        return ItemAbilities.canPerform(stack, ACTION_WRENCH_ROTATE) || (stack.is(TOOL_WRENCH) && !stack.is(COMPLEX_WRENCH));
     }
 
     public static boolean isConfigurationTool(ItemStack stack)
     {
-        return stack.is(FRAMED_SCREWDRIVER) || stack.canPerformAction(ACTION_WRENCH_CONFIGURE);
+        return stack.is(FRAMED_SCREWDRIVER) || ItemAbilities.canPerform(stack, ACTION_WRENCH_CONFIGURE);
+    }
+
+    /**
+     * Replacement for NeoForge's {@code DyeColor#getColor(ItemStack)}, matches the {@code c:dyes/<color>} item tags
+     */
+    @Nullable
+    public static DyeColor getDyeColor(ItemStack stack)
+    {
+        for (DyeColor color : DyeColor.values())
+        {
+            if (stack.is(DYE_TAGS[color.getId()]))
+            {
+                return color;
+            }
+        }
+        return null;
     }
 
     public static String formatItemStack(ItemStack stack)

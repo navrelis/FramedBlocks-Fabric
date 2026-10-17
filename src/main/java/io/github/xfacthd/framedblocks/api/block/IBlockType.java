@@ -11,7 +11,6 @@ import io.github.xfacthd.framedblocks.api.shapes.ShapeGenerator;
 import net.minecraft.client.renderer.block.model.BlockStateModel;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import org.jetbrains.annotations.ApiStatus;
 
 public interface IBlockType
@@ -48,7 +47,7 @@ public interface IBlockType
 
     /**
      * @implNote If this method returns true, then the associated block register an instance of {@link FramedClientBlockExtensions}
-     * in {@link RegisterClientExtensionsEvent} to avoid crashing when the block is hit while it can be passed through
+     * in {@link io.github.xfacthd.framedblocks.platform.client.ClientBlockEffects} to avoid crashing when the block is hit while it can be passed through
      */
     boolean allowMakingIntangible();
 

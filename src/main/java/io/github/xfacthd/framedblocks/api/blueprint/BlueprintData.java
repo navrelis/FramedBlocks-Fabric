@@ -78,12 +78,12 @@ public record BlueprintData(
             BlueprintData::new
     );
     public static final BlueprintData EMPTY = new BlueprintData(Blocks.AIR, CamoList.EMPTY, Optional.empty(), false, false, false, false, BlockItemStateProperties.EMPTY, Optional.empty());
-    public static final String CONTAINED_BLOCK = "desc.framedblocks.blueprint_block";
+    public static final String CONTAINED_BLOCK = "desc.framedblocks_fabric.blueprint_block";
     public static final String STORED_OVERLAY = Utils.translationKey("desc", "blueprint.overlay");
-    public static final String IS_ILLUMINATED = "desc.framedblocks.blueprint_illuminated";
-    public static final String IS_INTANGIBLE = "desc.framedblocks.blueprint_intangible";
-    public static final String IS_REINFORCED = "desc.framedblocks.blueprint_reinforced";
-    public static final String IS_EMISSIVE = "desc.framedblocks.blueprint_emissive";
+    public static final String IS_ILLUMINATED = "desc.framedblocks_fabric.blueprint_illuminated";
+    public static final String IS_INTANGIBLE = "desc.framedblocks_fabric.blueprint_intangible";
+    public static final String IS_REINFORCED = "desc.framedblocks_fabric.blueprint_reinforced";
+    public static final String IS_EMISSIVE = "desc.framedblocks_fabric.blueprint_emissive";
     public static final String MISSING_MATERIALS = Utils.translationKey("desc", "blueprint_missing_materials");
     public static final MutableComponent BLOCK_INVALID = Utils.translate("desc", "blueprint_invalid").withStyle(ChatFormatting.RED);
     public static final MutableComponent OVERLAY_NONE = Utils.translate("desc", "blueprint.overlay.none").withStyle(ChatFormatting.RED);

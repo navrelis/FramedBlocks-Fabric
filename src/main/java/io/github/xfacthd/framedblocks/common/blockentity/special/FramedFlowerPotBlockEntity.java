@@ -5,6 +5,8 @@ import io.github.xfacthd.framedblocks.api.block.blockentity.NetworkValueInput;
 import io.github.xfacthd.framedblocks.api.blueprint.BlueprintData;
 import io.github.xfacthd.framedblocks.common.FBContent;
 import io.github.xfacthd.framedblocks.common.data.component.PottedFlower;
+import io.github.xfacthd.framedblocks.platform.model.ModelData;
+import io.github.xfacthd.framedblocks.platform.model.ModelProperty;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.component.DataComponentMap;
@@ -17,8 +19,6 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import net.neoforged.neoforge.model.data.ModelData;
-import net.neoforged.neoforge.model.data.ModelProperty;
 
 import java.util.function.Consumer;
 
@@ -118,14 +118,14 @@ public class FramedFlowerPotBlockEntity extends FramedBlockEntity
     {
         if (hasFlowerBlock())
         {
-            builder.set(FBContent.DC_TYPE_POTTED_FLOWER, new PottedFlower(flowerBlock));
+            builder.set(FBContent.DC_TYPE_POTTED_FLOWER.value(), new PottedFlower(flowerBlock));
         }
     }
 
     @Override
     protected void applyMiscComponents(DataComponentGetter input)
     {
-        PottedFlower flower = input.getOrDefault(FBContent.DC_TYPE_POTTED_FLOWER, PottedFlower.EMPTY);
+        PottedFlower flower = input.getOrDefault(FBContent.DC_TYPE_POTTED_FLOWER.value(), PottedFlower.EMPTY);
         if (!flower.isEmpty())
         {
             flowerBlock = flower.flower();

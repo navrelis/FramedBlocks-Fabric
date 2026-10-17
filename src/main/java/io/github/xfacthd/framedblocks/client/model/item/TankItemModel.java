@@ -6,6 +6,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.github.xfacthd.framedblocks.api.camo.CamoList;
 import io.github.xfacthd.framedblocks.api.util.Utils;
 import io.github.xfacthd.framedblocks.common.FBContent;
+import io.github.xfacthd.framedblocks.platform.transfer.SimpleFluidContent;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.item.ItemModel;
 import net.minecraft.client.renderer.item.ItemModelResolver;
@@ -17,7 +18,6 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.ItemOwner;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.fluids.SimpleFluidContent;
 import org.jspecify.annotations.Nullable;
 
 public final class TankItemModel<T> implements ItemModel
@@ -44,10 +44,10 @@ public final class TankItemModel<T> implements ItemModel
     {
         baseModel.update(state, stack, resolver, ctx, level, owner, seed);
 
-        CamoList camoList = stack.getOrDefault(FBContent.DC_TYPE_CAMO_LIST, CamoList.EMPTY);
+        CamoList camoList = stack.getOrDefault(FBContent.DC_TYPE_CAMO_LIST.value(), CamoList.EMPTY);
         if (camoList.getCamo(0).getContent().isSolid()) return;
 
-        SimpleFluidContent fluid = stack.getOrDefault(FBContent.DC_TYPE_TANK_CONTENTS, SimpleFluidContent.EMPTY);
+        SimpleFluidContent fluid = stack.getOrDefault(FBContent.DC_TYPE_TANK_CONTENTS.value(), SimpleFluidContent.EMPTY);
         if (!fluid.isEmpty())
         {
             state.setAnimated(); // Assume that all fluids use animated textures

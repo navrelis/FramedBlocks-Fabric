@@ -11,7 +11,6 @@ import io.github.xfacthd.framedblocks.common.block.FramedDoubleBlock;
 import io.github.xfacthd.framedblocks.common.data.BlockType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.LevelReader;
@@ -44,11 +43,11 @@ public class FramedDoublePanelBlock extends FramedDoubleBlock
     }
 
     @Override
-    public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData, Player player)
+    public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData)
     {
         if (includeData)
         {
-            return super.getCloneItemStack(level, pos, state, true, player);
+            return super.getCloneItemStack(level, pos, state, true);
         }
         return new ItemStack(FBContent.BLOCK_FRAMED_PANEL.value());
     }

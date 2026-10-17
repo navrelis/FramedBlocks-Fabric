@@ -1,12 +1,10 @@
 package io.github.xfacthd.framedblocks.api.screen.overlay;
 
-import net.neoforged.bus.api.Event;
-import net.neoforged.fml.event.IModBusEvent;
 import org.jetbrains.annotations.ApiStatus;
 
 import java.util.function.BiConsumer;
 
-public final class RegisterBlockInteractOverlaysEvent extends Event implements IModBusEvent
+public final class RegisterBlockInteractOverlaysEvent
 {
     private final BiConsumer<String, BlockInteractOverlay> registrar;
 

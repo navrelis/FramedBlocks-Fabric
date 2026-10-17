@@ -11,6 +11,8 @@ import io.github.xfacthd.framedblocks.api.util.Utils;
 import io.github.xfacthd.framedblocks.client.model.unbaked.UnbakedStandaloneFramedBlockModel;
 import io.github.xfacthd.framedblocks.common.config.DevToolsConfig;
 import io.github.xfacthd.framedblocks.common.util.MarkdownTable;
+import io.github.xfacthd.framedblocks.platform.event.ModEvents;
+import io.github.xfacthd.framedblocks.platform.model.ModelEvent;
 import it.unimi.dsi.fastutil.objects.Reference2ObjectOpenHashMap;
 import it.unimi.dsi.fastutil.objects.ReferenceOpenHashSet;
 import net.minecraft.client.renderer.block.model.BlockStateModel;
@@ -18,8 +20,6 @@ import net.minecraft.core.Holder;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.Property;
-import net.neoforged.fml.ModLoader;
-import net.neoforged.neoforge.client.event.ModelEvent;
 import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 
@@ -55,7 +55,7 @@ public final class ModelWrappingManager
             stateMergerDebugOutput.header("Unhandled properties");
             stateMergerDebugOutput.header("Handled or ignored properties");
         }
-        ModLoader.postEvent(new RegisterModelWrappersEvent());
+        ModEvents.post(new RegisterModelWrappersEvent());
         if (debugLogging)
         {
             LOGGER.info("StateMerger Debug Info\n{}", stateMergerDebugOutput.print().stripTrailing());

@@ -5,7 +5,7 @@ import com.blamejared.searchables.api.SearchableType;
 import io.github.xfacthd.framedblocks.FramedBlocks;
 import io.github.xfacthd.framedblocks.api.util.Utils;
 import io.github.xfacthd.framedblocks.common.menu.FramingSawMenu;
-import net.neoforged.fml.ModList;
+import io.github.xfacthd.framedblocks.platform.Platform;
 
 import java.util.List;
 import java.util.Optional;
@@ -18,7 +18,7 @@ public final class SearchablesCompat
 
     public static void init()
     {
-        if (ModList.get().isLoaded("searchables"))
+        if (Platform.isModLoaded("searchables"))
         {
             try
             {

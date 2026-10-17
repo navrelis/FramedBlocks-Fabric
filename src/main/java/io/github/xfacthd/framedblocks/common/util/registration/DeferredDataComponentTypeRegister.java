@@ -1,13 +1,13 @@
 package io.github.xfacthd.framedblocks.common.util.registration;
 
 import io.github.xfacthd.framedblocks.api.util.registration.DeferredDataComponentType;
+import io.github.xfacthd.framedblocks.platform.registry.DeferredHolder;
+import io.github.xfacthd.framedblocks.platform.registry.DeferredRegister;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import net.minecraft.resources.ResourceKey;
 
 import java.util.function.UnaryOperator;
 

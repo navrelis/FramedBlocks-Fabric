@@ -8,10 +8,12 @@ import io.github.xfacthd.framedblocks.api.block.FramedProperties;
 import io.github.xfacthd.framedblocks.api.block.IBlockType;
 import io.github.xfacthd.framedblocks.api.block.IFramedBlock;
 import io.github.xfacthd.framedblocks.api.render.outline.OutlineRenderer;
-import io.github.xfacthd.framedblocks.api.render.outline.SimpleOutlineRenderer;
 import io.github.xfacthd.framedblocks.api.render.outline.RegisterOutlineRenderersEvent;
+import io.github.xfacthd.framedblocks.api.render.outline.SimpleOutlineRenderer;
 import io.github.xfacthd.framedblocks.common.config.ClientConfig;
 import io.github.xfacthd.framedblocks.common.config.DevToolsConfig;
+import io.github.xfacthd.framedblocks.platform.client.event.ExtractBlockOutlineRenderStateEvent;
+import io.github.xfacthd.framedblocks.platform.event.ModEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -24,13 +26,10 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.fml.ModLoader;
-import net.neoforged.neoforge.client.event.ExtractBlockOutlineRenderStateEvent;
 import org.jspecify.annotations.Nullable;
 
 import java.util.HashSet;
 import java.util.IdentityHashMap;
-import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
@@ -67,8 +66,7 @@ public final class BlockOutlineRenderer
                     result.getBlockPos(),
                     event.isInTranslucentPass(),
                     event.isHighContrast(),
-                    newState.getOcclusionShape(),
-                    List.of()
+                    newState.getOcclusionShape()
             );
             event.setCanceled(true);
             return;
@@ -132,7 +130,7 @@ public final class BlockOutlineRenderer
 
     public static void init()
     {
-        ModLoader.postEvent(new RegisterOutlineRenderersEvent((type, renderer) ->
+        ModEvents.post(new RegisterOutlineRenderersEvent((type, renderer) ->
         {
             Preconditions.checkArgument(
                     type.hasSpecialOutline(),

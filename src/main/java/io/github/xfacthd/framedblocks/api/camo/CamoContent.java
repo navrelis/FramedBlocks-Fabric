@@ -1,6 +1,7 @@
 package io.github.xfacthd.framedblocks.api.camo;
 
 import io.github.xfacthd.framedblocks.api.camo.empty.EmptyCamoContent;
+import io.github.xfacthd.framedblocks.platform.util.BlockHooks;
 import net.minecraft.client.color.block.BlockColor;
 import net.minecraft.client.color.item.ItemTintSource;
 import net.minecraft.core.BlockPos;
@@ -19,7 +20,6 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.MapColor;
-import net.neoforged.neoforge.common.extensions.IBlockStateExtension;
 import org.jspecify.annotations.Nullable;
 
 public abstract class CamoContent<C extends CamoContent<C>>
@@ -32,32 +32,32 @@ public abstract class CamoContent<C extends CamoContent<C>>
 
     /**
      * {@return the explosion resistance of this camo}
-     * @see IBlockStateExtension#getExplosionResistance(BlockGetter, BlockPos, Explosion)
+     * @see BlockHooks#getExplosionResistance(BlockGetter, BlockPos, Explosion)
      */
     public abstract float getExplosionResistance(BlockGetter level, BlockPos pos, Explosion explosion);
 
     /**
      * {@return whether this camo is flammable on the given side}
-     * @see IBlockStateExtension#isFlammable(BlockGetter, BlockPos, Direction)
+     * @see BlockHooks#isFlammable(BlockGetter, BlockPos, Direction)
      */
     public abstract boolean isFlammable(BlockGetter level, BlockPos pos, Direction face);
 
     /**
      * {@return how likely this camo is to catch fire on the given side}
-     * @see IBlockStateExtension#getFlammability(BlockGetter, BlockPos, Direction)
+     * @see BlockHooks#getFlammability(BlockGetter, BlockPos, Direction)
      */
     public abstract int getFlammability(BlockGetter level, BlockPos pos, Direction face);
 
     /**
      * {@return how fast fire should spread when this camo is burning on the given side}
-     * @see IBlockStateExtension#getFireSpreadSpeed(BlockGetter, BlockPos, Direction)
+     * @see BlockHooks#getFireSpreadSpeed(BlockGetter, BlockPos, Direction)
      */
     public abstract int getFireSpreadSpeed(BlockGetter level, BlockPos pos, Direction face);
 
     /**
      * {@return whether the given side of this camo can catch fire from lava}
      * @apiNote This does not imply that the fire will destroy the block
-     * @see IBlockStateExtension#ignitedByLava(BlockGetter, BlockPos, Direction)
+     * @see BlockHooks#ignitedByLava(BlockGetter, BlockPos, Direction)
      */
     public abstract boolean isIgnitedByLava(BlockGetter level, BlockPos pos, Direction face);
 
@@ -69,7 +69,7 @@ public abstract class CamoContent<C extends CamoContent<C>>
 
     /**
      * {@return the amount of light emitted by this camo}
-     * @see IBlockStateExtension#getLightEmission(BlockGetter, BlockPos)
+     * @see BlockHooks#getLightEmission(BlockGetter, BlockPos)
      */
     public abstract int getLightEmission();
 
@@ -81,31 +81,31 @@ public abstract class CamoContent<C extends CamoContent<C>>
 
     /**
      * {@return the sound type of this camo}
-     * @see IBlockStateExtension#getSoundType(LevelReader, BlockPos, Entity)
+     * @see BlockHooks#getSoundType(LevelReader, BlockPos, Entity)
      */
     public abstract SoundType getSoundType();
 
     /**
      * {@return whether fluids rendered next to this camo should display a fluid overlay}
-     * @see IBlockStateExtension#shouldDisplayFluidOverlay(BlockAndTintGetter, BlockPos, FluidState)
+     * @see BlockHooks#shouldDisplayFluidOverlay(BlockAndTintGetter, BlockPos, FluidState)
      */
     public abstract boolean shouldDisplayFluidOverlay(BlockAndTintGetter level, BlockPos pos, FluidState fluid);
 
     /**
      * {@return the slipperiness of this camo}
-     * @see IBlockStateExtension#getFriction(LevelReader, BlockPos, Entity)
+     * @see BlockHooks#getFriction(LevelReader, BlockPos, Entity)
      */
     public abstract float getFriction(LevelReader level, BlockPos pos, @Nullable Entity entity, float frameFriction);
 
     /**
      * {@return whether this camo can sustain the given plan on the given side}
-     * @see IBlockStateExtension#canSustainPlant(BlockGetter, BlockPos, Direction, BlockState)
+     * @see BlockHooks#canSustainPlant(BlockGetter, BlockPos, Direction, BlockState)
      */
     public abstract TriState canSustainPlant(BlockGetter level, BlockPos pos, Direction side, BlockState plant);
 
     /**
      * {@return whether this camo can be destroyed by the given entity}
-     * @see IBlockStateExtension#canEntityDestroy(BlockGetter, BlockPos, Entity)
+     * @see BlockHooks#canEntityDestroy(BlockGetter, BlockPos, Entity)
      */
     public abstract boolean canEntityDestroy(BlockGetter level, BlockPos pos, Entity entity);
 
@@ -128,7 +128,7 @@ public abstract class CamoContent<C extends CamoContent<C>>
 
     /**
      * {@return the beacon color multiplier of this camo}
-     * @see IBlockStateExtension#getBeaconColorMultiplier(LevelReader, BlockPos, BlockPos)
+     * @see BlockHooks#getBeaconColorMultiplier(LevelReader, BlockPos, BlockPos)
      */
     @Nullable
     public abstract Integer getBeaconColorMultiplier(LevelReader level, BlockPos pos, BlockPos beaconPos);

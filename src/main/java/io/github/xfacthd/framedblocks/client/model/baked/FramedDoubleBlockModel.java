@@ -13,6 +13,9 @@ import io.github.xfacthd.framedblocks.api.model.data.FramedDoubleBlockData;
 import io.github.xfacthd.framedblocks.api.model.item.ItemModelInfo;
 import io.github.xfacthd.framedblocks.api.model.wrapping.GeometryFactory;
 import io.github.xfacthd.framedblocks.api.util.SingleBlockFakeLevel;
+import io.github.xfacthd.framedblocks.platform.model.ModelData;
+import io.github.xfacthd.framedblocks.platform.model.ModelDataHelper;
+import io.github.xfacthd.framedblocks.platform.model.ModelHelper;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.block.BlockRenderDispatcher;
 import net.minecraft.client.renderer.block.model.BlockModelPart;
@@ -22,7 +25,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.model.data.ModelData;
 import org.jspecify.annotations.Nullable;
 
 import java.util.List;
@@ -57,7 +59,7 @@ public final class FramedDoubleBlockModel extends AbstractFramedBlockModel
     @Override
     public void collectParts(BlockAndTintGetter level, BlockPos pos, BlockState state, RandomSource random, List<BlockModelPart> outParts)
     {
-        AbstractFramedBlockData fbData = level.getModelData(pos).get(AbstractFramedBlockData.PROPERTY);
+        AbstractFramedBlockData fbData = ModelDataHelper.get(level, pos).get(AbstractFramedBlockData.PROPERTY);
         if (fbData == null)
         {
             level = dummyLevel;
@@ -71,8 +73,8 @@ public final class FramedDoubleBlockModel extends AbstractFramedBlockModel
         */
 
         PartModels models = getModels();
-        models.modelOne.collectParts(level, pos, parts.stateOne(), random, outParts);
-        models.modelTwo.collectParts(level, pos, parts.stateTwo(), random, outParts);
+        ModelHelper.collectParts(models.modelOne, level, pos, parts.stateOne(), random, outParts);
+        ModelHelper.collectParts(models.modelTwo, level, pos, parts.stateTwo(), random, outParts);
     }
 
     private static boolean hasSolidCamo(@Nullable AbstractFramedBlockData fbData, boolean secondary)
@@ -83,7 +85,7 @@ public final class FramedDoubleBlockModel extends AbstractFramedBlockModel
     @Override
     public TextureAtlasSprite particleIcon(BlockAndTintGetter level, BlockPos pos, BlockState state)
     {
-        AbstractFramedBlockData fbData = level.getModelData(pos).get(AbstractFramedBlockData.PROPERTY);
+        AbstractFramedBlockData fbData = ModelDataHelper.get(level, pos).get(AbstractFramedBlockData.PROPERTY);
         return switch (particleMode)
         {
             case FIRST -> getSpriteOrDefault(level, pos, state, fbData, false);
@@ -141,7 +143,7 @@ public final class FramedDoubleBlockModel extends AbstractFramedBlockModel
             if (!fbData.getCamoContent().isEmpty())
             {
                 BlockStateModel model = secondary ? getModels().modelTwo : getModels().modelOne;
-                return model.particleIcon(level, pos, state);
+                return ModelHelper.particleIcon(model, level, pos, state);
             }
         }
         return null;

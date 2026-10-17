@@ -23,6 +23,12 @@ import io.github.xfacthd.framedblocks.api.util.SingleBlockFakeLevel;
 import io.github.xfacthd.framedblocks.api.util.Utils;
 import io.github.xfacthd.framedblocks.client.render.util.GhostVertexConsumer;
 import io.github.xfacthd.framedblocks.common.config.ClientConfig;
+import io.github.xfacthd.framedblocks.platform.client.RenderStateData;
+import io.github.xfacthd.framedblocks.platform.client.event.ExtractLevelRenderStateEvent;
+import io.github.xfacthd.framedblocks.platform.client.event.RenderLevelStageEvent;
+import io.github.xfacthd.framedblocks.platform.event.ModEvents;
+import io.github.xfacthd.framedblocks.platform.model.ModelData;
+import io.github.xfacthd.framedblocks.platform.model.ModelHelper;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import net.minecraft.CrashReport;
 import net.minecraft.CrashReportCategory;
@@ -49,11 +55,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.fml.ModLoader;
-import net.neoforged.neoforge.client.event.ExtractLevelRenderStateEvent;
-import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.model.data.ModelData;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
 import org.joml.Vector3fc;
@@ -160,7 +161,7 @@ public final class GhostBlockRenderer
         }
         if (!renderStates.isEmpty())
         {
-            renderState.setRenderData(DATA_KEY, renderStates);
+            RenderStateData.set(renderState, DATA_KEY, renderStates);
         }
     }
 
@@ -221,7 +222,7 @@ public final class GhostBlockRenderer
         ProfilerFiller profiler = Profiler.get();
         profiler.push(DEBUG_NAME);
 
-        List<GhostRenderState> renderStates = event.getLevelRenderState().getRenderData(DATA_KEY);
+        List<GhostRenderState> renderStates = RenderStateData.get(event.getLevelRenderState(), DATA_KEY);
         if (renderStates == null)
         {
             profiler.pop(); // DEBUG_NAME
@@ -274,8 +275,8 @@ public final class GhostBlockRenderer
         poseStack.translate(offset.x + .5, offset.y + .5, offset.z + .5);
         poseStack.scale(SCALE, SCALE, SCALE); // Scale up very slightly to avoid z-fighting with replaceable blocks like snow layers
         poseStack.translate(-.5F, -.5F, -.5F);
-        model.collectParts(level, pos, state, RANDOM, PART_SCRATCH_LIST);
-        mc().getBlockRenderer().renderBatched(state, pos, level, poseStack, type -> builder, false, PART_SCRATCH_LIST);
+        ModelHelper.collectParts(model, level, pos, state, RANDOM, PART_SCRATCH_LIST);
+        mc().getBlockRenderer().renderBatched(state, pos, level, poseStack, builder, false, PART_SCRATCH_LIST);
         PART_SCRATCH_LIST.clear();
         poseStack.popPose();
         profiler.pop(); //render
@@ -333,7 +334,7 @@ public final class GhostBlockRenderer
 
     public static void init()
     {
-        ModLoader.postEvent(new RegisterGhostRenderBehavioursEvent(
+        ModEvents.post(new RegisterGhostRenderBehavioursEvent(
                 (behaviour, blocks) ->
                 {
                     Preconditions.checkNotNull(behaviour, "GhostRenderBehaviour must be non-null");
@@ -359,8 +360,9 @@ public final class GhostBlockRenderer
                 }
         ));
 
-        NeoForge.EVENT_BUS.addListener(GhostBlockRenderer::onExtractRenderState);
-        NeoForge.EVENT_BUS.addListener(GhostBlockRenderer::onRenderLevelStage);
+        // TODO N-B3: post these events from the Fabric world render events (AfterParticles has no Fabric counterpart)
+        ModEvents.addListener(ExtractLevelRenderStateEvent.class, GhostBlockRenderer::onExtractRenderState);
+        ModEvents.addListener(RenderLevelStageEvent.AfterParticles.class, GhostBlockRenderer::onRenderLevelStage);
     }
 
     public static GhostRenderBehaviour getBehaviour(Item item)

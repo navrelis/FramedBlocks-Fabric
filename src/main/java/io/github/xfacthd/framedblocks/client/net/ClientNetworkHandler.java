@@ -9,9 +9,9 @@ import io.github.xfacthd.framedblocks.common.blockentity.special.FramedSignBlock
 import io.github.xfacthd.framedblocks.common.data.cullupdate.ClientCullingUpdateTracker;
 import io.github.xfacthd.framedblocks.common.net.payload.clientbound.ClientboundCullingUpdatePayload;
 import io.github.xfacthd.framedblocks.common.net.payload.clientbound.ClientboundOpenSignScreenPayload;
+import io.github.xfacthd.framedblocks.platform.net.IPayloadContext;
+import io.github.xfacthd.framedblocks.platform.net.RegisterClientPayloadHandlersEvent;
 import net.minecraft.client.Minecraft;
-import net.neoforged.neoforge.client.network.event.RegisterClientPayloadHandlersEvent;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 public final class ClientNetworkHandler
 {

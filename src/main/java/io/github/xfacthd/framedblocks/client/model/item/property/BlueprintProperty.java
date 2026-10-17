@@ -23,7 +23,7 @@ public final class BlueprintProperty implements ConditionalItemModelProperty
     @Override
     public boolean get(ItemStack stack, @Nullable ClientLevel level, @Nullable LivingEntity entity, int seed, ItemDisplayContext ctx)
     {
-        return !stack.getOrDefault(FBContent.DC_TYPE_BLUEPRINT_DATA, BlueprintData.EMPTY).isEmpty();
+        return !stack.getOrDefault(FBContent.DC_TYPE_BLUEPRINT_DATA.value(), BlueprintData.EMPTY).isEmpty();
     }
 
     @Override

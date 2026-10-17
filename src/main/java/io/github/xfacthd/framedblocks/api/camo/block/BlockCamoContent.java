@@ -5,6 +5,7 @@ import io.github.xfacthd.framedblocks.api.camo.CamoContainerHelper;
 import io.github.xfacthd.framedblocks.api.camo.CamoContent;
 import io.github.xfacthd.framedblocks.api.util.ClientUtils;
 import io.github.xfacthd.framedblocks.api.util.Utils;
+import io.github.xfacthd.framedblocks.platform.util.BlockHooks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.BlockParticleOption;
@@ -49,31 +50,31 @@ public final class BlockCamoContent extends CamoContent<BlockCamoContent>
     @Override
     public float getExplosionResistance(BlockGetter level, BlockPos pos, Explosion explosion)
     {
-        return state.getExplosionResistance(level, pos, explosion);
+        return BlockHooks.getExplosionResistance(state, level, pos, explosion);
     }
 
     @Override
     public boolean isFlammable(BlockGetter level, BlockPos pos, Direction face)
     {
-        return state.isFlammable(level, pos, face);
+        return BlockHooks.isFlammable(state, level, pos, face);
     }
 
     @Override
     public int getFlammability(BlockGetter level, BlockPos pos, Direction face)
     {
-        return state.getFlammability(level, pos, face);
+        return BlockHooks.getFlammability(state, level, pos, face);
     }
 
     @Override
     public int getFireSpreadSpeed(BlockGetter level, BlockPos pos, Direction face)
     {
-        return state.getFireSpreadSpeed(level, pos, face);
+        return BlockHooks.getFireSpreadSpeed(state, level, pos, face);
     }
 
     @Override
     public boolean isIgnitedByLava(BlockGetter level, BlockPos pos, Direction face)
     {
-        return state.ignitedByLava(level, pos, face);
+        return BlockHooks.ignitedByLava(state, level, pos, face);
     }
 
     @Override
@@ -105,13 +106,13 @@ public final class BlockCamoContent extends CamoContent<BlockCamoContent>
     @Override
     public boolean shouldDisplayFluidOverlay(BlockAndTintGetter level, BlockPos pos, FluidState fluid)
     {
-        return state.shouldDisplayFluidOverlay(level, pos, fluid);
+        return BlockHooks.shouldDisplayFluidOverlay(state, level, pos, fluid);
     }
 
     @Override
     public float getFriction(LevelReader level, BlockPos pos, @Nullable Entity entity, float frameFriction)
     {
-        return state.getFriction(level, pos, entity);
+        return BlockHooks.getFriction(state, level, pos, entity);
     }
 
     @Override
@@ -123,7 +124,7 @@ public final class BlockCamoContent extends CamoContent<BlockCamoContent>
     @Override
     public boolean canEntityDestroy(BlockGetter level, BlockPos pos, Entity entity)
     {
-        return state.canEntityDestroy(level, pos, entity);
+        return BlockHooks.canEntityDestroy(state, level, pos, entity);
     }
 
     @Override
@@ -156,7 +157,7 @@ public final class BlockCamoContent extends CamoContent<BlockCamoContent>
     @Nullable
     public Integer getBeaconColorMultiplier(LevelReader level, BlockPos pos, BlockPos beaconPos)
     {
-        return state.getBeaconColorMultiplier(level, pos, beaconPos);
+        return BlockHooks.getBeaconColorMultiplier(state, level, pos, beaconPos);
     }
 
     @Override

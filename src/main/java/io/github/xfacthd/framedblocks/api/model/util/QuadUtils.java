@@ -1,7 +1,8 @@
 package io.github.xfacthd.framedblocks.api.model.util;
 
+import io.github.xfacthd.framedblocks.platform.model.BakedColors;
+import io.github.xfacthd.framedblocks.platform.model.BakedQuadHelper;
 import net.minecraft.client.renderer.block.model.BakedQuad;
-import net.neoforged.neoforge.client.model.quad.BakedColors;
 
 public final class QuadUtils
 {
@@ -14,7 +15,7 @@ public final class QuadUtils
         // Avoid the unnecessary copy if the quad isn't tinted at all
         if (quad.tintIndex() == -1) return quad;
 
-        return new BakedQuad(
+        return BakedQuadHelper.create(
                 quad.position0(),
                 quad.position1(),
                 quad.position2(),
@@ -28,20 +29,20 @@ public final class QuadUtils
                 quad.sprite(),
                 quad.shade(),
                 quad.lightEmission(),
-                quad.bakedNormals(),
-                quad.bakedColors(),
-                quad.hasAmbientOcclusion()
+                BakedQuadHelper.normals(quad),
+                BakedQuadHelper.colors(quad),
+                BakedQuadHelper.hasAmbientOcclusion(quad)
         );
     }
 
     public static BakedQuad setLightEmission(BakedQuad quad, int lightEmission)
     {
-        return setLightEmission(quad, lightEmission, quad.shade(), quad.hasAmbientOcclusion());
+        return setLightEmission(quad, lightEmission, quad.shade(), BakedQuadHelper.hasAmbientOcclusion(quad));
     }
 
     public static BakedQuad setLightEmission(BakedQuad quad, int lightEmission, boolean shade, boolean ao)
     {
-        return new BakedQuad(
+        return BakedQuadHelper.create(
                 quad.position0(),
                 quad.position1(),
                 quad.position2(),
@@ -55,15 +56,15 @@ public final class QuadUtils
                 quad.sprite(),
                 shade,
                 lightEmission,
-                quad.bakedNormals(),
-                quad.bakedColors(),
+                BakedQuadHelper.normals(quad),
+                BakedQuadHelper.colors(quad),
                 ao
         );
     }
 
     public static BakedQuad setBakedColors(BakedQuad quad, BakedColors colors, boolean clearTintIndex)
     {
-        return new BakedQuad(
+        return BakedQuadHelper.create(
                 quad.position0(),
                 quad.position1(),
                 quad.position2(),
@@ -77,9 +78,9 @@ public final class QuadUtils
                 quad.sprite(),
                 quad.shade(),
                 quad.lightEmission(),
-                quad.bakedNormals(),
+                BakedQuadHelper.normals(quad),
                 colors,
-                quad.hasAmbientOcclusion()
+                BakedQuadHelper.hasAmbientOcclusion(quad)
         );
     }
 

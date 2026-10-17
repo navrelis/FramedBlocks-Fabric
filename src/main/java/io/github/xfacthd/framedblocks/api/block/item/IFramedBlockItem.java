@@ -67,7 +67,7 @@ public interface IFramedBlockItem
 
     static void appendCamoHoverText(ItemStack stack, Consumer<Component> appender)
     {
-        CamoPrinter.printCamoList(appender, stack.get(Utils.DC_TYPE_CAMO_LIST), false);
+        CamoPrinter.printCamoList(appender, stack.get(Utils.DC_TYPE_CAMO_LIST.value()), false);
     }
 
     interface PlaceSoundGetter

@@ -2,11 +2,11 @@ package io.github.xfacthd.framedblocks.common.capability;
 
 import io.github.xfacthd.framedblocks.common.FBContent;
 import io.github.xfacthd.framedblocks.common.capability.fluid.TankFluidResourceHandler;
+import io.github.xfacthd.framedblocks.platform.transfer.Capabilities;
+import io.github.xfacthd.framedblocks.platform.transfer.ItemAccessFluidHandler;
+import io.github.xfacthd.framedblocks.platform.transfer.RegisterCapabilitiesEvent;
+import io.github.xfacthd.framedblocks.platform.transfer.VanillaContainerWrapper;
 import net.minecraft.core.Direction;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
-import net.neoforged.neoforge.transfer.fluid.ItemAccessFluidHandler;
-import net.neoforged.neoforge.transfer.item.VanillaContainerWrapper;
 
 import java.util.Objects;
 

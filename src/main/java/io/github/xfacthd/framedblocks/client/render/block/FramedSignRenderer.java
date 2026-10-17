@@ -87,7 +87,7 @@ public sealed class FramedSignRenderer implements BlockEntityRenderer<FramedSign
         renderState.outline = AbstractSignRenderer.isOutlineVisible(blockEntity.getBlockPos());
     }
 
-    @Override
+    // TODO N-E1: NeoForge hook, has to be supplied through a mixin on Fabric
     public AABB getRenderBoundingBox(FramedSignBlockEntity blockEntity)
     {
         if (blockEntity.getBlockState().getBlock() instanceof FramedStandingSignBlock)
@@ -95,7 +95,7 @@ public sealed class FramedSignRenderer implements BlockEntityRenderer<FramedSign
             BlockPos pos = blockEntity.getBlockPos();
             return new AABB(pos.getX(), pos.getY() + .625, pos.getZ(), pos.getX() + 1.0, pos.getY() + 1.125, pos.getZ() + 1.0);
         }
-        return BlockEntityRenderer.super.getRenderBoundingBox(blockEntity);
+        return new AABB(blockEntity.getBlockPos());
     }
 
     protected void applyTransforms(PoseStack poseStack, float yRot, boolean standing)

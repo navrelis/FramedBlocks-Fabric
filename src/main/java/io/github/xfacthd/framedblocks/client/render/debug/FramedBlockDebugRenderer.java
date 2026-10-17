@@ -6,6 +6,10 @@ import io.github.xfacthd.framedblocks.api.block.blockentity.IFramedBlockEntity;
 import io.github.xfacthd.framedblocks.api.render.debug.AttachDebugRenderersEvent;
 import io.github.xfacthd.framedblocks.api.render.debug.BlockDebugRenderer;
 import io.github.xfacthd.framedblocks.api.util.Utils;
+import io.github.xfacthd.framedblocks.platform.client.RenderStateData;
+import io.github.xfacthd.framedblocks.platform.client.event.ExtractLevelRenderStateEvent;
+import io.github.xfacthd.framedblocks.platform.client.event.RenderLevelStageEvent;
+import io.github.xfacthd.framedblocks.platform.event.ModEvents;
 import it.unimi.dsi.fastutil.objects.ReferenceOpenHashSet;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -19,10 +23,6 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.fml.ModLoader;
-import net.neoforged.neoforge.client.event.ExtractLevelRenderStateEvent;
-import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
-import net.neoforged.neoforge.common.NeoForge;
 
 import java.util.IdentityHashMap;
 import java.util.Map;
@@ -68,13 +68,13 @@ public final class FramedBlockDebugRenderer
             //noinspection NullableProblems - IDEA's nullability checks are broken
             ((BlockDebugRenderer<IFramedBlockEntity>) renderer).extract(be, blockHit, partialTick, renderState);
         }
-        renderState.setRenderData(DATA_KEY, new DebugRenderState(pos, renderers));
+        RenderStateData.set(renderState, DATA_KEY, new DebugRenderState(pos, renderers));
     }
 
     private static void onRenderLevelStage(RenderLevelStageEvent.AfterEntities event)
     {
         LevelRenderState levelRenderState = event.getLevelRenderState();
-        DebugRenderState renderState = levelRenderState.getRenderData(DATA_KEY);
+        DebugRenderState renderState = RenderStateData.get(levelRenderState, DATA_KEY);
         if (renderState == null) return;
 
         PoseStack poseStack = event.getPoseStack();
@@ -98,14 +98,15 @@ public final class FramedBlockDebugRenderer
     {
         if (Utils.PRODUCTION) return;
 
-        ModLoader.postEvent(new AttachDebugRenderersEvent((type, renderer) ->
+        ModEvents.post(new AttachDebugRenderersEvent((type, renderer) ->
         {
             RENDERERS_BY_TYPE.computeIfAbsent(type, $ -> new ReferenceOpenHashSet<>()).add(renderer);
             RENDERERS.add(renderer);
         }));
 
-        NeoForge.EVENT_BUS.addListener(FramedBlockDebugRenderer::onExtractRenderState);
-        NeoForge.EVENT_BUS.addListener(FramedBlockDebugRenderer::onRenderLevelStage);
+        // TODO N-B3: post these events from the Fabric world render events
+        ModEvents.addListener(ExtractLevelRenderStateEvent.class, FramedBlockDebugRenderer::onExtractRenderState);
+        ModEvents.addListener(RenderLevelStageEvent.AfterEntities.class, FramedBlockDebugRenderer::onRenderLevelStage);
     }
 
     private record DebugRenderState(BlockPos pos, Set<BlockDebugRenderer<?>> renderers) { }

@@ -1,11 +1,11 @@
 package io.github.xfacthd.framedblocks.common.capability.item;
 
 import io.github.xfacthd.framedblocks.common.menu.FramedStorageMenu;
+import io.github.xfacthd.framedblocks.platform.transfer.IndexModifier;
+import io.github.xfacthd.framedblocks.platform.transfer.ItemResource;
+import io.github.xfacthd.framedblocks.platform.transfer.TransactionContext;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
-import net.neoforged.neoforge.transfer.IndexModifier;
-import net.neoforged.neoforge.transfer.item.ItemResource;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 
 public final class CompoundStorageBlockItemResourceHandler implements IStorageBlockItemResourceHandler
 {

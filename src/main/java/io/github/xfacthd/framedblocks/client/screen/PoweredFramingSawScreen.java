@@ -11,6 +11,7 @@ import io.github.xfacthd.framedblocks.common.menu.FramingSawMenu;
 import io.github.xfacthd.framedblocks.common.menu.PoweredFramingSawMenu;
 import io.github.xfacthd.framedblocks.common.net.payload.serverbound.ServerboundSelectFramingSawRecipePayload;
 import io.github.xfacthd.framedblocks.common.util.CachingIngredientResolver;
+import io.github.xfacthd.framedblocks.platform.net.ClientPacketDistributor;
 import net.minecraft.Optionull;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -28,7 +29,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeInput;
 import net.minecraft.world.level.Level;
-import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -241,7 +241,7 @@ public class PoweredFramingSawScreen extends AbstractContainerScreen<PoweredFram
 
         if (statusTooltipArea.contains(mouseX, mouseY))
         {
-            graphics.setTooltipForNextFrame(font, statusTooltip, Optional.empty(), ItemStack.EMPTY, mouseX, mouseY);
+            graphics.setTooltipForNextFrame(font, statusTooltip, Optional.empty(), mouseX, mouseY);
             statusTooltipArea = EMPTY;
             statusTooltip = List.of();
         }
@@ -259,7 +259,7 @@ public class PoweredFramingSawScreen extends AbstractContainerScreen<PoweredFram
             components.add(Component.translatable(FramingSawScreen.TOOLTIP_MATERIAL, material));
         }
 
-        graphics.setTooltipForNextFrame(font, components, tooltip, stack, mouseX, mouseY);
+        graphics.setTooltipForNextFrame(font, components, tooltip, mouseX, mouseY);
     }
 
     @Override

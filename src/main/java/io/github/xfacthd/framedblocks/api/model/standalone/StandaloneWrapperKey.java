@@ -1,9 +1,9 @@
 package io.github.xfacthd.framedblocks.api.model.standalone;
 
+import io.github.xfacthd.framedblocks.platform.model.StandaloneModelKey;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Block;
-import net.neoforged.neoforge.client.model.standalone.StandaloneModelKey;
 
 public final class StandaloneWrapperKey<T extends CachingModel>
 {

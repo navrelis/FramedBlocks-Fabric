@@ -5,6 +5,8 @@ import com.mojang.serialization.MapCodec;
 import io.github.xfacthd.framedblocks.api.util.Utils;
 import io.github.xfacthd.framedblocks.client.render.block.FramedTankRenderer;
 import io.github.xfacthd.framedblocks.common.FBContent;
+import io.github.xfacthd.framedblocks.platform.client.IClientFluidTypeExtensions;
+import io.github.xfacthd.framedblocks.platform.transfer.SimpleFluidContent;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
@@ -12,8 +14,6 @@ import net.minecraft.client.renderer.special.SpecialModelRenderer;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
-import net.neoforged.neoforge.fluids.SimpleFluidContent;
 import org.joml.Vector3fc;
 import org.jspecify.annotations.Nullable;
 
@@ -51,7 +51,7 @@ public final class TankItemRenderer implements SpecialModelRenderer<SimpleFluidC
     @Override
     public SimpleFluidContent extractArgument(ItemStack stack)
     {
-        return stack.getOrDefault(FBContent.DC_TYPE_TANK_CONTENTS, SimpleFluidContent.EMPTY);
+        return stack.getOrDefault(FBContent.DC_TYPE_TANK_CONTENTS.value(), SimpleFluidContent.EMPTY);
     }
 
     @Override

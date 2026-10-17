@@ -7,6 +7,8 @@ import io.github.xfacthd.framedblocks.common.block.cube.FramedChestBlock;
 import io.github.xfacthd.framedblocks.common.capability.item.IStorageBlockItemResourceHandler;
 import io.github.xfacthd.framedblocks.common.data.PropertyHolder;
 import io.github.xfacthd.framedblocks.common.data.property.ChestState;
+import io.github.xfacthd.framedblocks.platform.transfer.ItemCapabilityHelper;
+import io.github.xfacthd.framedblocks.platform.transfer.ResourceHandlerUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -21,7 +23,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.ChestType;
-import net.neoforged.neoforge.transfer.ResourceHandlerUtil;
 import org.jspecify.annotations.Nullable;
 
 public class FramedChestBlockEntity extends FramedStorageBlockEntity
@@ -164,7 +165,7 @@ public class FramedChestBlockEntity extends FramedStorageBlockEntity
         if (state.getValue(FramedProperties.FACING_HOR) != oldState.getValue(FramedProperties.FACING_HOR) ||
             state.getValue(BlockStateProperties.CHEST_TYPE) != oldState.getValue(BlockStateProperties.CHEST_TYPE))
         {
-            invalidateCapabilities();
+            ItemCapabilityHelper.invalidateCapabilities(this);
         }
     }
 }

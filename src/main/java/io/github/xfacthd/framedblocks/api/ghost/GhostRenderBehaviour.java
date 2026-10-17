@@ -7,6 +7,7 @@ import io.github.xfacthd.framedblocks.api.camo.CamoList;
 import io.github.xfacthd.framedblocks.api.model.data.AbstractFramedBlockData;
 import io.github.xfacthd.framedblocks.api.model.data.FramedBlockData;
 import io.github.xfacthd.framedblocks.api.util.Utils;
+import io.github.xfacthd.framedblocks.platform.model.ModelData;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.block.model.BlockStateModel;
 import net.minecraft.core.BlockPos;
@@ -21,7 +22,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
-import net.neoforged.neoforge.model.data.ModelData;
 import org.joml.Vector3f;
 import org.joml.Vector3fc;
 import org.jspecify.annotations.Nullable;
@@ -171,7 +171,7 @@ public interface GhostRenderBehaviour
      */
     default CamoList readCamo(ItemStack stack, @Nullable ItemStack proxiedStack, int renderPass)
     {
-        return stack.getOrDefault(Utils.DC_TYPE_CAMO_LIST, CamoList.EMPTY);
+        return stack.getOrDefault(Utils.DC_TYPE_CAMO_LIST.value(), CamoList.EMPTY);
     }
 
     /**
@@ -210,7 +210,7 @@ public interface GhostRenderBehaviour
     @Nullable
     default Holder<BlockOverlay> readBlockOverlay(ItemStack stack, @Nullable ItemStack proxiedStack, int renderPass)
     {
-        return stack.get(Utils.DC_TYPE_BLOCK_OVERLAY);
+        return stack.get(Utils.DC_TYPE_BLOCK_OVERLAY.value());
     }
 
     /**

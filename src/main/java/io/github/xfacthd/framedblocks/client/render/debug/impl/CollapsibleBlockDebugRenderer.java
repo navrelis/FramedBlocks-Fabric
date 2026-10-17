@@ -13,6 +13,7 @@ import io.github.xfacthd.framedblocks.common.blockentity.special.FramedCollapsib
 import io.github.xfacthd.framedblocks.common.config.DevToolsConfig;
 import io.github.xfacthd.framedblocks.common.data.collapsible.DebugInfo;
 import io.github.xfacthd.framedblocks.common.data.collapsible.TargetCalculator;
+import io.github.xfacthd.framedblocks.platform.client.RenderStateData;
 import net.minecraft.Optionull;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -44,13 +45,13 @@ public final class CollapsibleBlockDebugRenderer implements BlockDebugRenderer<F
     {
         Player player = Objects.requireNonNull(Minecraft.getInstance().player);
         DebugInfo debugInfo = TargetCalculator.computeDebugInfo(be, player, blockHit, partialTick);
-        renderState.setRenderData(DATA_KEY, debugInfo);
+        RenderStateData.set(renderState, DATA_KEY, debugInfo);
     }
 
     @Override
     public void render(LevelRenderState renderState, PoseStack poseStack, MultiBufferSource buffer, int light, int overlay)
     {
-        DebugInfo data = renderState.getRenderData(DATA_KEY);
+        DebugInfo data = RenderStateData.get(renderState, DATA_KEY);
         if (data == null) return;
 
         poseStack.pushPose();

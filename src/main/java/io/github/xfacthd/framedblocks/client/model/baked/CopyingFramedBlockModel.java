@@ -3,6 +3,7 @@ package io.github.xfacthd.framedblocks.client.model.baked;
 import io.github.xfacthd.framedblocks.api.model.AbstractFramedBlockModel;
 import io.github.xfacthd.framedblocks.api.model.item.ItemModelInfo;
 import io.github.xfacthd.framedblocks.api.model.util.ModelUtils;
+import io.github.xfacthd.framedblocks.platform.model.ModelHelper;
 import net.minecraft.client.renderer.block.model.BlockModelPart;
 import net.minecraft.client.renderer.block.model.BlockStateModel;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
@@ -27,12 +28,12 @@ public final class CopyingFramedBlockModel extends AbstractFramedBlockModel
     @Override
     public void collectParts(BlockAndTintGetter level, BlockPos pos, BlockState state, RandomSource random, List<BlockModelPart> parts)
     {
-        srcModel.get().collectParts(level, pos, state, random, parts);
+        ModelHelper.collectParts(srcModel.get(), level, pos, state, random, parts);
     }
 
     @Override
     public TextureAtlasSprite particleIcon(BlockAndTintGetter level, BlockPos pos, BlockState state)
     {
-        return srcModel.get().particleIcon(level, pos, state);
+        return ModelHelper.particleIcon(srcModel.get(), level, pos, state);
     }
 }

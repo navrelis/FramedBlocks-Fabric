@@ -2,6 +2,7 @@ package io.github.xfacthd.framedblocks.client.render.particle;
 
 import io.github.xfacthd.framedblocks.api.util.ClientUtils;
 import io.github.xfacthd.framedblocks.common.particle.FluidParticleOptions;
+import io.github.xfacthd.framedblocks.platform.client.IClientFluidTypeExtensions;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.ParticleProvider;
@@ -10,7 +11,6 @@ import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
-import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
 import org.jspecify.annotations.Nullable;
 
 public final class FluidSpriteParticle extends BlockAtlasSpriteParticle
@@ -20,7 +20,7 @@ public final class FluidSpriteParticle extends BlockAtlasSpriteParticle
     public FluidSpriteParticle(ClientLevel level, double x, double y, double z, double sx, double sy, double sz, Fluid fluid)
     {
         super(level, x, y, z, sx, sy, sz, IClientFluidTypeExtensions.of(fluid).getStillTexture());
-        this.brightness = fluid.getFluidType().getLightLevel(fluid.defaultFluidState(), level, pos);
+        this.brightness = fluid.defaultFluidState().createLegacyBlock().getLightEmission();
 
         int tint = ClientUtils.getFluidColor(level, pos, fluid.defaultFluidState());
         this.rCol = .6F * (float)(tint >> 16 & 0xFF) / 255F;

@@ -14,6 +14,8 @@ import io.github.xfacthd.framedblocks.api.util.SingleBlockFakeLevel;
 import io.github.xfacthd.framedblocks.api.util.Utils;
 import io.github.xfacthd.framedblocks.common.FBContent;
 import io.github.xfacthd.framedblocks.common.config.DevToolsConfig;
+import io.github.xfacthd.framedblocks.platform.client.RenderStateData;
+import io.github.xfacthd.framedblocks.platform.model.ModelData;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -23,14 +25,12 @@ import net.minecraft.client.renderer.block.model.BlockStateModel;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.LevelRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.core.BlockPos;
 import net.minecraft.util.context.ContextKey;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
-import net.neoforged.neoforge.model.data.ModelData;
 
 import java.util.Objects;
 
@@ -63,13 +63,13 @@ public class DoubleBlockPartDebugRenderer implements BlockDebugRenderer<FramedDo
         int color = secondary ? COLOR_SECONDARY : COLOR_PRIMARY;
 
         renderState.haveGlowingEntities = true;
-        renderState.setRenderData(DATA_KEY, new BlockPartRenderState(level, partState, model, color));
+        RenderStateData.set(renderState, DATA_KEY, new BlockPartRenderState(level, partState, model, color));
     }
 
     @Override
     public void render(LevelRenderState renderState, PoseStack poseStack, MultiBufferSource buffer, int light, int overlay)
     {
-        BlockPartRenderState data = renderState.getRenderData(DATA_KEY);
+        BlockPartRenderState data = RenderStateData.get(renderState, DATA_KEY);
         if (data == null) return;
 
         OutlineBufferSource outlineBuffer = Minecraft.getInstance().renderBuffers().outlineBufferSource();
@@ -78,14 +78,11 @@ public class DoubleBlockPartDebugRenderer implements BlockDebugRenderer<FramedDo
         VertexConsumer consumer = outlineBuffer.getBuffer(RenderTypes.outline(ClientUtils.BLOCK_ATLAS));
         ModelBlockRenderer.renderModel(
                 poseStack.last(),
-                type -> consumer,
+                consumer,
                 data.model,
                 1F, 1F, 1F,
                 LightTexture.FULL_BRIGHT,
-                OverlayTexture.NO_OVERLAY,
-                data.level,
-                BlockPos.ZERO,
-                data.partState
+                OverlayTexture.NO_OVERLAY
         );
 
         outlineBuffer.endOutlineBatch();

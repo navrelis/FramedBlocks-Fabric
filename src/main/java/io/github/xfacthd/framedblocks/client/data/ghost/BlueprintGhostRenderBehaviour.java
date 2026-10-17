@@ -7,6 +7,7 @@ import io.github.xfacthd.framedblocks.api.ghost.GhostRenderBehaviour;
 import io.github.xfacthd.framedblocks.client.render.special.GhostBlockRenderer;
 import io.github.xfacthd.framedblocks.common.FBContent;
 import io.github.xfacthd.framedblocks.common.item.FramedBlueprintItem;
+import io.github.xfacthd.framedblocks.platform.model.ModelData;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.world.item.ItemStack;
@@ -14,7 +15,6 @@ import net.minecraft.world.item.component.BlockItemStateProperties;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
-import net.neoforged.neoforge.model.data.ModelData;
 import org.joml.Vector3fc;
 import org.jspecify.annotations.Nullable;
 
@@ -24,7 +24,7 @@ public final class BlueprintGhostRenderBehaviour implements GhostRenderBehaviour
     @Nullable
     public ItemStack getProxiedStack(ItemStack stack)
     {
-        BlueprintData blueprintData = stack.getOrDefault(FBContent.DC_TYPE_BLUEPRINT_DATA, BlueprintData.EMPTY);
+        BlueprintData blueprintData = stack.getOrDefault(FBContent.DC_TYPE_BLUEPRINT_DATA.value(), BlueprintData.EMPTY);
         if (!blueprintData.isEmpty())
         {
             ItemStack proxied = new ItemStack(blueprintData.block());
@@ -62,7 +62,7 @@ public final class BlueprintGhostRenderBehaviour implements GhostRenderBehaviour
             return null;
         }
         BlockState state = proxyBehaviour(proxiedStack).getRenderState(proxiedStack, null, hit, ctx, hitState, renderPass);
-        BlockItemStateProperties stateProps = stack.getOrDefault(FBContent.DC_TYPE_BLUEPRINT_DATA, BlueprintData.EMPTY).blockState();
+        BlockItemStateProperties stateProps = stack.getOrDefault(FBContent.DC_TYPE_BLUEPRINT_DATA.value(), BlueprintData.EMPTY).blockState();
         if (state != null && !stateProps.isEmpty())
         {
             state = stateProps.apply(state);
@@ -111,7 +111,7 @@ public final class BlueprintGhostRenderBehaviour implements GhostRenderBehaviour
     {
         if (proxiedStack == null) return CamoList.EMPTY;
 
-        BlueprintData blueprintData = stack.getOrDefault(FBContent.DC_TYPE_BLUEPRINT_DATA, BlueprintData.EMPTY);
+        BlueprintData blueprintData = stack.getOrDefault(FBContent.DC_TYPE_BLUEPRINT_DATA.value(), BlueprintData.EMPTY);
         if (!blueprintData.isEmpty())
         {
             return FramedBlueprintItem.getCamoContainers(blueprintData);

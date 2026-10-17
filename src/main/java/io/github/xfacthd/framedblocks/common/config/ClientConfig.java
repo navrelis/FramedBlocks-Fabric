@@ -1,15 +1,15 @@
 package io.github.xfacthd.framedblocks.common.config;
 
+import fuzs.forgeconfigapiport.fabric.api.v5.ConfigRegistry;
+import fuzs.forgeconfigapiport.fabric.api.v5.ModConfigEvents;
 import io.github.xfacthd.framedblocks.api.predicate.contex.ConTexMode;
 import io.github.xfacthd.framedblocks.api.screen.overlay.OverlayDisplayMode;
 import io.github.xfacthd.framedblocks.api.util.CamoMessageVerbosity;
 import io.github.xfacthd.framedblocks.api.util.ConfigView;
+import io.github.xfacthd.framedblocks.api.util.FramedConstants;
 import io.github.xfacthd.framedblocks.api.util.Utils;
 import io.github.xfacthd.framedblocks.client.model.SolidFrameMode;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.config.ModConfig;
-import net.neoforged.fml.event.config.ModConfigEvent;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 public final class ClientConfig
@@ -115,11 +115,11 @@ public final class ClientConfig
     private static OverlayDisplayMode trapdoorTextureRotationMode = OverlayDisplayMode.DETAILED_ALWAYS;
     private static OverlayDisplayMode copycatStyleMode = OverlayDisplayMode.DETAILED_ALWAYS;
 
-    public static void init(IEventBus modBus, ModContainer modContainer)
+    public static void init()
     {
-        modBus.addListener((ModConfigEvent.Loading event) -> onConfigReloaded(event));
-        modBus.addListener((ModConfigEvent.Reloading event) -> onConfigReloaded(event));
-        modContainer.registerConfig(ModConfig.Type.CLIENT, SPEC);
+        ModConfigEvents.loading(FramedConstants.MOD_ID).register(ClientConfig::onConfigReloaded);
+        ModConfigEvents.reloading(FramedConstants.MOD_ID).register(ClientConfig::onConfigReloaded);
+        ConfigRegistry.INSTANCE.register(FramedConstants.MOD_ID, ModConfig.Type.CLIENT, SPEC);
     }
 
     static
@@ -304,9 +304,9 @@ public final class ClientConfig
         };
     }
 
-    private static void onConfigReloaded(ModConfigEvent event)
+    private static void onConfigReloaded(ModConfig config)
     {
-        if (event.getConfig().getType() == ModConfig.Type.CLIENT && event.getConfig().getSpec() == SPEC)
+        if (config.getType() == ModConfig.Type.CLIENT && config.getSpec() == SPEC)
         {
             showGhostBlocks = SHOW_GHOST_BLOCKS_VALUE.get();
             altGhostRenderer = ALT_GHOST_RENDERER_VALUE.get();

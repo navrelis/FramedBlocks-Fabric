@@ -7,9 +7,12 @@ import io.github.xfacthd.framedblocks.common.FBContent;
 import io.github.xfacthd.framedblocks.common.blockentity.special.PoweredFramingSawBlockEntity;
 import io.github.xfacthd.framedblocks.common.data.PropertyHolder;
 import io.github.xfacthd.framedblocks.common.menu.PoweredFramingSawMenu;
+import io.github.xfacthd.framedblocks.platform.net.MenuHelper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -76,6 +79,12 @@ public class PoweredFramingSawBlock extends FramingSawBlock implements EntityBlo
     protected Component getSawMenuTitle()
     {
         return POWERED_SAW_MENU_TITLE;
+    }
+
+    @Override
+    protected void openSawMenu(Player player, MenuProvider provider, BlockPos pos)
+    {
+        MenuHelper.openMenu(player, provider, pos);
     }
 
     @Override

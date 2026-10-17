@@ -13,6 +13,7 @@ import io.github.xfacthd.framedblocks.api.util.Utils;
 import io.github.xfacthd.framedblocks.common.FBContent;
 import io.github.xfacthd.framedblocks.common.config.ServerConfig;
 import io.github.xfacthd.framedblocks.common.data.FramedToolType;
+import io.github.xfacthd.framedblocks.platform.event.ModEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
@@ -36,7 +37,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.phys.BlockHitResult;
-import net.neoforged.fml.ModLoader;
 
 import java.util.ArrayList;
 import java.util.IdentityHashMap;
@@ -56,10 +56,9 @@ public class FramedBlueprintItem extends FramedToolItem
 
     public FramedBlueprintItem(FramedToolType type, Properties props)
     {
-        super(type, props.component(FBContent.DC_TYPE_BLUEPRINT_DATA, BlueprintData.EMPTY));
+        super(type, props.component(FBContent.DC_TYPE_BLUEPRINT_DATA.value(), BlueprintData.EMPTY));
     }
 
-    @Override
     public boolean doesSneakBypassUse(ItemStack stack, LevelReader level, BlockPos pos, Player player)
     {
         return false;
@@ -73,7 +72,7 @@ public class FramedBlueprintItem extends FramedToolItem
         {
             if (!level.isClientSide())
             {
-                stack.set(FBContent.DC_TYPE_BLUEPRINT_DATA, BlueprintData.EMPTY);
+                stack.set(FBContent.DC_TYPE_BLUEPRINT_DATA.value(), BlueprintData.EMPTY);
             }
             return InteractionResult.SUCCESS;
         }
@@ -96,7 +95,7 @@ public class FramedBlueprintItem extends FramedToolItem
         {
             return writeBlueprint(level, pos, context.getItemInHand());
         }
-        BlueprintData data = context.getItemInHand().getOrDefault(FBContent.DC_TYPE_BLUEPRINT_DATA, BlueprintData.EMPTY);
+        BlueprintData data = context.getItemInHand().getOrDefault(FBContent.DC_TYPE_BLUEPRINT_DATA.value(), BlueprintData.EMPTY);
         if (!data.isEmpty())
         {
             return readBlueprint(context, player, data);
@@ -117,7 +116,7 @@ public class FramedBlueprintItem extends FramedToolItem
             BlueprintCopyBehaviour behaviour = getBehaviour(state.getBlock());
             BlueprintData data = behaviour.writeToBlueprint(level, pos, state, be);
             data = storeBlockStateProperties(behaviour, data, state);
-            stack.set(FBContent.DC_TYPE_BLUEPRINT_DATA, data);
+            stack.set(FBContent.DC_TYPE_BLUEPRINT_DATA.value(), data);
         }
         return InteractionResult.SUCCESS;
     }
@@ -358,12 +357,12 @@ public class FramedBlueprintItem extends FramedToolItem
     @SuppressWarnings("deprecation")
     public void appendHoverText(ItemStack stack, TooltipContext ctx, TooltipDisplay display, Consumer<Component> appender, TooltipFlag flag)
     {
-        stack.getOrDefault(FBContent.DC_TYPE_BLUEPRINT_DATA, BlueprintData.EMPTY).addToTooltip(ctx, appender, flag, stack);
+        stack.getOrDefault(FBContent.DC_TYPE_BLUEPRINT_DATA.value(), BlueprintData.EMPTY).addToTooltip(ctx, appender, flag, stack);
     }
 
     public static void init()
     {
-        ModLoader.postEvent(new RegisterBlueprintCopyBehavioursEvent((behaviour, blocks) ->
+        ModEvents.post(new RegisterBlueprintCopyBehavioursEvent((behaviour, blocks) ->
         {
             Preconditions.checkNotNull(behaviour, "BlueprintCopyBehaviour must be non-null");
             Preconditions.checkState(blocks.length > 0, "At least one block must be provided to register a BlueprintCopyBehaviour");

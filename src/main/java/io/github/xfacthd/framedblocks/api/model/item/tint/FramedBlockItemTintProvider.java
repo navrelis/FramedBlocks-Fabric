@@ -37,7 +37,7 @@ public class FramedBlockItemTintProvider implements DynamicItemTintProvider
         }
         else if (tintIndex == BlockOverlay.OVERLAY_TINT_INDEX)
         {
-            Holder<BlockOverlay> overlay = stack.get(Utils.DC_TYPE_BLOCK_OVERLAY);
+            Holder<BlockOverlay> overlay = stack.get(Utils.DC_TYPE_BLOCK_OVERLAY.value());
             if (overlay != null)
             {
                 Block tintSource = Optionull.map(overlay.value().tintSource(), Holder::value);

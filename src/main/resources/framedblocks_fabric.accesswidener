@@ -49,3 +49,11 @@ accessible	field	net/minecraft/client/gui/screens/inventory/HangingSignEditScree
 accessible	class	net/minecraft/world/level/block/entity/BlockEntityType$BlockEntitySupplier
 accessible	method	net/minecraft/client/renderer/item/BlockModelWrapper	<init>	(Ljava/util/List;Ljava/util/List;Lnet/minecraft/client/renderer/item/ModelRenderProperties;Ljava/util/function/Function;)V
 accessible	method	net/minecraft/world/level/block/state/properties/BlockSetType	register	(Lnet/minecraft/world/level/block/state/properties/BlockSetType;)Lnet/minecraft/world/level/block/state/properties/BlockSetType;
+accessible	field	net/minecraft/world/level/block/FlowerPotBlock	POTTED_BY_CONTENT	Ljava/util/Map;
+accessible	field	net/minecraft/world/entity/ai/village/poi/PoiType	matchingStates	Ljava/util/Set;
+mutable	field	net/minecraft/world/entity/ai/village/poi/PoiType	matchingStates	Ljava/util/Set;
+accessible	method	net/minecraft/world/entity/ai/village/poi/PoiTypes	registerBlockStates	(Lnet/minecraft/core/Holder;Ljava/util/Set;)V
+accessible	method	net/minecraft/world/level/block/entity/BlockEntityType	<init>	(Lnet/minecraft/world/level/block/entity/BlockEntityType$BlockEntitySupplier;Ljava/util/Set;)V
+accessible	field	net/minecraft/world/level/block/entity/BlockEntityType	OP_ONLY_CUSTOM_DATA	Ljava/util/Set;
+mutable	field	net/minecraft/world/level/block/entity/BlockEntityType	OP_ONLY_CUSTOM_DATA	Ljava/util/Set;
+accessible	field	net/minecraft/world/item/crafting/Ingredient	values	Lnet/minecraft/core/HolderSet;

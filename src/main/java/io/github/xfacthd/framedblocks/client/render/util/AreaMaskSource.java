@@ -68,7 +68,6 @@ public record AreaMaskSource(
         run(manager, out, Set.of());
     }
 
-    @Override
     public void run(ResourceManager manager, Output out, Set<MetadataSectionType<?>> additionalMetadata)
     {
         Identifier srcPath = TEXTURE_ID_CONVERTER.idToFile(resource);

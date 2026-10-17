@@ -1,9 +1,9 @@
 package io.github.xfacthd.framedblocks.common.capability.item;
 
-import net.neoforged.neoforge.transfer.DelegatingResourceHandler;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.item.ItemResource;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import io.github.xfacthd.framedblocks.platform.transfer.DelegatingResourceHandler;
+import io.github.xfacthd.framedblocks.platform.transfer.ItemResource;
+import io.github.xfacthd.framedblocks.platform.transfer.ResourceHandler;
+import io.github.xfacthd.framedblocks.platform.transfer.TransactionContext;
 
 public abstract class ExternalItemResourceHandler extends DelegatingResourceHandler<ItemResource>
 {

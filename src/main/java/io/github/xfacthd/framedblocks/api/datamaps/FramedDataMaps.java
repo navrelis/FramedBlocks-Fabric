@@ -1,9 +1,9 @@
 package io.github.xfacthd.framedblocks.api.datamaps;
 
 import io.github.xfacthd.framedblocks.api.util.Utils;
+import io.github.xfacthd.framedblocks.platform.datamap.DataMapType;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.level.block.Block;
-import net.neoforged.neoforge.registries.datamaps.DataMapType;
 import org.jetbrains.annotations.ApiStatus;
 
 @ApiStatus.NonExtendable

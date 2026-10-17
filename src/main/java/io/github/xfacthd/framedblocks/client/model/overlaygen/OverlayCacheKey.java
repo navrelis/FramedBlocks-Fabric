@@ -1,9 +1,10 @@
 package io.github.xfacthd.framedblocks.client.model.overlaygen;
 
+import io.github.xfacthd.framedblocks.platform.model.BakedNormals;
+import io.github.xfacthd.framedblocks.platform.model.BakedQuadHelper;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.Direction;
-import net.neoforged.neoforge.client.model.quad.BakedNormals;
 import org.joml.Vector3fc;
 
 record OverlayCacheKey(
@@ -19,7 +20,7 @@ record OverlayCacheKey(
 {
     public OverlayCacheKey(BakedQuad quad, TextureAtlasSprite sprite, boolean forceEmissive)
     {
-        this(quad.direction(), quad.position0(), quad.position1(), quad.position2(), quad.position3(), quad.bakedNormals(), sprite, forceEmissive);
+        this(quad.direction(), quad.position0(), quad.position1(), quad.position2(), quad.position3(), BakedQuadHelper.normals(quad), sprite, forceEmissive);
     }
 
     @Override

@@ -2,13 +2,13 @@ package io.github.xfacthd.framedblocks.common.data.dynreg;
 
 import io.github.xfacthd.framedblocks.api.block.overlay.BlockOverlay;
 import io.github.xfacthd.framedblocks.api.util.FramedConstants;
-import net.neoforged.neoforge.registries.DataPackRegistryEvent;
+import net.fabricmc.fabric.api.event.registry.DynamicRegistries;
 
 public final class DynamicRegistrySetup
 {
-    public static void onCreateDatapackRegistries(DataPackRegistryEvent.NewRegistry event)
+    public static void init()
     {
-        event.dataPackRegistry(FramedConstants.BLOCK_OVERLAY_REGISTRY_KEY, BlockOverlay.DIRECT_CODEC, BlockOverlay.DIRECT_CODEC);
+        DynamicRegistries.registerSynced(FramedConstants.BLOCK_OVERLAY_REGISTRY_KEY, BlockOverlay.DIRECT_CODEC, BlockOverlay.DIRECT_CODEC);
     }
 
     private DynamicRegistrySetup() { }

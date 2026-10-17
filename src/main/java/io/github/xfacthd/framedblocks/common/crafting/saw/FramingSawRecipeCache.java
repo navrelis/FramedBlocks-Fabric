@@ -2,25 +2,24 @@ package io.github.xfacthd.framedblocks.common.crafting.saw;
 
 import io.github.xfacthd.framedblocks.api.block.IBlockType;
 import io.github.xfacthd.framedblocks.api.util.FramedConstants;
-import io.github.xfacthd.framedblocks.api.util.Utils;
 import io.github.xfacthd.framedblocks.common.FBContent;
+import io.github.xfacthd.framedblocks.platform.Platform;
 import it.unimi.dsi.fastutil.objects.Reference2IntMap;
 import it.unimi.dsi.fastutil.objects.Reference2IntOpenHashMap;
+import net.fabricmc.fabric.api.client.recipe.v1.sync.ClientRecipeSynchronizedEvent;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.fabricmc.fabric.api.recipe.v1.sync.RecipeSynchronization;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.Identifier;
-import net.minecraft.server.ReloadableServerResources;
-import net.minecraft.server.packs.resources.ResourceManager;
-import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.packs.resources.CloseableResourceManager;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
-import net.minecraft.world.item.crafting.RecipeMap;
-import net.neoforged.neoforge.client.event.RecipesReceivedEvent;
-import net.neoforged.neoforge.event.AddServerReloadListenersEvent;
-import net.neoforged.neoforge.event.OnDatapackSyncEvent;
+import net.minecraft.world.item.crafting.RecipeType;
 import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.Collections;
 import java.util.IdentityHashMap;
 import java.util.List;
@@ -31,7 +30,6 @@ public final class FramingSawRecipeCache
 {
     private static final FramingSawRecipeCache SERVER_INSTANCE = new FramingSawRecipeCache();
     private static final FramingSawRecipeCache CLIENT_INSTANCE = new FramingSawRecipeCache();
-    private static final Identifier LISTENER_ID = Utils.id("framing_saw_recipes");
 
     private final List<RecipeHolder<FramingSawRecipe>> recipes = new ArrayList<>();
     private final List<RecipeHolder<FramingSawRecipe>> recipesView = Collections.unmodifiableList(recipes);
@@ -40,11 +38,11 @@ public final class FramingSawRecipeCache
     private final Reference2IntMap<Item> materialValues = new Reference2IntOpenHashMap<>();
     private boolean recipesPopulated = false;
 
-    private void update(RecipeMap recipeMap)
+    private void update(Collection<RecipeHolder<FramingSawRecipe>> allRecipes)
     {
         clear();
 
-        recipes.addAll(recipeMap.byType(FBContent.RECIPE_TYPE_FRAMING_SAW_RECIPE.value()));
+        recipes.addAll(allRecipes);
         recipes.sort(FramingSawRecipeCache::sortRecipes);
 
         recipes.forEach(holder ->
@@ -133,19 +131,45 @@ public final class FramingSawRecipeCache
         return client ? CLIENT_INSTANCE : SERVER_INSTANCE;
     }
 
-    public static void onAddReloadListener(AddServerReloadListenersEvent event)
+    public static void init()
     {
-        event.addListener(LISTENER_ID, new Reloader(event.getServerResources()));
+        // Replaces OnDatapackSyncEvent#sendRecipes(), Fabric synchronizes all recipes of a serializer to remote clients
+        RecipeSynchronization.synchronizeRecipeSerializer(FBContent.RECIPE_SERIALIZER_FRAMING_SAW_RECIPE.value());
+        // Replaces AddServerReloadListenersEvent, the recipes are only available once the server and its resources exist
+        ServerLifecycleEvents.SERVER_STARTING.register(FramingSawRecipeCache::onServerStarting);
+        ServerLifecycleEvents.END_DATA_PACK_RELOAD.register(FramingSawRecipeCache::onDataPackReloaded);
+        if (Platform.isClient())
+        {
+            ClientHooks.init();
+        }
     }
 
-    public static void onDataPackSync(OnDatapackSyncEvent event)
+    private static void onServerStarting(MinecraftServer server)
     {
-        event.sendRecipes(FBContent.RECIPE_TYPE_FRAMING_SAW_RECIPE.value());
+        updateServer(server);
     }
 
-    public static void onRecipesReceived(RecipesReceivedEvent event)
+    private static void onDataPackReloaded(MinecraftServer server, CloseableResourceManager resourceManager, boolean success)
     {
-        CLIENT_INSTANCE.update(event.getRecipeMap());
+        if (success)
+        {
+            updateServer(server);
+        }
+    }
+
+    private static void updateServer(MinecraftServer server)
+    {
+        RecipeType<FramingSawRecipe> type = FBContent.RECIPE_TYPE_FRAMING_SAW_RECIPE.value();
+        List<RecipeHolder<FramingSawRecipe>> holders = new ArrayList<>();
+        for (RecipeHolder<?> holder : server.getRecipeManager().getRecipes())
+        {
+            if (holder.value().getType() == type)
+            {
+                //noinspection unchecked
+                holders.add((RecipeHolder<FramingSawRecipe>) holder);
+            }
+        }
+        SERVER_INSTANCE.update(holders);
     }
 
     private static int sortRecipes(RecipeHolder<FramingSawRecipe> holder1, RecipeHolder<FramingSawRecipe> holder2)
@@ -179,12 +203,15 @@ public final class FramingSawRecipeCache
 
 
 
-    private record Reloader(ReloadableServerResources serverResources) implements ResourceManagerReloadListener
+    // Isolated in a nested class to keep the client-only event class from being loaded on a dedicated server
+    private static final class ClientHooks
     {
-        @Override
-        public void onResourceManagerReload(ResourceManager resourceManager)
+        private static void init()
         {
-            FramingSawRecipeCache.SERVER_INSTANCE.update(serverResources.getRecipeManager().recipeMap());
+            // Replaces RecipesReceivedEvent
+            ClientRecipeSynchronizedEvent.EVENT.register((client, recipes) ->
+                    CLIENT_INSTANCE.update(recipes.getAllOfType(FBContent.RECIPE_TYPE_FRAMING_SAW_RECIPE.value()))
+            );
         }
     }
 }

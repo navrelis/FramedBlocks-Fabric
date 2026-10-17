@@ -4,6 +4,7 @@ import io.github.xfacthd.framedblocks.api.block.blockentity.DelegatingFramedBloc
 import io.github.xfacthd.framedblocks.api.block.blockentity.WrappedFramedBlockEntity;
 import io.github.xfacthd.framedblocks.api.util.Utils;
 import io.github.xfacthd.framedblocks.common.FBContent;
+import io.github.xfacthd.framedblocks.platform.model.ModelData;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponentGetter;
@@ -19,7 +20,6 @@ import net.minecraft.world.level.block.entity.HopperBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import net.neoforged.neoforge.model.data.ModelData;
 
 public final class FramedHopperBlockEntity extends HopperBlockEntity implements DelegatingFramedBlockEntity
 {
@@ -80,17 +80,20 @@ public final class FramedHopperBlockEntity extends HopperBlockEntity implements 
         delegate.setBlockState(state);
     }
 
-    @Override
     public ModelData getModelData()
     {
         return delegate.getModelData();
     }
 
     @Override
+    public Object getRenderData()
+    {
+        return getModelData();
+    }
+
     public void onLoad()
     {
         delegate.onLoadInternal();
-        super.onLoad();
     }
 
     @Override
@@ -99,10 +102,9 @@ public final class FramedHopperBlockEntity extends HopperBlockEntity implements 
         return delegate.getUpdateTag(registries, super::getUpdateTag);
     }
 
-    @Override
     public void handleUpdateTag(ValueInput input)
     {
-        delegate.handleUpdateTag(input, super::handleUpdateTag);
+        delegate.handleUpdateTag(input, super::loadWithComponents);
     }
 
     @Override
@@ -111,7 +113,6 @@ public final class FramedHopperBlockEntity extends HopperBlockEntity implements 
         return delegate.getUpdatePacket();
     }
 
-    @Override
     public void onDataPacket(Connection net, ValueInput input)
     {
         delegate.onDataPacket(net, input);

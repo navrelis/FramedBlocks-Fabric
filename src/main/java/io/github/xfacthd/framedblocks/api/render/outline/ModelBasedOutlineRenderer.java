@@ -4,6 +4,9 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import io.github.xfacthd.framedblocks.api.model.util.ModelUtils;
 import io.github.xfacthd.framedblocks.api.model.wrapping.statemerger.StateMerger;
 import io.github.xfacthd.framedblocks.client.model.wrapping.ModelWrappingManager;
+import io.github.xfacthd.framedblocks.platform.model.BakedNormals;
+import io.github.xfacthd.framedblocks.platform.model.BakedQuadHelper;
+import io.github.xfacthd.framedblocks.platform.model.ModelHelper;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
@@ -20,7 +23,6 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.EmptyBlockAndTintGetter;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.client.model.quad.BakedNormals;
 import org.jetbrains.annotations.ApiStatus;
 import org.joml.Vector3f;
 import org.joml.Vector3fc;
@@ -75,7 +77,7 @@ public final class ModelBasedOutlineRenderer implements SimpleOutlineRenderer
     private static float[] computeVertices(BlockState state)
     {
         BlockStateModel model = ModelUtils.getModel(state);
-        model.collectParts(EmptyBlockAndTintGetter.INSTANCE, BlockPos.ZERO, state, RANDOM, SCRATCH_LIST);
+        ModelHelper.collectParts(model, EmptyBlockAndTintGetter.INSTANCE, BlockPos.ZERO, state, RANDOM, SCRATCH_LIST);
         // Collect all unique quads with their vertex positions and quad normal (assumes all quads are planar)
         Set<Quad> uniqueQuads = new HashSet<>();
         for (BlockModelPart part : SCRATCH_LIST)
@@ -88,7 +90,7 @@ public final class ModelBasedOutlineRenderer implements SimpleOutlineRenderer
                     Vector3fc v1 = quad.position1();
                     Vector3fc v2 = quad.position2();
                     Vector3fc v3 = quad.position3();
-                    int normal = quad.bakedNormals().normal(0);
+                    int normal = BakedQuadHelper.normals(quad).normal(0);
                     uniqueQuads.add(new Quad(v0, v1, v2, v3, normal));
                 }
             }

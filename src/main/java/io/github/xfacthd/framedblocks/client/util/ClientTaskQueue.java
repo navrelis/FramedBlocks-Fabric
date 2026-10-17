@@ -3,7 +3,6 @@ package io.github.xfacthd.framedblocks.client.util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.Level;
-import net.neoforged.neoforge.client.event.ClientTickEvent;
 import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -29,7 +28,7 @@ public final class ClientTaskQueue
         tasks.add(new ClientTask(time, task));
     }
 
-    public static void onClientTick(@SuppressWarnings("unused") ClientTickEvent.Post event)
+    public static void onClientTick()
     {
         if (tasks.isEmpty()) { return; }
 

@@ -7,6 +7,7 @@ import io.github.xfacthd.framedblocks.api.camo.CamoContainer;
 import io.github.xfacthd.framedblocks.api.camo.CamoList;
 import io.github.xfacthd.framedblocks.api.camo.empty.EmptyCamoContainer;
 import io.github.xfacthd.framedblocks.api.util.Utils;
+import io.github.xfacthd.framedblocks.platform.registry.DeferredHolder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.storage.loot.LootContext;
@@ -14,7 +15,6 @@ import net.minecraft.world.level.storage.loot.functions.LootItemConditionalFunct
 import net.minecraft.world.level.storage.loot.functions.LootItemFunction;
 import net.minecraft.world.level.storage.loot.functions.LootItemFunctionType;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
-import net.neoforged.neoforge.registries.DeferredHolder;
 
 import java.util.List;
 
@@ -37,13 +37,13 @@ public final class SplitCamoLootFunction extends LootItemConditionalFunction
     @Override
     protected ItemStack run(ItemStack stack, LootContext ctx)
     {
-        CamoList camoList = stack.remove(Utils.DC_TYPE_CAMO_LIST);
+        CamoList camoList = stack.remove(Utils.DC_TYPE_CAMO_LIST.value());
         if (camoList != null && !camoList.isEmpty())
         {
             CamoContainer<?, ?> camo = camoList.getCamo(camoIndex);
             if (camo != EmptyCamoContainer.EMPTY)
             {
-                stack.set(Utils.DC_TYPE_CAMO_LIST, CamoList.of(camo));
+                stack.set(Utils.DC_TYPE_CAMO_LIST.value(), CamoList.of(camo));
             }
         }
         return stack;

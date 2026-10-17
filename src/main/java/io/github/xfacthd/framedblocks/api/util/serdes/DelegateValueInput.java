@@ -4,10 +4,8 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.world.level.storage.ValueInput;
-import net.neoforged.neoforge.common.util.ValueIOSerializable;
 
 import java.util.Optional;
-import java.util.Set;
 
 public abstract class DelegateValueInput implements ValueInput
 {
@@ -146,21 +144,4 @@ public abstract class DelegateValueInput implements ValueInput
         return delegate.lookup();
     }
 
-    @Override
-    public Set<String> keySet()
-    {
-        return delegate.keySet();
-    }
-
-    @Override
-    public void readChild(String key, ValueIOSerializable object)
-    {
-        delegate.readChild(key, object);
-    }
-
-    @Override
-    public ValueInput rawChildOrEmpty(String key)
-    {
-        return delegate.rawChildOrEmpty(key);
-    }
 }

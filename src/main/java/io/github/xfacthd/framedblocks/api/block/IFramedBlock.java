@@ -16,8 +16,13 @@ import io.github.xfacthd.framedblocks.api.shapes.ShapeLookup;
 import io.github.xfacthd.framedblocks.api.util.ConfigView;
 import io.github.xfacthd.framedblocks.api.util.DirUtils;
 import io.github.xfacthd.framedblocks.api.util.RotationDirection;
-import io.github.xfacthd.framedblocks.api.util.sound.SoundUtils;
 import io.github.xfacthd.framedblocks.api.util.Utils;
+import io.github.xfacthd.framedblocks.api.util.sound.SoundUtils;
+import io.github.xfacthd.framedblocks.platform.light.AuxLightAccess;
+import io.github.xfacthd.framedblocks.platform.util.BlockHooks;
+import io.github.xfacthd.framedblocks.platform.light.AuxiliaryLightManager;
+import io.github.xfacthd.framedblocks.platform.model.ModelDataHelper;
+import net.fabricmc.fabric.api.block.v1.FabricBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
@@ -53,12 +58,10 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.neoforged.neoforge.common.extensions.IBlockExtension;
-import net.neoforged.neoforge.common.world.AuxiliaryLightManager;
 import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.Nullable;
 
-public interface IFramedBlock extends EntityBlock, IBlockExtension
+public interface IFramedBlock extends EntityBlock, FabricBlock
 {
     String CAMO_LABEL = Utils.translationKey("desc", "block.stored_camo");
     String CAMO_LABEL_MULTI = Utils.translationKey("desc", "block.stored_camo_multi");
@@ -122,7 +125,7 @@ public interface IFramedBlock extends EntityBlock, IBlockExtension
 
         if (Utils.isWrenchRotationTool(heldItem))
         {
-            WrenchRotationMode mode = heldItem.getOrDefault(Utils.DC_TYPE_WRENCH_MODE, WrenchRotationMode.PRIMARY);
+            WrenchRotationMode mode = heldItem.getOrDefault(Utils.DC_TYPE_WRENCH_MODE.value(), WrenchRotationMode.PRIMARY);
             BlockState newState = rotate(state, RotationDirection.of(player.isShiftKeyDown()), mode);
             if (newState != state)
             {
@@ -143,25 +146,32 @@ public interface IFramedBlock extends EntityBlock, IBlockExtension
         return InteractionResult.FAIL;
     }
 
-    @Override
     default boolean hasDynamicLightEmission(BlockState state)
     {
         return state.getValue(FramedProperties.GLOWING);
     }
 
-    @Override
     default int getLightEmission(BlockState state, BlockGetter level, BlockPos pos)
     {
         if (!state.getValue(FramedProperties.GLOWING))
         {
             return 0;
         }
-        AuxiliaryLightManager lightManager = level.getAuxLightManager(pos);
+        AuxiliaryLightManager lightManager = AuxLightAccess.get(level, pos);
         if (lightManager != null)
         {
             return lightManager.getLightAt(pos);
         }
         return 0;
+    }
+
+    /**
+     * Replacement for NeoForge's {@code IBlockExtension#getSoundType(BlockState, LevelReader, BlockPos, Entity)}, called through
+     * {@link BlockHooks#getSoundType(BlockState, LevelReader, BlockPos, Entity)}
+     */
+    default SoundType getSoundType(BlockState state, LevelReader level, BlockPos pos, @Nullable Entity entity)
+    {
+        return state.getSoundType();
     }
 
     default LootParams.Builder getCamoDrops(LootParams.Builder builder)
@@ -248,7 +258,6 @@ public interface IFramedBlock extends EntityBlock, IBlockExtension
         return !isIntangible(state, level, pos, null);
     }
 
-    @Override
     default float getFriction(BlockState state, LevelReader level, BlockPos pos, @Nullable Entity entity)
     {
         if (level.getBlockEntity(pos) instanceof IFramedBlockEntity be)
@@ -258,7 +267,6 @@ public interface IFramedBlock extends EntityBlock, IBlockExtension
         return state.getBlock().getFriction();
     }
 
-    @Override
     @SuppressWarnings("deprecation")
     default float getExplosionResistance(BlockState state, BlockGetter level, BlockPos pos, Explosion explosion)
     {
@@ -273,7 +281,6 @@ public interface IFramedBlock extends EntityBlock, IBlockExtension
         return state.getBlock().getExplosionResistance();
     }
 
-    @Override
     default boolean isFlammable(BlockState state, BlockGetter level, BlockPos pos, Direction face)
     {
         if (ConfigView.Server.INSTANCE.areBlocksFireproof())
@@ -288,7 +295,6 @@ public interface IFramedBlock extends EntityBlock, IBlockExtension
         return true;
     }
 
-    @Override
     default int getFlammability(BlockState state, BlockGetter level, BlockPos pos, Direction face)
     {
         if (ConfigView.Server.INSTANCE.areBlocksFireproof())
@@ -307,7 +313,6 @@ public interface IFramedBlock extends EntityBlock, IBlockExtension
         return 20;
     }
 
-    @Override
     default int getFireSpreadSpeed(BlockState state, BlockGetter level, BlockPos pos, Direction face)
     {
         if (ConfigView.Server.INSTANCE.areBlocksFireproof())
@@ -326,7 +331,6 @@ public interface IFramedBlock extends EntityBlock, IBlockExtension
         return 5;
     }
 
-    @Override
     default boolean isFireSource(BlockState state, LevelReader level, BlockPos pos, Direction side)
     {
         if (level.getBlockEntity(pos) instanceof IFramedBlockEntity be)
@@ -337,7 +341,6 @@ public interface IFramedBlock extends EntityBlock, IBlockExtension
         return false;
     }
 
-    @Override
     default boolean ignitedByLava(BlockState state, BlockGetter level, BlockPos pos, Direction side)
     {
         if (ConfigView.Server.INSTANCE.areBlocksFireproof())
@@ -349,7 +352,7 @@ public interface IFramedBlock extends EntityBlock, IBlockExtension
         {
             return be.isCamoIgnitedByLava(side);
         }
-        return IBlockExtension.super.ignitedByLava(state, level, pos, side);
+        return BlockHooks.defaultIgnitedByLava(state);
     }
 
     default boolean handleBlockLeftClick(BlockState state, Level level, BlockPos pos, Player player)
@@ -405,11 +408,10 @@ public interface IFramedBlock extends EntityBlock, IBlockExtension
 
     default float getCamoShadeBrightness(@SuppressWarnings("unused") BlockState state, BlockGetter level, BlockPos pos, float ownShade)
     {
-        AbstractFramedBlockData fbData = level.getModelData(pos).get(AbstractFramedBlockData.PROPERTY);
+        AbstractFramedBlockData fbData = ModelDataHelper.get(level, pos).get(AbstractFramedBlockData.PROPERTY);
         return fbData != null ? fbData.getCamoShadeBrightness(level, pos, ownShade) : ownShade;
     }
 
-    @Override
     default boolean addRunningEffects(BlockState state, Level level, BlockPos pos, Entity entity)
     {
         if (level.getBlockEntity(pos) instanceof IFramedBlockEntity be)
@@ -420,7 +422,6 @@ public interface IFramedBlock extends EntityBlock, IBlockExtension
         return false;
     }
 
-    @Override
     default boolean addLandingEffects(BlockState state, ServerLevel level, BlockPos pos, BlockState sameState, LivingEntity entity, int count)
     {
         if (level.getBlockEntity(pos) instanceof IFramedBlockEntity be)
@@ -431,21 +432,18 @@ public interface IFramedBlock extends EntityBlock, IBlockExtension
         return false;
     }
 
-    @Override
     default void playStepSound(BlockState state, Level level, BlockPos pos, Entity entity, float volumeMult, float pitchMult)
     {
         CamoContainer<?, ?> camo = level.getBlockEntity(pos) instanceof IFramedBlockEntity be ? be.getCamo() : EmptyCamoContainer.EMPTY;
         SoundUtils.playStepSound(entity, camo.getContent().getSoundType(), volumeMult, pitchMult);
     }
 
-    @Override
     default void playFallSound(BlockState state, Level level, BlockPos pos, LivingEntity entity)
     {
         CamoContainer<?, ?> camo = level.getBlockEntity(pos) instanceof IFramedBlockEntity be ? be.getCamo() : EmptyCamoContainer.EMPTY;
         SoundUtils.playFallSound(entity, camo.getContent().getSoundType());
     }
 
-    @Override
     default boolean hidesNeighborFace(BlockGetter level, BlockPos pos, BlockState state, BlockState adjState, Direction side)
     {
         return CullingHelper.hidesNeighborFace(this, level, pos, state, adjState, side);
@@ -453,7 +451,7 @@ public interface IFramedBlock extends EntityBlock, IBlockExtension
 
     default CamoContainer<?, ?> getCamo(BlockGetter level, BlockPos pos, BlockState state, Direction side)
     {
-        AbstractFramedBlockData fbData = level.getModelData(pos).get(AbstractFramedBlockData.PROPERTY);
+        AbstractFramedBlockData fbData = ModelDataHelper.get(level, pos).get(AbstractFramedBlockData.PROPERTY);
         return fbData != null ? fbData.unwrap(false).getCamoContainer() : EmptyCamoContainer.EMPTY;
     }
 
@@ -461,13 +459,12 @@ public interface IFramedBlock extends EntityBlock, IBlockExtension
     {
         if (state.framedblocks$getCache().isFullFace(side))
         {
-            AbstractFramedBlockData fbData = level.getModelData(pos).get(AbstractFramedBlockData.PROPERTY);
+            AbstractFramedBlockData fbData = ModelDataHelper.get(level, pos).get(AbstractFramedBlockData.PROPERTY);
             return fbData != null && fbData.unwrap(false).getCamoContent().isSolid();
         }
         return false;
     }
 
-    @Override
     default void onBlockStateChange(LevelReader level, BlockPos pos, BlockState oldState, BlockState newState)
     {
         if (level.isClientSide())
@@ -501,7 +498,6 @@ public interface IFramedBlock extends EntityBlock, IBlockExtension
         return state.rotate(direction.toVanillaRotation());
     }
 
-    @Override
     default MapColor getMapColor(BlockState state, BlockGetter level, BlockPos pos, MapColor defaultColor)
     {
         if (level.getBlockEntity(pos) instanceof IFramedBlockEntity be)
@@ -515,7 +511,6 @@ public interface IFramedBlock extends EntityBlock, IBlockExtension
         return defaultColor;
     }
 
-    @Override
     @Nullable
     default Integer getBeaconColorMultiplier(BlockState state, LevelReader level, BlockPos pos, BlockPos beaconPos)
     {
@@ -535,7 +530,6 @@ public interface IFramedBlock extends EntityBlock, IBlockExtension
         return false;
     }
 
-    @Override
     default TriState canSustainPlant(BlockState state, BlockGetter level, BlockPos pos, Direction side, BlockState plant)
     {
         if (state.isFaceSturdy(level, pos, side, SupportType.FULL) && level.getBlockEntity(pos) instanceof IFramedBlockEntity be)
@@ -545,7 +539,6 @@ public interface IFramedBlock extends EntityBlock, IBlockExtension
         return TriState.DEFAULT;
     }
 
-    @Override
     default boolean shouldDisplayFluidOverlay(BlockState state, BlockAndTintGetter level, BlockPos pos, FluidState fluid)
     {
         if (!getBlockType().canOccludeWithSolidCamo())
@@ -559,14 +552,13 @@ public interface IFramedBlock extends EntityBlock, IBlockExtension
         return false;
     }
 
-    @Override
     default boolean canEntityDestroy(BlockState state, BlockGetter level, BlockPos pos, Entity entity)
     {
         if (level.getBlockEntity(pos) instanceof IFramedBlockEntity be && !be.canEntityDestroyCamo(entity))
         {
             return false;
         }
-        return IBlockExtension.super.canEntityDestroy(state, level, pos, entity);
+        return BlockHooks.defaultCanEntityDestroy(state, entity);
     }
 
     @Override

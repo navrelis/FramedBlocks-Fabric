@@ -1,11 +1,11 @@
 package io.github.xfacthd.framedblocks.common.config;
 
+import fuzs.forgeconfigapiport.fabric.api.v5.ConfigRegistry;
+import fuzs.forgeconfigapiport.fabric.api.v5.ModConfigEvents;
 import io.github.xfacthd.framedblocks.api.util.ConfigView;
+import io.github.xfacthd.framedblocks.api.util.FramedConstants;
 import io.github.xfacthd.framedblocks.api.util.Utils;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.config.ModConfig;
-import net.neoforged.fml.event.config.ModConfigEvent;
 import net.neoforged.neoforge.common.ModConfigSpec;
 import org.jspecify.annotations.Nullable;
 
@@ -44,13 +44,13 @@ public final class DevToolsConfig
     private static boolean occlusionShapeDebug = false;
     private static boolean collapsibleBlockDebug = false;
 
-    public static void init(IEventBus modBus, ModContainer modContainer)
+    public static void init()
     {
         if (!Utils.PRODUCTION)
         {
-            modBus.addListener((ModConfigEvent.Loading event) -> onConfigReloaded(event));
-            modBus.addListener((ModConfigEvent.Reloading event) -> onConfigReloaded(event));
-            modContainer.registerConfig(ModConfig.Type.CLIENT, SPEC, "framedblocks-devtools.toml");
+            ModConfigEvents.loading(FramedConstants.MOD_ID).register(DevToolsConfig::onConfigReloaded);
+            ModConfigEvents.reloading(FramedConstants.MOD_ID).register(DevToolsConfig::onConfigReloaded);
+            ConfigRegistry.INSTANCE.register(FramedConstants.MOD_ID, ModConfig.Type.CLIENT, SPEC, FramedConstants.MOD_ID + "-devtools.toml");
         }
     }
 
@@ -141,9 +141,9 @@ public final class DevToolsConfig
         return Utils.translateConfig("devtools", key);
     }
 
-    private static void onConfigReloaded(ModConfigEvent event)
+    private static void onConfigReloaded(ModConfig config)
     {
-        if (event.getConfig().getType() == ModConfig.Type.CLIENT && event.getConfig().getSpec() == SPEC)
+        if (config.getType() == ModConfig.Type.CLIENT && config.getSpec() == SPEC)
         {
             doubleBlockPartDebug = Objects.requireNonNull(DOUBLE_BLOCK_PART_DEBUG_VALUE).get();
             connectionDebug = Objects.requireNonNull(CONNECTION_DEBUG_VALUE).get();

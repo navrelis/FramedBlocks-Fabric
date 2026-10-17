@@ -12,6 +12,7 @@ import io.github.xfacthd.framedblocks.common.blockentity.PackedCollapsibleBlockO
 import io.github.xfacthd.framedblocks.common.blockentity.special.ICollapsibleBlockEntity;
 import io.github.xfacthd.framedblocks.common.blockentity.special.ICollapsibleCopycatBlockEntity;
 import io.github.xfacthd.framedblocks.common.data.component.AdjustableDoubleBlockData;
+import io.github.xfacthd.framedblocks.platform.model.ModelData;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponentGetter;
@@ -26,7 +27,6 @@ import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.model.data.ModelData;
 
 public class FramedAdjustableDoubleBlockEntity extends FramedDoubleBlockEntity implements ICollapsibleBlockEntity, ICollapsibleCopycatBlockEntity
 {
@@ -197,13 +197,13 @@ public class FramedAdjustableDoubleBlockEntity extends FramedDoubleBlockEntity i
     @Override
     protected void collectMiscComponents(DataComponentMap.Builder builder)
     {
-        builder.set(FBContent.DC_TYPE_ADJ_DOUBLE_BLOCK_DATA, new AdjustableDoubleBlockData(firstHeight));
+        builder.set(FBContent.DC_TYPE_ADJ_DOUBLE_BLOCK_DATA.value(), new AdjustableDoubleBlockData(firstHeight));
     }
 
     @Override
     protected void applyMiscComponents(DataComponentGetter input)
     {
-        AdjustableDoubleBlockData blockData = input.get(FBContent.DC_TYPE_ADJ_DOUBLE_BLOCK_DATA);
+        AdjustableDoubleBlockData blockData = input.get(FBContent.DC_TYPE_ADJ_DOUBLE_BLOCK_DATA.value());
         if (blockData != null)
         {
             firstHeight = blockData.firstHeight();

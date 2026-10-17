@@ -3,6 +3,7 @@ package io.github.xfacthd.framedblocks.api.block.render;
 import io.github.xfacthd.framedblocks.api.block.IFramedBlock;
 import io.github.xfacthd.framedblocks.api.block.blockentity.IFramedBlockEntity;
 import io.github.xfacthd.framedblocks.api.util.sound.SoundUtils;
+import io.github.xfacthd.framedblocks.platform.client.IClientBlockEffects;
 import net.minecraft.client.particle.ParticleEngine;
 import net.minecraft.client.sounds.SoundManager;
 import net.minecraft.core.BlockPos;
@@ -11,12 +12,11 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
-import net.neoforged.neoforge.client.extensions.common.IClientBlockExtensions;
 import org.jspecify.annotations.Nullable;
 
 import java.util.Objects;
 
-public class FramedClientBlockExtensions implements IClientBlockExtensions
+public class FramedClientBlockExtensions implements IClientBlockEffects
 {
     public static final FramedClientBlockExtensions INSTANCE = new FramedClientBlockExtensions();
 

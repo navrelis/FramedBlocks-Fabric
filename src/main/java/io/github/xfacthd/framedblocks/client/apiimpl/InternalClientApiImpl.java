@@ -26,7 +26,6 @@ import io.github.xfacthd.framedblocks.client.model.QuadMapImpl;
 import io.github.xfacthd.framedblocks.client.model.ReinforcementModel;
 import io.github.xfacthd.framedblocks.client.model.baked.FramedBlockModel;
 import io.github.xfacthd.framedblocks.client.model.item.FramedBlockItemModel;
-import io.github.xfacthd.framedblocks.client.model.unbaked.FramedBlockModelDefinition;
 import io.github.xfacthd.framedblocks.client.model.unbaked.UnbakedCopyingFramedBlockModel;
 import io.github.xfacthd.framedblocks.client.model.unbaked.UnbakedFramedBlockModel;
 import io.github.xfacthd.framedblocks.client.model.unbaked.UnbakedFramedDoubleBlockModel;
@@ -126,7 +125,8 @@ public final class InternalClientApiImpl implements InternalClientAPI
             Optional<StandaloneWrapperKey<?>> wrapperKey
     )
     {
-        return new BlockModelDefinition(new FramedBlockModelDefinition(wrapped, auxModels, wrapperKey));
+        // TODO N-B1: vanilla block model definitions cannot wrap custom definitions, NeoForge patched a constructor for this
+        throw new UnsupportedOperationException("TODO N-B1");
     }
 
     @Override

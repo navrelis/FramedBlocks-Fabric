@@ -1,10 +1,10 @@
 package io.github.xfacthd.framedblocks.api.util.registration;
 
+import io.github.xfacthd.framedblocks.platform.registry.DeferredHolder;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
-import net.neoforged.neoforge.registries.DeferredHolder;
+import net.minecraft.resources.ResourceKey;
 
 public final class DeferredDataComponentType<T> extends DeferredHolder<DataComponentType<?>, DataComponentType<T>>
 {

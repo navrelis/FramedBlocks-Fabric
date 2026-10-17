@@ -5,11 +5,11 @@ import io.github.xfacthd.framedblocks.api.block.blockentity.IFramedBlockEntity;
 import io.github.xfacthd.framedblocks.api.util.SingleBlockFakeLevel;
 import io.github.xfacthd.framedblocks.client.screen.pip.BlockPictureInPictureRenderer;
 import io.github.xfacthd.framedblocks.common.config.ClientConfig;
+import io.github.xfacthd.framedblocks.platform.model.ModelData;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.model.data.ModelData;
 import org.jspecify.annotations.Nullable;
 import snownee.jade.api.ui.Element;
 
@@ -40,8 +40,8 @@ final class FramedBlockElement extends Element
         if (!state.isAir())
         {
             ScreenRectangle bounds = new ScreenRectangle(getX(), getY(), SIZE, SIZE).transformMaxBounds(graphics.pose());
-            graphics.submitPictureInPictureRenderState(BlockPictureInPictureRenderer.RenderState.of(
-                    state, fakeLevel, bounds.left(), bounds.top(), bounds.right(), bounds.bottom(), scale, graphics.peekScissorStack()
+            graphics.guiRenderState.submitPicturesInPictureState(BlockPictureInPictureRenderer.RenderState.of(
+                    state, fakeLevel, bounds.left(), bounds.top(), bounds.right(), bounds.bottom(), scale, graphics.scissorStack.peek()
             ));
         }
     }

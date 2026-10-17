@@ -1,15 +1,16 @@
 package io.github.xfacthd.framedblocks.common.util.registration;
 
+import com.google.common.collect.ImmutableSet;
 import io.github.xfacthd.framedblocks.api.util.registration.DeferredBlockEntity;
+import io.github.xfacthd.framedblocks.platform.registry.DeferredHolder;
+import io.github.xfacthd.framedblocks.platform.registry.DeferredRegister;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredRegister;
 
 import java.util.Set;
 import java.util.function.Supplier;
@@ -34,7 +35,19 @@ public final class DeferredBlockEntityRegister extends DeferredRegister<BlockEnt
             String name, BlockEntityType.BlockEntitySupplier<T> factory, Supplier<Set<Block>> blocks, boolean opOnlyNbt
     )
     {
-        return (DeferredBlockEntity<T>) register(name, () -> new BlockEntityType<>(factory, blocks.get(), opOnlyNbt));
+        return (DeferredBlockEntity<T>) register(name, () ->
+        {
+            BlockEntityType<T> type = new BlockEntityType<>(factory, blocks.get());
+            if (opOnlyNbt)
+            {
+                // NeoForge's constructor takes the flag, on Fabric the set is replaced (see the access widener)
+                BlockEntityType.OP_ONLY_CUSTOM_DATA = ImmutableSet.<BlockEntityType<?>>builder()
+                        .addAll(BlockEntityType.OP_ONLY_CUSTOM_DATA)
+                        .add(type)
+                        .build();
+            }
+            return type;
+        });
     }
 
     public static DeferredBlockEntityRegister create(String namespace)

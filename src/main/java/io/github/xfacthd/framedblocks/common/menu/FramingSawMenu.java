@@ -1,7 +1,6 @@
 package io.github.xfacthd.framedblocks.common.menu;
 
 import io.github.xfacthd.framedblocks.common.FBContent;
-import io.github.xfacthd.framedblocks.common.compat.ae2.AppliedEnergisticsCompat;
 import io.github.xfacthd.framedblocks.common.crafting.saw.FramingSawRecipe;
 import io.github.xfacthd.framedblocks.common.crafting.saw.FramingSawRecipeCache;
 import io.github.xfacthd.framedblocks.common.crafting.saw.FramingSawRecipeCalculation;
@@ -57,10 +56,6 @@ public class FramingSawMenu extends AbstractContainerMenu implements IFramingSaw
 
     public static FramingSawMenu create(int containerId, Inventory inv, ContainerLevelAccess levelAccess)
     {
-        if (AppliedEnergisticsCompat.isLoaded())
-        {
-            return new FramingSawWithEncoderMenu(containerId, inv, levelAccess);
-        }
         return new FramingSawMenu(containerId, inv, levelAccess);
     }
 

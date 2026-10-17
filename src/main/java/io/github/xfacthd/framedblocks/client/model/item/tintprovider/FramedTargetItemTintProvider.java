@@ -22,7 +22,7 @@ public final class FramedTargetItemTintProvider extends FramedBlockItemTintProvi
     {
         if (tintIndex == FramedTargetGeometry.OVERLAY_TINT_IDX)
         {
-            TargetColor targetColor = stack.get(FBContent.DC_TYPE_TARGET_COLOR);
+            TargetColor targetColor = stack.get(FBContent.DC_TYPE_TARGET_COLOR.value());
             DyeColor color = targetColor != null ? targetColor.color() : DyeColor.RED;
             return color.getTextColor();
         }

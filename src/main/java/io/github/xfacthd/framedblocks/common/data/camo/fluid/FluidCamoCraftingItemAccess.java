@@ -1,11 +1,11 @@
 package io.github.xfacthd.framedblocks.common.data.camo.fluid;
 
+import io.github.xfacthd.framedblocks.platform.transfer.ItemAccess;
+import io.github.xfacthd.framedblocks.platform.transfer.ItemResource;
+import io.github.xfacthd.framedblocks.platform.transfer.ResourceStack;
+import io.github.xfacthd.framedblocks.platform.transfer.TransactionContext;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
-import net.neoforged.neoforge.transfer.item.ItemResource;
-import net.neoforged.neoforge.transfer.resource.ResourceStack;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 import org.jspecify.annotations.Nullable;
 
 final class FluidCamoCraftingItemAccess implements ItemAccess

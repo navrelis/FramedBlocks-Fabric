@@ -5,11 +5,11 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.github.xfacthd.framedblocks.api.datagen.recipes.builders.FramingSawRecipeBuilder;
 import net.minecraft.core.HolderSet;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.Identifier;
-import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -28,7 +28,7 @@ public record FramingSawRecipeAdditive(Ingredient ingredient, int count, Optiona
             ByteBufCodecs.VAR_INT,
             FramingSawRecipeAdditive::count,
             ByteBufCodecs.optional(Identifier.STREAM_CODEC).map(
-                    opt -> opt.map(ItemTags::create),
+                    opt -> opt.map(id -> TagKey.create(Registries.ITEM, id)),
                     key -> key.map(TagKey::location)
             ),
             FramingSawRecipeAdditive::srcTag,
@@ -55,7 +55,8 @@ public record FramingSawRecipeAdditive(Ingredient ingredient, int count, Optiona
     private static FramingSawRecipeAdditive of(Ingredient ingredient, int count)
     {
         TagKey<Item> srcTag = null;
-        if (!ingredient.isCustom() && ingredient.getValues() instanceof HolderSet.Named<Item> named)
+        // TODO N-C1: relies on an access widener for Ingredient#values, NeoForge exposes Ingredient#getValues()
+        if (ingredient.getCustomIngredient() == null && ingredient.values instanceof HolderSet.Named<Item> named)
         {
             srcTag = named.key();
         }

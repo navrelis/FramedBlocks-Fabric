@@ -1,8 +1,8 @@
 package io.github.xfacthd.framedblocks.common.blockentity;
 
 import io.github.xfacthd.framedblocks.api.block.doubleblock.DoubleBlockParts;
+import io.github.xfacthd.framedblocks.platform.model.ModelProperty;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.model.data.ModelProperty;
 import org.jspecify.annotations.Nullable;
 
 public sealed interface PackedCollapsibleBlockOffsets

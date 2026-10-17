@@ -1,15 +1,15 @@
 package io.github.xfacthd.framedblocks.common.util.registration;
 
 import io.github.xfacthd.framedblocks.api.util.registration.DeferredRecipeType;
+import io.github.xfacthd.framedblocks.platform.registry.DeferredHolder;
+import io.github.xfacthd.framedblocks.platform.registry.DeferredRegister;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeType;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredRegister;
 
 public final class DeferredRecipeTypeRegister extends DeferredRegister<RecipeType<?>>
 {
@@ -30,7 +30,14 @@ public final class DeferredRecipeTypeRegister extends DeferredRegister<RecipeTyp
     public <R extends Recipe<?>> DeferredRecipeType<R> registerRecipeType(String name)
     {
         Identifier location = Identifier.fromNamespaceAndPath(getNamespace(), name);
-        Holder<RecipeType<?>> holder = register(name, () -> RecipeType.simple(location));
+        Holder<RecipeType<?>> holder = register(name, () -> new RecipeType<R>()
+        {
+            @Override
+            public String toString()
+            {
+                return location.toString();
+            }
+        });
         return (DeferredRecipeType<R>) holder;
     }
 

@@ -1,6 +1,7 @@
 package io.github.xfacthd.framedblocks.common.util;
 
 import io.github.xfacthd.framedblocks.common.FBContent;
+import io.github.xfacthd.framedblocks.platform.util.Lazy;
 import net.minecraft.core.Direction;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.TickTask;
@@ -12,7 +13,6 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.properties.RailShape;
-import net.neoforged.neoforge.common.util.Lazy;
 
 import java.util.Collections;
 import java.util.IdentityHashMap;

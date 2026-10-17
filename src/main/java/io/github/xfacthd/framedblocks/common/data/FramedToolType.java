@@ -1,7 +1,7 @@
 package io.github.xfacthd.framedblocks.common.data;
 
 import io.github.xfacthd.framedblocks.api.util.Utils;
-import net.neoforged.neoforge.common.ItemAbility;
+import io.github.xfacthd.framedblocks.platform.util.ItemAbility;
 import org.jspecify.annotations.Nullable;
 
 import java.util.Objects;

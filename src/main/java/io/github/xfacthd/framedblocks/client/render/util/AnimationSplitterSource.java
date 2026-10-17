@@ -38,7 +38,6 @@ public record AnimationSplitterSource(Identifier resource, List<Frame> frames) i
         run(mgr, out, Set.of());
     }
 
-    @Override
     public void run(ResourceManager mgr, Output out, Set<MetadataSectionType<?>> additionalMetadata)
     {
         Identifier texPath = TEXTURE_ID_CONVERTER.idToFile(resource);

@@ -22,6 +22,14 @@ import io.github.xfacthd.framedblocks.api.util.ConfigView;
 import io.github.xfacthd.framedblocks.api.util.DirUtils;
 import io.github.xfacthd.framedblocks.api.util.Utils;
 import io.github.xfacthd.framedblocks.api.util.serdes.FramedCodecs;
+import io.github.xfacthd.framedblocks.platform.light.AuxLightAccess;
+import io.github.xfacthd.framedblocks.platform.light.AuxiliaryLightManager;
+import io.github.xfacthd.framedblocks.platform.model.ModelData;
+import io.github.xfacthd.framedblocks.platform.transfer.ItemAccess;
+import io.github.xfacthd.framedblocks.platform.transfer.ItemCapabilityHelper;
+import io.github.xfacthd.framedblocks.platform.transfer.ItemResource;
+import io.github.xfacthd.framedblocks.platform.util.BlockHooks;
+import io.github.xfacthd.framedblocks.platform.util.ItemAbilities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
@@ -63,11 +71,6 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.EntityCollisionContext;
-import net.neoforged.neoforge.common.ItemAbilities;
-import net.neoforged.neoforge.common.world.AuxiliaryLightManager;
-import net.neoforged.neoforge.model.data.ModelData;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
-import net.neoforged.neoforge.transfer.item.ItemResource;
 import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
@@ -126,7 +129,7 @@ public non-sealed class FramedBlockEntity extends BlockEntity implements IFramed
         if (camo.isEmpty())
         {
             CamoApplicator applicator;
-            if ((applicator = stack.getCapability(CamoApplicator.CAPABILITY)) != null)
+            if ((applicator = ItemCapabilityHelper.getCapability(stack, CamoApplicator.CAPABILITY)) != null)
             {
                 boolean success = applicator.apply(this, player, hand, makeApplicatorCamoHandler(player, secondary), this::tryApplyModifierFromApplicator);
                 // Return fail to fully consume the interaction, preventing any UIs from opening to ensure ability to quickly apply camos to lots of blocks
@@ -183,7 +186,7 @@ public non-sealed class FramedBlockEntity extends BlockEntity implements IFramed
         ItemStack stack = player.getItemInHand(InteractionHand.OFF_HAND);
         if (stack.isEmpty()) return;
 
-        CamoApplicator applicator = stack.getCapability(CamoApplicator.CAPABILITY);
+        CamoApplicator applicator = ItemCapabilityHelper.getCapability(stack, CamoApplicator.CAPABILITY);
         if (applicator != null)
         {
             applicator.apply(this, player, InteractionHand.OFF_HAND, makeApplicatorCamoHandler(player, false), this::tryApplyModifierFromApplicator);
@@ -250,7 +253,7 @@ public non-sealed class FramedBlockEntity extends BlockEntity implements IFramed
         {
             return reinforced ? removeReinforcement(player, stack, hand) : InteractionResult.FAIL;
         }
-        if (stack.canPerformAction(ItemAbilities.AXE_SCRAPE))
+        if (ItemAbilities.canPerform(stack, ItemAbilities.AXE_SCRAPE))
         {
             return emissive ? removeEmissivity(player) : InteractionResult.FAIL;
         }
@@ -816,7 +819,7 @@ public non-sealed class FramedBlockEntity extends BlockEntity implements IFramed
             {
                 return false;
             }
-            if (mainItem.getCapability(CamoApplicator.CAPABILITY) != null)
+            if (ItemCapabilityHelper.getCapability(mainItem, CamoApplicator.CAPABILITY) != null)
             {
                 return false;
             }
@@ -872,7 +875,7 @@ public non-sealed class FramedBlockEntity extends BlockEntity implements IFramed
 
     final void doLightUpdate()
     {
-        AuxiliaryLightManager lightManager = level().getAuxLightManager(worldPosition);
+        AuxiliaryLightManager lightManager = AuxLightAccess.get(level(), worldPosition);
         if (lightManager != null)
         {
             lightManager.setLightAt(worldPosition, getLightValue());
@@ -998,18 +1001,20 @@ public non-sealed class FramedBlockEntity extends BlockEntity implements IFramed
     @SuppressWarnings("BooleanMethodIsAlwaysInverted")
     public boolean canEntityDestroyCamo(Entity entity)
     {
-        if (reinforced && !Blocks.OBSIDIAN.defaultBlockState().canEntityDestroy(level(), worldPosition, entity))
+        if (reinforced && !BlockHooks.canEntityDestroy(Blocks.OBSIDIAN.defaultBlockState(), level(), worldPosition, entity))
         {
             return false;
         }
         return camoContainer.getContent().canEntityDestroy(level(), worldPosition, entity);
     }
 
-    @Override
+    /**
+     * Replacement for NeoForge's {@code BlockEntity#onLoad()}, called at the start of the next tick after the block entity was added to the level
+     * (see {@link io.github.xfacthd.framedblocks.platform.event.FreshBlockEntityQueue})
+     */
     public void onLoad()
     {
         onLoadInternal();
-        super.onLoad();
     }
 
     void onLoadInternal()
@@ -1077,13 +1082,17 @@ public non-sealed class FramedBlockEntity extends BlockEntity implements IFramed
         return ClientboundBlockEntityDataPacket.create(this);
     }
 
-    @Override
+    /**
+     * Replacement for NeoForge's {@code BlockEntity#handleUpdateTag(ValueInput)}, has to be called when the update tag is received
+     */
     public final void handleUpdateTag(ValueInput valueInput)
     {
         NetworkValueInput.handleUpdateTag(this, valueInput);
     }
 
-    @Override
+    /**
+     * Replacement for NeoForge's {@code BlockEntity#onDataPacket(Connection, ValueInput)}, has to be called when the update packet is received
+     */
     public final void onDataPacket(Connection net, ValueInput valueInput)
     {
         NetworkValueInput.handleUpdatePacket(this, valueInput);
@@ -1167,7 +1176,18 @@ public non-sealed class FramedBlockEntity extends BlockEntity implements IFramed
      * Model data
      */
 
+    /**
+     * Replacement for NeoForge's {@code BlockEntity#requestModelDataUpdate()}: Fabric reads the render data when a chunk
+     * section is rebuilt, there is no cache which has to be invalidated
+     */
+    public final void requestModelDataUpdate() { }
+
     @Override
+    public final Object getRenderData()
+    {
+        return getModelData();
+    }
+
     public final ModelData getModelData()
     {
         if (cullStateDirty)
@@ -1299,13 +1319,13 @@ public non-sealed class FramedBlockEntity extends BlockEntity implements IFramed
 
         if (overlay != null)
         {
-            builder.set(Utils.DC_TYPE_BLOCK_OVERLAY, overlay);
+            builder.set(Utils.DC_TYPE_BLOCK_OVERLAY.value(), overlay);
         }
     }
 
     protected void collectCamoComponents(DataComponentMap.Builder builder)
     {
-        builder.set(Utils.DC_TYPE_CAMO_LIST, CamoList.of(camoContainer));
+        builder.set(Utils.DC_TYPE_CAMO_LIST.value(), CamoList.of(camoContainer));
     }
 
     protected void collectMiscComponents(DataComponentMap.Builder builder) { }
@@ -1316,13 +1336,13 @@ public non-sealed class FramedBlockEntity extends BlockEntity implements IFramed
         applyCamoComponents(input);
         applyMiscComponents(input);
 
-        input.getOrDefault(Utils.DC_TYPE_FRAME_CONFIG, FrameConfig.DEFAULT).apply(this);
-        overlay = input.get(Utils.DC_TYPE_BLOCK_OVERLAY);
+        input.getOrDefault(Utils.DC_TYPE_FRAME_CONFIG.value(), FrameConfig.DEFAULT).apply(this);
+        overlay = input.get(Utils.DC_TYPE_BLOCK_OVERLAY.value());
     }
 
     protected void applyCamoComponents(DataComponentGetter input)
     {
-        setCamo(input.getOrDefault(Utils.DC_TYPE_CAMO_LIST, CamoList.EMPTY).getCamo(0), false);
+        setCamo(input.getOrDefault(Utils.DC_TYPE_CAMO_LIST.value(), CamoList.EMPTY).getCamo(0), false);
     }
 
     protected void applyMiscComponents(DataComponentGetter input) { }

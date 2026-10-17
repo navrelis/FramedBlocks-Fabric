@@ -4,6 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import io.github.xfacthd.framedblocks.api.render.RenderUtils;
 import io.github.xfacthd.framedblocks.api.util.SingleBlockFakeLevel;
+import io.github.xfacthd.framedblocks.platform.model.ModelHelper;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.render.pip.PictureInPictureRenderer;
@@ -19,8 +20,8 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
 import org.joml.Quaternionfc;
 import org.joml.Vector3f;
+import org.jspecify.annotations.Nullable;
 
-import javax.annotation.Nullable;
 import java.util.List;
 
 public final class BlockPictureInPictureRenderer extends PictureInPictureRenderer<BlockPictureInPictureRenderer.RenderState>
@@ -52,18 +53,21 @@ public final class BlockPictureInPictureRenderer extends PictureInPictureRendere
 
         BlockRenderDispatcher blockRenderer = Minecraft.getInstance().getBlockRenderer();
         BlockStateModel model = blockRenderer.getBlockModel(state);
-        List<BlockModelPart> modelParts = model.collectParts(fakeLevel, BlockPos.ZERO, state, RANDOM);
+        List<BlockModelPart> modelParts = ModelHelper.collectParts(model, fakeLevel, BlockPos.ZERO, state, RANDOM);
         RANDOM.setSeed(state.getSeed(BlockPos.ZERO));
-        blockRenderer.getModelRenderer().tesselateBlock(
-                fakeLevel,
-                modelParts,
-                state,
-                BlockPos.ZERO,
-                poseStack,
-                renderType -> bufferSource.getBuffer(RenderUtils.getEntityRenderType(renderType)),
-                false,
-                OverlayTexture.NO_OVERLAY
-        );
+        for (BlockModelPart part : modelParts)
+        {
+            blockRenderer.getModelRenderer().tesselateBlock(
+                    fakeLevel,
+                    List.of(part),
+                    state,
+                    BlockPos.ZERO,
+                    poseStack,
+                    bufferSource.getBuffer(RenderUtils.getEntityRenderType(ModelHelper.getRenderType(part, state))),
+                    false,
+                    OverlayTexture.NO_OVERLAY
+            );
+        }
     }
 
     @Override

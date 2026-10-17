@@ -16,6 +16,8 @@ import io.github.xfacthd.framedblocks.common.blockentity.special.FramedChestBloc
 import io.github.xfacthd.framedblocks.common.data.PropertyHolder;
 import io.github.xfacthd.framedblocks.common.data.property.ChestState;
 import io.github.xfacthd.framedblocks.common.data.property.LatchType;
+import io.github.xfacthd.framedblocks.platform.model.ModelDataHelper;
+import io.github.xfacthd.framedblocks.platform.model.ModelHelper;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
@@ -49,10 +51,10 @@ public final class FramedChestRenderer implements BlockEntityRenderer<FramedChes
     @SuppressWarnings("unused")
     public FramedChestRenderer(BlockEntityRendererProvider.Context ctx)
     {
-        this.lidModel = ctx.blockRenderDispatcher()
-                .getBlockModelShaper()
-                .getModelManager()
-                .getStandaloneModel(WRAPPER_KEY.modelKey());
+        this.lidModel = ModelHelper.getStandaloneModel(
+                ctx.blockRenderDispatcher().getBlockModelShaper().getModelManager(),
+                WRAPPER_KEY.modelKey()
+        );
     }
 
     @Override
@@ -103,7 +105,7 @@ public final class FramedChestRenderer implements BlockEntityRenderer<FramedChes
         Level level = Objects.requireNonNull(blockEntity.getLevel());
         BlockPos pos = renderState.pos = blockEntity.getBlockPos();
         BlockState state = renderState.state = blockEntity.getBlockState();
-        renderState.level = SingleBlockFakeLevel.atPos(level, pos, state, level.getModelData(pos));
+        renderState.level = SingleBlockFakeLevel.atPos(level, pos, state, ModelDataHelper.get(level, pos));
 
         Direction dir = state.getValue(FramedProperties.FACING_HOR);
         ChestType type = state.getValue(BlockStateProperties.CHEST_TYPE);
@@ -145,7 +147,7 @@ public final class FramedChestRenderer implements BlockEntityRenderer<FramedChes
         return state != ChestState.CLOSED && BlockEntityRenderer.super.shouldRender(be, camera);
     }
 
-    @Override
+    // TODO N-E1: NeoForge hook, has to be supplied through a mixin on Fabric
     public AABB getRenderBoundingBox(FramedChestBlockEntity blockEntity)
     {
         BlockPos pos = blockEntity.getBlockPos();

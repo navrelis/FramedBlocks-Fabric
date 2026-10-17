@@ -3,9 +3,9 @@ package io.github.xfacthd.framedblocks.client.model.item;
 import com.mojang.serialization.Codec;
 import io.github.xfacthd.framedblocks.api.model.item.tint.DynamicItemTintProvider;
 import io.github.xfacthd.framedblocks.api.model.item.tint.RegisterItemTintProvidersEvent;
+import io.github.xfacthd.framedblocks.platform.event.ModEvents;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ExtraCodecs;
-import net.neoforged.fml.ModLoader;
 
 public final class DynamicItemTintProviders
 {
@@ -14,7 +14,7 @@ public final class DynamicItemTintProviders
 
     public static void init()
     {
-        ModLoader.postEvent(new RegisterItemTintProvidersEvent(TINT_PROVIDERS::put));
+        ModEvents.post(new RegisterItemTintProvidersEvent(TINT_PROVIDERS::put));
     }
 
 

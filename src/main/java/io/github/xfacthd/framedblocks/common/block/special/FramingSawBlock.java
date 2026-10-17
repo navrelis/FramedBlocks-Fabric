@@ -62,7 +62,7 @@ public class FramingSawBlock extends Block
     {
         if (!level.isClientSide())
         {
-            player.openMenu(new MenuProvider()
+            openSawMenu(player, new MenuProvider()
             {
                 @Override
                 public Component getDisplayName()
@@ -78,6 +78,11 @@ public class FramingSawBlock extends Block
             }, pos);
         }
         return InteractionResult.SUCCESS;
+    }
+
+    protected void openSawMenu(Player player, MenuProvider provider, BlockPos pos)
+    {
+        player.openMenu(provider);
     }
 
     @Override

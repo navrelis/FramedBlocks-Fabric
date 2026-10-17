@@ -14,8 +14,7 @@ import io.github.xfacthd.framedblocks.api.util.DirUtils;
 import io.github.xfacthd.framedblocks.api.util.Utils;
 import io.github.xfacthd.framedblocks.common.block.interactive.FramedFlowerPotBlock;
 import io.github.xfacthd.framedblocks.common.blockentity.special.FramedFlowerPotBlockEntity;
-import io.github.xfacthd.framedblocks.common.compat.amendments.AmendmentsCompat;
-import io.github.xfacthd.framedblocks.common.data.PropertyHolder;
+import io.github.xfacthd.framedblocks.platform.model.ModelData;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.block.model.BlockStateModel;
 import net.minecraft.core.BlockPos;
@@ -26,13 +25,10 @@ import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.model.data.ModelData;
 import org.jspecify.annotations.Nullable;
 
 public class FramedFlowerPotGeometry extends Geometry
 {
-    public static final Identifier HANGING_MODEL_LOCATION = Utils.id("block/hanging_pot_rope");
-    public static final String HANGING_MODEL_KEY = "flower_pot_rope";
     private static final BlockState DIRT_STATE = Blocks.DIRT.defaultBlockState();
     private static final Identifier POT_TEXTURE = Utils.id("minecraft", "block/flower_pot");
     private static final Identifier DIRT_TEXTURE = Utils.id("minecraft", "block/dirt");
@@ -56,15 +52,10 @@ public class FramedFlowerPotGeometry extends Geometry
     );
 
     private final BlockState state;
-    private final boolean hanging;
-    @Nullable
-    private final BlockStateModel hangingPotModel;
 
     public FramedFlowerPotGeometry(GeometryFactory.Context ctx)
     {
         this.state = ctx.state();
-        this.hanging = AmendmentsCompat.isLoaded() && ctx.state().getValue(PropertyHolder.HANGING);
-        this.hangingPotModel = hanging ? ctx.auxModels().getModel(HANGING_MODEL_KEY) : null;
     }
 
     @Override
@@ -142,11 +133,6 @@ public class FramedFlowerPotGeometry extends Geometry
             };
             mod.modify(quadMap, quads, side);
         });
-
-        if (hanging && hangingPotModel != null)
-        {
-            consumer.acceptAll(hangingPotModel, level, pos, random, state, true, false, false, false, null, null);
-        }
     }
 
     @Override

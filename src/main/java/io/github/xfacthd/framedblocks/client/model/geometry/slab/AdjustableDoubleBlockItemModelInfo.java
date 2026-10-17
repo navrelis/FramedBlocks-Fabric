@@ -3,8 +3,8 @@ package io.github.xfacthd.framedblocks.client.model.geometry.slab;
 import io.github.xfacthd.framedblocks.api.model.item.DoubleBlockItemModelInfo;
 import io.github.xfacthd.framedblocks.common.blockentity.PackedCollapsibleBlockOffsets;
 import io.github.xfacthd.framedblocks.common.blockentity.doubled.slab.FramedAdjustableDoubleBlockEntity;
+import io.github.xfacthd.framedblocks.platform.model.ModelData;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.model.data.ModelData;
 
 public final class AdjustableDoubleBlockItemModelInfo extends DoubleBlockItemModelInfo
 {

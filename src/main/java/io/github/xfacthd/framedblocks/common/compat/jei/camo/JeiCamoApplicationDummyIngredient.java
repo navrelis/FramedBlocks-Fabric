@@ -1,25 +1,50 @@
 package io.github.xfacthd.framedblocks.common.compat.jei.camo;
 
 import com.mojang.serialization.MapCodec;
-import io.github.xfacthd.framedblocks.common.FBContent;
+import io.github.xfacthd.framedblocks.api.util.Utils;
 import io.netty.buffer.ByteBuf;
+import net.fabricmc.fabric.api.recipe.v1.ingredient.CustomIngredient;
+import net.fabricmc.fabric.api.recipe.v1.ingredient.CustomIngredientSerializer;
 import net.minecraft.core.Holder;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.display.SlotDisplay;
-import net.neoforged.neoforge.common.crafting.ICustomIngredient;
-import net.neoforged.neoforge.common.crafting.IngredientType;
 
 import java.util.stream.Stream;
 
-public record JeiCamoApplicationDummyIngredient(DummyIngredientType dummyType) implements ICustomIngredient
+// TODO N-K: replaces the NeoForge ICustomIngredient + IngredientType, the serializer has to be registered on init
+public record JeiCamoApplicationDummyIngredient(DummyIngredientType dummyType) implements CustomIngredient
 {
     public static final MapCodec<JeiCamoApplicationDummyIngredient> CODEC = DummyIngredientType.CODEC
             .xmap(JeiCamoApplicationDummyIngredient::new, JeiCamoApplicationDummyIngredient::dummyType)
             .fieldOf("dummy_type");
     public static final StreamCodec<ByteBuf, JeiCamoApplicationDummyIngredient> STREAM_CODEC = DummyIngredientType.STREAM_CODEC
             .map(JeiCamoApplicationDummyIngredient::new, JeiCamoApplicationDummyIngredient::dummyType);
+    public static final CustomIngredientSerializer<JeiCamoApplicationDummyIngredient> SERIALIZER = new CustomIngredientSerializer<>()
+    {
+        private static final Identifier ID = Utils.id("jei_camo_dummy");
+
+        @Override
+        public Identifier getIdentifier()
+        {
+            return ID;
+        }
+
+        @Override
+        public MapCodec<JeiCamoApplicationDummyIngredient> getCodec()
+        {
+            return CODEC;
+        }
+
+        @Override
+        public StreamCodec<RegistryFriendlyByteBuf, JeiCamoApplicationDummyIngredient> getPacketCodec()
+        {
+            return STREAM_CODEC.cast();
+        }
+    };
 
     @Override
     public boolean test(ItemStack stack)
@@ -28,25 +53,25 @@ public record JeiCamoApplicationDummyIngredient(DummyIngredientType dummyType) i
     }
 
     @Override
-    public Stream<Holder<Item>> items()
+    public Stream<Holder<Item>> getMatchingItems()
     {
         return Stream.empty();
     }
 
     @Override
-    public boolean isSimple()
+    public boolean requiresTesting()
     {
-        return false;
+        return true;
     }
 
     @Override
-    public IngredientType<?> getType()
+    public CustomIngredientSerializer<?> getSerializer()
     {
-        return FBContent.INGREDIENT_TYPE_JEI_CAMO_DUMMY.value();
+        return SERIALIZER;
     }
 
     @Override
-    public SlotDisplay display()
+    public SlotDisplay toDisplay()
     {
         return SlotDisplay.Empty.INSTANCE;
     }

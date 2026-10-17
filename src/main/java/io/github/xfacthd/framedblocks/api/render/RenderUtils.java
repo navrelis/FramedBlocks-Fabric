@@ -2,6 +2,8 @@ package io.github.xfacthd.framedblocks.api.render;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import io.github.xfacthd.framedblocks.platform.model.ModelHelper;
+import io.github.xfacthd.framedblocks.platform.model.RenderTypeHelper;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.color.block.BlockColors;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -18,7 +20,6 @@ import net.minecraft.util.ARGB;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.client.RenderTypeHelper;
 
 import java.util.List;
 
@@ -47,9 +48,9 @@ public final class RenderUtils
             int overlay
     )
     {
-        for (BlockModelPart part : model.collectParts(level, pos, state, random))
+        for (BlockModelPart part : ModelHelper.collectParts(model, level, pos, state, random))
         {
-            RenderType renderType = getEntityRenderType(part.getRenderType(state));
+            RenderType renderType = getEntityRenderType(ModelHelper.getRenderType(part, state));
             submitNodeCollector.submitCustomGeometry(poseStack, renderType, (pose, buffer) ->
             {
                 for (Direction side : DIRECTIONS)
@@ -74,9 +75,9 @@ public final class RenderUtils
             int overlay
     )
     {
-        for (BlockModelPart part : model.collectParts(level, pos, state, random))
+        for (BlockModelPart part : ModelHelper.collectParts(model, level, pos, state, random))
         {
-            VertexConsumer buffer = bufferSource.getBuffer(getEntityRenderType(part.getRenderType(state)));
+            VertexConsumer buffer = bufferSource.getBuffer(getEntityRenderType(ModelHelper.getRenderType(part, state)));
             for (Direction side : DIRECTIONS)
             {
                 renderQuadList(state, level, pos, pose, buffer, part.getQuads(side), light, overlay);

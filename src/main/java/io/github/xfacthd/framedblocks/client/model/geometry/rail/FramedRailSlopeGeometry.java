@@ -8,6 +8,7 @@ import io.github.xfacthd.framedblocks.client.model.geometry.slope.FramedSlopeGeo
 import io.github.xfacthd.framedblocks.common.FBContent;
 import io.github.xfacthd.framedblocks.common.data.PropertyHolder;
 import io.github.xfacthd.framedblocks.common.util.FramedUtils;
+import io.github.xfacthd.framedblocks.platform.model.ModelData;
 import net.minecraft.client.renderer.block.model.BlockStateModel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -18,7 +19,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.RailShape;
-import net.neoforged.neoforge.model.data.ModelData;
 
 public class FramedRailSlopeGeometry extends FramedSlopeGeometry
 {

@@ -15,6 +15,7 @@ import io.github.xfacthd.framedblocks.api.model.data.AbstractFramedBlockData;
 import io.github.xfacthd.framedblocks.api.predicate.cull.SideSkipPredicate;
 import io.github.xfacthd.framedblocks.api.util.sound.SoundEventType;
 import io.github.xfacthd.framedblocks.api.util.sound.SoundUtils;
+import io.github.xfacthd.framedblocks.platform.model.ModelDataHelper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
@@ -198,14 +199,14 @@ public interface IFramedDoubleBlock extends IFramedBlock
     @Override
     default CamoContainer<?, ?> getCamo(BlockGetter level, BlockPos pos, BlockState state, Direction side)
     {
-        AbstractFramedBlockData fbData = level.getModelData(pos).get(AbstractFramedBlockData.PROPERTY);
+        AbstractFramedBlockData fbData = ModelDataHelper.get(level, pos).get(AbstractFramedBlockData.PROPERTY);
         return fbData != null ? getCache(state).getCamoGetter(side, null).getCamo(fbData) : EmptyCamoContainer.EMPTY;
     }
 
     @Override
     default boolean isSolidSide(BlockGetter level, BlockPos pos, BlockState state, Direction side)
     {
-        AbstractFramedBlockData fbData = level.getModelData(pos).get(AbstractFramedBlockData.PROPERTY);
+        AbstractFramedBlockData fbData = ModelDataHelper.get(level, pos).get(AbstractFramedBlockData.PROPERTY);
         return fbData != null && getCache(state).getSolidityCheck(side).isSolid(fbData);
     }
 }
