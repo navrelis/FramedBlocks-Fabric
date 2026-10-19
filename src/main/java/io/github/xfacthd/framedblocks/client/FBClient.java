@@ -161,7 +161,8 @@ public final class FBClient implements ClientModInitializer
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> ClientTaskQueue.onClientTick());
         ClientTickEvents.START_CLIENT_TICK.register(client -> KeyMappings.onClientTick());
-        ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> ClientEventHandler.onClientDisconnect());
+        // The connection is also torn down from the network thread (channelInactive), the caches are cleared on the client thread
+        ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> client.execute(ClientEventHandler::onClientDisconnect));
 
         ConfigScreenFactoryRegistry.INSTANCE.register(FramedConstants.MOD_ID, (modId, parent) -> new ConfigurationScreen(modId, parent));
 
@@ -546,8 +547,19 @@ public final class FBClient implements ClientModInitializer
         ModelWrappingManager.printWrappingInfo(event.getBakingResult().blockStateModels());
     }
 
-    // TODO N-E1: replaces NeoForge's InitializeClientRegistriesEvent which fires before the first resource reload,
-    //  N-B1: ModelWrappingManager.fireRegistration() has to run before the models are loaded
+    /**
+     * Replaces NeoForge's {@code InitializeClientRegistriesEvent}, which fired before the first resource reload.
+     * <p>
+     * Fabric invokes the client entrypoints from the constructor of {@code Minecraft} (fabric-loader's entrypoint patch
+     * injects right after the game directory was set), i.e. before the {@code Options}, the {@code GameRenderer}, the
+     * resource manager and thus before the first resource reload exists. Running this at the end of
+     * {@link #onInitializeClient()} is therefore early enough, also for the model wrapper registration which has to
+     * precede model loading. {@code fireRegistration()} additionally is the first thing the model loading does
+     * ({@code FramedModelLoadingPlugin#ensureWrappersRegistered()}) and stays idempotent.
+     * <p>
+     * The order is relevant: the wrapper registration has to precede {@code BlockOutlineRenderer.init()}, which builds
+     * outline renderers reading the state mergers of the registered wrappers
+     */
     private static void onInitClientRegistries()
     {
         ModelWrappingManager.fireRegistration();

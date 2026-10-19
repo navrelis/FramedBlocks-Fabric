@@ -87,7 +87,9 @@ public sealed class FramedSignRenderer implements BlockEntityRenderer<FramedSign
         renderState.outline = AbstractSignRenderer.isOutlineVisible(blockEntity.getBlockPos());
     }
 
-    // TODO N-E1: NeoForge hook, has to be supplied through a mixin on Fabric
+    // Not an override on Fabric: vanilla 1.21.11 has no per-block-entity bounding box, block entities are only culled
+    // with the frustum test of their chunk section. Accepted deviation, see docs/port/contracts/n-e1.md. Kept for
+    // reference of the NeoForge bounds
     public AABB getRenderBoundingBox(FramedSignBlockEntity blockEntity)
     {
         if (blockEntity.getBlockState().getBlock() instanceof FramedStandingSignBlock)

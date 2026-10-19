@@ -8,6 +8,7 @@ import io.github.xfacthd.framedblocks.common.config.ClientConfig;
 import io.github.xfacthd.framedblocks.platform.event.ModEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
@@ -58,8 +59,13 @@ public final class BlockInteractOverlayLayer implements HudElement
     public static void register()
     {
         init();
-        // TODO N-E1: verify the position in the HUD, NeoForge's registerAboveAll() puts the layer above all vanilla elements
-        HudElementRegistry.addLast(Utils.id("block_interact"), new BlockInteractOverlayLayer());
+        // NeoForge's registerAboveAll() put the layer above all vanilla layers. HudElementRegistry#addLast would attach
+        // it to the sound subtitles, which vanilla defers until after an in-game-UI screen (i.e. the chat screen) was
+        // rendered, drawing the overlay on top of that screen. Attached after the player list, the last element of the
+        // regular HUD pass, the layer is still above everything but the sound subtitles (bottom right corner) and
+        // below all screens, same as with NeoForge. The call site of the player list is only reached while the HUD is
+        // visible, which the layer checks as well
+        HudElementRegistry.attachElementAfter(VanillaHudElements.PLAYER_LIST, Utils.id("block_interact"), new BlockInteractOverlayLayer());
         ResourceLoader.get(PackType.CLIENT_RESOURCES).registerReloader(
                 LISTENER_ID, (ResourceManagerReloadListener) BlockInteractOverlayLayer::onResourceReload
         );
