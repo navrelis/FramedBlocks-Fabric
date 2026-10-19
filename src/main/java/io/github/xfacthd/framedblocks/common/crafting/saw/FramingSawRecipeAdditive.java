@@ -55,7 +55,8 @@ public record FramingSawRecipeAdditive(Ingredient ingredient, int count, Optiona
     private static FramingSawRecipeAdditive of(Ingredient ingredient, int count)
     {
         TagKey<Item> srcTag = null;
-        // TODO N-C1: relies on an access widener for Ingredient#values, NeoForge exposes Ingredient#getValues()
+        // Ingredient#values is exposed through the access widener (NeoForge: Ingredient#getValues()), custom ingredients
+        // are Fabric's equivalent of NeoForge's isCustom()
         if (ingredient.getCustomIngredient() == null && ingredient.values instanceof HolderSet.Named<Item> named)
         {
             srcTag = named.key();

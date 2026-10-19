@@ -8,8 +8,10 @@
         "InvokerBlockItem",
         "MixinBlockStateBase",
         "MixinMapItemSavedData",
+        "MixinRailBlockConstruction",
         "MixinStairBlock",
-        "MixinStateDefinitionBuilder"
+        "MixinStateDefinitionBuilder",
+        "MixinSystemReport"
     ],
     "client": [
         "client.AccessorBlockModelShaper",

@@ -116,6 +116,8 @@ public final class FramedBlocks implements ModInitializer
             ResourceLoader loader = ResourceLoader.get(PackType.SERVER_DATA);
             loader.registerReloader(ShapeReloader.LISTENER_ID, ShapeReloader.INSTANCE);
             loader.registerReloader(StateCacheBuilder.CacheReloader.LISTENER_ID, StateCacheBuilder.CacheReloader.INSTANCE);
+            // The state caches are derived from the shapes, keep the order of the NeoForge listener registration
+            loader.addReloaderOrdering(ShapeReloader.LISTENER_ID, StateCacheBuilder.CacheReloader.LISTENER_ID);
         }
 
         FullFacePredicates.PREDICATES.initialize();
