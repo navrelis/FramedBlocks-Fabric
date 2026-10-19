@@ -369,8 +369,7 @@
   "config.framedblocks_fabric.server.oneWayWindowOwnable": "One-Way Window ownability",
   "config.framedblocks_fabric.server.oneWayWindowOwnable.tooltip": "If true, only the player who placed the Framed One-Way Window can modify the window direction",
   "config.framedblocks_fabric.server.poweredSawRequiresEnergy": "Powered Framing Saw requires energy",
-  "config.framedblocks_fabric.server.poweredSawRequiresEnergy.tooltip": "If true, the Powered Framing Saw consumes energy and does nothing without it. If false, the saw works without energy and does not use the energy-related settings below. The energy buffer of the saw can be filled from every side except the top through Team Reborn Energy when that mod is installed
- Default: false",
+  "config.framedblocks_fabric.server.poweredSawRequiresEnergy.tooltip": "If true, the Powered Framing Saw consumes energy and does nothing without it. If false, the saw works without energy and does not use the energy-related settings below. The energy buffer of the saw can be filled from every side except the top through Team Reborn Energy when that mod is installed\n Default: false",
   "config.jade.plugin_framedblocks_fabric.framed_block_generic": "FramedBlocks camo",
   "config.jade.plugin_framedblocks_fabric.framed_item_frame": "Framed Item Frame",
   "desc.framedblocks_fabric.block.fluid_tank.contents": "Stored Fluid: %s",

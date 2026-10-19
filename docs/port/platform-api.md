@@ -554,10 +554,10 @@ class DeferredRegister<T>
 | `ItemCapability` | adapted | N-C3 | New. Id + type holder, other than Fluid.ITEM it maps to an `ItemApiLookup` with the same id |
 | `ItemCapabilityHelper` | implemented | N-C3 | Fluid item capability: registered providers first, then Fabric `FluidStorage.ITEM` wrapped in `FabricFluidStorageHandler`; all other capabilities via an `ItemApiLookup`; invalidateCapabilities() stays a no-op (documented) |
 | `ItemResource` | implemented | N-C3 | Added `of(ItemVariant)`, `toVariant()`; toStack() now uses the registry holder (a `Holder.direct` stack failed tag checks) |
-| `ItemStacksResourceHandler` | implemented | N-C3 | Leaf handler: one private snapshot participant per slot, stacks are replaced never mutated, notifications from the final commit only (once per changed slot, with the previous stack) |
+| `ItemStacksResourceHandler` | implemented | N-C3 | Leaf handler: one private snapshot participant per slot, stacks are replaced never mutated, notifications from the final commit only (once per changed slot, with the previous stack); capacity is 0 for a resource `isValid` rejects |
 | `RegisterCapabilitiesEvent` | implemented | N-C3 | Collector, bound to the Fabric lookups by `TransferSetup` |
 | `Resource` | adapted | N-C3 | New. Interface |
-| `ResourceHandler` | implemented | N-C3 | Interface; the index-less insert()/extract() defaults loop over the indexed calls (insert fills slots already holding the resource first) |
+| `ResourceHandler` | implemented | N-C3 | Interface; the index-less insert()/extract() defaults loop over the indexed calls (plain slot order, empty resource / negative amount throw like NeoForge) |
 | `ResourceHandlerSlot` | implemented | N-C3 | Menu slot which caches the stack it returned from getItem(); setChanged() writes an in-place modified stack back through the IndexModifier (shift-click relies on it) |
 | `ResourceHandlerUtil` | adapted | N-C3 | New. Working comparator signal calculation |
 | `ResourceStack` | adapted | N-C3 | New. Record |
@@ -566,7 +566,7 @@ class DeferredRegister<T>
 | `Transaction` | implemented | N-C3 | Wrapper around the Fabric Transaction. Deviation: `open(null)`/`openRoot()` nest into the current Fabric transaction instead of throwing; `abort()` added |
 | `TransactionContext` | implemented | N-C3 | Interface exposing the wrapped Fabric context; `of(fabricContext)` added |
 | `TransferSetup` | implemented | N-C3 | Posts the event and binds item/fluid block, fluid item and other item registrations to the Fabric lookups; energy is bound by `EnergyCompat` only if Team Reborn Energy is loaded |
-| `VanillaContainerWrapper` | implemented | N-C3 | Stateless view over Fabric `InventoryStorage.of(container, side)`; `of(container, side)` and `storage()` added |
+| `VanillaContainerWrapper` | implemented | N-C3 | Stateless view over Fabric `InventoryStorage.of(container, side)`; `of(container, side)` (index mapped to the container slot for a `WorldlyContainer` with a side) and `storage()` added |
 | `ContextItemAccess` | implemented | N-C3 | New, package-private. Stateless `ItemAccess` over a Fabric `ContainerItemContext` |
 | `FabricFluidStorageHandler` | implemented | N-C3 | New. Consumes a Fabric `Storage<FluidVariant>` as `ResourceHandler<FluidResource>` (mB over droplets, nested transactions, aborts on fractions of a millibucket) |
 | `FluidResourceHandlerStorage` | implemented | N-C3 | New. Stateless Fabric `Storage<FluidVariant>` view of a fluid `ResourceHandler` |

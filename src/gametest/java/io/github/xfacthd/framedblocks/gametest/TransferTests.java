@@ -26,6 +26,7 @@ import io.github.xfacthd.framedblocks.platform.transfer.ResourceHandler;
 import io.github.xfacthd.framedblocks.platform.transfer.ResourceHandlerSlot;
 import io.github.xfacthd.framedblocks.platform.transfer.SimpleFluidContent;
 import io.github.xfacthd.framedblocks.platform.transfer.Transaction;
+import io.github.xfacthd.framedblocks.platform.transfer.VanillaContainerWrapper;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.fabricmc.fabric.api.transfer.v1.context.ContainerItemContext;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidConstants;
@@ -42,6 +43,8 @@ import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.Container;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.SimpleContainer;
+import net.minecraft.world.WorldlyContainer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -55,6 +58,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.ChestType;
 import net.minecraft.world.level.material.Fluids;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 import java.util.Objects;
@@ -406,6 +410,105 @@ public class TransferTests
         creative.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.WATER_BUCKET));
         helper.assertTrue(factory.applyCamo(helper.getLevel(), pos, creative, ItemAccess.forPlayerInteraction(creative, InteractionHand.MAIN_HAND)) != null, "No camo was created for a creative player");
         check(helper, creative.getItemInHand(InteractionHand.MAIN_HAND).getItem(), Items.WATER_BUCKET, "creative hand item after applying the camo");
+
+        helper.succeed();
+    }
+
+    @GameTest
+    public void stackItemAccessDrainToEmptyYieldsEmptyTank(GameTestHelper helper)
+    {
+        ItemStack fresh = new ItemStack(FBContent.BLOCK_FRAMED_TANK.value());
+        ItemStack stack = new ItemStack(FBContent.BLOCK_FRAMED_TANK.value());
+        stack.set(FBContent.DC_TYPE_TANK_CONTENTS.value(), SimpleFluidContent.copyOf(new FluidStack(Fluids.WATER, 1000)));
+        ItemAccess access = ItemAccess.forStack(stack);
+        ResourceHandler<FluidResource> handler = ItemCapabilityHelper.getCapability(stack, Capabilities.Fluid.ITEM, access);
+        helper.assertTrue(handler != null, "Tank item has no fluid capability");
+
+        // Aborted drain: the stack is empty (count 0) when the snapshot is restored and has to get its fluid back
+        try (Transaction tx = Transaction.openRoot())
+        {
+            check(helper, handler.extract(0, WATER, 1000, tx), 1000, "extracted from the tank item");
+            tx.abort();
+        }
+        check(helper, stack.getCount(), 1, "stack count after the aborted drain");
+        check(helper, tankContent(stack), 1000, "fluid in the stack after the aborted drain");
+
+        // Committed drain to exactly empty: the new stack must not keep the old fluid
+        try (Transaction tx = Transaction.openRoot())
+        {
+            check(helper, handler.extract(0, WATER, 1000, tx), 1000, "extracted from the tank item");
+            tx.commit();
+        }
+        check(helper, stack.getCount(), 1, "stack count after the drain");
+        check(helper, tankContent(stack), 0, "fluid in the stack after draining it completely");
+        helper.assertTrue(ItemStack.isSameItemSameComponents(stack, fresh), "A drained tank item differs from a fresh tank item: " + stack);
+
+        // And back: filling the empty item again works on the same in-place stack
+        try (Transaction tx = Transaction.openRoot())
+        {
+            check(helper, handler.insert(0, LAVA, 700, tx), 700, "inserted into the drained tank item");
+            tx.commit();
+        }
+        check(helper, tankContent(stack), 700, "fluid in the stack after refilling it");
+        check(helper, stack.get(FBContent.DC_TYPE_TANK_CONTENTS.value()).getFluid(), Fluids.LAVA, "fluid type in the stack after refilling it");
+
+        helper.succeed();
+    }
+
+    @GameTest
+    public void fluidCamoCraftingRemainderConsumesExactlyOneBucket(GameTestHelper helper)
+    {
+        var crafting = FBContent.FACTORY_FLUID.value().getCraftingHandler();
+        ItemStack fresh = new ItemStack(FBContent.BLOCK_FRAMED_TANK.value());
+
+        ItemStack exact = new ItemStack(FBContent.BLOCK_FRAMED_TANK.value());
+        exact.set(FBContent.DC_TYPE_TANK_CONTENTS.value(), SimpleFluidContent.copyOf(new FluidStack(Fluids.WATER, 1000)));
+        ItemStack exactCopy = exact.copy();
+        helper.assertTrue(crafting.canApply(exact, true), "A tank item with 1000 mB cannot be used as camo in crafting");
+        ItemStack remainder = crafting.getRemainder(exact, true);
+        helper.assertTrue(ItemStack.isSameItemSameComponents(remainder, fresh), "The remainder of a tank item with exactly 1000 mB is not an empty tank: " + remainder);
+        check(helper, remainder.getCount(), 1, "remainder count");
+        helper.assertTrue(ItemStack.isSameItemSameComponents(exact, exactCopy) && exact.getCount() == 1, "The crafting input stack was modified");
+
+        ItemStack big = new ItemStack(FBContent.BLOCK_FRAMED_TANK.value());
+        big.set(FBContent.DC_TYPE_TANK_CONTENTS.value(), SimpleFluidContent.copyOf(new FluidStack(Fluids.WATER, 2500)));
+        check(helper, tankContent(crafting.getRemainder(big, true)), 1500, "fluid in the remainder of a tank item with 2500 mB");
+        check(helper, tankContent(big), 2500, "fluid in the crafting input after computing the remainder");
+
+        ItemStack small = new ItemStack(FBContent.BLOCK_FRAMED_TANK.value());
+        small.set(FBContent.DC_TYPE_TANK_CONTENTS.value(), SimpleFluidContent.copyOf(new FluidStack(Fluids.WATER, 999)));
+        helper.assertFalse(crafting.canApply(small, true), "A tank item with 999 mB can be used as camo in crafting");
+
+        ItemStack bucket = new ItemStack(Items.WATER_BUCKET);
+        helper.assertTrue(crafting.canApply(bucket, true), "A water bucket cannot be used as camo in crafting");
+        check(helper, crafting.getRemainder(bucket, true).getItem(), Items.BUCKET, "remainder of a water bucket");
+
+        helper.succeed();
+    }
+
+    @GameTest
+    public void sidedWorldlyContainerWrapperMapsSlots(GameTestHelper helper)
+    {
+        SideRestrictedContainer container = new SideRestrictedContainer();
+        VanillaContainerWrapper wrapper = VanillaContainerWrapper.of(container, Direction.NORTH);
+        check(helper, wrapper.size(), 2, "slots exposed on the north face");
+        check(helper, wrapper.isValid(0, DIAMOND), true, "diamond valid in north slot 0 (container slot 2)");
+        check(helper, wrapper.isValid(1, DIAMOND), false, "diamond valid in north slot 1 (container slot 3, diamonds forbidden)");
+        check(helper, wrapper.isValid(0, STONE), true, "stone valid in north slot 0");
+
+        try (Transaction tx = Transaction.openRoot())
+        {
+            check(helper, wrapper.insert(0, STONE, 5, tx), 5, "inserted into north slot 0");
+            tx.commit();
+        }
+        helper.assertTrue(container.getItem(2).is(Items.STONE) && container.getItem(2).getCount() == 5, "Item did not land in container slot 2: " + container.getItem(2));
+        helper.assertTrue(container.getItem(0).isEmpty(), "Item landed in container slot 0: " + container.getItem(0));
+        check(helper, wrapper.getAmountAsLong(0), 5L, "amount in north slot 0");
+
+        VanillaContainerWrapper unsided = VanillaContainerWrapper.of(container);
+        check(helper, unsided.size(), 4, "slots exposed without side");
+        check(helper, unsided.isValid(2, DIAMOND), true, "diamond valid in unsided slot 2");
+        check(helper, unsided.isValid(3, DIAMOND), false, "diamond valid in unsided slot 3");
 
         helper.succeed();
     }
@@ -942,6 +1045,44 @@ public class TransferTests
     /**
      * A chest which counts how often it is marked as changed (which is what a committed modification has to do)
      */
+    /**
+     * Four slots, the north face only sees slots 2 and 3, slot 3 does not accept diamonds
+     */
+    private static final class SideRestrictedContainer extends SimpleContainer implements WorldlyContainer
+    {
+        private static final int[] NORTH_SLOTS = { 2, 3 };
+        private static final int[] OTHER_SLOTS = { 0, 1 };
+
+        private SideRestrictedContainer()
+        {
+            super(4);
+        }
+
+        @Override
+        public int[] getSlotsForFace(Direction side)
+        {
+            return side == Direction.NORTH ? NORTH_SLOTS : OTHER_SLOTS;
+        }
+
+        @Override
+        public boolean canPlaceItemThroughFace(int slot, ItemStack stack, @Nullable Direction side)
+        {
+            return true;
+        }
+
+        @Override
+        public boolean canTakeItemThroughFace(int slot, ItemStack stack, Direction side)
+        {
+            return true;
+        }
+
+        @Override
+        public boolean canPlaceItem(int slot, ItemStack stack)
+        {
+            return slot != 3 || !stack.is(Items.DIAMOND);
+        }
+    }
+
     private static final class CountingChest extends FramedChestBlockEntity
     {
         private int changes = 0;

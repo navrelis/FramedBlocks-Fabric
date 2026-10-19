@@ -127,8 +127,7 @@ public interface ItemAccess
             {
                 int inserted = Math.min(amount, resource.getMaxStackSize());
                 participant.updateSnapshots(transaction.fabric());
-                setPatch(stack, resource.getComponentsPatch());
-                stack.setCount(inserted);
+                setState(stack, resource.getComponentsPatch(), inserted);
                 return inserted;
             }
 
@@ -160,15 +159,21 @@ public interface ItemAccess
         }
 
         /**
-         * Makes the component patch of the stack equal to the given patch
+         * Sets the component patch and the count of the stack in one step. Both have to be set together: vanilla reports
+         * an empty patch for an empty stack ({@code count <= 0}), so resetting the components of an emptied stack would see
+         * nothing to reset, the old components (i.e. the fluid of a drained tank item) would survive and
+         * {@link ItemStack#applyComponents} would only add to them. The stack therefore gets a count of at least 1 while
+         * the patch is replaced, and its final count afterwards, which is exactly 0 for an emptied stack
          */
-        private static void setPatch(ItemStack stack, DataComponentPatch patch)
+        private static void setState(ItemStack stack, DataComponentPatch patch, int count)
         {
+            stack.setCount(Math.max(count, 1));
             for (DataComponentType<?> type : stack.getComponentsPatch().entrySet().stream().map(Map.Entry::getKey).toList())
             {
                 resetToPrototype(stack, type);
             }
             stack.applyComponents(patch);
+            stack.setCount(count);
         }
 
         private static <T> void resetToPrototype(ItemStack stack, DataComponentType<T> type)
@@ -189,8 +194,7 @@ public interface ItemAccess
             @Override
             protected void readSnapshot(StackState snapshot)
             {
-                setPatch(stack, snapshot.patch());
-                stack.setCount(snapshot.count());
+                setState(stack, snapshot.patch(), snapshot.count());
             }
         }
     }

@@ -54,7 +54,12 @@ public class ItemStacksResourceHandler implements ResourceHandler<ItemResource>,
     @Override
     public long getCapacityAsLong(int index, ItemResource resource)
     {
-        return resource.isEmpty() ? getSlotLimit(index) : Math.min(getSlotLimit(index), resource.getMaxStackSize());
+        if (resource.isEmpty())
+        {
+            return getSlotLimit(index);
+        }
+        // As in NeoForge, a resource which the slot does not accept has no capacity
+        return isValid(index, resource) ? Math.min(getSlotLimit(index), resource.getMaxStackSize()) : 0;
     }
 
     protected int getSlotLimit(int index)
