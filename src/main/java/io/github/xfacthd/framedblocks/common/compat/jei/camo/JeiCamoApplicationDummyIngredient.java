@@ -15,7 +15,12 @@ import net.minecraft.world.item.crafting.display.SlotDisplay;
 
 import java.util.stream.Stream;
 
-// TODO N-K: replaces the NeoForge ICustomIngredient + IngredientType, the serializer has to be registered on init
+/**
+ * Fabric replacement of the NeoForge {@code ICustomIngredient}/{@code IngredientType} pair. Only used to carry the
+ * placeholder slots of the camo application display through the vanilla {@code Ingredient} type, never part of a real
+ * recipe. The serializer is registered unconditionally in {@code FBContent#registerAll()} (the record does not touch
+ * any JEI class)
+ */
 public record JeiCamoApplicationDummyIngredient(DummyIngredientType dummyType) implements CustomIngredient
 {
     public static final MapCodec<JeiCamoApplicationDummyIngredient> CODEC = DummyIngredientType.CODEC

@@ -9,9 +9,13 @@ import java.util.function.Consumer;
 
 /**
  * Entry point of the {@code additional-placements-generators} entrypoint declared in {@code fabric.mod.json}.
- * Only loaded by Additional Placements itself
+ * Only loaded by Additional Placements itself (it invokes the entrypoint with {@code FabricLoader#invokeEntrypoints},
+ * see {@code RegistrationImpl#gatherTypes()}), so no guard is necessary.
+ * <p>
+ * The global blacklister is consulted by {@code Registration#tryApply()} for every block that is already in the block
+ * registry when Additional Placements initializes as well as for every block registered afterwards, which makes the
+ * result independent of the mod initialization order
  */
-// TODO N-K: verify the blacklister is applied
 public final class AdditionalPlacementsCompat implements RegistrationInitializer
 {
     @Override
