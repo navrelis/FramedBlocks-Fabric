@@ -27,6 +27,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.util.TriState;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -167,7 +168,12 @@ public interface IFramedBlock extends EntityBlock, FabricBlock
 
     /**
      * Replacement for NeoForge's {@code IBlockExtension#getSoundType(BlockState, LevelReader, BlockPos, Entity)}, called through
-     * {@link BlockHooks#getSoundType(BlockState, LevelReader, BlockPos, Entity)}
+     * {@link BlockHooks#getSoundType(BlockState, LevelReader, BlockPos, Entity)}.
+     * <p>
+     * Like the other NeoForge {@code IBlockExtension} replacements in this interface (friction, fire and lava behaviour,
+     * plant survival, entity destruction, running/landing effects, step/fall sounds, climbing), this method is not an
+     * override: vanilla never calls it, the call sites are patched by mixins which dispatch through {@link BlockHooks}
+     * (see {@code docs/port/contracts/n-c4a.md})
      */
     default SoundType getSoundType(BlockState state, LevelReader level, BlockPos pos, @Nullable Entity entity)
     {
@@ -559,6 +565,25 @@ public interface IFramedBlock extends EntityBlock, FabricBlock
             return false;
         }
         return BlockHooks.defaultCanEntityDestroy(state, entity);
+    }
+
+    /**
+     * Replacement for NeoForge's {@code IBlockExtension#isLadder(BlockState, LevelReader, BlockPos, LivingEntity)},
+     * reached through {@link BlockHooks#isLadder} from {@code LivingEntity#onClimbable()}
+     * @param entity The entity trying to climb, can be null
+     */
+    default boolean isLadder(BlockState state, LevelReader level, BlockPos pos, @Nullable LivingEntity entity)
+    {
+        return state.is(BlockTags.CLIMBABLE);
+    }
+
+    /**
+     * Replacement for NeoForge's {@code IBlockExtension#makesOpenTrapdoorAboveClimbable(BlockState, LevelReader, BlockPos, BlockState)},
+     * reached through {@link BlockHooks#makesOpenTrapdoorAboveClimbable} from {@code LivingEntity#trapdoorUsableAsLadder()}
+     */
+    default boolean makesOpenTrapdoorAboveClimbable(BlockState state, LevelReader level, BlockPos pos, BlockState trapdoorState)
+    {
+        return false;
     }
 
     @Override

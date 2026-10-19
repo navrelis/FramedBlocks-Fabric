@@ -884,7 +884,7 @@ final class VanillaContainerWrapper implements ResourceHandler<ItemResource>
 
 | Class | Kind | Owner | Notes / stub behaviour |
 |---|---|---|---|
-| `BlockHooks` | adapted | N-0B (done); N-C4a wires the mixins that call it | Carried over; reworked for the 1.21.11 IFramedBlock hooks. Working dispatch: framed blocks -> IFramedBlock default methods, all other blocks -> vanilla/Fabric defaults (FlammableBlockRegistry etc.). Nothing calls it from vanilla code until the C4a mixins exist |
+| `BlockHooks` | adapted | N-0B (done), N-C4a (done) | Position-dependent block queries (NeoForge `IBlockStateExtension`). Framed blocks -> `IFramedBlock` hook methods, all other blocks -> NeoForge defaults (fire odds through `InvokerFireBlock`, not `FlammableBlockRegistry`). Called by the N-C4a mixins, see `docs/port/contracts/n-c4a.md` |
 | `ConcatenatedListView` | verbatim | N-0B (done) | Concatenating list view |
 | `ItemAbilities` | adapted | N-0B (done) | Carried over; AXE_SCRAPE added, pickaxe check via ItemTags.PICKAXES only |
 | `ItemAbility` | verbatim | N-0B (done) | Named ability key |
@@ -913,6 +913,13 @@ final class BlockHooks
   static boolean canEntityDestroy(BlockState state, BlockGetter level, BlockPos pos, Entity entity)
   static boolean defaultCanEntityDestroy(BlockState state, Entity entity)
   static Integer getBeaconColorMultiplier(BlockState state, LevelReader level, BlockPos pos, BlockPos beaconPos)
+  static boolean addRunningEffects(BlockState state, Level level, BlockPos pos, Entity entity)
+  static boolean addLandingEffects(BlockState state, ServerLevel level, BlockPos pos, BlockState sameState, LivingEntity entity, int count)
+  static void playStepSound(BlockState state, Level level, BlockPos pos, Entity entity, float volumeMult, float pitchMult)
+  static void playFallSound(BlockState state, Level level, BlockPos pos, LivingEntity entity)
+  static boolean isLadder(BlockState state, LevelReader level, BlockPos pos, LivingEntity entity)
+  static boolean makesOpenTrapdoorAboveClimbable(BlockState state, LevelReader level, BlockPos pos, BlockState trapdoorState)
+  static SoundEvent getPlaceSound(BlockItem item, BlockState state, Level level, BlockPos pos, Player player, IFramedBlockItem.PlaceSoundGetter vanillaSound)
 
 // util/ConcatenatedListView.java
 final class ConcatenatedListView<T> extends AbstractList<T> implements RandomAccess
@@ -1088,14 +1095,14 @@ These compile because the `@Override` was dropped or a call was swapped, but van
 |---|---|---|
 | `FramedBlocks.java` | `CrashReportCallables.registerCrashCallable("FramedBlocks BlockEntity Warning", ...)` dropped. `getBlockEntityWarning()` was made public and `isInitialized()` added for it but nothing calls either (needs a `SystemReport`/`CrashReport` mixin) | N-C1 (init) with the mixin in N-C4b's config |
 | `FramedBlocks.java` | `onCommonSetup` (state caches, blueprint item init, compat common setup, camo factories) now runs on `CommonLifecycleEvents.TAGS_LOADED`, not at game start: later, repeatable per world, runs on the first side that loads tags | N-C1 (verify timing, dedicated server run) |
-| `api/block/IFramedBlock.java` | `IFramedBlock` now extends Fabric's `FabricBlock` instead of `IBlockExtension`; the hook methods lost `@Override` and are only reached through `BlockHooks`: `getSoundType` (new), `getFriction`, `isFlammable`, `getFlammability`, `getFireSpreadSpeed`, `isFireSource`, `ignitedByLava`, `canSustainPlant`, `canEntityDestroy`, `addRunningEffects`, `addLandingEffects`, `playStepSound`, `playFallSound` (no mixin calls `BlockHooks` yet) | N-C4a |
+| `api/block/IFramedBlock.java` | `IFramedBlock` now extends Fabric's `FabricBlock` instead of `IBlockExtension`; the hook methods lost `@Override` and are only reached through `BlockHooks`: `getSoundType` (new), `getFriction`, `isFlammable`, `getFlammability`, `getFireSpreadSpeed`, `isFireSource`, `ignitedByLava`, `canSustainPlant`, `canEntityDestroy`, `addRunningEffects`, `addLandingEffects`, `playStepSound`, `playFallSound` (reached through `BlockHooks` from the N-C4a mixins; `isLadder` and `makesOpenTrapdoorAboveClimbable` were added as defaults) | N-C4a (done) |
 | `api/block/IFramedBlock.java` | `getLightEmission`, `hasDynamicLightEmission`, `onBlockStateChange` lost `@Override` (NeoForge light hooks); `AuxLightAccess.get()` returns null | N-C5 |
 | `api/block/IFramedBlock.java` | `shouldDisplayFluidOverlay`, `hidesNeighborFace` lost `@Override` (rendering / face culling hooks) | N-B1 |
 | `api/block/IFramedBlock.java` | `getMapColor` lost `@Override` (map colour hook) | N-C4b |
 | `api/block/blockentity/FramedBlockEntity.java`, `common/blockentity/special/FramedSignBlockEntity.java`, `FramedHopperBlockEntity.java`, `FramedChiseledBookshelfBlockEntity.java` | `onLoad`, `handleUpdateTag`, `onDataPacket`, `getModelData` lost `@Override`; nothing calls `handleUpdateTag`/`onDataPacket` (client sync does not reach the framed BE logic), `onLoad` is only driven by `FreshBlockEntityQueue`; delegating BEs call `super::loadWithComponents` instead of NeoForge's `super::handleUpdateTag`/`onDataPacket`. `requestModelDataUpdate()` is a no-op, `getRenderData()` returns the `ModelData` | N-C4b (sync dispatch), N-B1 (render data) |
 | `common/item/FramedToolItem.java`, `common/item/FramedBlueprintItem.java` | `doesSneakBypassUse` lost `@Override` (NeoForge item hook): tools no longer bypass the sneak-use rule | N-C4b |
-| `api/block/item/FramedBlockItem.java`, `common/item/block/FramedSignItem.java`, `FramedHangingSignItem.java`, `FramedStandingAndWallBlockItem.java` | camo-dependent `getPlaceSound(state, level, pos, player)` lost `@Override`; vanilla only calls `getPlaceSound(BlockState)`, so the camo place sound is not played | N-C4a |
-| `common/block/stairs/standard/FramedLadderBlock.java`, `common/block/cube/FramedTubeBlock.java`, `FramedCornerTubeBlock.java` | `isLadder` and `makesOpenTrapdoorAboveClimbable` lost `@Override`: these blocks are no longer climbable (needs an entity climbing mixin) | N-C4a |
+| `api/block/item/FramedBlockItem.java`, `common/item/block/FramedSignItem.java`, `FramedHangingSignItem.java`, `FramedStandingAndWallBlockItem.java` | camo-dependent `getPlaceSound(state, level, pos, player)` lost `@Override`; the four per-item overrides were removed, `MixinBlockItem` diverts the vanilla `getPlaceSound(BlockState)` call to `IFramedBlockItem#getCamoPlaceSound` through `BlockHooks#getPlaceSound` | N-C4a (done) |
+| `common/block/stairs/standard/FramedLadderBlock.java`, `common/block/cube/FramedTubeBlock.java`, `FramedCornerTubeBlock.java` | `isLadder` and `makesOpenTrapdoorAboveClimbable` lost `@Override`: restored with `@Override` of the new `IFramedBlock` defaults, reached from `LivingEntity#onClimbable`/`trapdoorUsableAsLadder` through `MixinLivingEntity` | N-C4a (done) |
 | `common/block/rail/vanillaslope/*RailSlopeBlock.java`, `common/block/rail/fancy/FramedFancyPoweredRailBlock.java` | `isValidRailShape` and `registerDefaultState()` lost `@Override`; the NeoForge `isPoweredRail` constructor argument is ignored (vanilla `PoweredRailBlock` has none) | N-C4b (rail + minecart mixins) |
 | `common/data/camo/fluid/FluidCamoContent.java` | explosion resistance and light emission now taken from the fluid's legacy block, fluid overlay compares `Fluid#isSame`, name via `FluidType.getDescription` (NeoForge `FluidType` values such as per-type light level and explosion resistance are gone) | N-C3 |
 | `api/camo/CamoResolvingLevelReader.java`, `api/util/SingleBlockFakeLevel.java` | `getShade(normalX, normalY, normalZ, shade)` overrides removed (NeoForge patched `BlockAndTintGetter`), camo shade brightness falls back to vanilla; `getModelData` → `getBlockEntityRenderData` | N-B1 |

@@ -75,11 +75,13 @@ public class FramedLadderBlock extends FramedBlock
         return false;
     }
 
-    public boolean isLadder(BlockState state, LevelReader level, BlockPos pos, LivingEntity entity)
+    @Override
+    public boolean isLadder(BlockState state, LevelReader level, BlockPos pos, @Nullable LivingEntity entity)
     {
         return true;
     }
 
+    @Override
     public boolean makesOpenTrapdoorAboveClimbable(BlockState state, LevelReader level, BlockPos pos, BlockState trapdoorState)
     {
         return state.getValue(FramedProperties.FACING_HOR) == trapdoorState.getValue(TrapDoorBlock.FACING).getOpposite();

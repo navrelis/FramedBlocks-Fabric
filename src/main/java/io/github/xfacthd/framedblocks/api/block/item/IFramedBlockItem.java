@@ -18,6 +18,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.ApiStatus;
+import org.jspecify.annotations.Nullable;
 
 import java.util.function.Consumer;
 import java.util.function.Function;
@@ -54,8 +55,13 @@ public interface IFramedBlockItem
         }
     }
 
+    /**
+     * Replacement for the camo-dependent override of NeoForge's {@code BlockItem#getPlaceSound(BlockState, Level, BlockPos, Player)}.
+     * Vanilla only knows {@code getPlaceSound(BlockState)}, the call in {@code BlockItem#place} is diverted to this method
+     * by {@code MixinBlockItem} (through {@link io.github.xfacthd.framedblocks.platform.util.BlockHooks#getPlaceSound})
+     */
     @ApiStatus.NonExtendable
-    default SoundEvent getCamoPlaceSound(BlockState state, Level level, BlockPos pos, Player player, PlaceSoundGetter superGetter)
+    default SoundEvent getCamoPlaceSound(BlockState state, Level level, BlockPos pos, @Nullable Player player, PlaceSoundGetter superGetter)
     {
         if (level.getBlockEntity(pos) instanceof IFramedBlockEntity)
         {
@@ -72,6 +78,6 @@ public interface IFramedBlockItem
 
     interface PlaceSoundGetter
     {
-        SoundEvent get(BlockState state, Level level, BlockPos pos, Player player);
+        SoundEvent get(BlockState state, Level level, BlockPos pos, @Nullable Player player);
     }
 }
