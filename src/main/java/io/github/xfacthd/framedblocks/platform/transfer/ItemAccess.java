@@ -1,13 +1,25 @@
 package io.github.xfacthd.framedblocks.platform.transfer;
 
+import net.fabricmc.fabric.api.transfer.v1.context.ContainerItemContext;
+import net.fabricmc.fabric.api.transfer.v1.transaction.base.SnapshotParticipant;
+import net.minecraft.core.component.DataComponentPatch;
+import net.minecraft.core.component.DataComponentType;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import org.jspecify.annotations.Nullable;
+
+import java.util.Map;
 
 /**
  * Stand-in for NeoForge's {@code ItemAccess}: access to a single stack in some inventory which can be modified in
  * place or replaced, i.e. when a bucket is emptied. Fabric counterpart: {@code ContainerItemContext}
+ * <p>
+ * Implementations: {@link #forStack(ItemStack)} is a leaf which modifies the given stack in place (own snapshot
+ * participant), {@link #forPlayerInteraction(Player, InteractionHand)} and {@link #of(ContainerItemContext)} are
+ * stateless views over a Fabric {@link ContainerItemContext}, which owns the participants of the inventory slot
  * <p>
  * Owner: N-C3
  */
@@ -53,24 +65,42 @@ public interface ItemAccess
     }
 
     /**
-     * {@return an access to the stack the given player holds in the given hand}
+     * {@return an access to the stack the given player holds in the given hand}. Inserted resources which do not fit
+     * into the hand are offered to the player's inventory and dropped if the inventory is full. Creative players
+     * never lose the stack in their hand (see {@link ContainerItemContext#forPlayerInteraction})
      */
     static ItemAccess forPlayerInteraction(Player player, InteractionHand hand)
     {
-        // TODO N-C3: insert overflow into the player's inventory and drop what does not fit
-        return new HandItemAccess(player, hand);
+        return of(ContainerItemContext.forPlayerInteraction(player, hand));
     }
 
     /**
-     * Item access to an unattached stack
+     * {@return an access backed by the given Fabric context}
+     */
+    static ItemAccess of(ContainerItemContext context)
+    {
+        if (context instanceof ItemAccessContext accessContext)
+        {
+            return accessContext.access();
+        }
+        return new ContextItemAccess(context);
+    }
+
+    /**
+     * Item access to an unattached stack, the stack is modified in place. The access can only ever contain the item the
+     * stack held when the access was created: an emptied stack can be refilled with that item (and any components), a
+     * different item is rejected
      */
     class StackItemAccess implements ItemAccess
     {
-        protected ItemStack stack;
+        private final ItemStack stack;
+        private final Item item;
+        private final Participant participant = new Participant();
 
         protected StackItemAccess(ItemStack stack)
         {
             this.stack = stack;
+            this.item = stack.isEmpty() ? Items.AIR : stack.getItem();
         }
 
         @Override
@@ -82,49 +112,90 @@ public interface ItemAccess
         @Override
         public int getAmount()
         {
-            return stack.getCount();
+            return stack.isEmpty() ? 0 : stack.getCount();
         }
 
         @Override
         public int insert(ItemResource resource, int amount, TransactionContext transaction)
         {
-            // TODO N-C3
-            return 0;
+            if (amount <= 0 || resource.isEmpty() || item == Items.AIR || !resource.is(item))
+            {
+                return 0;
+            }
+
+            if (stack.isEmpty())
+            {
+                int inserted = Math.min(amount, resource.getMaxStackSize());
+                participant.updateSnapshots(transaction.fabric());
+                setState(stack, resource.getComponentsPatch(), inserted);
+                return inserted;
+            }
+
+            if (!resource.matches(stack))
+            {
+                return 0;
+            }
+            int inserted = Math.min(amount, resource.getMaxStackSize() - stack.getCount());
+            if (inserted <= 0)
+            {
+                return 0;
+            }
+            participant.updateSnapshots(transaction.fabric());
+            stack.grow(inserted);
+            return inserted;
         }
 
         @Override
         public int extract(ItemResource resource, int amount, TransactionContext transaction)
         {
-            // TODO N-C3
-            return 0;
-        }
-    }
-
-    /**
-     * Item access to the stack in a player's hand
-     */
-    class HandItemAccess extends StackItemAccess
-    {
-        private final Player player;
-        private final InteractionHand hand;
-
-        protected HandItemAccess(Player player, InteractionHand hand)
-        {
-            super(player.getItemInHand(hand));
-            this.player = player;
-            this.hand = hand;
+            if (amount <= 0 || resource.isEmpty() || stack.isEmpty() || !resource.matches(stack))
+            {
+                return 0;
+            }
+            int extracted = Math.min(amount, stack.getCount());
+            participant.updateSnapshots(transaction.fabric());
+            stack.shrink(extracted);
+            return extracted;
         }
 
-        @Override
-        public ItemResource getResource()
+        /**
+         * Sets the component patch and the count of the stack in one step. Both have to be set together: vanilla reports
+         * an empty patch for an empty stack ({@code count <= 0}), so resetting the components of an emptied stack would see
+         * nothing to reset, the old components (i.e. the fluid of a drained tank item) would survive and
+         * {@link ItemStack#applyComponents} would only add to them. The stack therefore gets a count of at least 1 while
+         * the patch is replaced, and its final count afterwards, which is exactly 0 for an emptied stack
+         */
+        private static void setState(ItemStack stack, DataComponentPatch patch, int count)
         {
-            return ItemResource.of(player.getItemInHand(hand));
+            stack.setCount(Math.max(count, 1));
+            for (DataComponentType<?> type : stack.getComponentsPatch().entrySet().stream().map(Map.Entry::getKey).toList())
+            {
+                resetToPrototype(stack, type);
+            }
+            stack.applyComponents(patch);
+            stack.setCount(count);
         }
 
-        @Override
-        public int getAmount()
+        private static <T> void resetToPrototype(ItemStack stack, DataComponentType<T> type)
         {
-            return player.getItemInHand(hand).getCount();
+            stack.set(type, stack.getPrototype().get(type));
+        }
+
+        private record StackState(int count, DataComponentPatch patch) { }
+
+        private final class Participant extends SnapshotParticipant<StackState>
+        {
+            @Override
+            protected StackState createSnapshot()
+            {
+                return new StackState(stack.getCount(), stack.getComponentsPatch());
+            }
+
+            @Override
+            protected void readSnapshot(StackState snapshot)
+            {
+                setState(stack, snapshot.patch(), snapshot.count());
+            }
         }
     }
 }

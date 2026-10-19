@@ -46,6 +46,16 @@ public final class FramedHopperBlockEntity extends HopperBlockEntity implements 
         return FBContent.BE_TYPE_FRAMED_HOPPER.value();
     }
 
+    /**
+     * Vanilla validates the block state against the type passed to the super constructor (NeoForge validates against
+     * {@link #getType()}), which would reject the framed block
+     */
+    @Override
+    public boolean isValidBlockState(BlockState state)
+    {
+        return getType().isValid(state);
+    }
+
     @Override
     public WrappedFramedBlockEntity unwrap()
     {

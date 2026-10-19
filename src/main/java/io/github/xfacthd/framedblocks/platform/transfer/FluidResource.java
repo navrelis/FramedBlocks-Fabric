@@ -1,6 +1,7 @@
 package io.github.xfacthd.framedblocks.platform.transfer;
 
 import com.mojang.serialization.Codec;
+import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
 import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.material.Fluid;
@@ -40,6 +41,14 @@ public final class FluidResource implements Resource
         return fluid == Fluids.EMPTY ? EMPTY : new FluidResource(fluid, patch);
     }
 
+    /**
+     * {@return the resource equivalent to the given Fabric variant}
+     */
+    public static FluidResource of(FluidVariant variant)
+    {
+        return variant.isBlank() ? EMPTY : new FluidResource(variant.getFluid(), variant.getComponents());
+    }
+
     public static FluidResource of(FluidStack stack)
     {
         return of(stack.getFluid(), stack.getComponentsPatch());
@@ -74,6 +83,14 @@ public final class FluidResource implements Resource
     public boolean matches(FluidStack stack)
     {
         return stack.getFluid() == fluid && patch.equals(stack.getComponentsPatch());
+    }
+
+    /**
+     * {@return the Fabric variant equivalent to this resource}
+     */
+    public FluidVariant toVariant()
+    {
+        return isEmpty() ? FluidVariant.blank() : FluidVariant.of(fluid, patch);
     }
 
     public FluidStack toStack(int amount)

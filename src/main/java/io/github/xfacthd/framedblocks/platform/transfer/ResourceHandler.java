@@ -41,13 +41,18 @@ public interface ResourceHandler<T extends Resource>
     int extract(int index, T resource, int amount, TransactionContext transaction);
 
     /**
-     * Inserts the given resource into any slot
+     * Inserts the given resource into any slot, in slot order (as NeoForge does). All insertion goes through the indexed
+     * {@link #insert(int, Resource, int, TransactionContext)}, so restrictions applied by implementations or delegating
+     * handlers on a slot are honored
      * @return the amount that was actually inserted
+     * @throws IllegalArgumentException if the resource is empty or the amount is negative
      */
     default int insert(T resource, int amount, TransactionContext transaction)
     {
+        checkNonEmptyNonNegative(resource, amount);
+        int size = size();
         int inserted = 0;
-        for (int i = 0; i < size() && inserted < amount; i++)
+        for (int i = 0; i < size && inserted < amount; i++)
         {
             inserted += insert(i, resource, amount - inserted, transaction);
         }
@@ -55,16 +60,33 @@ public interface ResourceHandler<T extends Resource>
     }
 
     /**
-     * Extracts the given resource from any slot
+     * Extracts the given resource from any slot, in slot order. All extraction goes through the indexed
+     * {@link #extract(int, Resource, int, TransactionContext)}, so restrictions applied by implementations or delegating
+     * handlers on a slot are honored
      * @return the amount that was actually extracted
+     * @throws IllegalArgumentException if the resource is empty or the amount is negative
      */
     default int extract(T resource, int amount, TransactionContext transaction)
     {
+        checkNonEmptyNonNegative(resource, amount);
+        int size = size();
         int extracted = 0;
-        for (int i = 0; i < size() && extracted < amount; i++)
+        for (int i = 0; i < size && extracted < amount; i++)
         {
             extracted += extract(i, resource, amount - extracted, transaction);
         }
         return extracted;
+    }
+
+    private static void checkNonEmptyNonNegative(Resource resource, int amount)
+    {
+        if (resource.isEmpty())
+        {
+            throw new IllegalArgumentException("Resource must not be empty");
+        }
+        if (amount < 0)
+        {
+            throw new IllegalArgumentException("Amount must not be negative: " + amount);
+        }
     }
 }

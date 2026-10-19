@@ -11,6 +11,11 @@ public final class ExtConfigView
 {
     public interface Server extends ConfigView.Server
     {
+        /**
+         * If false, the Powered Framing Saw works without consuming energy
+         */
+        boolean doesPoweredSawRequireEnergy();
+
         int getPoweredSawEnergyCapacity();
 
         int getPoweredSawMaxInput();

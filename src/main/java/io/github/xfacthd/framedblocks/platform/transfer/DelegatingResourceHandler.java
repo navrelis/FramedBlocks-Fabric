@@ -3,7 +3,10 @@ package io.github.xfacthd.framedblocks.platform.transfer;
 import java.util.function.Supplier;
 
 /**
- * Stand-in for NeoForge's {@code DelegatingResourceHandler}: forwards all calls to the delegate
+ * Stand-in for NeoForge's {@code DelegatingResourceHandler}: forwards all <em>indexed</em> calls to the delegate.
+ * The index-less {@code insert()}/{@code extract()} methods are deliberately NOT forwarded: they are inherited from
+ * {@link ResourceHandler} and loop over the indexed calls of this class, so subclasses which restrict a slot by
+ * overriding the indexed methods (i.e. {@code canExtract()}) cannot be bypassed through the index-less variants
  * <p>
  * Owner: N-C3
  */
@@ -61,17 +64,5 @@ public class DelegatingResourceHandler<T extends Resource> implements ResourceHa
     public int extract(int index, T resource, int amount, TransactionContext transaction)
     {
         return delegate.get().extract(index, resource, amount, transaction);
-    }
-
-    @Override
-    public int insert(T resource, int amount, TransactionContext transaction)
-    {
-        return delegate.get().insert(resource, amount, transaction);
-    }
-
-    @Override
-    public int extract(T resource, int amount, TransactionContext transaction)
-    {
-        return delegate.get().extract(resource, amount, transaction);
     }
 }
