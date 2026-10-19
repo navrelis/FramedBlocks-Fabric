@@ -539,34 +539,40 @@ class DeferredRegister<T>
 
 | Class | Kind | Owner | Notes / stub behaviour |
 |---|---|---|---|
-| `BlockCapability` | adapted | N-C3 | New. Working id holder (no lookup behind it yet) |
-| `Capabilities` | adapted | N-C3 | New. Working constants Item.BLOCK, Fluid.BLOCK, Fluid.ITEM, Energy.BLOCK (ids only) |
-| `DelegatingResourceHandler` | adapted | N-C3 | New. Working pure delegation |
+| `BlockCapability` | adapted | N-C3 | New. Id holder, the lookup is chosen by `TransferSetup` from the capability constant |
+| `Capabilities` | adapted | N-C3 | New. Constants Item.BLOCK (ItemStorage.SIDED), Fluid.BLOCK (FluidStorage.SIDED), Fluid.ITEM (FluidStorage.ITEM), Energy.BLOCK (Team Reborn EnergyStorage.SIDED) |
+| `DelegatingResourceHandler` | implemented | N-C3 | Forwards the indexed calls only. The index-less insert()/extract() overrides of the stub were removed (they bypassed per-slot restrictions of subclasses such as `ExternalItemResourceHandler`), the interface defaults loop over the indexed calls |
 | `EnergyHandler` | adapted | N-C3 | New. Interface |
 | `FluidResource` | adapted | N-C3 | New. Working immutable fluid + component patch |
 | `FluidStack` | adapted | N-C3 | Carried over from the 1.21.1 port and adapted to 1.21.11 (codecs). Amounts are in mB, not Fabric droplets |
-| `FluidStacksResourceHandler` | stub | N-C3 | Slot bookkeeping and set() work; insert()/extract() return 0 (nothing is transferred), serialize()/deserialize() are no-ops so the contents are NOT saved (TODO N-C3 x4) |
-| `FluidType` | adapted | N-C3 | New. BUCKET_VOLUME = 1000 (mB), getDescription(fluid) via the fluid translation key |
-| `FluidUtil` | stub | N-C3 | interactWithFluidHandler() returns false (TODO N-C3) |
+| `FluidStacksResourceHandler` | implemented | N-C3 | Leaf handler (amounts in mB): one private snapshot participant per tank, notifications from the final commit only, serialize()/deserialize() store/read `tank_<i>` |
+| `FluidType` | implemented | N-C3 | BUCKET_VOLUME = 1000 (mB), getDescription(fluid) via the fluid translation key. Added: `DROPLETS_PER_MB`, `toMillibuckets(long)`, `toDroplets(int)` |
+| `FluidUtil` | implemented | N-C3 | interactWithFluidHandler() runs `FluidStorageUtil.interactWithFluidStorage` on the Fabric view of the handler |
 | `IndexModifier` | adapted | N-C3 | New. Interface |
-| `ItemAccess` | stub | N-C3 | Interface + StackItemAccess/HandItemAccess. getResource()/getAmount() work, insert()/extract() return 0 (TODO N-C3 x2), forPlayerInteraction() has no overflow handling (TODO N-C3) |
-| `ItemAccessFluidHandler` | stub | N-C3 | Read side works (reads the SimpleFluidContent component), insert()/extract() return 0 (TODO N-C3 x2) |
-| `ItemCapability` | adapted | N-C3 | New. Working id + type holder (no lookup behind it yet) |
-| `ItemCapabilityHelper` | stub | N-C3 | Both getCapability() overloads return null, invalidateCapabilities() is a no-op (TODO N-C3 x3). Consequence: every CamoApplicator/fluid item lookup misses |
-| `ItemResource` | adapted | N-C3 | New. Working immutable item + component patch |
-| `ItemStacksResourceHandler` | stub | N-C3 | Slot bookkeeping, set() and (de)serialisation work; insert()/extract() return 0 (TODO N-C3 x2) |
-| `RegisterCapabilitiesEvent` | adapted | N-C3 | New. Working collector of BE and item registrations; TransferSetup does not bind them yet |
+| `ItemAccess` | implemented | N-C3 | Interface unchanged, `of(ContainerItemContext)` added. forStack() = in-place leaf (own participant), forPlayerInteraction() = `ContainerItemContext.forPlayerInteraction` (overflow into the inventory, creative never consumes). `HandItemAccess` removed (replaced by the package-private `ContextItemAccess`), `StackItemAccess` keeps its name but its constructor/fields changed |
+| `ItemAccessFluidHandler` | implemented | N-C3 | Single tank in a data component, changes are an extract+insert exchange on the ItemAccess in a nested transaction, no state (and no participant) of its own |
+| `ItemCapability` | adapted | N-C3 | New. Id + type holder, other than Fluid.ITEM it maps to an `ItemApiLookup` with the same id |
+| `ItemCapabilityHelper` | implemented | N-C3 | Fluid item capability: registered providers first, then Fabric `FluidStorage.ITEM` wrapped in `FabricFluidStorageHandler`; all other capabilities via an `ItemApiLookup`; invalidateCapabilities() stays a no-op (documented) |
+| `ItemResource` | implemented | N-C3 | Added `of(ItemVariant)`, `toVariant()`; toStack() now uses the registry holder (a `Holder.direct` stack failed tag checks) |
+| `ItemStacksResourceHandler` | implemented | N-C3 | Leaf handler: one private snapshot participant per slot, stacks are replaced never mutated, notifications from the final commit only (once per changed slot, with the previous stack) |
+| `RegisterCapabilitiesEvent` | implemented | N-C3 | Collector, bound to the Fabric lookups by `TransferSetup` |
 | `Resource` | adapted | N-C3 | New. Interface |
-| `ResourceHandler` | adapted | N-C3 | New. Interface; the default insert/extract(resource, ...) iterate over the slots |
-| `ResourceHandlerSlot` | adapted | N-C3 | New. Working menu slot over a ResourceHandler<ItemResource> (no TODO); reads work, writes go through IndexModifier.set() |
+| `ResourceHandler` | implemented | N-C3 | Interface; the index-less insert()/extract() defaults loop over the indexed calls (insert fills slots already holding the resource first) |
+| `ResourceHandlerSlot` | implemented | N-C3 | Menu slot which caches the stack it returned from getItem(); setChanged() writes an in-place modified stack back through the IndexModifier (shift-click relies on it) |
 | `ResourceHandlerUtil` | adapted | N-C3 | New. Working comparator signal calculation |
 | `ResourceStack` | adapted | N-C3 | New. Record |
-| `SimpleEnergyHandler` | stub | N-C3 | Energy field, capacity and (de)serialisation work; insert()/extract() return 0 (TODO N-C3 x2) |
+| `SimpleEnergyHandler` | implemented | N-C3 | Leaf handler: private snapshot participant, onEnergyChanged() from the final commit only |
 | `SimpleFluidContent` | adapted | N-C3 | Carried over from the 1.21.1 port and adapted (codecs, 1.21.11 FluidStack) |
-| `Transaction` | adapted | N-C3 | New. Working wrapper around the Fabric Transaction (open nested/outer, commit, close) |
-| `TransactionContext` | adapted | N-C3 | New. Interface exposing the wrapped Fabric TransactionContext |
-| `TransferSetup` | stub | N-C3 | Only posts RegisterCapabilitiesEvent; the collected registrations are not bound to ItemStorage/FluidStorage/EnergyStorage lookups (TODO N-C3) |
-| `VanillaContainerWrapper` | stub | N-C3 | Read side works; insert()/extract() return 0 (TODO N-C3 x2) |
+| `Transaction` | implemented | N-C3 | Wrapper around the Fabric Transaction. Deviation: `open(null)`/`openRoot()` nest into the current Fabric transaction instead of throwing; `abort()` added |
+| `TransactionContext` | implemented | N-C3 | Interface exposing the wrapped Fabric context; `of(fabricContext)` added |
+| `TransferSetup` | implemented | N-C3 | Posts the event and binds item/fluid block, fluid item and other item registrations to the Fabric lookups; energy is bound by `EnergyCompat` only if Team Reborn Energy is loaded |
+| `VanillaContainerWrapper` | implemented | N-C3 | Stateless view over Fabric `InventoryStorage.of(container, side)`; `of(container, side)` and `storage()` added |
+| `ContextItemAccess` | implemented | N-C3 | New, package-private. Stateless `ItemAccess` over a Fabric `ContainerItemContext` |
+| `FabricFluidStorageHandler` | implemented | N-C3 | New. Consumes a Fabric `Storage<FluidVariant>` as `ResourceHandler<FluidResource>` (mB over droplets, nested transactions, aborts on fractions of a millibucket) |
+| `FluidResourceHandlerStorage` | implemented | N-C3 | New. Stateless Fabric `Storage<FluidVariant>` view of a fluid `ResourceHandler` |
+| `ItemAccessContext` | implemented | N-C3 | New, package-private. Presents an `ItemAccess` as a Fabric `ContainerItemContext` |
+| `ItemResourceHandlerStorage` | implemented | N-C3 | New. Stateless Fabric `SlottedStorage<ItemVariant>` view of an item `ResourceHandler` |
+| `TrackedParticipant` | implemented | N-C3 | New, package-private. Snapshot participant base of the leaf handlers (reports the change once, on final commit) |
 
 Public signatures:
 
@@ -991,28 +997,8 @@ interface ValueIOSerializable
 - `platform/model/BakedQuadHelper.java:59` — N-B1 — stub body of create(): builds a vanilla BakedQuad, normals/colors/AO arguments are dropped
 - `platform/model/ModelHelper.java:42` — N-B1 — collectParts(): models which only implement emitQuads() must be captured through a mesh; currently falls back to the vanilla 4-arg collectParts
 - `platform/model/RenderTypeHelper.java:19` — N-B1 — getEntityRenderType(): verify the layer mapping against NeoForge
-- `platform/transfer/FluidStacksResourceHandler.java:57` — N-C3 — stub body of insert(): returns 0, nothing is transferred
-- `platform/transfer/FluidStacksResourceHandler.java:64` — N-C3 — stub body of extract(): returns 0, nothing is transferred
-- `platform/transfer/FluidStacksResourceHandler.java:83` — N-C3 — stub body of serialize(): no-op, tank contents are not saved
-- `platform/transfer/FluidStacksResourceHandler.java:89` — N-C3 — stub body of deserialize(): no-op, tank contents are not loaded
-- `platform/transfer/FluidUtil.java:20` — N-C3 — stub body of interactWithFluidHandler(): returns false
-- `platform/transfer/ItemAccess.java:60` — N-C3 — forPlayerInteraction(): insert overflow into the player inventory and drop what does not fit (not implemented)
-- `platform/transfer/ItemAccess.java:91` — N-C3 — stub body of insert(): returns 0, nothing is transferred
-- `platform/transfer/ItemAccess.java:98` — N-C3 — stub body of extract(): returns 0, nothing is transferred
-- `platform/transfer/ItemAccessFluidHandler.java:62` — N-C3 — stub body of insert(): returns 0, nothing is transferred
-- `platform/transfer/ItemAccessFluidHandler.java:69` — N-C3 — stub body of extract(): returns 0, nothing is transferred
-- `platform/transfer/ItemCapabilityHelper.java:20` — N-C3 — getCapability(stack, cap, ctx): query the Fabric item storage lookup; currently returns null
-- `platform/transfer/ItemCapabilityHelper.java:30` — N-C3 — getCapability(stack, cap): query a Fabric ItemApiLookup; currently returns null
-- `platform/transfer/ItemCapabilityHelper.java:39` — N-C3 — invalidateCapabilities(): no-op (Fabric lookups are not cached)
-- `platform/transfer/ItemStacksResourceHandler.java:62` — N-C3 — stub body of insert(): returns 0, nothing is transferred
-- `platform/transfer/ItemStacksResourceHandler.java:69` — N-C3 — stub body of extract(): returns 0, nothing is transferred
-- `platform/transfer/SimpleEnergyHandler.java:41` — N-C3 — stub body of insert(): returns 0, nothing is transferred
-- `platform/transfer/SimpleEnergyHandler.java:48` — N-C3 — stub body of extract(): returns 0, nothing is transferred
-- `platform/transfer/TransferSetup.java:14` — N-C3 — init(): bind the collected registrations to the Fabric lookups (ItemStorage.SIDED, FluidStorage.SIDED/ITEM, EnergyStorage.SIDED); currently only posts RegisterCapabilitiesEvent
-- `platform/transfer/VanillaContainerWrapper.java:58` — N-C3 — stub body of insert(): returns 0, nothing is transferred
-- `platform/transfer/VanillaContainerWrapper.java:65` — N-C3 — stub body of extract(): returns 0, nothing is transferred
 
-Per lane: N-B1 14, N-B3 5, N-C1 1, N-C2 3, N-C3 20, N-C4b 1, N-C5 2, N-E1 5, N-E2 1, N-K 3.
+Per lane: N-B1 14, N-B3 5, N-C1 1, N-C2 3, N-C3 0, N-C4b 1, N-C5 2, N-E1 5, N-E2 1, N-K 3.
 
 Other `TODO` comments in the tree (no lane tag) are upstream's own and untouched: `IFramedBlock.java:91`, `SlopeToggleBlock.java:9`, `FramedDoubleBlockModel.java:69`, `BlockOverlayCacheKey.java:166`, `BlockOverlayGenerator.java:95,118`, `FramedPaneBlock.java:98`, `FramedDiagonalGlassPaneBlock.java:99`, `FramingSawTransferHandler.java:83,94`, `FramedSolidPrismSlopePanelCorner{,Wall}Block.java:9`.
 
@@ -1029,7 +1015,7 @@ Other `TODO` comments in the tree (no lane tag) are upstream's own and untouched
 | 3 | `FramedRegistries.init()` (camo container factory registry, `FabricRegistryBuilder`), `DynamicRegistrySetup.init()` (`framedblocks:block_overlay` synced datapack registry) | N-C1 |
 | 4 | `FBContent.init()` (explicit `registerAll()` order: data components, camo factories, blocks, items, BE types, menus, recipe types/serializers/book categories/displays, creative tabs, particles, loot types, then `CustomIngredientSerializer.register` for the JEI dummy ingredient) | N-C1 |
 | 5 | `ModEvents.addListener(...)` for `RegisterCapabilitiesEvent` (CapabilitySetup), `RegisterPayloadHandlersEvent` (NetworkHandler), `RegisterBlueprintCopyBehavioursEvent`, `RegisterDataMapTypesEvent`, `DataMapsUpdatedEvent` | N-C3 / N-C2 / N-C1 |
-| 6 | **Lane hooks, in this order:** `TransferSetup.init()` (N-C3, stub), `NetworkSetup.init()` (N-C2, posts the payload registration event, works), `DataMapSetup.init()` (N-C2, stub), `LightSetup.init()` (N-C5, stub) | see left |
+| 6 | **Lane hooks, in this order:** `TransferSetup.init()` (N-C3, binds the Fabric lookups), `NetworkSetup.init()` (N-C2, posts the payload registration event, works), `DataMapSetup.init()` (N-C2, stub), `LightSetup.init()` (N-C5, stub) | see left |
 | 7 | `extendPoiTypes()` (lightning rod POI via access widener) | N-C1 |
 | 8 | BE load queue: `ServerBlockEntityEvents.BLOCK_ENTITY_LOAD` → `FreshBlockEntityQueue.enqueue`, `START_WORLD_TICK` → `drain`, `SERVER_STOPPED` → `clear`; client counterparts in nested `ClientHooks` (only if `Platform.isClient()`) | N-C4b |
 | 9 | `AttackBlockCallback` → `EventHandler.onBlockLeftClick`, `UseBlockCallback` → `EventHandler.onBlockRightClick` (brush handling is a no-op, TODO N-C4b), `SERVER_STOPPED` → `EventHandler`/`CullingUpdateTracker.onServerShutdown`, `START_WORLD_TICK` → `CullingUpdateTracker.onServerLevelTick`, `FramingSawRecipeCache.init()` | N-C4b / N-C2 |

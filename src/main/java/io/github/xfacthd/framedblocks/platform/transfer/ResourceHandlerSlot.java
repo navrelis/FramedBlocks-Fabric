@@ -7,7 +7,14 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
 /**
- * Stand-in for NeoForge's {@code ResourceHandlerSlot}: a menu slot backed by a slot of a {@link ResourceHandler}
+ * Stand-in for NeoForge's {@code ResourceHandlerSlot}: a menu slot backed by a slot of a {@link ResourceHandler}.
+ * <p>
+ * Vanilla menu code (shift-click via {@code moveItemStackTo()}, {@code safeInsert()}, ...) modifies the stack returned
+ * by {@link #getItem()} in place and relies on that modification reaching the container, either by aliasing or by a
+ * following {@link #setChanged()}. The handler hands out copies, so this slot caches the stack it returned and
+ * {@link #setChanged()} writes the cached stack back through the {@link IndexModifier} if it was modified. Writes made
+ * through {@link #set(ItemStack)} and {@link #remove(int)} refresh the cache; a cache which no longer matches the handler
+ * (the handler was changed from elsewhere) is dropped on the next {@link #getItem()}
  * <p>
  * Owner: N-C3
  */
@@ -18,6 +25,9 @@ public class ResourceHandlerSlot extends Slot
     private final ResourceHandler<ItemResource> handler;
     private final IndexModifier<ItemResource> indexModifier;
     private final int index;
+    private ItemStack cachedStack = ItemStack.EMPTY;
+    private ItemResource cachedResource = ItemResource.EMPTY;
+    private int cachedAmount = 0;
 
     public ResourceHandlerSlot(ResourceHandler<ItemResource> handler, IndexModifier<ItemResource> indexModifier, int index, int x, int y)
     {
@@ -30,7 +40,20 @@ public class ResourceHandlerSlot extends Slot
     @Override
     public ItemStack getItem()
     {
-        return handler.getResource(index).toStack(handler.getAmountAsInt(index));
+        ItemResource resource = handler.getResource(index);
+        int amount = handler.getAmountAsInt(index);
+        if (amount <= 0 || resource.isEmpty())
+        {
+            resource = ItemResource.EMPTY;
+            amount = 0;
+        }
+        if (amount != cachedAmount || !resource.equals(cachedResource))
+        {
+            cachedResource = resource;
+            cachedAmount = amount;
+            cachedStack = resource.toStack(amount);
+        }
+        return cachedStack;
     }
 
     @Override
@@ -43,12 +66,38 @@ public class ResourceHandlerSlot extends Slot
     public void set(ItemStack stack)
     {
         indexModifier.set(index, ItemResource.of(stack), stack.isEmpty() ? 0 : stack.getCount());
-        setChanged();
+        refreshCache();
+        super.setChanged();
     }
 
     public void initialize(ItemStack stack)
     {
         set(stack);
+    }
+
+    /**
+     * Writes the stack returned by {@link #getItem()} back to the handler if it was modified in place
+     */
+    @Override
+    public void setChanged()
+    {
+        ItemResource resource = ItemResource.of(cachedStack);
+        int amount = cachedStack.isEmpty() ? 0 : cachedStack.getCount();
+        if (amount != cachedAmount || !resource.equals(cachedResource))
+        {
+            indexModifier.set(index, resource, amount);
+            refreshCache();
+        }
+        super.setChanged();
+    }
+
+    private void refreshCache()
+    {
+        // Re-reads the handler, the next getItem() returns a fresh stack which is in sync with the handler
+        cachedResource = ItemResource.EMPTY;
+        cachedAmount = 0;
+        cachedStack = ItemStack.EMPTY;
+        getItem();
     }
 
     @Override
@@ -75,7 +124,8 @@ public class ResourceHandlerSlot extends Slot
 
         ItemStack result = current.copyWithCount(taken);
         indexModifier.set(index, ItemResource.of(current), current.getCount() - taken);
-        setChanged();
+        refreshCache();
+        super.setChanged();
         return result;
     }
 

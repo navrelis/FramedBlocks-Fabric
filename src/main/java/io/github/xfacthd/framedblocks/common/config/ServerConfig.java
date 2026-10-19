@@ -19,6 +19,7 @@ public final class ServerConfig
     private static final String KEY_CONSUME_CAMO_ITEM = "consumeCamoItem";
     private static final String KEY_GLOWSTONE_LIGHT_LEVEL = "glowstoneLightLevel";
     private static final String KEY_FIREPROOF_BLOCKS = "fireproofBlocks";
+    private static final String KEY_POWERED_SAW_REQUIRES_ENERGY = "poweredSawRequiresEnergy";
     private static final String KEY_POWERED_SAW_ENERGY_CAPACITY = "energyCapacity";
     private static final String KEY_POWERED_SAW_MAX_RECEIVE = "maxReceive";
     private static final String KEY_POWERED_SAW_CONSUMPTION = "consumption";
@@ -34,6 +35,7 @@ public final class ServerConfig
     public static final ModConfigSpec.IntValue GLOWSTONE_LIGHT_LEVEL_VALUE;
     public static final ModConfigSpec.BooleanValue FIREPROOF_BLOCKS_VALUE;
 
+    public static final ModConfigSpec.BooleanValue POWERED_SAW_REQUIRES_ENERGY_VALUE;
     public static final ModConfigSpec.IntValue POWERED_SAW_ENERGY_CAPACITY_VALUE;
     public static final ModConfigSpec.IntValue POWERED_SAW_MAX_RECEIVE_VALUE;
     public static final ModConfigSpec.IntValue POWERED_SAW_CONSUMPTION_VALUE;
@@ -46,6 +48,7 @@ public final class ServerConfig
     private static int glowstoneLightLevel = 15;
     private static boolean fireproofBlocks = false;
 
+    private static boolean poweredSawRequiresEnergy = false;
     private static int poweredSawEnergyCapacity = 0;
     private static int poweredSawMaxReceive = 0;
     private static int poweredSawConsumption = 0;
@@ -90,6 +93,14 @@ public final class ServerConfig
         builder.pop();
 
         builder.translation(TRANSLATION_CATEGORY_POWERED_FRAMING_SAW).push("powered_framing_saw");
+        POWERED_SAW_REQUIRES_ENERGY_VALUE = builder
+                .comment(
+                        "If true, the Powered Framing Saw consumes energy and does nothing without it. If false, the saw works without energy " +
+                        "and does not use the energy-related settings below. The energy buffer of the saw can be filled from every side except " +
+                        "the top through Team Reborn Energy when that mod is installed"
+                )
+                .translation(translate(KEY_POWERED_SAW_REQUIRES_ENERGY))
+                .define(KEY_POWERED_SAW_REQUIRES_ENERGY, false);
         POWERED_SAW_ENERGY_CAPACITY_VALUE = builder
                 .comment("The amount of power the Powered Framing Saw can store")
                 .translation(translate(KEY_POWERED_SAW_ENERGY_CAPACITY))
@@ -131,6 +142,7 @@ public final class ServerConfig
             glowstoneLightLevel = GLOWSTONE_LIGHT_LEVEL_VALUE.get();
             fireproofBlocks = FIREPROOF_BLOCKS_VALUE.get();
 
+            poweredSawRequiresEnergy = POWERED_SAW_REQUIRES_ENERGY_VALUE.get();
             poweredSawEnergyCapacity = POWERED_SAW_ENERGY_CAPACITY_VALUE.get();
             poweredSawMaxReceive = POWERED_SAW_MAX_RECEIVE_VALUE.get();
             poweredSawConsumption = POWERED_SAW_CONSUMPTION_VALUE.get();
@@ -178,6 +190,12 @@ public final class ServerConfig
         public boolean areBlocksFireproof()
         {
             return fireproofBlocks;
+        }
+
+        @Override
+        public boolean doesPoweredSawRequireEnergy()
+        {
+            return poweredSawRequiresEnergy;
         }
 
         @Override

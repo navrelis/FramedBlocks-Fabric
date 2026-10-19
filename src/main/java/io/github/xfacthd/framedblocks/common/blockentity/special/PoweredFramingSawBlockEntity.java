@@ -118,7 +118,10 @@ public class PoweredFramingSawBlockEntity extends BlockEntity
                 level.setBlockAndUpdate(pos, state.setValue(PropertyHolder.ACTIVE, true));
             }
 
-            be.energyStorage.extractEnergyInternal(be.energyConsumption);
+            if (ServerConfig.VIEW.doesPoweredSawRequireEnergy())
+            {
+                be.energyStorage.extractEnergyInternal(be.energyConsumption);
+            }
             be.progress++;
 
             if (be.progress >= be.craftingDuration)
@@ -167,7 +170,7 @@ public class PoweredFramingSawBlockEntity extends BlockEntity
     private boolean canRun()
     {
         if (selectedRecipe == null || !recipeSatisfied) return false;
-        if (energyStorage.getAmountAsInt() < energyConsumption) return false;
+        if (ServerConfig.VIEW.doesPoweredSawRequireEnergy() && energyStorage.getAmountAsInt() < energyConsumption) return false;
 
         ItemResource output = itemHandler.getResource(FramingSawMenu.SLOT_RESULT);
         if (!output.isEmpty())
@@ -291,6 +294,11 @@ public class PoweredFramingSawBlockEntity extends BlockEntity
 
     public int getEnergy()
     {
+        if (!ServerConfig.VIEW.doesPoweredSawRequireEnergy())
+        {
+            // Display a full buffer if the saw does not consume energy
+            return energyStorage.getCapacity();
+        }
         return energyStorage.getAmountAsInt();
     }
 

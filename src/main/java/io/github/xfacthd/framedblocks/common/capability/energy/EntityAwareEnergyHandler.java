@@ -12,17 +12,32 @@ public class EntityAwareEnergyHandler extends SimpleEnergyHandler
         this.changeNotifier = changeNotifier;
     }
 
+    /**
+     * Consumes energy for the work of the block entity itself. Bypasses the transaction machinery and the extraction
+     * limit, notifies immediately. Must not be called while a transfer transaction is open
+     */
     public void extractEnergyInternal(int maxExtract)
     {
         int prevEnergy = energy;
-        energy -= maxExtract;
-        onEnergyChanged(prevEnergy);
+        energy = Math.max(0, energy - maxExtract);
+        if (energy != prevEnergy)
+        {
+            onEnergyChanged(prevEnergy);
+        }
     }
 
     @Override
     protected void onEnergyChanged(int previousEnergy)
     {
         changeNotifier.run();
+    }
+
+    /**
+     * Sets the stored energy without notifying, for tests and for restoring state outside of transactions
+     */
+    public void setEnergySilently(int energy)
+    {
+        this.energy = Math.max(0, Math.min(capacity, energy));
     }
 
     public int getMaxReceive()

@@ -1,6 +1,7 @@
 package io.github.xfacthd.framedblocks.platform.transfer;
 
 import com.mojang.serialization.Codec;
+import net.fabricmc.fabric.api.transfer.v1.item.ItemVariant;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.core.component.DataComponentType;
@@ -68,6 +69,14 @@ public final class ItemResource implements Resource
     public static ItemResource of(Holder<Item> item, DataComponentPatch patch)
     {
         return of(item.value(), patch);
+    }
+
+    /**
+     * {@return the resource equivalent to the given Fabric variant}
+     */
+    public static ItemResource of(ItemVariant variant)
+    {
+        return variant.isBlank() ? EMPTY : new ItemResource(variant.getItem(), variant.getComponents());
     }
 
     public static ItemResource of(ItemStack stack)
@@ -141,6 +150,14 @@ public final class ItemResource implements Resource
         return toStack().getOrDefault(DataComponents.MAX_STACK_SIZE, 64);
     }
 
+    /**
+     * {@return the Fabric variant equivalent to this resource}
+     */
+    public ItemVariant toVariant()
+    {
+        return isEmpty() ? ItemVariant.blank() : ItemVariant.of(item, patch);
+    }
+
     public ItemStack toStack()
     {
         return toStack(1);
@@ -152,7 +169,7 @@ public final class ItemResource implements Resource
         {
             return ItemStack.EMPTY;
         }
-        return new ItemStack(Holder.direct(item), count, patch);
+        return new ItemStack(item.builtInRegistryHolder(), count, patch);
     }
 
     @Override

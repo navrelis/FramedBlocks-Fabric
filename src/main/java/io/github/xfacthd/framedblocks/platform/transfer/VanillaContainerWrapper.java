@@ -1,43 +1,72 @@
 package io.github.xfacthd.framedblocks.platform.transfer;
 
+import net.fabricmc.fabric.api.transfer.v1.item.InventoryStorage;
+import net.fabricmc.fabric.api.transfer.v1.item.ItemVariant;
+import net.fabricmc.fabric.api.transfer.v1.storage.SlottedStorage;
+import net.fabricmc.fabric.api.transfer.v1.storage.base.SingleSlotStorage;
+import net.minecraft.core.Direction;
 import net.minecraft.world.Container;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Stand-in for NeoForge's {@code VanillaContainerWrapper}: exposes a vanilla {@link Container} as a {@link ResourceHandler}.
- * Fabric counterpart: {@code InventoryStorage}
+ * The wrapper is a thin view over Fabric's {@link InventoryStorage}, which owns the (single, per container slot)
+ * snapshot participants; the wrapper itself is stateless. Fabric's own special handling of vanilla containers
+ * (hoppers, chiseled bookshelves, furnaces, ...) therefore applies. When a wrapper is exposed to the Fabric Transfer API
+ * again, {@link #storage()} is returned instead of wrapping the wrapper
  * <p>
- * Owner: N-C3 (transactional {@code insert()}/{@code extract()} are not implemented yet and transfer nothing)
+ * Owner: N-C3
  */
 public final class VanillaContainerWrapper implements ResourceHandler<ItemResource>
 {
     private final Container container;
+    private final SlottedStorage<ItemVariant> storage;
 
-    private VanillaContainerWrapper(Container container)
+    private VanillaContainerWrapper(Container container, @Nullable Direction side)
     {
         this.container = container;
+        this.storage = InventoryStorage.of(container, side);
     }
 
     public static VanillaContainerWrapper of(Container container)
     {
-        return new VanillaContainerWrapper(container);
+        return new VanillaContainerWrapper(container, null);
+    }
+
+    public static VanillaContainerWrapper of(Container container, @Nullable Direction side)
+    {
+        return new VanillaContainerWrapper(container, side);
+    }
+
+    /**
+     * {@return the Fabric storage backing this wrapper}
+     */
+    public SlottedStorage<ItemVariant> storage()
+    {
+        return storage;
+    }
+
+    private SingleSlotStorage<ItemVariant> slot(int index)
+    {
+        return storage.getSlot(index);
     }
 
     @Override
     public int size()
     {
-        return container.getContainerSize();
+        return storage.getSlotCount();
     }
 
     @Override
     public ItemResource getResource(int index)
     {
-        return ItemResource.of(container.getItem(index));
+        return ItemResource.of(slot(index).getResource());
     }
 
     @Override
     public long getAmountAsLong(int index)
     {
-        return container.getItem(index).getCount();
+        return slot(index).getAmount();
     }
 
     @Override
@@ -55,14 +84,20 @@ public final class VanillaContainerWrapper implements ResourceHandler<ItemResour
     @Override
     public int insert(int index, ItemResource resource, int amount, TransactionContext transaction)
     {
-        // TODO N-C3
-        return 0;
+        if (amount <= 0 || resource.isEmpty())
+        {
+            return 0;
+        }
+        return (int) slot(index).insert(resource.toVariant(), amount, transaction.fabric());
     }
 
     @Override
     public int extract(int index, ItemResource resource, int amount, TransactionContext transaction)
     {
-        // TODO N-C3
-        return 0;
+        if (amount <= 0 || resource.isEmpty())
+        {
+            return 0;
+        }
+        return (int) slot(index).extract(resource.toVariant(), amount, transaction.fabric());
     }
 }

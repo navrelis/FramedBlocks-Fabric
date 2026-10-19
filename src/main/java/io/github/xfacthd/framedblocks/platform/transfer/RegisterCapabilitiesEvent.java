@@ -12,8 +12,8 @@ import java.util.List;
 /**
  * Stand-in for NeoForge's {@code RegisterCapabilitiesEvent}, dispatched through
  * {@link io.github.xfacthd.framedblocks.platform.event.ModEvents} by {@link TransferSetup}. The registrations are
- * collected here and have to be bound to Fabric's {@code ItemStorage.SIDED}, {@code FluidStorage.SIDED},
- * {@code FluidStorage.ITEM} and (Team Reborn Energy) {@code EnergyStorage.SIDED} lookups by N-C3
+ * collected here and bound to Fabric's {@code ItemStorage.SIDED}, {@code FluidStorage.SIDED},
+ * {@code FluidStorage.ITEM} and (Team Reborn Energy) {@code EnergyStorage.SIDED} lookups by {@link TransferSetup}
  * <p>
  * Owner: N-C3
  */
