@@ -28,7 +28,9 @@ import net.minecraft.world.level.block.state.BlockState;
 
 import java.util.Optional;
 
-// TODO N-K: verify against Diagonal Blocks 21.11.1
+/**
+ * Verified against Diagonal Blocks 21.11.1 (core library, the block types are registered by Diagonal Fences/Windows)
+ */
 public final class DiagonalBlocksCompat
 {
     private static boolean loaded = false;
@@ -48,7 +50,7 @@ public final class DiagonalBlocksCompat
             }
             catch (Throwable t)
             {
-                FramedBlocks.LOGGER.error("Failed to initialized Diagonal Blocks integration", t);
+                FramedBlocks.LOGGER.error("Failed to initialize Diagonal Blocks integration", t);
             }
         }
     }
@@ -64,7 +66,7 @@ public final class DiagonalBlocksCompat
             catch (Throwable t)
             {
                 loaded = false;
-                FramedBlocks.LOGGER.error("Failed to initialized Diagonal Blocks integration", t);
+                FramedBlocks.LOGGER.error("Failed to initialize Diagonal Blocks integration", t);
             }
         }
     }
@@ -114,7 +116,9 @@ public final class DiagonalBlocksCompat
         public static void commonSetup()
         {
             // Diagonal Blocks may register its blocks before or after this mod, so handle both already registered
-            // and future entries. Replaces NeoForge's BlockEntityTypeAddBlocksEvent
+            // and future entries. Replaces NeoForge's BlockEntityTypeAddBlocksEvent, the Fabric API
+            // (fabric-object-builder-api-v1) makes BlockEntityType#validBlocks mutable and exposes it through
+            // FabricBlockEntityType#addSupportedBlock(), so no access widener or mixin is needed
             RegistryEntryAddedCallback.allEntries(BuiltInRegistries.BLOCK, GuardedAccess::onBlockAdded);
         }
 

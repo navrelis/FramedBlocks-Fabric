@@ -967,7 +967,7 @@ interface ValueIOSerializable
 
 ## Stubbed call sites (every `TODO N-` marker in `src/`)
 
-55 markers (`grep -rn "TODO N-" src`; note that `git grep` does not see the untracked `platform/` directory). Paths relative to `src/main/java/io/github/xfacthd/framedblocks/`.
+52 markers (`grep -rn "TODO N-" src`; note that `git grep` does not see the untracked `platform/` directory). Paths relative to `src/main/java/io/github/xfacthd/framedblocks/`.
 
 - `client/apiimpl/InternalClientApiImpl.java:128` — N-B1 — vanilla block model definitions cannot wrap custom definitions, NeoForge patched a constructor for this
 - `client/apiimpl/InternalClientApiImpl.java:129` — N-B1 — createFramedBlockDefinition() throws UnsupportedOperationException("TODO N-B1") (message of the marker above)
@@ -978,9 +978,6 @@ interface ValueIOSerializable
 - `client/model/unbaked/FramedBlockModelDefinition.java:69` — N-B1 — instantiateVanilla() throws UnsupportedOperationException("TODO N-B1") (message of the marker above)
 - `client/render/debug/FramedBlockDebugRenderer.java:107` — N-B3 — post these events from the Fabric world render events
 - `client/render/special/GhostBlockRenderer.java:363` — N-B3 — post these events from the Fabric world render events (AfterParticles has no Fabric counterpart)
-- `common/compat/additionalplacements/AdditionalPlacementsCompat.java:14` — N-K — verify the blacklister is applied
-- `common/compat/diagonalblocks/DiagonalBlocksCompat.java:31` — N-K — verify against Diagonal Blocks 21.11.1
-- `common/compat/jei/camo/JeiCamoApplicationDummyIngredient.java:18` — N-K — replaces the NeoForge ICustomIngredient + IngredientType, the serializer has to be registered on init
 - `common/crafting/saw/FramingSawRecipeAdditive.java:58` — N-C1 — relies on an access widener for Ingredient#values, NeoForge exposes Ingredient#getValues()
 - `platform/client/ClientEffectsSetup.java:12` — N-E2 — stub body of init(): no-op
 - `platform/client/IClientFluidTypeExtensions.java:66` — N-B3 — of(Fluid): query the FluidRenderHandlerRegistry for sprites and tint; currently always water/lava textures with white tint
@@ -996,7 +993,7 @@ interface ValueIOSerializable
 - `platform/model/ModelHelper.java:42` — N-B1 — collectParts(): models which only implement emitQuads() must be captured through a mesh; currently falls back to the vanilla 4-arg collectParts
 - `platform/model/RenderTypeHelper.java:19` — N-B1 — getEntityRenderType(): verify the layer mapping against NeoForge
 
-Per lane (N-0B state; resolved since: N-B1, N-C1, N-C2, N-C3, N-C4b, N-C5, N-E1, N-E2, see docs/port/contracts/): N-B1 14, N-B3 5, N-C1 1, N-C2 3, N-C3 20, N-C4b 0 (all resolved), N-C5 2, N-E1 0 (all resolved), N-E2 1, N-K 3.
+Per lane (N-0B state; resolved since: N-B1, N-C1, N-C2, N-C3, N-C4b, N-C5, N-E1, N-E2, N-K, see docs/port/contracts/): N-B1 14, N-B3 5, N-C1 1, N-C2 3, N-C3 20, N-C4b 0 (all resolved), N-C5 2, N-E1 0 (all resolved), N-E2 1, N-K 0 (all resolved, see `contracts/n-k.md`).
 
 Other `TODO` comments in the tree (no lane tag) are upstream's own and untouched: `IFramedBlock.java:91`, `SlopeToggleBlock.java:9`, `FramedDoubleBlockModel.java:69`, `BlockOverlayCacheKey.java:166`, `BlockOverlayGenerator.java:95,118`, `FramedPaneBlock.java:98`, `FramedDiagonalGlassPaneBlock.java:99`, `FramingSawTransferHandler.java:83,94`, `FramedSolidPrismSlopePanelCorner{,Wall}Block.java:9`.
 
@@ -1064,7 +1061,7 @@ Source: `git diff` of the worktree against `1b21581c1` (251 tracked files, +1390
 | `client/FBClient.java`, `client/render/special/GhostBlockRenderer.java`, `client/render/debug/FramedBlockDebugRenderer.java` | listeners for `ExtractBlockOutlineRenderStateEvent`/`ExtractLevelRenderStateEvent`/`RenderLevelStageEvent.*` are registered but nothing posts the events: no custom outlines, collapsible indicator, ghost preview, debug renderers | N-B3 |
 | `client/render/block/FramedChestRenderer.java`, `client/render/block/FramedSignRenderer.java` | `getRenderBoundingBox` lost `@Override` (NeoForge hook, no Fabric counterpart), so the enlarged culling box is not used. **Accepted deviation (N-E1):** vanilla 1.21.11 culls block entities per chunk section only (no per-BE box), no mixin possible without a custom culling pass, see contracts/n-e1.md §2 | N-E1 (done) |
 | `client/screen/overlay/BlockInteractOverlayLayer.java`, `BlockInteractOverlayWrapper.java` | HUD position (`attachElementAfter(PLAYER_LIST)` instead of `registerAboveAll`; `addLast` would defer behind the chat screen), `Gui#leftHeight/rightHeight` replaced by `HudStatusBarHeightRegistry` (armor/air bar render heights, vanilla bars only) with 39 as fallback. Resolved by N-E1, see contracts/n-e1.md §1 | N-E1 (done) |
-| `common/compat/additionalplacements/AdditionalPlacementsCompat.java`, `common/compat/diagonalblocks/DiagonalBlocksCompat.java`, `common/compat/jei/camo/JeiCamoApplicationDummyIngredient.java` | rewritten against the Fabric APIs, unverified against the real mods | N-K |
+| `common/compat/additionalplacements/AdditionalPlacementsCompat.java`, `common/compat/diagonalblocks/DiagonalBlocksCompat.java`, `common/compat/jei/camo/JeiCamoApplicationDummyIngredient.java` | rewritten against the Fabric APIs and verified against the real mod jars (Additional Placements 3.0.1.1, Diagonal Blocks 21.11.1, Fabric `CustomIngredient`), no TODO left; see `contracts/n-k.md` | N-K |
 | `common/crafting/saw/FramingSawRecipeAdditive.java` | reads `Ingredient#values` through an access widener (present in the AW, validated), NeoForge's `isCustom()`/`getValues()` replaced | N-C1 |
 
 ### C. Behaviour removed or disabled WITHOUT any `TODO N-` marker (found in the diff)
@@ -1102,7 +1099,7 @@ These compile because the `@Override` was dropped or a call was swapped, but van
 | `common/crafting/saw/FramingSawRecipeCache.java`, `common/data/cullupdate/CullingUpdateTracker.java` | `RecipeSynchronization`, `SERVER_STARTING` + `END_DATA_PACK_RELOAD`, `ClientRecipeSynchronizedEvent`, `START_WORLD_TICK` instead of the NeoForge events | N-C2 |
 | `common/block/special/FramingSawBlock.java`, `PoweredFramingSawBlock.java` | new `openSawMenu` hook, the powered saw uses `MenuHelper.openMenu` (extended screen handler with `BlockPos`) | N-C1 / N-C3 |
 | `client/screen/pip/BlockPictureInPictureRenderer.java`, `client/screen/FramedSignScreen.java`, `common/compat/jade/FramedBlockElement.java`, `FBClient.java` | 1.21.11 `GuiGraphics` state access (`guiRenderState`, `scissorStack`), `SpecialGuiElementRegistry`, render parts one by one with their own layer. Verified by N-E1: `SpinningItemPictureInPictureRenderer` no longer reads `Minecraft#gameRenderer` in its constructor (Fabric builds the renderers inside the `GameRenderer` constructor), see contracts/n-e1.md §1 | N-E1 (done) |
-| `common/compat/jei/JeiCompat.java`, `FramedJeiPlugin.java`, `common/compat/atlasviewer/AtlasViewerCompat.java` | `ClientRecipeSynchronizedEvent`, AtlasViewer's Fabric event | N-K |
+| `common/compat/jei/JeiCompat.java`, `FramedJeiPlugin.java`, `common/compat/atlasviewer/AtlasViewerCompat.java` | `ClientRecipeSynchronizedEvent` (registered in an explicit phase before JEI's own listener), AtlasViewer's Fabric event (`RegisterSpriteSourceDetailsEvent.EVENT`), both verified against the real jars, see `contracts/n-k.md` | N-K |
 | `api/util/Utils.java` | `Platform` flags, tag translation key and conventional dye tags (`c:dyes/*`) reimplemented without NeoForge `Tags`/`DyeColor#getColor` | N-C1 |
 | `api/model/ExtendedBlockModelPart.java` | gained `getRenderType(BlockState)` (abstract) and `ambientOcclusion()`, read through `ModelHelper` | N-B1 |
 
