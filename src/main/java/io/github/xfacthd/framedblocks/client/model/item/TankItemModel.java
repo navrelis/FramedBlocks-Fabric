@@ -4,6 +4,7 @@ import com.mojang.serialization.DataResult;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.github.xfacthd.framedblocks.api.camo.CamoList;
+import io.github.xfacthd.framedblocks.api.model.item.AbstractFramedBlockItemModel;
 import io.github.xfacthd.framedblocks.api.util.Utils;
 import io.github.xfacthd.framedblocks.common.FBContent;
 import io.github.xfacthd.framedblocks.platform.transfer.SimpleFluidContent;
@@ -20,7 +21,7 @@ import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.Nullable;
 
-public final class TankItemModel<T> implements ItemModel
+public final class TankItemModel<T> extends AbstractFramedBlockItemModel
 {
     private final FramedBlockItemModel baseModel;
     private final SpecialModelRenderer<T> renderer;
@@ -61,6 +62,12 @@ public final class TankItemModel<T> implements ItemModel
             specialLayer.setTransform(baseModel.getItemTransforms().getTransform(ctx));
             specialLayer.setupSpecialModel(renderer, renderer.extractArgument(stack));
         }
+    }
+
+    @Override
+    public void clearCache()
+    {
+        baseModel.clearCache();
     }
 
     public record Unbaked(FramedBlockItemModel.Unbaked base, SpecialModelRenderer.Unbaked specialModel) implements ItemModel.Unbaked

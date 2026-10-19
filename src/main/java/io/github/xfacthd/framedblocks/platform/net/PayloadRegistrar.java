@@ -46,7 +46,7 @@ public final class PayloadRegistrar
                 @Override
                 public void enqueueWork(Runnable task)
                 {
-                    ctx.server().execute(task);
+                    if (ctx.server().isSameThread()) task.run(); else ctx.server().execute(task);
                 }
             };
             handler.handle(payload, context);

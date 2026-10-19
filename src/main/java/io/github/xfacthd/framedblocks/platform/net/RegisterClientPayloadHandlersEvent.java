@@ -26,7 +26,7 @@ public final class RegisterClientPayloadHandlersEvent
                 @Override
                 public void enqueueWork(Runnable task)
                 {
-                    ctx.client().execute(task);
+                    if (ctx.client().isSameThread()) task.run(); else ctx.client().execute(task);
                 }
             };
             handler.handle(payload, context);

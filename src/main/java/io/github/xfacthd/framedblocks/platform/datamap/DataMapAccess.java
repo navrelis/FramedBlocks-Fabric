@@ -21,8 +21,8 @@ public final class DataMapAccess
     @Nullable
     public static <R, T> T getData(Holder<R> holder, DataMapType<R, T> type)
     {
-        // TODO N-C2
-        return null;
+        ResourceKey<R> key = holder.unwrapKey().orElse(null);
+        return key != null ? DataMapManager.getValues(type).get(key) : null;
     }
 
     /**
@@ -31,8 +31,7 @@ public final class DataMapAccess
      */
     public static <R, T> Map<ResourceKey<R>, T> getDataMap(Registry<R> registry, DataMapType<R, T> type)
     {
-        // TODO N-C2
-        return Map.of();
+        return DataMapManager.getValues(type);
     }
 
     private DataMapAccess() { }

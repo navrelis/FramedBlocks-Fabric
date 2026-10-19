@@ -3,7 +3,11 @@
     "package": "io.github.xfacthd.framedblocks.mixin.client.effects",
     "compatibilityLevel": "JAVA_21",
     "mixins": [],
-    "client": [],
+    "client": [
+        "MixinClientLevelBlockEffects",
+        "MixinLevelEventHandlerBreakSound",
+        "MixinMultiPlayerGameModeHitSound"
+    ],
     "injectors": {
         "defaultRequire": 1
     },

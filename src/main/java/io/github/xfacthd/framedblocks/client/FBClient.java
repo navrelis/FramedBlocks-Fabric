@@ -46,10 +46,7 @@ import io.github.xfacthd.framedblocks.client.model.geometry.stairs.*;
 import io.github.xfacthd.framedblocks.client.model.geometry.torch.*;
 import io.github.xfacthd.framedblocks.client.model.item.BlockItemModelProviders;
 import io.github.xfacthd.framedblocks.client.model.item.DynamicItemTintProviders;
-import io.github.xfacthd.framedblocks.client.model.item.FramedBlockItemModel;
-import io.github.xfacthd.framedblocks.client.model.item.TankItemModel;
 import io.github.xfacthd.framedblocks.client.model.item.modelprovider.FenceBlockItemModelProvider;
-import io.github.xfacthd.framedblocks.client.model.item.property.BlueprintProperty;
 import io.github.xfacthd.framedblocks.client.model.item.tintprovider.FramedTargetItemTintProvider;
 import io.github.xfacthd.framedblocks.client.model.special.FramedChestLidModel;
 import io.github.xfacthd.framedblocks.client.model.wrapping.ModelWrappingManager;
@@ -66,7 +63,6 @@ import io.github.xfacthd.framedblocks.client.render.debug.impl.CollapsibleBlockD
 import io.github.xfacthd.framedblocks.client.render.debug.impl.ConnectionPredicateDebugRenderer;
 import io.github.xfacthd.framedblocks.client.render.debug.impl.DoubleBlockPartDebugRenderer;
 import io.github.xfacthd.framedblocks.client.render.debug.impl.QuadWindingDebugRenderer;
-import io.github.xfacthd.framedblocks.client.render.item.TankItemRenderer;
 import io.github.xfacthd.framedblocks.client.render.particle.BlockOverlayParticle;
 import io.github.xfacthd.framedblocks.client.render.particle.FluidSpriteParticle;
 import io.github.xfacthd.framedblocks.client.render.special.BlockOutlineRenderer;
@@ -121,9 +117,6 @@ import net.fabricmc.fabric.api.client.rendering.v1.SpecialGuiElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.TooltipComponentCallback;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
-import net.minecraft.client.renderer.item.ItemModels;
-import net.minecraft.client.renderer.item.properties.conditional.ConditionalItemModelProperties;
-import net.minecraft.client.renderer.special.SpecialModelRenderers;
 import net.minecraft.core.Holder;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -153,7 +146,7 @@ public final class FBClient implements ClientModInitializer
         ModEvents.addListener(ExtractBlockOutlineRenderStateEvent.class, BlockOutlineRenderer::onRenderBlockHighlight);
         ModEvents.addListener(ExtractBlockOutlineRenderStateEvent.class, CollapsibleBlockIndicatorRenderer::onRenderBlockHighlight);
 
-        registerItemModelTypes();
+        // Item model types, tint sources and special renderers are registered by RenderingSetup#initItemModels() (N-B2)
         registerMenuScreens();
         registerBlockEntityRenderers();
         registerBlockColors();
@@ -176,15 +169,6 @@ public final class FBClient implements ClientModInitializer
         RenderingSetup.init();
         ClientEffectsSetup.init();
         onInitClientRegistries();
-    }
-
-    private static void registerItemModelTypes()
-    {
-        // Fabric has no API for item model type registration, the registries are written to through the access widener
-        ItemModels.ID_MAPPER.put(FramedBlockItemModel.Unbaked.ID, FramedBlockItemModel.Unbaked.CODEC);
-        ItemModels.ID_MAPPER.put(TankItemModel.Unbaked.ID, TankItemModel.Unbaked.CODEC);
-        ConditionalItemModelProperties.ID_MAPPER.put(BlueprintProperty.HAS_DATA, BlueprintProperty.TYPE);
-        SpecialModelRenderers.ID_MAPPER.put(TankItemRenderer.Unbaked.ID, TankItemRenderer.Unbaked.CODEC);
     }
 
     private static void registerMenuScreens()

@@ -2,13 +2,20 @@ package io.github.xfacthd.framedblocks.platform.client;
 
 import io.github.xfacthd.framedblocks.api.block.IFramedBlock;
 import io.github.xfacthd.framedblocks.api.util.Utils;
+import io.github.xfacthd.framedblocks.client.model.item.FramedBlockItemModel;
+import io.github.xfacthd.framedblocks.client.model.item.TankItemModel;
+import io.github.xfacthd.framedblocks.client.model.item.property.BlueprintProperty;
 import io.github.xfacthd.framedblocks.client.model.unbaked.FramedBlockModelDefinition;
+import io.github.xfacthd.framedblocks.client.render.item.TankItemRenderer;
 import io.github.xfacthd.framedblocks.common.FBContent;
 import io.github.xfacthd.framedblocks.platform.model.CustomBlockModelDefinitions;
 import io.github.xfacthd.framedblocks.platform.model.FramedModelLoadingPlugin;
 import net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin;
 import net.fabricmc.fabric.api.client.rendering.v1.BlockRenderLayerMap;
 import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
+import net.minecraft.client.renderer.item.ItemModels;
+import net.minecraft.client.renderer.item.properties.conditional.ConditionalItemModelProperties;
+import net.minecraft.client.renderer.special.SpecialModelRenderers;
 import net.minecraft.core.Holder;
 import net.minecraft.world.level.block.Block;
 
@@ -42,11 +49,22 @@ public final class RenderingSetup
     }
 
     /**
-     * N-B2: item model types, item tint sources, special item renderers
+     * N-B2: item model types, item tint sources, special item renderers.
+     * <p>
+     * Vanilla's type registries for item models, conditional/select properties, tint sources and special renderers
+     * are private static ID mappers without Fabric API, they are written to through the access widener. The mappers are
+     * late bound, entries added here are picked up by the item definition codecs when the resources are (re)loaded
+     * <p>
+     * FramedBlocks has no item tint sources and no select properties of its own (framed items are tinted by the
+     * {@code DynamicItemTintProvider}s of {@code framedblocks_fabric:block}), the mappers of
+     * {@code ItemTintSources} and {@code SelectItemModelProperties} are widened for add-ons and further extension
      */
     private static void initItemModels()
     {
-        // N-B2
+        ItemModels.ID_MAPPER.put(FramedBlockItemModel.Unbaked.ID, FramedBlockItemModel.Unbaked.CODEC);
+        ItemModels.ID_MAPPER.put(TankItemModel.Unbaked.ID, TankItemModel.Unbaked.CODEC);
+        ConditionalItemModelProperties.ID_MAPPER.put(BlueprintProperty.HAS_DATA, BlueprintProperty.TYPE);
+        SpecialModelRenderers.ID_MAPPER.put(TankItemRenderer.Unbaked.ID, TankItemRenderer.Unbaked.CODEC);
     }
 
     /**
