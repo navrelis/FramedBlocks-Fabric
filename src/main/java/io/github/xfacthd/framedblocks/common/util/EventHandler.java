@@ -16,7 +16,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.BlockHitResult;
 
 public final class EventHandler
 {
@@ -50,23 +49,17 @@ public final class EventHandler
     }
 
     /**
-     * Fabric callback replacing NeoForge's {@code PlayerInteractEvent.RightClickBlock}, registered to {@code UseBlockCallback}
-     * <p>
-     * Upstream forces the use of the block (and prevents the use of the item) when right-clicking a framed block with a brush
+     * Replacement for NeoForge's {@code PlayerInteractEvent.RightClickBlock} handler, which forced the use of the block
+     * ({@code setUseBlock(TRUE)}) and prevented the use of the item ({@code setUseItem(FALSE)}) when right-clicking a
+     * framed block with a brush. Fabric's {@code UseBlockCallback} cannot express this, the two vanilla use paths
+     * ({@code ServerPlayerGameMode#useItemOn()} and {@code MultiPlayerGameMode#performUseItemOn()}) query this method
+     * from {@code MixinServerPlayerGameMode} and {@code MixinMultiPlayerGameMode} instead
+     *
+     * @return true if the use of the block must be forced (even while sneaking) and the use of the item must be suppressed
      */
-    public static InteractionResult onBlockRightClick(Player player, Level level, InteractionHand hand, BlockHitResult hit)
+    public static boolean isBrushUsedOnFramedBlock(ItemStack stack, Level level, BlockPos pos)
     {
-        ItemStack itemInHand = player.getItemInHand(hand);
-        if (!itemInHand.is(Items.BRUSH))
-        {
-            return InteractionResult.PASS;
-        }
-
-        if (level.getBlockState(hit.getBlockPos()).getBlock() instanceof IFramedBlock)
-        {
-            // TODO N-C4b: NeoForge's event allowed enabling block use while disabling item use, Fabric's callback cannot express this
-        }
-        return InteractionResult.PASS;
+        return stack.is(Items.BRUSH) && level.getBlockState(pos).getBlock() instanceof IFramedBlock;
     }
 
     public static void onServerShutdown(@SuppressWarnings("unused") MinecraftServer server)

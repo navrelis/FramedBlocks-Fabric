@@ -5,6 +5,7 @@ import io.github.xfacthd.framedblocks.api.block.FramedProperties;
 import io.github.xfacthd.framedblocks.api.block.IBlockType;
 import io.github.xfacthd.framedblocks.api.block.IFramedBlock;
 import io.github.xfacthd.framedblocks.common.block.IFramedBlockInternal;
+import io.github.xfacthd.framedblocks.common.block.rail.IPoweredRailBlock;
 import io.github.xfacthd.framedblocks.common.data.BlockType;
 import io.github.xfacthd.framedblocks.common.util.FramedUtils;
 import net.minecraft.core.BlockPos;
@@ -32,9 +33,10 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 
-public class FramedFancyPoweredRailBlock extends PoweredRailBlock implements IFramedBlockInternal
+public class FramedFancyPoweredRailBlock extends PoweredRailBlock implements IFramedBlockInternal, IPoweredRailBlock
 {
     private final BlockType type;
+    private final boolean poweredRail;
 
     private FramedFancyPoweredRailBlock(BlockType type, Properties props, boolean isPoweredRail)
     {
@@ -42,7 +44,14 @@ public class FramedFancyPoweredRailBlock extends PoweredRailBlock implements IFr
                 .noCollision()
         );
         this.type = type;
+        this.poweredRail = isPoweredRail;
         BlockUtils.configureStandardProperties(this);
+    }
+
+    @Override
+    public boolean isPoweredRail()
+    {
+        return poweredRail;
     }
 
     @Override

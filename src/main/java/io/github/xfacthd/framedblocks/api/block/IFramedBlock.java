@@ -504,6 +504,9 @@ public interface IFramedBlock extends EntityBlock, FabricBlock
         return state.rotate(direction.toVanillaRotation());
     }
 
+    /**
+     * Replacement for NeoForge's {@code IBlockExtension#getMapColor()}, called from {@code MixinBlockStateBase}
+     */
     default MapColor getMapColor(BlockState state, BlockGetter level, BlockPos pos, MapColor defaultColor)
     {
         if (level.getBlockEntity(pos) instanceof IFramedBlockEntity be)

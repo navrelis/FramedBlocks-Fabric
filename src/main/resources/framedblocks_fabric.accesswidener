@@ -57,3 +57,6 @@ accessible	method	net/minecraft/world/level/block/entity/BlockEntityType	<init>	
 accessible	field	net/minecraft/world/level/block/entity/BlockEntityType	OP_ONLY_CUSTOM_DATA	Ljava/util/Set;
 mutable	field	net/minecraft/world/level/block/entity/BlockEntityType	OP_ONLY_CUSTOM_DATA	Ljava/util/Set;
 accessible	field	net/minecraft/world/item/crafting/Ingredient	values	Lnet/minecraft/core/HolderSet;
+
+# --- N-C4b: MixinRailState reads the position of the other RailState in connectTo() (NeoForge patch: connections.remove(state.pos))
+accessible	field	net/minecraft/world/level/block/RailState	pos	Lnet/minecraft/core/BlockPos;
