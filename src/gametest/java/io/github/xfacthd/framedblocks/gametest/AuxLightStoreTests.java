@@ -1,12 +1,10 @@
 package io.github.xfacthd.framedblocks.gametest;
 
 import com.mojang.logging.LogUtils;
-import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
+import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.BlockPos;
-import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.Tag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.chunk.LevelChunk;
@@ -22,15 +20,15 @@ import java.util.concurrent.TimeUnit;
  * Correctness and cost of the per-position light store with many positions in one chunk. The store of a detached copy
  * of the test chunk is used, the light checks queued by it target the real chunk whose emissions stay untouched
  */
-public class AuxLightStoreTests implements FabricGameTest
+public class AuxLightStoreTests
 {
     private static final Logger LOGGER = LogUtils.getLogger();
-    private static final String CHUNK_DATA_KEY = "framedblocks_fabric:aux_light";
+    private static final String CHUNK_DATA_KEY = AuxLight.CHUNK_DATA_KEY;
     private static final int POSITION_COUNT = 16000;
     private static final int LAYER_SPACING = 6;
     private static final long MAX_PHASE_MILLIS = 500;
 
-    @GameTest(template = EMPTY_STRUCTURE)
+    @GameTest
     public void manyPositionsInOneChunk(GameTestHelper helper)
     {
         ServerLevel level = helper.getLevel();
@@ -63,9 +61,9 @@ public class AuxLightStoreTests implements FabricGameTest
         LevelChunk loaded = new LevelChunk(level, chunkPos);
         AuxLight.load(loaded, chunkTag);
         saveNanos = System.nanoTime() - saveNanos;
-        CompoundTag lightTag = chunkTag.getCompound(CHUNK_DATA_KEY);
-        helper.assertTrue(lightTag.getLongArray("pos").length == POSITION_COUNT, "Saved position count mismatch");
-        helper.assertTrue(lightTag.getByteArray("light").length == POSITION_COUNT, "Saved light count mismatch");
+        CompoundTag lightTag = chunkTag.getCompoundOrEmpty(CHUNK_DATA_KEY);
+        helper.assertTrue(lightTag.getLongArray("pos").map(arr -> arr.length).orElse(-1) == POSITION_COUNT, "Saved position count mismatch");
+        helper.assertTrue(lightTag.getByteArray("light").map(arr -> arr.length).orElse(-1) == POSITION_COUNT, "Saved light count mismatch");
         assertLights(helper, loaded, positions, true);
 
         long removeNanos = System.nanoTime();
@@ -81,7 +79,7 @@ public class AuxLightStoreTests implements FabricGameTest
         helper.assertTrue(((AuxLightHolder) chunk).framedblocks$getAuxLight() == null, "Empty store was not released");
         CompoundTag emptyTag = new CompoundTag();
         AuxLight.save(chunk, emptyTag);
-        helper.assertFalse(emptyTag.contains(CHUNK_DATA_KEY, Tag.TAG_COMPOUND), "Empty store was saved");
+        helper.assertFalse(emptyTag.contains(CHUNK_DATA_KEY), "Empty store was saved");
 
         LOGGER.info(
                 "Aux light store with {} positions in one chunk: set {} ms, overwrite {} ms, save+load {} ms, remove {} ms",
@@ -100,7 +98,7 @@ public class AuxLightStoreTests implements FabricGameTest
         List<BlockPos> positions = new ArrayList<>(POSITION_COUNT);
         for (int i = 0; i < POSITION_COUNT; i++)
         {
-            int y = chunk.getMinBuildHeight() + (i >> 8) * LAYER_SPACING;
+            int y = chunk.getMinY() + (i >> 8) * LAYER_SPACING;
             positions.add(new BlockPos(chunkPos.getBlockX(i & 15), y, chunkPos.getBlockZ((i >> 4) & 15)));
         }
         return positions;

@@ -2,8 +2,22 @@
     "required": false,
     "package": "io.github.xfacthd.framedblocks.mixin.light",
     "compatibilityLevel": "JAVA_21",
-    "mixins": [],
-    "client": [],
+    "mixins": [
+        "InvokerLightEngine",
+        "MixinBlockLightEngine",
+        "MixinChunkAccess",
+        "MixinImposterProtoChunk",
+        "MixinLevelBlockStateChange",
+        "MixinLevelChunk",
+        "MixinLightEngine",
+        "MixinSerializableChunkData",
+        "compat.MixinBlockStarLightEngine",
+        "compat.MixinStarLightEngine"
+    ],
+    "client": [
+        "client.MixinLevelRendererLight",
+        "client.MixinRenderSectionRegion"
+    ],
     "injectors": {
         "defaultRequire": 1
     },

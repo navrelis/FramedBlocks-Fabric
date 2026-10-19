@@ -882,6 +882,16 @@ public non-sealed class FramedBlockEntity extends BlockEntity implements IFramed
         }
     }
 
+    /**
+     * {@return the light emission to be stored for this block}, used to rebuild the stored emissions of a chunk
+     * after it was loaded (Fabric port, see {@code platform.light.AuxLight#rebuild})
+     */
+    @ApiStatus.Internal
+    public final int getAuxLightEmission()
+    {
+        return getLightValue();
+    }
+
     @Override
     public IFramedBlock getBlock()
     {

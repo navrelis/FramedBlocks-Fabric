@@ -1,70 +1,183 @@
 package io.github.xfacthd.framedblocks.gametest.tests;
 
 import com.google.common.base.Preconditions;
-import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
-import net.minecraft.core.Direction;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.gametest.framework.*;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.state.BlockState;
-import io.github.xfacthd.framedblocks.api.block.IFramedBlock;
-import io.github.xfacthd.framedblocks.api.type.IBlockType;
-import io.github.xfacthd.framedblocks.api.util.FramedConstants;
 import io.github.xfacthd.framedblocks.api.block.FramedProperties;
-import io.github.xfacthd.framedblocks.gametest.util.TestUtils;
+import io.github.xfacthd.framedblocks.api.block.IBlockType;
+import io.github.xfacthd.framedblocks.api.block.IFramedBlock;
+import io.github.xfacthd.framedblocks.api.util.FramedConstants;
 import io.github.xfacthd.framedblocks.api.util.Utils;
 import io.github.xfacthd.framedblocks.common.data.BlockType;
 import io.github.xfacthd.framedblocks.common.data.PropertyHolder;
 import io.github.xfacthd.framedblocks.common.data.property.HorizontalRotation;
+import io.github.xfacthd.framedblocks.gametest.util.TestUtils;
+import net.fabricmc.fabric.api.gametest.v1.GameTest;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.SectionPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.gametest.framework.GameTestAssertException;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ThreadedLevelLightEngine;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.locks.LockSupport;
 
-public class LightSourceTests implements FabricGameTest
+/**
+ * Per-position light emission of every framed block that does not emit light by itself: base emission, glowing camo,
+ * camo removal, glowstone dust with and without (non-)solid camo.
+ * <p>
+ * Fabric's game test API for 1.21.11 has no test generators, the 1.21.1 port's one-test-per-block-type generator is
+ * therefore replaced by a single test which checks one block type per tick at the same position. Each block type
+ * replaces the previous one (which ends glowing at level 15), so replacing a glowing framed block is covered as well.
+ * Light changes are awaited synchronously within the tick (the light engine runs on a worker thread while the test
+ * server ticks as fast as it can), failures are collected and reported together with the failing block types
+ */
+public class LightSourceTests
 {
-    private static final String BATCH_NAME = "lightsource";
     private static final String STRUCTURE_NAME = FramedConstants.MOD_ID + ":lightsourcetests.box";
-    private static final long SETUP_TICKS = 20;
+    private static final BlockPos EMISSION_BLOCK = new BlockPos(1, 2, 1);
+    private static final BlockPos EMISSION_LIGHT = new BlockPos(1, 3, 1);
+    private static final long LIGHT_TIMEOUT_SECONDS = 10;
+    private static final long LIGHT_TIMEOUT_NANOS = TimeUnit.SECONDS.toNanos(LIGHT_TIMEOUT_SECONDS);
+    private static final long LIGHT_POLL_INTERVAL_NANOS = TimeUnit.MICROSECONDS.toNanos(100);
 
-    @GameTestGenerator
-    public static Collection<TestFunction> generateLightSourceTests()
+    @GameTest(structure = STRUCTURE_NAME, setupTicks = 20, maxTicks = 1200)
+    public void allNonEmittingBlockTypes(GameTestHelper helper)
     {
-        return Arrays.stream(BlockType.values())
+        List<BlockState> states = Arrays.stream(BlockType.values())
+                .map(LightSourceTests::resolveTestState)
                 .filter(LightSourceTests::isNotSelfEmitting)
-                .map(type -> new TestFunction(
-                        BATCH_NAME,
-                        getTestName(type),
-                        STRUCTURE_NAME,
-                        100,
-                        SETUP_TICKS,
-                        true,
-                        helper ->
-                        {
-                            BlockState state = resolveTestState(type);
-                            TestUtils.testBlockLightEmission(helper, state, getCamoSides(state.getBlock()));
-                        }
-                ))
                 .toList();
+        helper.assertTrue(!states.isEmpty(), "No block types to test");
+
+        List<String> failures = new ArrayList<>();
+        int[] index = { 0 };
+        helper.onEachTick(() ->
+        {
+            if (index[0] > states.size())
+            {
+                return;
+            }
+            if (index[0] == states.size())
+            {
+                index[0]++;
+                if (failures.isEmpty())
+                {
+                    helper.succeed();
+                }
+                else
+                {
+                    helper.fail(String.format(
+                            "%d of %d block types failed:\n%s", failures.size(), states.size(), String.join("\n", failures)
+                    ));
+                }
+                return;
+            }
+
+            BlockState state = states.get(index[0]++);
+            try
+            {
+                testBlockType(helper, state);
+            }
+            catch (GameTestAssertException e)
+            {
+                failures.add(BuiltInRegistries.BLOCK.getKey(state.getBlock()) + ": " + e.getMessage());
+            }
+        });
     }
 
-    private static boolean isNotSelfEmitting(BlockType type)
+    /**
+     * Same sequence as {@code TestUtils#testBlockLightEmission()}, run synchronously
+     */
+    private static void testBlockType(GameTestHelper helper, BlockState state)
     {
-        return type != BlockType.FRAMED_TORCH &&
-                type != BlockType.FRAMED_WALL_TORCH &&
-                type != BlockType.FRAMED_SOUL_TORCH &&
-                type != BlockType.FRAMED_SOUL_WALL_TORCH &&
-                type != BlockType.FRAMED_REDSTONE_TORCH &&
-                type != BlockType.FRAMED_REDSTONE_WALL_TORCH &&
-                type != BlockType.FRAMED_LANTERN &&
-                type != BlockType.FRAMED_SOUL_LANTERN;
+        int glowstoneLight = Blocks.GLOWSTONE.defaultBlockState().getLightEmission();
+        List<Direction> camoSides = getCamoSides(state.getBlock());
+
+        // Remove remnants of multi-block types (e.g. the upper half of a door) at the measured position
+        helper.setBlock(EMISSION_LIGHT, Blocks.AIR);
+        helper.setBlock(EMISSION_BLOCK, state);
+        awaitLight(helper);
+        // Base emission, also covers replacing the glowing block of the previous type
+        TestUtils.assertBlockLightEmission(helper, EMISSION_BLOCK, EMISSION_LIGHT, 0);
+
+        TestUtils.applyCamo(helper, EMISSION_BLOCK, Blocks.GLOWSTONE, camoSides);
+        awaitLight(helper);
+        TestUtils.assertBlockLightEmission(helper, EMISSION_BLOCK, EMISSION_LIGHT, glowstoneLight); // Camo emission
+
+        TestUtils.applyCamo(helper, EMISSION_BLOCK, Blocks.AIR, camoSides);
+        awaitLight(helper);
+        TestUtils.assertBlockLightEmission(helper, EMISSION_BLOCK, EMISSION_LIGHT, 0); // Camo emission reset
+
+        TestUtils.clickWithItem(helper, EMISSION_BLOCK, Items.GLOWSTONE_DUST);
+        awaitLight(helper);
+        TestUtils.assertBlockLightEmission(helper, EMISSION_BLOCK, EMISSION_LIGHT, 15); // Glowstone dust without camo
+
+        TestUtils.applyCamo(helper, EMISSION_BLOCK, Blocks.GLASS, camoSides);
+        awaitLight(helper);
+        TestUtils.assertBlockLightEmission(helper, EMISSION_BLOCK, EMISSION_LIGHT, 15); // Glowstone dust with non-solid camo
+
+        TestUtils.applyCamo(helper, EMISSION_BLOCK, Blocks.AIR, camoSides);
+        awaitLight(helper);
+        TestUtils.assertBlockLightEmission(helper, EMISSION_BLOCK, EMISSION_LIGHT, 15); // Glowstone dust after non-solid camo removed
+
+        TestUtils.applyCamo(helper, EMISSION_BLOCK, Blocks.GRANITE, camoSides);
+        awaitLight(helper);
+        TestUtils.assertBlockLightEmission(helper, EMISSION_BLOCK, EMISSION_LIGHT, 15); // Glowstone dust with solid camo
+
+        TestUtils.applyCamo(helper, EMISSION_BLOCK, Blocks.AIR, camoSides);
+        awaitLight(helper);
+        TestUtils.assertBlockLightEmission(helper, EMISSION_BLOCK, EMISSION_LIGHT, 15); // Glowstone dust after solid camo removed
+    }
+
+    /**
+     * Blocks the server thread until the light engine processed all light updates queued so far for the test chunk
+     */
+    private static void awaitLight(GameTestHelper helper)
+    {
+        BlockPos pos = helper.absolutePos(EMISSION_BLOCK);
+        ThreadedLevelLightEngine lightEngine = helper.getLevel().getChunkSource().getLightEngine();
+        CompletableFuture<?> future = lightEngine.waitForPendingTasks(
+                SectionPos.blockToSectionCoord(pos.getX()), SectionPos.blockToSectionCoord(pos.getZ())
+        );
+        long start = System.nanoTime();
+        while (!future.isDone())
+        {
+            if (System.nanoTime() - start > LIGHT_TIMEOUT_NANOS)
+            {
+                throw new GameTestAssertException(Component.literal(String.format(
+                        "Light engine did not process the pending light updates within %d seconds", LIGHT_TIMEOUT_SECONDS
+                )), (int) helper.getTick());
+            }
+            // Queued light tasks are only processed once an update is scheduled, which is otherwise done by the server thread
+            lightEngine.tryScheduleUpdate();
+            LockSupport.parkNanos(LIGHT_POLL_INTERVAL_NANOS);
+        }
+    }
+
+    /**
+     * Torches and lanterns emit light by themselves (cached state emission), their combined emission is not covered here
+     */
+    private static boolean isNotSelfEmitting(BlockState state)
+    {
+        return state.getLightEmission() == 0;
     }
 
     private static BlockState resolveTestState(BlockType type)
     {
-        Block block = BuiltInRegistries.BLOCK.get(Utils.rl(type.getName()));
+        Block block = BuiltInRegistries.BLOCK.getValue(Utils.id(type.getName()));
         if (block == Blocks.AIR)
         {
-            throw new GameTestAssertException("Block for type '" + type.getName() + "' is not registered");
+            throw new IllegalStateException("Block for type '" + type.getName() + "' is not registered");
         }
         return getTestState(block);
     }
@@ -87,11 +200,6 @@ public class LightSourceTests implements FabricGameTest
                     -> state.setValue(PropertyHolder.ROTATION, HorizontalRotation.RIGHT);
             default -> state;
         };
-    }
-
-    private static String getTestName(BlockType type)
-    {
-        return String.format("lightsourcetests.test_%s", type.getName());
     }
 
     private static List<Direction> getCamoSides(Block block)
