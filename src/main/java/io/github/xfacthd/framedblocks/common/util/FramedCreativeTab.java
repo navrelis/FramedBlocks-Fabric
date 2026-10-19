@@ -10,6 +10,11 @@ import net.minecraft.world.item.ItemStack;
 
 public final class FramedCreativeTab
 {
+    /**
+     * NeoForge places the tab before the spawn egg tab ({@code withTabsBefore(CreativeModeTabs.SPAWN_EGGS)}). Fabric has
+     * no API to position a tab: mod tabs are appended in registration order after all vanilla tabs (only the special
+     * right-aligned tabs stay last), so the position cannot be restored
+     */
     public static CreativeModeTab makeTab()
     {
         return FabricItemGroup.builder()
