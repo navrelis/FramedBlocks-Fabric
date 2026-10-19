@@ -2,13 +2,16 @@ package io.github.xfacthd.framedblocks.client.screen.overlay;
 
 import io.github.xfacthd.framedblocks.api.screen.overlay.BlockInteractOverlay;
 import io.github.xfacthd.framedblocks.api.screen.overlay.OverlayDisplayMode;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.HudStatusBarHeightRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.tooltip.TooltipRenderUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.tags.FluidTags;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -25,6 +28,8 @@ final class BlockInteractOverlayWrapper
     private static final int TOOLTIP_MARGIN = 10;
     private static final int PADDING = 10;
     private static final int DEFAULT_Y_OFF = 80;
+    private static final int DEFAULT_HUD_HEIGHT = 39;
+    private static final int STATUS_BAR_HEIGHT = 10;
 
     private final String name;
     private final BlockInteractOverlay overlay;
@@ -72,7 +77,7 @@ final class BlockInteractOverlayWrapper
         if (isDetailedVisible(mode, player))
         {
             List<Component> lines = overlay.getLines(target, state);
-            renderDetailed(graphics, tex, lines, centerX, screenHeight, target);
+            renderDetailed(graphics, player, tex, lines, centerX, screenHeight, target);
         }
 
         return true;
@@ -90,6 +95,7 @@ final class BlockInteractOverlayWrapper
 
     private void renderDetailed(
             GuiGraphics graphics,
+            Player player,
             BlockInteractOverlay.Texture tex,
             List<Component> lines,
             int centerX,
@@ -103,7 +109,6 @@ final class BlockInteractOverlayWrapper
             updateTextWidth(font);
         }
 
-        Gui gui = Minecraft.getInstance().gui;
         int lineHeight = font.lineHeight + LINE_DIST;
         int count = lines.size();
         int contentHeight = count * lineHeight - LINE_DIST;
@@ -111,8 +116,7 @@ final class BlockInteractOverlayWrapper
         int width = textWidth + tex.width() + PADDING;
         int height = Math.max(contentHeight, tex.height());
         int minY = screenHeight / 2 + tex.height() / 2;
-        // TODO N-E1: NeoForge tracks the height of the left and right HUD stacks in Gui#leftHeight/rightHeight, use the vanilla default (39)
-        int maxY = screenHeight - 39;
+        int maxY = screenHeight - getStatusBarStackHeight(player);
         int x = centerX - (width / 2);
         int y = Math.max(screenHeight - DEFAULT_Y_OFF - height, minY + TOOLTIP_MARGIN);
         if (y + height > maxY - TOOLTIP_MARGIN)
@@ -134,6 +138,40 @@ final class BlockInteractOverlayWrapper
         int texY = y + (height / 2) - (tex.height() / 2);
         tex.draw(graphics, x, texY);
         overlay.renderAfterIcon(graphics, tex, x, texY, target);
+    }
+
+    /**
+     * Replacement of NeoForge's {@code Math.min(Gui#leftHeight, Gui#rightHeight)}: the distance from the bottom of the
+     * screen to the top of the shorter one of the two status bar stacks above the hotbar (health + armor on the left,
+     * food or mount health + air bubbles on the right). Fabric does not track the stack heights while the vanilla
+     * elements are rendered, they are resolved from the {@link HudStatusBarHeightRegistry}: the render height of the
+     * last vanilla element of each stack plus the height of that element itself. Status bars of other mods which are
+     * registered after the vanilla ones are not accounted for
+     */
+    private static int getStatusBarStackHeight(Player player)
+    {
+        try
+        {
+            int leftHeight = HudStatusBarHeightRegistry.getHeight(VanillaHudElements.ARMOR_BAR);
+            if (player.getArmorValue() > 0)
+            {
+                leftHeight += STATUS_BAR_HEIGHT;
+            }
+
+            int rightHeight = HudStatusBarHeightRegistry.getHeight(VanillaHudElements.AIR_BAR);
+            int maxAir = player.getMaxAirSupply();
+            if (player.isEyeInFluid(FluidTags.WATER) || Mth.clamp(player.getAirSupply(), 0, maxAir) < maxAir)
+            {
+                rightHeight += STATUS_BAR_HEIGHT;
+            }
+
+            return Math.min(leftHeight, rightHeight);
+        }
+        catch (IllegalStateException | IllegalArgumentException ignored)
+        {
+            // Registry not frozen yet, no camera player or a mod removed one of the vanilla bars: use the vanilla default
+            return DEFAULT_HUD_HEIGHT;
+        }
     }
 
     private void updateTextWidth(Font font)

@@ -147,7 +147,10 @@ public final class FramedChestRenderer implements BlockEntityRenderer<FramedChes
         return state != ChestState.CLOSED && BlockEntityRenderer.super.shouldRender(be, camera);
     }
 
-    // TODO N-E1: NeoForge hook, has to be supplied through a mixin on Fabric
+    // Not an override on Fabric: vanilla 1.21.11 has no per-block-entity bounding box. Block entities are culled with the
+    // frustum test of their chunk section only (SectionCompiler/LevelRenderer#extractVisibleBlockEntities), the only
+    // alternative is BlockEntityRenderer#shouldRenderOffScreen() which skips culling entirely. Accepted deviation, see
+    // docs/port/contracts/n-e1.md. Kept for reference of the NeoForge bounds
     public AABB getRenderBoundingBox(FramedChestBlockEntity blockEntity)
     {
         BlockPos pos = blockEntity.getBlockPos();
