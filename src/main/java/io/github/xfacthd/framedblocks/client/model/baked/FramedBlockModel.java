@@ -32,6 +32,7 @@ import io.github.xfacthd.framedblocks.common.config.ClientConfig;
 import io.github.xfacthd.framedblocks.common.data.PropertyHolder;
 import io.github.xfacthd.framedblocks.platform.model.ModelData;
 import io.github.xfacthd.framedblocks.platform.model.ModelDataHelper;
+import io.github.xfacthd.framedblocks.platform.model.ModelHelper;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import it.unimi.dsi.fastutil.objects.ObjectList;
 import net.minecraft.client.renderer.block.model.BakedQuad;
@@ -401,7 +402,8 @@ public final class FramedBlockModel extends AbstractFramedBlockModel
         for (int i = 0; i < NO_CAMO_CONTENTS.length; i++)
         {
             BlockStateModel model = models.get(NO_CAMO_CONTENTS[i].getState());
-            if (model instanceof AbstractFramedBlockModel framedModel)
+            // Fabric: other mods may wrap the framed cube's model
+            if (model != null && ModelHelper.unwrap(model) instanceof AbstractFramedBlockModel framedModel)
             {
                 model = framedModel.getBaseModel();
             }

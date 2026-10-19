@@ -9,8 +9,9 @@ import io.github.xfacthd.framedblocks.api.model.standalone.StandaloneWrapperKey;
 import io.github.xfacthd.framedblocks.client.model.wrapping.ModelWrappingHandler;
 import io.github.xfacthd.framedblocks.client.model.wrapping.ModelWrappingManager;
 import io.github.xfacthd.framedblocks.client.model.wrapping.StandaloneWrapperKeys;
-import io.github.xfacthd.framedblocks.common.data.StateCacheBuilder;
 import io.github.xfacthd.framedblocks.platform.model.CustomBlockModelDefinition;
+import io.github.xfacthd.framedblocks.platform.model.CustomBlockModelDefinitions;
+import io.github.xfacthd.framedblocks.platform.model.FramedModelLoadingPlugin;
 import net.minecraft.client.renderer.block.model.BlockModelDefinition;
 import net.minecraft.client.renderer.block.model.BlockStateModel;
 import net.minecraft.client.renderer.block.model.SingleVariant;
@@ -31,8 +32,8 @@ public record FramedBlockModelDefinition(
 ) implements CustomBlockModelDefinition
 {
     public static final MapCodec<FramedBlockModelDefinition> CODEC = RecordCodecBuilder.mapCodec(inst -> inst.group(
-            // TODO N-B1: NeoForge exposes the vanilla definition codec (BlockModelDefinition.VANILLA_CODEC) and the single variant map codec (SingleVariant.Unbaked.MAP_CODEC)
-            Codec.mapEither(BlockModelDefinition.CODEC.fieldOf("vanilla"), SingleVariant.Unbaked.CODEC.fieldOf("base_model"))
+            // Fabric: VANILLA_MAP_CODEC replaces NeoForge's BlockModelDefinition.VANILLA_CODEC (variants/multipart inline)
+            Codec.mapEither(CustomBlockModelDefinitions.VANILLA_MAP_CODEC, SingleVariant.Unbaked.CODEC.fieldOf("base_model"))
                     .forGetter(FramedBlockModelDefinition::baseModel),
             Codec.unboundedMap(Codec.STRING, SingleVariant.Unbaked.CODEC)
                     .optionalFieldOf("aux_models", Map.of())
@@ -45,7 +46,7 @@ public record FramedBlockModelDefinition(
     public Map<BlockState, BlockStateModel.UnbakedRoot> instantiate(StateDefinition<Block, BlockState> states, Supplier<String> sourceSupplier)
     {
         Map<BlockState, BlockStateModel.UnbakedRoot> models = baseModel.map(
-                def -> instantiateVanilla(def, states, sourceSupplier),
+                def -> def.instantiate(states, sourceSupplier),
                 variant ->
                 {
                     BlockStateModel.UnbakedRoot variantRoot = variant.asRoot();
@@ -53,20 +54,13 @@ public record FramedBlockModelDefinition(
                 }
         );
 
-        StateCacheBuilder.ensureStateCachesInitialized();
+        // Fabric: initializes the state caches and fires the model wrapper registration if that didn't happen yet
+        FramedModelLoadingPlugin.ensureWrappersRegistered();
         ModelWrappingHandler handler = getWrappingHandler(states.any().getBlock());
         handler.reset();
         models.replaceAll((state, model) -> handler.wrapBlockModel(state, model, auxModels));
 
         return models;
-    }
-
-    private static Map<BlockState, BlockStateModel.UnbakedRoot> instantiateVanilla(
-            BlockModelDefinition definition, StateDefinition<Block, BlockState> states, Supplier<String> sourceSupplier
-    )
-    {
-        // TODO N-B1: relies on NeoForge's BlockModelDefinition#instantiateVanilla()
-        throw new UnsupportedOperationException("TODO N-B1");
     }
 
     private ModelWrappingHandler getWrappingHandler(Block block)

@@ -1,41 +1,85 @@
 package io.github.xfacthd.framedblocks.platform.model;
 
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
+import net.fabricmc.fabric.api.renderer.v1.mesh.MutableQuadView;
+import net.fabricmc.fabric.api.renderer.v1.mesh.QuadView;
+import net.minecraft.client.model.geom.builders.UVPair;
+import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.Direction;
+import net.minecraft.util.ARGB;
+import org.joml.Matrix4f;
+import org.joml.Vector3f;
 import org.joml.Vector3fc;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Access to the data NeoForge added to the vanilla {@link BakedQuad} record (per-vertex normals and colors, per-quad
- * ambient occlusion flag). Vanilla's record has no room for these, the stand-in values are therefore derived:
- * the normals from the vertex positions, the colors are empty and ambient occlusion is enabled.
+ * ambient occlusion flag). The data is carried in unique fields added by {@code mixin.client.render.MixinBakedQuad},
+ * see {@link BakedQuadExtension}. Quads created by vanilla or other mods carry no data: no explicit normals (derived
+ * from the positions on read), white colors and ambient occlusion enabled.
  * <p>
- * Owner: N-B1 (decides how the extra data is carried, i.e. folded into the model part or a side table)
+ * Consumers of the data:
+ * <ul>
+ *     <li>FRAPI emission: {@link #applyExtras(MutableQuadView, BakedQuad)} (used by {@link ModelHelper#emitQuad})</li>
+ *     <li>Vanilla buffer paths: {@link #putBulkData(VertexConsumer, PoseStack.Pose, BakedQuad, float, float, float, float, int, int)}
+ *     instead of {@link VertexConsumer#putBulkData(PoseStack.Pose, BakedQuad, float, float, float, float, int, int)}</li>
+ * </ul>
+ * <p>
+ * Owner: N-B1
  */
 public final class BakedQuadHelper
 {
+    /**
+     * {@return the normals of the quad} Explicit normals are returned as is, quads without explicit normals get the
+     * face normal computed from the vertex positions (NeoForge would return {@code UNSPECIFIED} normals in that case,
+     * all callers either compute the face normal themselves on {@code UNSPECIFIED} or need a usable normal)
+     */
     public static BakedNormals normals(BakedQuad quad)
     {
-        // TODO N-B1: carry explicit normals of the source quads
+        BakedNormals normals = explicitNormals(quad);
+        if (normals != null)
+        {
+            return normals;
+        }
         return BakedNormals.of(BakedNormals.computeQuadNormal(
                 quad.position0(), quad.position1(), quad.position2(), quad.position3()
         ));
     }
 
+    /**
+     * {@return the explicitly set normals of the quad or {@code null} if it has none}
+     */
+    @Nullable
+    public static BakedNormals explicitNormals(BakedQuad quad)
+    {
+        return ext(quad).framedblocks$getNormals();
+    }
+
     public static BakedColors colors(BakedQuad quad)
     {
-        // TODO N-B1
-        return BakedColors.EMPTY;
+        BakedColors colors = ext(quad).framedblocks$getColors();
+        return colors != null ? colors : BakedColors.EMPTY;
     }
 
     public static boolean hasAmbientOcclusion(BakedQuad quad)
     {
-        // TODO N-B1: per-quad AO is folded into the part level AO of the model part
-        return true;
+        return ext(quad).framedblocks$hasAmbientOcclusion();
     }
 
     /**
-     * Creates a quad from the given data, normals, colors and the AO flag are currently dropped
+     * {@return true if the quad carries colors or explicit normals, i.e. vanilla's buffer code would drop data}
+     */
+    public static boolean hasVertexData(BakedQuad quad)
+    {
+        BakedQuadExtension ext = ext(quad);
+        return ext.framedblocks$getColors() != null || ext.framedblocks$getNormals() != null;
+    }
+
+    /**
+     * Creates a quad from the given data, normals, colors and the AO flag are stored on the quad
      */
     public static BakedQuad create(
             Vector3fc pos0,
@@ -56,8 +100,164 @@ public final class BakedQuadHelper
             boolean ambientOcclusion
     )
     {
-        // TODO N-B1
-        return new BakedQuad(pos0, pos1, pos2, pos3, uv0, uv1, uv2, uv3, tintIndex, direction, sprite, shade, lightEmission);
+        BakedQuad quad = new BakedQuad(pos0, pos1, pos2, pos3, uv0, uv1, uv2, uv3, tintIndex, direction, sprite, shade, lightEmission);
+        setExtras(quad, normals, colors, ambientOcclusion);
+        return quad;
+    }
+
+    /**
+     * Stores the given extra data on a freshly created quad. Must not be called on a quad which was already published
+     */
+    public static void setExtras(BakedQuad quad, @Nullable BakedNormals normals, @Nullable BakedColors colors, boolean ambientOcclusion)
+    {
+        BakedQuadExtension ext = ext(quad);
+        ext.framedblocks$setNormals(normals == null || isAllUnspecified(normals) ? null : normals);
+        ext.framedblocks$setColors(colors == null || colors.isEmpty() ? null : colors);
+        ext.framedblocks$setAmbientOcclusion(ambientOcclusion);
+    }
+
+    /**
+     * Applies the colors and explicit normals of the quad to the given quad view. Must be called after
+     * {@link MutableQuadView#fromBakedQuad(BakedQuad)} (which resets both). The AO flag is not applied here, it is
+     * combined with the part's AO by {@link ModelHelper#emitQuad}
+     */
+    public static void applyExtras(MutableQuadView view, BakedQuad quad)
+    {
+        BakedQuadExtension ext = ext(quad);
+        BakedColors colors = ext.framedblocks$getColors();
+        if (colors != null)
+        {
+            for (int i = 0; i < 4; i++)
+            {
+                view.color(i, colors.color(i));
+            }
+        }
+        BakedNormals normals = ext.framedblocks$getNormals();
+        if (normals != null)
+        {
+            for (int i = 0; i < 4; i++)
+            {
+                int normal = normals.normal(i);
+                if (!BakedNormals.isUnspecified(normal))
+                {
+                    view.normal(i, BakedNormals.unpackX(normal), BakedNormals.unpackY(normal), BakedNormals.unpackZ(normal));
+                }
+            }
+        }
+    }
+
+    /**
+     * Converts a quad of a FRAPI mesh to a {@link BakedQuad} carrying the colors, normals and AO flag of the quad view.
+     * Render layer, emissive flag (folded into the light emission by {@link QuadView#toBakedQuad}) and AO tri-state
+     * have to be kept by the caller (see the mesh capture in {@link ModelHelper})
+     */
+    public static BakedQuad fromQuadView(QuadView view, TextureAtlasSprite sprite, boolean ambientOcclusion)
+    {
+        BakedQuad quad = view.toBakedQuad(sprite);
+
+        BakedColors colors = null;
+        int c0 = view.color(0);
+        int c1 = view.color(1);
+        int c2 = view.color(2);
+        int c3 = view.color(3);
+        if (c0 != -1 || c1 != -1 || c2 != -1 || c3 != -1)
+        {
+            colors = BakedColors.of(c0, c1, c2, c3);
+        }
+
+        BakedNormals normals = null;
+        if (view.hasNormal(0) || view.hasNormal(1) || view.hasNormal(2) || view.hasNormal(3))
+        {
+            normals = BakedNormals.of(packNormal(view, 0), packNormal(view, 1), packNormal(view, 2), packNormal(view, 3));
+        }
+
+        setExtras(quad, normals, colors, ambientOcclusion);
+        return quad;
+    }
+
+    /**
+     * Replacement for {@link VertexConsumer#putBulkData(PoseStack.Pose, BakedQuad, float, float, float, float, int, int)}
+     * which also applies the per-vertex colors and explicit normals carried by the quad. Falls through to the vanilla
+     * method for quads without such data
+     */
+    public static void putBulkData(
+            VertexConsumer consumer,
+            PoseStack.Pose pose,
+            BakedQuad quad,
+            float red,
+            float green,
+            float blue,
+            float alpha,
+            int packedLight,
+            int packedOverlay
+    )
+    {
+        if (!hasVertexData(quad))
+        {
+            consumer.putBulkData(pose, quad, red, green, blue, alpha, packedLight, packedOverlay);
+            return;
+        }
+
+        BakedColors colors = colors(quad);
+        BakedNormals normals = explicitNormals(quad);
+        Matrix4f matrix = pose.pose();
+        Vector3f faceNormal = pose.transformNormal(quad.direction().getUnitVec3f(), new Vector3f());
+        Vector3f vertNormal = new Vector3f();
+        Vector3f pos = new Vector3f();
+        int light = LightTexture.lightCoordsWithEmission(packedLight, quad.lightEmission());
+
+        for (int i = 0; i < 4; i++)
+        {
+            int vertColor = colors.color(i);
+            int color = ARGB.colorFromFloat(
+                    alpha * ARGB.alphaFloat(vertColor),
+                    red * ARGB.redFloat(vertColor),
+                    green * ARGB.greenFloat(vertColor),
+                    blue * ARGB.blueFloat(vertColor)
+            );
+
+            Vector3f normal = faceNormal;
+            if (normals != null && !BakedNormals.isUnspecified(normals.normal(i)))
+            {
+                BakedNormals.unpack(normals.normal(i), vertNormal);
+                normal = pose.transformNormal(vertNormal, vertNormal);
+            }
+
+            matrix.transformPosition(quad.position(i), pos);
+            long uv = quad.packedUV(i);
+            consumer.addVertex(
+                    pos.x(), pos.y(), pos.z(),
+                    color,
+                    UVPair.unpackU(uv), UVPair.unpackV(uv),
+                    packedOverlay,
+                    light,
+                    normal.x(), normal.y(), normal.z()
+            );
+        }
+    }
+
+    private static int packNormal(QuadView view, int vertex)
+    {
+        if (!view.hasNormal(vertex))
+        {
+            return BakedNormals.UNSPECIFIED;
+        }
+        return BakedNormals.pack(view.normalX(vertex), view.normalY(vertex), view.normalZ(vertex));
+    }
+
+    private static boolean isAllUnspecified(BakedNormals normals)
+    {
+        return normals == BakedNormals.EMPTY || (
+                BakedNormals.isUnspecified(normals.normal(0)) &&
+                BakedNormals.isUnspecified(normals.normal(1)) &&
+                BakedNormals.isUnspecified(normals.normal(2)) &&
+                BakedNormals.isUnspecified(normals.normal(3))
+        );
+    }
+
+    private static BakedQuadExtension ext(BakedQuad quad)
+    {
+        return (BakedQuadExtension) (Object) quad;
     }
 
     private BakedQuadHelper() { }

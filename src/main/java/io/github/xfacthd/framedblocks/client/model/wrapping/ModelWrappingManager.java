@@ -38,10 +38,29 @@ public final class ModelWrappingManager
     private static final Map<Block, ModelWrappingHandler> HANDLERS = new IdentityHashMap<>();
     private static final Map<StandaloneWrapperKey<?>, StandaloneModelWrappingHandler<?>> STANDALONE_HANDLERS = new IdentityHashMap<>();
     private static boolean locked = true;
+    // Fabric: the registration is fired at the end of the client initialization and, as a fallback, before the first
+    // blockstate definition is instantiated (worker threads), whichever comes first
+    private static volatile boolean registered = false;
     @Nullable
     private static MarkdownTable stateMergerDebugOutput;
 
+    /**
+     * Fires the model wrapper registration. Idempotent and thread-safe, only the first call posts the event
+     */
     public static void fireRegistration()
+    {
+        if (registered) return;
+        synchronized (ModelWrappingManager.class)
+        {
+            if (!registered)
+            {
+                fireRegistrationInternal();
+                registered = true;
+            }
+        }
+    }
+
+    private static void fireRegistrationInternal()
     {
         Stopwatch stopwatch = Stopwatch.createStarted();
 

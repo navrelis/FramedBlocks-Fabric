@@ -3,6 +3,7 @@ package io.github.xfacthd.framedblocks.api.camo;
 import io.github.xfacthd.framedblocks.api.block.IFramedBlock;
 import io.github.xfacthd.framedblocks.api.block.blockentity.IFramedBlockEntity;
 import io.github.xfacthd.framedblocks.api.util.DirUtils;
+import io.github.xfacthd.framedblocks.platform.model.ModelDataHelper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
@@ -72,6 +73,13 @@ final class CamoResolvingLevelReader implements LevelReader
     public BlockEntity getBlockEntity(BlockPos pos)
     {
         return wrapped.getBlockEntity(pos);
+    }
+
+    // Fabric: forward the render data lookup (snapshot on meshing threads, never computed on the server)
+    @Override
+    public Object getBlockEntityRenderData(BlockPos pos)
+    {
+        return ModelDataHelper.get(wrapped, pos);
     }
 
     @Nullable

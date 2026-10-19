@@ -8,7 +8,9 @@ import org.joml.Vector3fc;
  * Stand-in for NeoForge's {@code BakedNormals}: per-vertex normals of a quad, packed as three signed bytes per normal.
  * The value {@link #UNSPECIFIED} marks a normal that was not set and has to be computed from the quad's vertices.
  * <p>
- * Vanilla's {@code BakedQuad} cannot carry these, see {@link BakedQuadHelper} (TODO N-B1)
+ * The values are carried on the vanilla {@code BakedQuad} through a mixin, see {@link BakedQuadHelper}. Packing,
+ * unpacking, {@link #isUnspecified(int)} and {@link #computeQuadNormal} match NeoForge's implementation (rounding,
+ * winding of the cross product), the geometry code compares packed normals.
  */
 public final class BakedNormals
 {
@@ -57,14 +59,15 @@ public final class BakedNormals
 
     public static boolean isUnspecified(int normal)
     {
-        return normal == UNSPECIFIED;
+        return (normal & 0x00FFFFFF) == 0;
     }
 
     public static int pack(float x, float y, float z)
     {
-        return ((int) (Mth.clamp(x, -1F, 1F) * 127F) & 0xFF) |
-               (((int) (Mth.clamp(y, -1F, 1F) * 127F) & 0xFF) << 8) |
-               (((int) (Mth.clamp(z, -1F, 1F) * 127F) & 0xFF) << 16);
+        int packedX = ((byte) Math.round(x * 127F)) & 0xFF;
+        int packedY = ((byte) Math.round(y * 127F)) & 0xFF;
+        int packedZ = ((byte) Math.round(z * 127F)) & 0xFF;
+        return packedX | (packedY << 8) | (packedZ << 16);
     }
 
     public static float unpackX(int normal)
@@ -99,25 +102,30 @@ public final class BakedNormals
     }
 
     /**
-     * Computes the normal of the quad from the cross product of its diagonals and returns it packed
+     * Computes the normal of the quad from the cross product of its diagonals and returns it packed. The winding is
+     * the one of vanilla quads (counter-clockwise seen from the front): {@code (p2 - p0) x (p3 - p1)}, i.e. an up-facing
+     * vanilla quad yields {@code +Y}. Degenerate quads yield {@link #UNSPECIFIED}
      */
     public static int computeQuadNormal(Vector3fc v0, Vector3fc v1, Vector3fc v2, Vector3fc v3)
     {
-        float dx1 = v3.x() - v1.x();
-        float dy1 = v3.y() - v1.y();
-        float dz1 = v3.z() - v1.z();
-        float dx2 = v2.x() - v0.x();
-        float dy2 = v2.y() - v0.y();
-        float dz2 = v2.z() - v0.z();
+        float dx0 = v3.x() - v1.x();
+        float dy0 = v3.y() - v1.y();
+        float dz0 = v3.z() - v1.z();
+        float dx1 = v2.x() - v0.x();
+        float dy1 = v2.y() - v0.y();
+        float dz1 = v2.z() - v0.z();
 
-        float nx = dy1 * dz2 - dz1 * dy2;
-        float ny = dz1 * dx2 - dx1 * dz2;
-        float nz = dx1 * dy2 - dy1 * dx2;
+        float nx = dy1 * dz0 - dz1 * dy0;
+        float ny = dz1 * dx0 - dx1 * dz0;
+        float nz = dx1 * dy0 - dy1 * dx0;
+
         float len = Mth.sqrt(nx * nx + ny * ny + nz * nz);
-        if (len < 1.0E-8F)
+        if (len > 0F)
         {
-            return UNSPECIFIED;
+            nx /= len;
+            ny /= len;
+            nz /= len;
         }
-        return pack(nx / len, ny / len, nz / len);
+        return pack(nx, ny, nz);
     }
 }
