@@ -136,11 +136,11 @@ abstract class RenderLevelStageEvent
 
 | Class | Kind | Owner | Notes / stub behaviour |
 |---|---|---|---|
-| `DataMapAccess` | stub | N-C2 | getData() returns null, getDataMap() returns Map.of() (TODO N-C2 x2) |
-| `DataMapSetup` | stub | N-C2 | Only posts RegisterDataMapTypesEvent. No reload listener, no sync payload, DataMapsUpdatedEvent is never fired (TODO N-C2) |
-| `DataMapsUpdatedEvent` | adapted | N-C2 | New. Plain event object, never fired yet |
+| `DataMapAccess` | adapted | N-C2 | Implemented: getData() and getDataMap() read the resolved maps of `DataMapManager` (N-C2 resolved) |
+| `DataMapSetup` | adapted | N-C2 | Implemented: posts RegisterDataMapTypesEvent, registers the reload listener, the sync payload and the TAGS_LOADED resolve phase, fires DataMapsUpdatedEvent on both sides (see contracts/n-c2.md) |
+| `DataMapsUpdatedEvent` | adapted | N-C2 | New. Plain event object, fired on both sides by DataMapSetup |
 | `DataMapType` | adapted | N-C2 | New. Working immutable descriptor with builder (id, registry key, codec, optional network codec + mandatory flag) |
-| `RegisterDataMapTypesEvent` | adapted | N-C2 | New. Working collector (list of types); nothing consumes the list yet |
+| `RegisterDataMapTypesEvent` | adapted | N-C2 | New. Working collector (list of types); consumed by DataMapSetup.init() |
 
 Public signatures:
 
@@ -978,9 +978,6 @@ interface ValueIOSerializable
 - `platform/client/ClientEffectsSetup.java:12` — N-E2 — stub body of init(): no-op
 - `platform/client/IClientFluidTypeExtensions.java:66` — N-B3 — of(Fluid): query the FluidRenderHandlerRegistry for sprites and tint; currently always water/lava textures with white tint
 - `platform/client/RenderingSetup.java:13` — N-B1 — stub body of init(): no-op
-- `platform/datamap/DataMapAccess.java:24` — N-C2 — stub body of getData(): returns null
-- `platform/datamap/DataMapAccess.java:34` — N-C2 — stub body of getDataMap(): returns Map.of()
-- `platform/datamap/DataMapSetup.java:14` — N-C2 — init(): reload listener, sync payload, fire DataMapsUpdatedEvent on both sides; currently only posts RegisterDataMapTypesEvent
 - `platform/light/AuxLightAccess.java:21` — N-C5 — stub body of get(): resolve the per-chunk light store; currently returns null
 - `platform/light/LightSetup.java:12` — N-C5 — stub body of init(): no-op
 - `platform/model/BakedColors.java:5` — N-B1 — javadoc reference: vanilla BakedQuad cannot carry per-vertex colors, BakedQuadHelper.colors() returns EMPTY
@@ -1012,7 +1009,7 @@ interface ValueIOSerializable
 - `platform/transfer/VanillaContainerWrapper.java:58` — N-C3 — stub body of insert(): returns 0, nothing is transferred
 - `platform/transfer/VanillaContainerWrapper.java:65` — N-C3 — stub body of extract(): returns 0, nothing is transferred
 
-Per lane: N-B1 14, N-B3 5, N-C1 1, N-C2 3, N-C3 20, N-C4b 1, N-C5 2, N-E1 5, N-E2 1, N-K 3.
+Per lane: N-B1 14, N-B3 5, N-C1 1, N-C2 0 (all resolved), N-C3 20, N-C4b 1, N-C5 2, N-E1 5, N-E2 1, N-K 3.
 
 Other `TODO` comments in the tree (no lane tag) are upstream's own and untouched: `IFramedBlock.java:91`, `SlopeToggleBlock.java:9`, `FramedDoubleBlockModel.java:69`, `BlockOverlayCacheKey.java:166`, `BlockOverlayGenerator.java:95,118`, `FramedPaneBlock.java:98`, `FramedDiagonalGlassPaneBlock.java:99`, `FramingSawTransferHandler.java:83,94`, `FramedSolidPrismSlopePanelCorner{,Wall}Block.java:9`.
 
