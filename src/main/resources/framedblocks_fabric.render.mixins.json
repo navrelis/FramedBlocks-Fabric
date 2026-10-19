@@ -8,6 +8,7 @@
         "MixinBakedQuad",
         "MixinBlockModelDefinition",
         "MixinIndigoBlockRenderInfo",
+        "MixinLevelRendererParticlePass",
         "MixinLiquidBlockRenderer",
         "MixinModelBlockRenderer",
         "MixinModelManager",

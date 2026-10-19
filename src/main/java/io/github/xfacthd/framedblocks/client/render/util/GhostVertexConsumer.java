@@ -23,8 +23,16 @@ public final class GhostVertexConsumer extends VertexConsumerWrapper
     }
 
     @Override
+    public VertexConsumer setColor(int color)
+    {
+        parent.setColor(ARGB.multiply(white, color));
+        return this;
+    }
+
+    @Override
     public VertexConsumer setColor(int red, int green, int blue, int alpha)
     {
-        return parent.setColor(red, green, blue, (alpha * this.alpha) / 0xFF);
+        parent.setColor(red, green, blue, (alpha * this.alpha) / 0xFF);
+        return this;
     }
 }

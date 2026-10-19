@@ -8,6 +8,7 @@ import io.github.xfacthd.framedblocks.client.model.item.property.BlueprintProper
 import io.github.xfacthd.framedblocks.client.model.unbaked.FramedBlockModelDefinition;
 import io.github.xfacthd.framedblocks.client.render.item.TankItemRenderer;
 import io.github.xfacthd.framedblocks.common.FBContent;
+import io.github.xfacthd.framedblocks.platform.client.event.WorldRenderBridge;
 import io.github.xfacthd.framedblocks.platform.model.CustomBlockModelDefinitions;
 import io.github.xfacthd.framedblocks.platform.model.FramedModelLoadingPlugin;
 import net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin;
@@ -73,7 +74,7 @@ public final class RenderingSetup
      */
     private static void initWorldRendering()
     {
-        // N-B3
+        WorldRenderBridge.init();
     }
 
     /**

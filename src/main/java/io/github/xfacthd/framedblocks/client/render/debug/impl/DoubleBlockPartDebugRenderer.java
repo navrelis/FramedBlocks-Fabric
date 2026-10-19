@@ -16,15 +16,16 @@ import io.github.xfacthd.framedblocks.common.FBContent;
 import io.github.xfacthd.framedblocks.common.config.DevToolsConfig;
 import io.github.xfacthd.framedblocks.platform.client.RenderStateData;
 import io.github.xfacthd.framedblocks.platform.model.ModelData;
+import net.fabricmc.fabric.api.renderer.v1.render.FabricBlockModelRenderer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.OutlineBufferSource;
-import net.minecraft.client.renderer.block.ModelBlockRenderer;
 import net.minecraft.client.renderer.block.model.BlockStateModel;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.LevelRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.core.BlockPos;
 import net.minecraft.util.context.ContextKey;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.BlockAndTintGetter;
@@ -76,13 +77,18 @@ public class DoubleBlockPartDebugRenderer implements BlockDebugRenderer<FramedDo
         outlineBuffer.setColor(data.color);
 
         VertexConsumer consumer = outlineBuffer.getBuffer(RenderTypes.outline(ClientUtils.BLOCK_ATLAS));
-        ModelBlockRenderer.renderModel(
+        // Fabric Renderer API: renders the model with the level context of the fake level (camo from the render data)
+        // into one consumer for all render layers (outline buffer), the part state sits at the origin of the fake level
+        FabricBlockModelRenderer.render(
                 poseStack.last(),
-                consumer,
+                layer -> consumer,
                 data.model,
                 1F, 1F, 1F,
                 LightTexture.FULL_BRIGHT,
-                OverlayTexture.NO_OVERLAY
+                OverlayTexture.NO_OVERLAY,
+                data.level,
+                BlockPos.ZERO,
+                data.partState
         );
 
         outlineBuffer.endOutlineBatch();

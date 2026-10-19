@@ -142,7 +142,7 @@ public final class FBClient implements ClientModInitializer
         ModEvents.addListener(ModelEvent.RegisterStandalone.class, ModelWrappingManager::onRegisterStandaloneModels);
         ModEvents.addListener(ModelEvent.BakingCompleted.class, FBClient::onModelsLoaded);
         ModEvents.addListener(RegisterClientPayloadHandlersEvent.class, ClientNetworkHandler::onRegisterPayloadHandlers);
-        // TODO N-B3: post this event from the Fabric world render events. The indicator has to run after the outline renderer, also if the event was cancelled
+        // Posted by WorldRenderBridge (RenderingSetup#initWorldRendering). The indicator has to run after the outline renderer, also if the event was cancelled
         ModEvents.addListener(ExtractBlockOutlineRenderStateEvent.class, BlockOutlineRenderer::onRenderBlockHighlight);
         ModEvents.addListener(ExtractBlockOutlineRenderStateEvent.class, CollapsibleBlockIndicatorRenderer::onRenderBlockHighlight);
 

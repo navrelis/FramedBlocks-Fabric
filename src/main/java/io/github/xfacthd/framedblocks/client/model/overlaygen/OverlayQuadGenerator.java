@@ -1,12 +1,9 @@
 package io.github.xfacthd.framedblocks.client.model.overlaygen;
 
 import io.github.xfacthd.framedblocks.platform.model.BakedNormals;
-import io.github.xfacthd.framedblocks.platform.model.QuadBakingVertexConsumer;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.Direction;
-import net.minecraft.world.level.lighting.LightEngine;
-import org.joml.Vector3f;
 import org.joml.Vector3fc;
 
 import java.util.ArrayList;
@@ -52,37 +49,20 @@ public final class OverlayQuadGenerator
 
     static BakedQuad generateOverlayQuad(VertexCoordProvider coords, Direction face, BakedNormals normals, TextureAtlasSprite sprite, boolean emissive, int tintIndex)
     {
-        QuadBakingVertexConsumer baker = new QuadBakingVertexConsumer();
-
+        OverlayQuadBaker baker = new OverlayQuadBaker();
         UVInfo uvInfo = UVInfo.get(face);
-        Vector3f scratch = new Vector3f();
-
-        baker.setDirection(face);
-        baker.setSprite(sprite);
-        baker.setHasAmbientOcclusion(!emissive);
-        baker.setShade(!emissive);
-        baker.setTintIndex(tintIndex);
-        if (emissive)
-        {
-            baker.setLightEmission(LightEngine.MAX_LEVEL);
-        }
 
         for (int i = 0; i < 4; i++)
         {
             Vector3fc pos = coords.pos(i);
-            baker.addVertex(pos.x(), pos.y(), pos.z());
-
             float uSrc = pos.get(uvInfo.uIdx());
             float vSrc = pos.get(uvInfo.vIdx());
             float u = uvInfo.uInv() ? (1F - uSrc) : uSrc;
             float v = uvInfo.vInv() ? (1F - vSrc) : vSrc;
-            baker.setUv(sprite.getU(u), sprite.getV(v));
-
-            BakedNormals.unpack(normals.normal(i), scratch);
-            baker.setNormal(scratch.x, scratch.y, scratch.z).setColor(-1);
+            baker.vertex(i, pos, sprite.getU(u), sprite.getV(v));
         }
 
-        return baker.bakeQuad();
+        return baker.bake(face, sprite, tintIndex, emissive, normals);
     }
 
     public static void clearCaches()
