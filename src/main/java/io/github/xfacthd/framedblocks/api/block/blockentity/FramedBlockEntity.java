@@ -28,6 +28,7 @@ import io.github.xfacthd.framedblocks.platform.model.ModelData;
 import io.github.xfacthd.framedblocks.platform.transfer.ItemAccess;
 import io.github.xfacthd.framedblocks.platform.transfer.ItemCapabilityHelper;
 import io.github.xfacthd.framedblocks.platform.transfer.ItemResource;
+import io.github.xfacthd.framedblocks.platform.util.BlockEntitySyncExtension;
 import io.github.xfacthd.framedblocks.platform.util.BlockHooks;
 import io.github.xfacthd.framedblocks.platform.util.ItemAbilities;
 import net.minecraft.core.BlockPos;
@@ -80,7 +81,7 @@ import java.util.Optional;
 import java.util.function.Consumer;
 
 @SuppressWarnings("deprecation")
-public non-sealed class FramedBlockEntity extends BlockEntity implements IFramedBlockEntity
+public non-sealed class FramedBlockEntity extends BlockEntity implements IFramedBlockEntity, BlockEntitySyncExtension
 {
     private static final Logger LOGGER = LogUtils.getLogger();
     public static final String CAMO_NBT_KEY = "camo";
@@ -1093,16 +1094,18 @@ public non-sealed class FramedBlockEntity extends BlockEntity implements IFramed
     }
 
     /**
-     * Replacement for NeoForge's {@code BlockEntity#handleUpdateTag(ValueInput)}, has to be called when the update tag is received
+     * Replacement for NeoForge's {@code BlockEntity#handleUpdateTag(ValueInput)}, called by {@code MixinLevelChunkSync} when the update tag is received with the chunk data
      */
+    @Override
     public final void handleUpdateTag(ValueInput valueInput)
     {
         NetworkValueInput.handleUpdateTag(this, valueInput);
     }
 
     /**
-     * Replacement for NeoForge's {@code BlockEntity#onDataPacket(Connection, ValueInput)}, has to be called when the update packet is received
+     * Replacement for NeoForge's {@code BlockEntity#onDataPacket(Connection, ValueInput)}, called by {@code MixinClientPacketListenerSync} when the update packet is received
      */
+    @Override
     public final void onDataPacket(Connection net, ValueInput valueInput)
     {
         NetworkValueInput.handleUpdatePacket(this, valueInput);

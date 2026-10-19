@@ -25,9 +25,29 @@ public class FramedToolItem extends Item implements ItemAbilityProvider
         return stack.copyWithCount(1);
     }
 
+    /**
+     * Replacement for NeoForge's {@code Item#doesSneakBypassUse()}, queried through {@link #doItemsBypassSneak(Player, LevelReader, BlockPos)}
+     * by the mixins into {@code ServerPlayerGameMode#useItemOn()} and {@code MultiPlayerGameMode#performUseItemOn()}
+     */
     public boolean doesSneakBypassUse(ItemStack stack, LevelReader level, BlockPos pos, Player player)
     {
         return true;
+    }
+
+    /**
+     * Replacement for the NeoForge check in {@code ServerPlayerGameMode#useItemOn()} and {@code MultiPlayerGameMode#performUseItemOn()}:
+     * Sneaking only skips the block use if at least one of the held stacks does not bypass the rule. Empty stacks bypass it,
+     * items other than the framed tools use the NeoForge default (do not bypass)
+     */
+    public static boolean doItemsBypassSneak(Player player, LevelReader level, BlockPos pos)
+    {
+        return doesStackBypassSneak(player.getMainHandItem(), level, pos, player) &&
+                doesStackBypassSneak(player.getOffhandItem(), level, pos, player);
+    }
+
+    private static boolean doesStackBypassSneak(ItemStack stack, LevelReader level, BlockPos pos, Player player)
+    {
+        return stack.isEmpty() || (stack.getItem() instanceof FramedToolItem tool && tool.doesSneakBypassUse(stack, level, pos, player));
     }
 
     @Override

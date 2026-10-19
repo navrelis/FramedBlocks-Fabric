@@ -46,7 +46,6 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerBlockEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.player.AttackBlockCallback;
-import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -105,7 +104,6 @@ public final class FramedBlocks implements ModInitializer
         }
 
         AttackBlockCallback.EVENT.register(EventHandler::onBlockLeftClick);
-        UseBlockCallback.EVENT.register(EventHandler::onBlockRightClick);
         ServerLifecycleEvents.SERVER_STOPPED.register(EventHandler::onServerShutdown);
         ServerLifecycleEvents.SERVER_STOPPED.register(CullingUpdateTracker::onServerShutdown);
         ServerTickEvents.START_WORLD_TICK.register(CullingUpdateTracker::onServerLevelTick);

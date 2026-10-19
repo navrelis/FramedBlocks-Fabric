@@ -5,6 +5,7 @@ import io.github.xfacthd.framedblocks.api.block.blockentity.WrappedFramedBlockEn
 import io.github.xfacthd.framedblocks.api.util.Utils;
 import io.github.xfacthd.framedblocks.common.FBContent;
 import io.github.xfacthd.framedblocks.platform.model.ModelData;
+import io.github.xfacthd.framedblocks.platform.util.BlockEntitySyncExtension;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponentGetter;
@@ -21,7 +22,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 
-public final class FramedHopperBlockEntity extends HopperBlockEntity implements DelegatingFramedBlockEntity
+public final class FramedHopperBlockEntity extends HopperBlockEntity implements DelegatingFramedBlockEntity, BlockEntitySyncExtension
 {
     public static final Component TITLE = Utils.translate("title", "framed_hopper");
     public static final String COOLDOWN_NBT_KEY = "TransferCooldown";
@@ -112,6 +113,7 @@ public final class FramedHopperBlockEntity extends HopperBlockEntity implements 
         return delegate.getUpdateTag(registries, super::getUpdateTag);
     }
 
+    @Override
     public void handleUpdateTag(ValueInput input)
     {
         delegate.handleUpdateTag(input, super::loadWithComponents);
@@ -123,6 +125,7 @@ public final class FramedHopperBlockEntity extends HopperBlockEntity implements 
         return delegate.getUpdatePacket();
     }
 
+    @Override
     public void onDataPacket(Connection net, ValueInput input)
     {
         delegate.onDataPacket(net, input);

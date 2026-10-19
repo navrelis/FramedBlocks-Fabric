@@ -15,6 +15,11 @@ public interface ISlopeBlock
 
     interface IRailSlopeBlock extends ISlopeBlock
     {
+        /**
+         * Replacement for NeoForge's {@code BaseRailBlock#isValidRailShape()}, queried by {@code MixinRailState}
+         */
+        boolean isValidRailShape(RailShape shape);
+
         @Override
         default Direction getFacing(BlockState state)
         {

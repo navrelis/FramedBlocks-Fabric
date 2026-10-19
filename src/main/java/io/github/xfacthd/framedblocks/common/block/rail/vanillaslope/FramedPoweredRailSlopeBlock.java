@@ -12,6 +12,7 @@ import io.github.xfacthd.framedblocks.api.util.DirUtils;
 import io.github.xfacthd.framedblocks.common.FBContent;
 import io.github.xfacthd.framedblocks.common.block.IFramedBlockInternal;
 import io.github.xfacthd.framedblocks.common.block.ISlopeBlock;
+import io.github.xfacthd.framedblocks.common.block.rail.IPoweredRailBlock;
 import io.github.xfacthd.framedblocks.common.block.rail.fancyslope.FramedFancyPoweredRailSlopeBlock;
 import io.github.xfacthd.framedblocks.common.blockentity.doubled.rail.FramedFancyRailSlopeBlockEntity;
 import io.github.xfacthd.framedblocks.common.data.BlockType;
@@ -53,24 +54,25 @@ import org.jspecify.annotations.Nullable;
 import java.util.List;
 import java.util.Objects;
 
-public class FramedPoweredRailSlopeBlock<BE extends FramedBlockEntity> extends PoweredRailBlock implements IFramedBlockInternal, ISlopeBlock.IRailSlopeBlock, SlopeToggleBlock
+public class FramedPoweredRailSlopeBlock<BE extends FramedBlockEntity> extends PoweredRailBlock implements IFramedBlockInternal, ISlopeBlock.IRailSlopeBlock, IPoweredRailBlock, SlopeToggleBlock
 {
     private final BlockType type;
     private final ShapeLookup shapes;
     private final BlockEntityType.BlockEntitySupplier<BE> beFactory;
+    private final boolean poweredRail;
 
     protected FramedPoweredRailSlopeBlock(BlockType type, Properties props, boolean isPoweredRail, BlockEntityType.BlockEntitySupplier<BE> beFactory)
     {
-        // NeoForge's additional isPoweredRail constructor argument has no vanilla counterpart, vanilla distinguishes rails by block identity
+        // NeoForge's additional isPoweredRail constructor argument has no vanilla counterpart, vanilla distinguishes rails by block identity,
+        // the kind is stored here and queried through IPoweredRailBlock by the rail and minecart mixins
         super(IFramedBlock.applyDefaultProperties(props, type));
         this.type = type;
         this.shapes = ShapeLookup.of(this);
         this.beFactory = beFactory;
+        this.poweredRail = isPoweredRail;
         BlockUtils.configureStandardProperties(this);
         registerDefaultState(defaultBlockState().setValue(POWERED, false));
     }
-
-    protected void registerDefaultState() { }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder)
@@ -148,11 +150,18 @@ public class FramedPoweredRailSlopeBlock<BE extends FramedBlockEntity> extends P
     }
 
     @Override
+    public boolean isPoweredRail()
+    {
+        return poweredRail;
+    }
+
+    @Override
     public Property<RailShape> getShapeProperty()
     {
         return PropertyHolder.ASCENDING_RAIL_SHAPE;
     }
 
+    @Override
     public boolean isValidRailShape(RailShape shape)
     {
         return shape.isSlope();

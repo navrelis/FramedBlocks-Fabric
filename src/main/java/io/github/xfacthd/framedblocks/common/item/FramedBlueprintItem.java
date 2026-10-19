@@ -59,6 +59,7 @@ public class FramedBlueprintItem extends FramedToolItem
         super(type, props.component(FBContent.DC_TYPE_BLUEPRINT_DATA.value(), BlueprintData.EMPTY));
     }
 
+    @Override
     public boolean doesSneakBypassUse(ItemStack stack, LevelReader level, BlockPos pos, Player player)
     {
         return false;

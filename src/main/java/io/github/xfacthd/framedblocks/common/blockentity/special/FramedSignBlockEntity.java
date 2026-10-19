@@ -4,6 +4,7 @@ import io.github.xfacthd.framedblocks.api.block.blockentity.DelegatingFramedBloc
 import io.github.xfacthd.framedblocks.api.block.blockentity.WrappedFramedBlockEntity;
 import io.github.xfacthd.framedblocks.common.FBContent;
 import io.github.xfacthd.framedblocks.platform.model.ModelData;
+import io.github.xfacthd.framedblocks.platform.util.BlockEntitySyncExtension;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponentGetter;
@@ -20,7 +21,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 
-public sealed class FramedSignBlockEntity extends SignBlockEntity implements DelegatingFramedBlockEntity
+public sealed class FramedSignBlockEntity extends SignBlockEntity implements DelegatingFramedBlockEntity, BlockEntitySyncExtension
 {
     private final WrappedFramedBlockEntity delegate;
 
@@ -92,11 +93,13 @@ public sealed class FramedSignBlockEntity extends SignBlockEntity implements Del
         return delegate.getUpdateTag(registries, super::getUpdateTag);
     }
 
+    @Override
     public void handleUpdateTag(ValueInput input)
     {
         delegate.handleUpdateTag(input, super::loadWithComponents);
     }
 
+    @Override
     public void onDataPacket(Connection net, ValueInput input)
     {
         delegate.onDataPacket(net, input, (con, in) -> super.loadWithComponents(in));

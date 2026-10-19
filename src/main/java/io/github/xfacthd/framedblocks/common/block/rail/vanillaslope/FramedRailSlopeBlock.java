@@ -135,6 +135,7 @@ public class FramedRailSlopeBlock<BE extends FramedBlockEntity> extends BaseRail
         return PropertyHolder.ASCENDING_RAIL_SHAPE;
     }
 
+    @Override
     public boolean isValidRailShape(RailShape shape)
     {
         return shape.isSlope();

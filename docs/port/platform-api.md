@@ -181,7 +181,7 @@ final class RegisterDataMapTypesEvent
 
 | Class | Kind | Owner | Notes / stub behaviour |
 |---|---|---|---|
-| `FreshBlockEntityQueue` | adapted | N-0B (done) | Carried over; edited: also dispatches onLoad() for FramedHopperBlockEntity, FramedSignBlockEntity, FramedChiseledBookshelfBlockEntity (delegating BEs). Wired from FramedBlocks (server) and its client hooks; N-C4b verifies |
+| `FreshBlockEntityQueue` | adapted | N-0B (done) | Carried over; edited: also dispatches onLoad() for FramedHopperBlockEntity, FramedSignBlockEntity, FramedChiseledBookshelfBlockEntity (delegating BEs). Wired from FramedBlocks (server) and its client hooks; N-C4b (done) verified: the load events fire from `LevelChunk#setBlockEntity` on both sides (chunk promotion, `setBlockState`, pending NBT, client chunk packet), see `docs/port/contracts/n-c4b.md` §2 |
 | `ModEvents` | verbatim | N-0B (done) | Simple type -> listener bus for own add-on events and the Register*Event stand-ins |
 
 Public signatures:
@@ -987,7 +987,6 @@ interface ValueIOSerializable
 - `common/compat/diagonalblocks/DiagonalBlocksCompat.java:31` — N-K — verify against Diagonal Blocks 21.11.1
 - `common/compat/jei/camo/JeiCamoApplicationDummyIngredient.java:18` — N-K — replaces the NeoForge ICustomIngredient + IngredientType, the serializer has to be registered on init
 - `common/crafting/saw/FramingSawRecipeAdditive.java:58` — N-C1 — relies on an access widener for Ingredient#values, NeoForge exposes Ingredient#getValues()
-- `common/util/EventHandler.java:67` — N-C4b — NeoForge's event allowed enabling block use while disabling item use, Fabric's callback cannot express this
 - `platform/client/ClientEffectsSetup.java:12` — N-E2 — stub body of init(): no-op
 - `platform/client/IClientFluidTypeExtensions.java:66` — N-B3 — of(Fluid): query the FluidRenderHandlerRegistry for sprites and tint; currently always water/lava textures with white tint
 - `platform/client/RenderingSetup.java:13` — N-B1 — stub body of init(): no-op
@@ -1002,7 +1001,7 @@ interface ValueIOSerializable
 - `platform/model/ModelHelper.java:42` — N-B1 — collectParts(): models which only implement emitQuads() must be captured through a mesh; currently falls back to the vanilla 4-arg collectParts
 - `platform/model/RenderTypeHelper.java:19` — N-B1 — getEntityRenderType(): verify the layer mapping against NeoForge
 
-Per lane (N-0B state; resolved since: N-B1, N-C1, N-C2, N-C3, N-C5, N-E2, see docs/port/contracts/): N-B1 14, N-B3 5, N-C1 1, N-C2 3, N-C3 20, N-C4b 1, N-C5 2, N-E1 5, N-E2 1, N-K 3.
+Per lane (N-0B state; resolved since: N-B1, N-C1, N-C2, N-C3, N-C4b (its single TODO, EventHandler brush handling, is gone), N-C5, N-E2, see docs/port/contracts/): N-B1 14, N-B3 5, N-C1 1, N-C2 3, N-C3 20, N-C5 2, N-E1 5, N-E2 1, N-K 3.
 
 Other `TODO` comments in the tree (no lane tag) are upstream's own and untouched: `IFramedBlock.java:91`, `SlopeToggleBlock.java:9`, `FramedDoubleBlockModel.java:69`, `BlockOverlayCacheKey.java:166`, `BlockOverlayGenerator.java:95,118`, `FramedPaneBlock.java:98`, `FramedDiagonalGlassPaneBlock.java:99`, `FramingSawTransferHandler.java:83,94`, `FramedSolidPrismSlopePanelCorner{,Wall}Block.java:9`.
 
@@ -1021,8 +1020,8 @@ Other `TODO` comments in the tree (no lane tag) are upstream's own and untouched
 | 5 | `ModEvents.addListener(...)` for `RegisterCapabilitiesEvent` (CapabilitySetup), `RegisterPayloadHandlersEvent` (NetworkHandler), `RegisterBlueprintCopyBehavioursEvent`, `RegisterDataMapTypesEvent`, `DataMapsUpdatedEvent` | N-C3 / N-C2 / N-C1 |
 | 6 | **Lane hooks, in this order:** `TransferSetup.init()` (N-C3, binds the Fabric lookups), `NetworkSetup.init()` (N-C2, posts the payload registration event, works), `DataMapSetup.init()` (N-C2, stub), `LightSetup.init()` (N-C5, stub) | see left |
 | 7 | `extendPoiTypes()` (lightning rod POI via access widener) | N-C1 |
-| 8 | BE load queue: `ServerBlockEntityEvents.BLOCK_ENTITY_LOAD` → `FreshBlockEntityQueue.enqueue`, `START_WORLD_TICK` → `drain`, `SERVER_STOPPED` → `clear`; client counterparts in nested `ClientHooks` (only if `Platform.isClient()`) | N-C4b |
-| 9 | `AttackBlockCallback` → `EventHandler.onBlockLeftClick`, `UseBlockCallback` → `EventHandler.onBlockRightClick` (brush handling is a no-op, TODO N-C4b), `SERVER_STOPPED` → `EventHandler`/`CullingUpdateTracker.onServerShutdown`, `START_WORLD_TICK` → `CullingUpdateTracker.onServerLevelTick`, `FramingSawRecipeCache.init()` | N-C4b / N-C2 |
+| 8 | BE load queue: `ServerBlockEntityEvents.BLOCK_ENTITY_LOAD` → `FreshBlockEntityQueue.enqueue`, `START_WORLD_TICK` → `drain`, `SERVER_STOPPED` → `clear`; client counterparts in nested `ClientHooks` (only if `Platform.isClient()`) | N-C4b (verified, done) |
+| 9 | `AttackBlockCallback` → `EventHandler.onBlockLeftClick`; the brush handling is NOT a `UseBlockCallback` any more: `EventHandler.isBrushUsedOnFramedBlock` is queried by the `useItemOn` mixins (N-C4b, done), `SERVER_STOPPED` → `EventHandler`/`CullingUpdateTracker.onServerShutdown`, `START_WORLD_TICK` → `CullingUpdateTracker.onServerLevelTick`, `FramingSawRecipeCache.init()` | N-C4b / N-C2 |
 | 10 | Non-production only: `ShapeReloader` and `StateCacheBuilder.CacheReloader` registered through `ResourceLoader` (`SERVER_DATA`) | N-C1 |
 | 11 | `FullFacePredicates`, `SideSkipPredicates`, `ConnectionPredicates`, `BlockOverlayPredicates` `.PREDICATES.initialize()` | N-C1 |
 | 12 | `CompatHandler.init()` (AtlasViewer, Diagonal Blocks client part, JEI, Searchables) | N-K |
@@ -1064,7 +1063,7 @@ Source: `git diff` of the worktree against `1b21581c1` (251 tracked files, +1390
 
 | File | What is disabled | Lane |
 |---|---|---|
-| `common/util/EventHandler.java` | brush right-click no longer forces block use / suppresses item use (NeoForge `setUseBlock(TRUE)`/`setUseItem(FALSE)`); the callback only returns PASS | N-C4b |
+| `common/util/EventHandler.java` | RESTORED by N-C4b: brush right-click forces block use / suppresses item use again (`MixinServerPlayerGameMode`, `MixinMultiPlayerGameMode`); the `UseBlockCallback` registration was removed | N-C4b (done) |
 | `client/model/FluidModel.java` | the bare-fluid model bake (uses `ModelManager#getModelBakery`, `ResolvedModel#getTopAdditionalProperties`, `SimpleModelWrapper` chunk layer) is replaced by returning the missing block model, i.e. fluid camos render as the missing model | N-B3 |
 | `client/model/unbaked/FramedBlockModelDefinition.java`, `client/apiimpl/InternalClientApiImpl.java` | codec uses `BlockModelDefinition.CODEC`/`SingleVariant.Unbaked.CODEC` (names differ from NeoForge's exposed ones), `instantiateVanilla` and `createFramedBlockDefinition` throw `UnsupportedOperationException("TODO N-B1")` | N-B1 |
 | `client/FBClient.java`, `client/render/special/GhostBlockRenderer.java`, `client/render/debug/FramedBlockDebugRenderer.java` | listeners for `ExtractBlockOutlineRenderStateEvent`/`ExtractLevelRenderStateEvent`/`RenderLevelStageEvent.*` are registered but nothing posts the events: no custom outlines, collapsible indicator, ghost preview, debug renderers | N-B3 |
@@ -1079,23 +1078,23 @@ These compile because the `@Override` was dropped or a call was swapped, but van
 
 | File | What is silently lost | Lane that must restore it |
 |---|---|---|
-| `FramedBlocks.java` | `CrashReportCallables.registerCrashCallable("FramedBlocks BlockEntity Warning", ...)` dropped. `getBlockEntityWarning()` was made public and `isInitialized()` added for it but nothing calls either (needs a `SystemReport`/`CrashReport` mixin) | N-C1 (init) with the mixin in N-C4b's config |
+| `FramedBlocks.java` | `CrashReportCallables.registerCrashCallable("FramedBlocks BlockEntity Warning", ...)` dropped. `getBlockEntityWarning()` was made public and `isInitialized()` added for it but nothing calls either (needs a `SystemReport`/`CrashReport` mixin) | N-C1 (init) with the mixin in N-C4b's config | (N-C4b check: `MixinSystemReport` exists and is registered, row is stale)
 | `FramedBlocks.java` | `onCommonSetup` (state caches, blueprint item init, compat common setup, camo factories) now runs on `CommonLifecycleEvents.TAGS_LOADED`, not at game start: later, repeatable per world, runs on the first side that loads tags | N-C1 (verify timing, dedicated server run) |
 | `api/block/IFramedBlock.java` | `IFramedBlock` now extends Fabric's `FabricBlock` instead of `IBlockExtension`; the hook methods lost `@Override` and are only reached through `BlockHooks`: `getSoundType` (new), `getFriction`, `isFlammable`, `getFlammability`, `getFireSpreadSpeed`, `isFireSource`, `ignitedByLava`, `canSustainPlant`, `canEntityDestroy`, `addRunningEffects`, `addLandingEffects`, `playStepSound`, `playFallSound` (reached through `BlockHooks` from the N-C4a mixins; `isLadder` and `makesOpenTrapdoorAboveClimbable` were added as defaults) | N-C4a (done) |
 | `api/block/IFramedBlock.java` | `getLightEmission`, `hasDynamicLightEmission`, `onBlockStateChange` lost `@Override` (NeoForge light hooks); `AuxLightAccess.get()` returns null | N-C5 |
 | `api/block/IFramedBlock.java` | `shouldDisplayFluidOverlay`, `hidesNeighborFace` lost `@Override` (rendering / face culling hooks) | N-B1 |
-| `api/block/IFramedBlock.java` | `getMapColor` lost `@Override` (map colour hook) | N-C4b |
-| `api/block/blockentity/FramedBlockEntity.java`, `common/blockentity/special/FramedSignBlockEntity.java`, `FramedHopperBlockEntity.java`, `FramedChiseledBookshelfBlockEntity.java` | `onLoad`, `handleUpdateTag`, `onDataPacket`, `getModelData` lost `@Override`; nothing calls `handleUpdateTag`/`onDataPacket` (client sync does not reach the framed BE logic), `onLoad` is only driven by `FreshBlockEntityQueue`; delegating BEs call `super::loadWithComponents` instead of NeoForge's `super::handleUpdateTag`/`onDataPacket`. `requestModelDataUpdate()` is a no-op, `getRenderData()` returns the `ModelData` | N-C4b (sync dispatch), N-B1 (render data) |
-| `common/item/FramedToolItem.java`, `common/item/FramedBlueprintItem.java` | `doesSneakBypassUse` lost `@Override` (NeoForge item hook): tools no longer bypass the sneak-use rule | N-C4b |
+| `api/block/IFramedBlock.java` | `getMapColor` is a plain default method, reached from `MixinBlockStateBase#getMapColor` (RESTORED by N-C4b) | N-C4b (done) |
+| `api/block/blockentity/FramedBlockEntity.java`, `common/blockentity/special/FramedSignBlockEntity.java`, `FramedHopperBlockEntity.java`, `FramedChiseledBookshelfBlockEntity.java` | RESTORED by N-C4b: `handleUpdateTag`/`onDataPacket` implement `platform/util/BlockEntitySyncExtension` and are dispatched by `MixinLevelChunkSync` (chunk data) and `MixinClientPacketListenerSync` (block entity data packets); `onLoad` is driven by `FreshBlockEntityQueue` (verified). The delegating BEs still call `super::loadWithComponents`, which equals NeoForge's default `super.handleUpdateTag`/`onDataPacket`. `onLoad` and `getModelData` stay plain methods; `requestModelDataUpdate()` no-op / `getRenderData()` belong to N-B1 | N-C4b (done), N-B1 (render data) |
+| `common/item/FramedToolItem.java`, `common/item/FramedBlueprintItem.java` | RESTORED by N-C4b: `doesSneakBypassUse` is queried through `FramedToolItem.doItemsBypassSneak` from the two `useItemOn` mixins (`@Override` of the blueprint item is now a real override of the tool item) | N-C4b (done) |
 | `api/block/item/FramedBlockItem.java`, `common/item/block/FramedSignItem.java`, `FramedHangingSignItem.java`, `FramedStandingAndWallBlockItem.java` | camo-dependent `getPlaceSound(state, level, pos, player)` lost `@Override`; the four per-item overrides were removed, `MixinBlockItem` diverts the vanilla `getPlaceSound(BlockState)` call to `IFramedBlockItem#getCamoPlaceSound` through `BlockHooks#getPlaceSound` | N-C4a (done) |
 | `common/block/stairs/standard/FramedLadderBlock.java`, `common/block/cube/FramedTubeBlock.java`, `FramedCornerTubeBlock.java` | `isLadder` and `makesOpenTrapdoorAboveClimbable` lost `@Override`: restored with `@Override` of the new `IFramedBlock` defaults, reached from `LivingEntity#onClimbable`/`trapdoorUsableAsLadder` through `MixinLivingEntity` | N-C4a (done) |
-| `common/block/rail/vanillaslope/*RailSlopeBlock.java`, `common/block/rail/fancy/FramedFancyPoweredRailBlock.java` | `isValidRailShape` and `registerDefaultState()` lost `@Override`; the NeoForge `isPoweredRail` constructor argument is ignored (vanilla `PoweredRailBlock` has none) | N-C4b (rail + minecart mixins) |
+| `common/block/rail/vanillaslope/*RailSlopeBlock.java`, `common/block/rail/fancy/FramedFancyPoweredRailBlock.java` | RESTORED by N-C4b: `isValidRailShape` is declared by `ISlopeBlock.IRailSlopeBlock` and called from `MixinRailState`; the dead `registerDefaultState()` overrides were deleted; the `isPoweredRail` constructor argument is stored and exposed through `IPoweredRailBlock` (rail kind), used by `MixinPoweredRailBlock` and the minecart mixins | N-C4b (done) |
 | `common/data/camo/fluid/FluidCamoContent.java` | explosion resistance and light emission now taken from the fluid's legacy block, fluid overlay compares `Fluid#isSame`, name via `FluidType.getDescription` (NeoForge `FluidType` values such as per-type light level and explosion resistance are gone) | N-C3 |
 | `api/camo/CamoResolvingLevelReader.java`, `api/util/SingleBlockFakeLevel.java` | `getShade(normalX, normalY, normalZ, shade)` overrides removed (NeoForge patched `BlockAndTintGetter`), camo shade brightness falls back to vanilla; `getModelData` → `getBlockEntityRenderData` | N-B1 |
 | `api/util/serdes/DelegateValueInput.java` | `keySet()`, `readChild()`, `rawChildOrEmpty()` overrides removed (NeoForge `ValueInput` extensions, nothing in the tree needs them) | none needed |
 | `client/render/special/GhostBlockRenderer.java`, `client/render/debug/impl/DoubleBlockPartDebugRenderer.java` | `renderBatched`/`tesselateBlock` are called with a single buffer instead of the per-chunk-layer buffer function (translucent and cutout parts mix) | N-B3 |
 | `client/render/special/BlockOutlineRenderer.java` | extra `List.of()` constructor argument of `BlockOutlineRenderState` dropped (NeoForge patch) | N-B3 (check) |
-| `common/block/interactive/FramedItemFrameBlock.java` | `getCloneItemStack(level, pos, state, includeData, player)` → vanilla 4-argument signature, the player-dependent pick behaviour is lost | N-C4b |
+| `common/block/interactive/FramedItemFrameBlock.java` | `getCloneItemStack(level, pos, state, includeData, player)` → vanilla 4-argument signature. Nothing is lost: the `player` argument was never read by any framed override (item frame, double slab/panel, pressure plates only forward it), vanilla 1.21.11 picks via `ServerGamePacketListenerImpl#handlePickItemFromBlock` → `BlockState#getCloneItemStack(LevelReader, BlockPos, boolean)` which reaches the overrides | N-C4b (verified, accepted) |
 | `common/util/FramedCreativeTab.java` | `withTabsBefore(CreativeModeTabs.SPAWN_EGGS)` dropped (tab order in the creative screen) | N-C1 |
 | `common/blockentity/special/FramedChestBlockEntity.java` | `invalidateCapabilities()` → no-op `ItemCapabilityHelper.invalidateCapabilities` | N-C3 |
 
