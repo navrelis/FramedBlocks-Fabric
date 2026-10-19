@@ -7,7 +7,6 @@ import io.github.xfacthd.framedblocks.client.model.FramedBlockModelPart;
 import io.github.xfacthd.framedblocks.client.model.QuadMapImpl;
 import io.github.xfacthd.framedblocks.client.util.CacheCleaner;
 import io.github.xfacthd.framedblocks.platform.model.BakedNormals;
-import io.github.xfacthd.framedblocks.platform.model.QuadBakingVertexConsumer;
 import net.minecraft.Optionull;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.block.model.BlockModelPart;
@@ -15,8 +14,6 @@ import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.lighting.LightEngine;
-import org.joml.Vector3f;
 import org.joml.Vector3fc;
 import org.jspecify.annotations.Nullable;
 
@@ -135,9 +132,8 @@ public final class BlockOverlayGenerator
         Set<Direction> edges = metadata.edgesByFace().get(side);
         float edgeHeight = metadata.edgeHeight();
 
-        QuadBakingVertexConsumer baker = new QuadBakingVertexConsumer();
+        OverlayQuadBaker baker = new OverlayQuadBaker();
         float[] uvCoords = new float[8];
-        Vector3f normScratch = new Vector3f();
 
         for (Direction edge : edges)
         {
@@ -178,27 +174,12 @@ public final class BlockOverlayGenerator
                 }
                 if (minV > edgeHeight) continue;
 
-                baker.setDirection(face);
-                baker.setSprite(sprite);
-                baker.setHasAmbientOcclusion(!emissive);
-                baker.setShade(!emissive);
-                baker.setTintIndex(tintIndex);
-                if (emissive)
-                {
-                    baker.setLightEmission(LightEngine.MAX_LEVEL);
-                }
-
                 for (int i = 0; i < 4; i++)
                 {
-                    Vector3fc pos = quadBounds.pos(i);
-                    baker.addVertex(pos.x(), pos.y(), pos.z());
-                    baker.setUv(sprite.getU(uvCoords[i * 2]), sprite.getV(uvCoords[i * 2 + 1]));
-
-                    BakedNormals.unpack(normals.normal(i), normScratch);
-                    baker.setNormal(normScratch.x, normScratch.y, normScratch.z).setColor(-1);
+                    baker.vertex(i, quadBounds.pos(i), sprite.getU(uvCoords[i * 2]), sprite.getV(uvCoords[i * 2 + 1]));
                 }
 
-                quadList.add(baker.bakeQuad());
+                quadList.add(baker.bake(face, sprite, tintIndex, emissive, normals));
             }
         }
     }

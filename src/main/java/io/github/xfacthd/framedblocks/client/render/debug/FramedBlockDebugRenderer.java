@@ -57,7 +57,7 @@ public final class FramedBlockDebugRenderer
         if (!(level.getBlockEntity(pos) instanceof IFramedBlockEntity be)) return;
 
         Set<BlockDebugRenderer<?>> renderers = RENDERERS_BY_TYPE.get(be.getType());
-        if (renderers.isEmpty()) return;
+        if (renderers == null || renderers.isEmpty()) return;
 
         renderers = Set.copyOf(Sets.intersection(renderers, activeRenderers));
 
@@ -104,7 +104,7 @@ public final class FramedBlockDebugRenderer
             RENDERERS.add(renderer);
         }));
 
-        // TODO N-B3: post these events from the Fabric world render events
+        // Posted by WorldRenderBridge: END_EXTRACTION and AFTER_ENTITIES
         ModEvents.addListener(ExtractLevelRenderStateEvent.class, FramedBlockDebugRenderer::onExtractRenderState);
         ModEvents.addListener(RenderLevelStageEvent.AfterEntities.class, FramedBlockDebugRenderer::onRenderLevelStage);
     }
