@@ -13,15 +13,15 @@ public final class RenderTypeHelper
 {
     /**
      * {@return the entity render type to use for rendering quads of a block model of the given chunk layer outside of a chunk}
+     * Same mapping as vanilla's {@code ItemBlockRenderTypes#getRenderType(BlockState)} and NeoForge's helper:
+     * translucent layers use the translucent block-item sheet, everything else the cutout block sheet
      */
     public static RenderType getEntityRenderType(ChunkSectionLayer layer)
     {
-        // TODO N-B1: verify against NeoForge's mapping
         return switch (layer)
         {
-            case SOLID -> Sheets.solidBlockSheet();
-            case CUTOUT -> Sheets.cutoutBlockSheet();
-            case TRANSLUCENT, TRIPWIRE -> Sheets.translucentItemSheet();
+            case SOLID, CUTOUT -> Sheets.cutoutBlockSheet();
+            case TRANSLUCENT, TRIPWIRE -> Sheets.translucentBlockItemSheet();
         };
     }
 

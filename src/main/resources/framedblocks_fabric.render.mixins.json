@@ -3,7 +3,16 @@
     "package": "io.github.xfacthd.framedblocks.mixin.client.render",
     "compatibilityLevel": "JAVA_21",
     "mixins": [],
-    "client": [],
+    "client": [
+        "AccessorWrapperBlockStateModel",
+        "MixinBakedQuad",
+        "MixinBlockModelDefinition",
+        "MixinIndigoBlockRenderInfo",
+        "MixinLiquidBlockRenderer",
+        "MixinModelBlockRenderer",
+        "MixinModelManager",
+        "MixinSodiumFabricBlockAccess"
+    ],
     "injectors": {
         "defaultRequire": 1
     },

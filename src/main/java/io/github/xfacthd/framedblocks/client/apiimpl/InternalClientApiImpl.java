@@ -26,6 +26,7 @@ import io.github.xfacthd.framedblocks.client.model.QuadMapImpl;
 import io.github.xfacthd.framedblocks.client.model.ReinforcementModel;
 import io.github.xfacthd.framedblocks.client.model.baked.FramedBlockModel;
 import io.github.xfacthd.framedblocks.client.model.item.FramedBlockItemModel;
+import io.github.xfacthd.framedblocks.client.model.unbaked.FramedBlockModelDefinition;
 import io.github.xfacthd.framedblocks.client.model.unbaked.UnbakedCopyingFramedBlockModel;
 import io.github.xfacthd.framedblocks.client.model.unbaked.UnbakedFramedBlockModel;
 import io.github.xfacthd.framedblocks.client.model.unbaked.UnbakedFramedDoubleBlockModel;
@@ -33,6 +34,8 @@ import io.github.xfacthd.framedblocks.client.model.wrapping.ModelWrappingHandler
 import io.github.xfacthd.framedblocks.client.model.wrapping.ModelWrappingManager;
 import io.github.xfacthd.framedblocks.client.model.wrapping.StandaloneModelWrappingHandler;
 import io.github.xfacthd.framedblocks.client.util.ClientTaskQueue;
+import io.github.xfacthd.framedblocks.platform.model.CustomBlockModelDefinitions;
+import io.github.xfacthd.framedblocks.platform.model.ModelHelper;
 import net.minecraft.client.renderer.block.model.BlockModelDefinition;
 import net.minecraft.client.renderer.block.model.BlockStateModel;
 import net.minecraft.client.renderer.block.model.SingleVariant;
@@ -125,8 +128,8 @@ public final class InternalClientApiImpl implements InternalClientAPI
             Optional<StandaloneWrapperKey<?>> wrapperKey
     )
     {
-        // TODO N-B1: vanilla block model definitions cannot wrap custom definitions, NeoForge patched a constructor for this
-        throw new UnsupportedOperationException("TODO N-B1");
+        // Fabric: the custom definition is carried by an otherwise empty vanilla definition, see CustomBlockModelDefinitions
+        return CustomBlockModelDefinitions.wrap(new FramedBlockModelDefinition(wrapped, auxModels, wrapperKey));
     }
 
     @Override
@@ -135,7 +138,7 @@ public final class InternalClientApiImpl implements InternalClientAPI
         return () ->
         {
             BlockStateModel baseModel = ModelUtils.getModel(srcState);
-            if (baseModel instanceof AbstractFramedBlockModel framedModel)
+            if (ModelHelper.unwrap(baseModel) instanceof AbstractFramedBlockModel framedModel)
             {
                 baseModel = framedModel.getBaseModel();
             }

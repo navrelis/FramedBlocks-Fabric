@@ -2,6 +2,7 @@ package io.github.xfacthd.framedblocks.api.render;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import io.github.xfacthd.framedblocks.platform.model.BakedQuadHelper;
 import io.github.xfacthd.framedblocks.platform.model.ModelHelper;
 import io.github.xfacthd.framedblocks.platform.model.RenderTypeHelper;
 import net.minecraft.client.Minecraft;
@@ -120,7 +121,8 @@ public final class RenderUtils
                 blueF = ARGB.blueFloat(color);
             }
 
-            consumer.putBulkData(pose, quad, redF, greenF, blueF, 1F, light, overlay);
+            // Fabric: applies the per-vertex colors and normals NeoForge's patched putBulkData() would apply
+            BakedQuadHelper.putBulkData(consumer, pose, quad, redF, greenF, blueF, 1F, light, overlay);
         }
     }
 

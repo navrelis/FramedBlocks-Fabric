@@ -1,8 +1,9 @@
 package io.github.xfacthd.framedblocks.platform.model;
 
 /**
- * Stand-in for NeoForge's {@code BakedColors}: per-vertex ARGB colors of a quad. Vanilla's {@code BakedQuad} cannot
- * carry these, see {@link BakedQuadHelper} (TODO N-B1)
+ * Stand-in for NeoForge's {@code BakedColors}: per-vertex ARGB colors of a quad, multiplied with the tint color
+ * and the shading by the renderer ({@code -1} = opaque white = no change). Carried on the vanilla {@code BakedQuad}
+ * through a mixin, see {@link BakedQuadHelper}
  */
 public final class BakedColors
 {

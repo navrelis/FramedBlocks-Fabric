@@ -2,6 +2,9 @@ package io.github.xfacthd.framedblocks.client.model;
 
 import io.github.xfacthd.framedblocks.api.model.ExtendedBlockModelPart;
 import io.github.xfacthd.framedblocks.api.util.DirUtils;
+import io.github.xfacthd.framedblocks.platform.model.FixedLayerModelPart;
+import io.github.xfacthd.framedblocks.platform.model.ModelHelper;
+import net.fabricmc.fabric.api.renderer.v1.mesh.QuadEmitter;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
@@ -11,6 +14,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.jspecify.annotations.Nullable;
 
 import java.util.List;
+import java.util.function.Predicate;
 
 /**
  * @param quads            The quad lists this part is made up of
@@ -25,7 +29,7 @@ public record FramedBlockModelPart(
         TextureAtlasSprite particleIcon,
         ChunkSectionLayer chunkLayer,
         @Nullable BlockState shaderState
-) implements ExtendedBlockModelPart
+) implements ExtendedBlockModelPart, FixedLayerModelPart
 {
     @Override
     public List<BakedQuad> getQuads(@Nullable Direction side)
@@ -50,5 +54,21 @@ public record FramedBlockModelPart(
     public BlockState getBlockAppearance()
     {
         return shaderState;
+    }
+
+    @Override
+    public ChunkSectionLayer fixedRenderLayer()
+    {
+        return chunkLayer;
+    }
+
+    /**
+     * Fabric Renderer API emission: render layer, AO mode, per-quad AO, emissive flag, tint and cull face are set on
+     * the emitter by {@link ModelHelper#emitQuads}
+     */
+    @Override
+    public void emitQuads(QuadEmitter emitter, Predicate<@Nullable Direction> cullTest)
+    {
+        ModelHelper.emitQuads(this, chunkLayer, ModelHelper.toFabricTriState(ambientOcclusion), emitter, cullTest);
     }
 }
