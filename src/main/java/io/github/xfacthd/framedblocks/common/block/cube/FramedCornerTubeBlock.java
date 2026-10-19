@@ -94,7 +94,8 @@ public class FramedCornerTubeBlock extends FramedBlock
         return false;
     }
 
-    public boolean isLadder(BlockState state, LevelReader level, BlockPos pos, LivingEntity entity)
+    @Override
+    public boolean isLadder(BlockState state, LevelReader level, BlockPos pos, @Nullable LivingEntity entity)
     {
         return state.getValue(PropertyHolder.CORNER_TYPE_ORIENTATION).isVertical();
     }
