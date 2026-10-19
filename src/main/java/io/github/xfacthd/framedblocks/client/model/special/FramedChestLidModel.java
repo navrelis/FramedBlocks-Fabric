@@ -6,6 +6,7 @@ import io.github.xfacthd.framedblocks.api.model.standalone.CachingModel;
 import io.github.xfacthd.framedblocks.common.FBContent;
 import io.github.xfacthd.framedblocks.common.data.PropertyHolder;
 import io.github.xfacthd.framedblocks.common.data.property.LatchType;
+import io.github.xfacthd.framedblocks.platform.model.ModelHelper;
 import net.minecraft.client.renderer.block.model.BlockStateModel;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.state.BlockState;
@@ -53,7 +54,7 @@ public final class FramedChestLidModel implements CachingModel
     {
         for (BlockStateModel model : models)
         {
-            if (model instanceof AbstractFramedBlockModel fbModel)
+            if (ModelHelper.unwrap(model) instanceof AbstractFramedBlockModel fbModel)
             {
                 fbModel.clearCache();
             }
