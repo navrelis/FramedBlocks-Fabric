@@ -70,7 +70,6 @@ Requires JDK 17 or newer to start the Gradle wrapper. The Gradle daemon needs JD
 ./gradlew build
 ```
 
-On Windows use `gradlew.bat build`. The mod jar is written to `build/libs`. The logo images in `docs/images` can be regenerated with `node tools/logo/generate.mjs`.
 
 `./gradlew build` also runs the game tests (Fabric game test API, test mod in `src/gametest`). `./gradlew runGametest` runs only the game tests. `./gradlew runClientDev` starts a development client with the test mod, which runs a self-test on startup and adds the `/fbtest` developer commands. Test code is never part of the mod jar.
 
