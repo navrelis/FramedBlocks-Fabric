@@ -171,7 +171,7 @@ public class FramingSawMenu extends AbstractContainerMenu implements IFramingSaw
         {
             for (FramedRecipeHolder holder : recipes)
             {
-                holder.matchResult = holder.getRecipe().matchWithResult(inputContainer, level);
+                holder.matchResult = holder.getRecipe().matchWithResult(inputContainer.recipeInput, level);
             }
             setupResultSlot();
         }
@@ -185,9 +185,9 @@ public class FramingSawMenu extends AbstractContainerMenu implements IFramingSaw
             if (holder.matchResult.success())
             {
                 FramingSawRecipe recipe = holder.getRecipe();
-                FramingSawRecipeCalculation calc = recipe.makeCraftingCalculation(inputContainer, level.isClientSide());
+                FramingSawRecipeCalculation calc = recipe.makeCraftingCalculation(inputContainer.recipeInput, level.isClientSide());
 
-                ItemStack result = recipe.assemble(inputContainer, level.registryAccess());
+                ItemStack result = recipe.assemble(inputContainer.recipeInput, level.registryAccess());
                 result.setCount(calc.getOutputCount());
                 resultContainer.setRecipeUsed(holder.vanillaHolder);
                 resultSlot.set(result);
@@ -226,7 +226,7 @@ public class FramingSawMenu extends AbstractContainerMenu implements IFramingSaw
     @Override
     public RecipeInput getRecipeInput()
     {
-        return inputContainer;
+        return inputContainer.recipeInput;
     }
 
     @Override
@@ -278,7 +278,7 @@ public class FramingSawMenu extends AbstractContainerMenu implements IFramingSaw
 
 
 
-    protected static class FrameCrafterContainer extends SimpleContainer implements RecipeInput
+    protected static class FrameCrafterContainer extends SimpleContainer
     {
         private final FramingSawMenu menu;
 
@@ -295,11 +295,20 @@ public class FramingSawMenu extends AbstractContainerMenu implements IFramingSaw
             menu.slotsChanged(this);
         }
 
-        @Override
-        public int size()
+        final RecipeInput recipeInput = new RecipeInput()
         {
-            return getContainerSize();
-        }
+            @Override
+            public ItemStack getItem(int slot)
+            {
+                return FrameCrafterContainer.this.getItem(slot);
+            }
+
+            @Override
+            public int size()
+            {
+                return FrameCrafterContainer.this.getContainerSize();
+            }
+        };
     }
 
     private static class CraftingSlot extends Slot
@@ -347,7 +356,7 @@ public class FramingSawMenu extends AbstractContainerMenu implements IFramingSaw
             ));
 
             FramingSawRecipeCalculation calc = menu.selectedRecipe.makeCraftingCalculation(
-                    menu.inputContainer, menu.level.isClientSide()
+                    menu.inputContainer.recipeInput, menu.level.isClientSide()
             );
             int additiveCount = menu.selectedRecipe.getAdditives().size();
 
