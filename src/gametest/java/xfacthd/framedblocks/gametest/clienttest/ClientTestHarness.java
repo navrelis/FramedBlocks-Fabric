@@ -17,6 +17,7 @@ import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.client.tutorial.TutorialSteps;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.packs.repository.PackRepository;
@@ -30,9 +31,11 @@ import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.LevelSettings;
 import net.minecraft.world.level.WorldDataConfiguration;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.WorldOptions;
 import net.minecraft.world.level.levelgen.presets.WorldPresets;
@@ -40,6 +43,7 @@ import net.minecraft.world.phys.Vec3;
 import org.apache.logging.log4j.LogManager;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import xfacthd.framedblocks.api.block.IFramedBlock;
 import xfacthd.framedblocks.api.block.blockentity.FramedBlockEntity;
 import xfacthd.framedblocks.client.util.FramedClientUtils;
 import xfacthd.framedblocks.common.FBContent;
@@ -658,6 +662,7 @@ public final class ClientTestHarness
             if (next == Phase.VIEWPOINTS)
             {
                 reportMeshRatios();
+                checkExternalFaceHiding();
             }
             if (next == Phase.BASELINE_FRAMES || next == Phase.FRAMED_FRAMES)
             {
@@ -797,6 +802,49 @@ public final class ClientTestHarness
             }
         }
         return true;
+    }
+
+    /**
+     * Runs Block.shouldRenderFace() for a non-solid block (glass) next to every placed framed block. That is the
+     * only path on which MixinBlockFaceHiding calls IFramedBlock.hidesNeighborFace(). On 1.20.1 it crashed with
+     * "Conflicting default methods" when Porting Lib added its own default of that method to Block, the framed blocks
+     * now declare it concretely. The grid itself has no such neighbours, so the call is made directly
+     */
+    private void checkExternalFaceHiding()
+    {
+        if (mc.level == null)
+        {
+            return;
+        }
+        BlockState glass = Blocks.GLASS.defaultBlockState();
+        int checked = 0;
+        for (GridBuilder.Placed placed : meshExpected)
+        {
+            BlockPos framedPos = placed.cell().pos();
+            if (!(mc.level.getBlockState(framedPos).getBlock() instanceof IFramedBlock))
+            {
+                continue;
+            }
+            for (Direction dir : Direction.values())
+            {
+                try
+                {
+                    Block.shouldRenderFace(glass, mc.level, framedPos.relative(dir), dir.getOpposite(), framedPos);
+                    checked++;
+                }
+                catch (Throwable t)
+                {
+                    LOGGER.error("External face hiding check failed for {}", describe(placed), t);
+                    fail("Block.shouldRenderFace() with glass next to " + describe(placed) + " threw " + t);
+                    return;
+                }
+            }
+        }
+        LOGGER.info("External face hiding check: {} glass faces next to framed blocks evaluated without error", checked);
+        if (checked == 0)
+        {
+            fail("External face hiding check found no framed blocks in the client level");
+        }
     }
 
     private static String describe(GridBuilder.Placed placed)
