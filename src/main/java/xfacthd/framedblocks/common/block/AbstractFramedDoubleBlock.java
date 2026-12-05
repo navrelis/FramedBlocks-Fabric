@@ -1,8 +1,10 @@
 package xfacthd.framedblocks.common.block;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Tuple;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.*;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
@@ -76,5 +78,19 @@ public abstract class AbstractFramedDoubleBlock extends FramedBlock implements I
     public static Tuple<BlockState, BlockState> getStatePair(BlockState state)
     {
         return ((IFramedDoubleBlock) state.getBlock()).getCache(state).getBlockPair();
+    }
+
+    @Override
+    public boolean addRunningEffects(BlockState state, Level level, BlockPos pos, Entity entity)
+    {
+        return IFramedDoubleBlock.super.addRunningEffects(state, level, pos, entity);
+    }
+
+    @Override
+    public boolean addLandingEffects(
+            BlockState state, ServerLevel level, BlockPos pos, BlockState sameState, LivingEntity entity, int count
+    )
+    {
+        return IFramedDoubleBlock.super.addLandingEffects(state, level, pos, sameState, entity, count);
     }
 }

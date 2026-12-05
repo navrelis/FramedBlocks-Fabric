@@ -200,6 +200,40 @@ dependencies {
     {
         modLocalRuntime "maven.modrinth:continuity:${continuity_version}"
     }
+    // Porting Lib (bundled by Create and other ports) injects BlockExtensions with default methods such as
+    // hidesNeighborFace into Block. Only its extensions module is loaded: Create itself doesn't start in the dev
+    // client. The module is taken from Create's jar-in-jar libraries, Porting Lib's own maven no longer has it.
+    // The jar is downloaded directly, resolving a configuration here would break Loom's remapped mod repository
+    if (compatRuntimeSet.contains('portinglib'))
+    {
+        var createJijDir = layout.buildDirectory.dir('compat-runtime/portinglib').get().asFile
+        var createJar = layout.buildDirectory.file("compat-runtime/create-fabric-${create_version}.jar").get().asFile
+        if (!createJar.exists())
+        {
+            createJar.parentFile.mkdirs()
+            var encodedVersion = URLEncoder.encode(create_version.toString(), 'UTF-8')
+            new URL("https://api.modrinth.com/maven/maven/modrinth/create-fabric/${encodedVersion}/create-fabric-${encodedVersion}.jar")
+                    .withInputStream { input -> createJar.withOutputStream { it << input } }
+        }
+        copy {
+            from(zipTree(createJar)) {
+                include 'META-INF/jars/base-*.jar'
+                eachFile { path = name }
+            }
+            into createJijDir
+            includeEmptyDirs = false
+        }
+        // Porting Lib Base bundles the modules it needs (extensions included), they are extracted as well
+        copy {
+            from(zipTree(fileTree(createJijDir) { include 'base-*.jar' }.singleFile)) {
+                include 'META-INF/jars/porting_lib_*.jar', 'META-INF/jars/reach-entity-attributes-*.jar'
+                eachFile { path = name }
+            }
+            into createJijDir
+            includeEmptyDirs = false
+        }
+        modLocalRuntime fileTree(createJijDir) { include '*.jar' }
+    }
 }
 
 tasks.withType(ProcessResources).configureEach {

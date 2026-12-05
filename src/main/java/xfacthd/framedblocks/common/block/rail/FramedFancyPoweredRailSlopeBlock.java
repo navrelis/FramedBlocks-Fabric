@@ -2,8 +2,12 @@ package xfacthd.framedblocks.common.block.rail;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Tuple;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.RailShape;
@@ -120,5 +124,19 @@ class FramedFancyPoweredRailSlopeBlock extends FramedPoweredRailSlopeBlock imple
             return SolidityCheck.FIRST;
         }
         return SolidityCheck.NONE;
+    }
+
+    @Override
+    public boolean addRunningEffects(BlockState state, Level level, BlockPos pos, Entity entity)
+    {
+        return IFramedDoubleBlock.super.addRunningEffects(state, level, pos, entity);
+    }
+
+    @Override
+    public boolean addLandingEffects(
+            BlockState state, ServerLevel level, BlockPos pos, BlockState sameState, LivingEntity entity, int count
+    )
+    {
+        return IFramedDoubleBlock.super.addLandingEffects(state, level, pos, sameState, entity, count);
     }
 }
