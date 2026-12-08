@@ -6,6 +6,10 @@
 
 FramedBlocks adds "framed" versions of many block shapes: slabs, panels, slopes, stairs, corner pieces, pillars, double and checkered variants and more, plus functional blocks such as doors, trapdoors, gates, signs, chests, hoppers, tanks, rails and item frames. The registry holds 269 blocks (over 230 framed shapes, 232 of them with an item of their own).
 
+## Fixed in 1.1.5
+
+Inserting items into the Framing Saw (for example with shift-click) no longer crashes the game with an AbstractMethodError on RecipeInput.getItem (issue #5).
+
 ## Checked in 1.1.4
 
 Create and other mods that bundle Porting Lib work with framed blocks on 1.21.1. The Porting Lib crash fixed in 1.0.2+mc1.20.1 does not occur here; this release adds a client test for it and has no functional changes.
