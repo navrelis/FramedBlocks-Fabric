@@ -5,8 +5,8 @@ Fabric port of FramedBlocks by XFactHD (LGPL-3.0-only). Mod id `framedblocks_fab
 ## Branches and versions
 | Branch | Checkout | MC | Java | Current version |
 |---|---|---|---|---|
-| mc/1.21.1 | main checkout F:/Coding/FramedBlocksFabric | 1.21.1 | 21 | 1.1.3+mc1.21.1 |
-| mc/1.20.1 | worktree F:/wt/m1201 | 1.20.1 | 17 (Gradle toolchain) | 1.0.1+mc1.20.1 |
+| mc/1.21.1 | main checkout F:/Coding/FramedBlocksFabric | 1.21.1 | 21 | 1.1.5+mc1.21.1 |
+| mc/1.20.1 | worktree F:/wt/m1201 | 1.20.1 | 17 (Gradle toolchain) | 1.0.2+mc1.20.1 |
 Other port branches (1.21.11, 26.3, 1.19.2, 1.18.2, 1.16.5) and their bases: plan.md "Session 11+".
 1.21.1 stack: Loom 1.15.5, Gradle 9.2.1, Loader 0.19.5, Fabric API 0.116.17+1.21.1, Mojang mappings + Parchment 2024.11.17. Port base = upstream 1.21 10.5.3 (fad36bad1) plus the upstream bug fixes up to 10.6.3 ported in session 23.
 
@@ -17,11 +17,12 @@ Other port branches (1.21.11, 26.3, 1.19.2, 1.18.2, 1.16.5) and their bases: pla
 - `docs/listing`, `docs/curseforge`: store listing texts with "Fixed in" notes per version.
 
 ## Commands (run in the branch's checkout)
-- Build + gametests: `./gradlew --no-daemon build` (1.21.1: 1002 required pass, 27 known optional occlusion failures; 1.20.1: 822 / 26). Add `--no-build-cache` if the shared build cache lock times out.
-- Client smoke test: `./gradlew --no-daemon runClientTest` (Indigo) and `-Pcompat_runtime=sodium,continuity`; result line "Client smoke test finished with result PASS".
+- Build + gametests: `./gradlew --no-daemon build` (1.21.1: 1002 required pass, 27 known optional occlusion failures; 1.20.1: 823 / 26). Add `--no-build-cache` if the shared build cache lock times out.
+- Client smoke test: `./gradlew --no-daemon runClientTest` (Indigo) and `-Pcompat_runtime=sodium,continuity` (1.20.1 also `portinglib`); result line "Client smoke test finished with result PASS".
 - Release jar: `build/libs/FramedBlocksFabric-<version>.jar` (`assemble`).
 - CurseForge: the `curseforge-upload` skill (F:/Coding/CurseForgeUpload), one MC version tag per file, display name = file name.
 
 ## Conventions
 - Resource rules: fewer than 8 Java processes before any Gradle/game run; shared lock file `F:/wt/.locks/fb-gradle.lock` (create before, delete after, wait while it exists); `--no-daemon`; never `gradlew --stop`.
 - Push to `origin` only, never force. Commit identity is repo-local config.
+- Never let one class implement two vanilla types whose methods share a mojmap name but not an intermediary name (e.g. `SimpleContainer` + `RecipeInput`): it works in dev and crashes in the remapped jar (issue #5). Check with `javap -p` on the release jar.
