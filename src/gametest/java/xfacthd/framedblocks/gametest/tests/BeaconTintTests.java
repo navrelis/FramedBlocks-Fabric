@@ -100,8 +100,9 @@ public class BeaconTintTests implements FabricGameTest
             BlockType.FRAMED_CHECKERED_PANEL,
             BlockType.FRAMED_SLOPE_EDGE_PANEL,
             BlockType.FRAMED_CROWN_MOLDING,
-            BlockType.FRAMED_OUTER_CROWN_MOLDING_CORNER,
+            BlockType.FRAMED_OUTER_CROWN_MOLDING_CORNER
     );
+
     @GameTestGenerator
     public static Collection<TestFunction> generateBeaconTintTests()
     {
