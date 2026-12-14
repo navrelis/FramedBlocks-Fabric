@@ -258,11 +258,11 @@ Done for a port = `assemble` green, gametests green, dedicated server "Done", cl
 | V261 | 26.1 (26.1 to 26.1.2), adapted from our 1.21.11 code | port gate | V12111 for fixes | Opus | long | branch mc/26.1 | 1 | open, waits for a worker start |
 | V1213 | 1.21.3 (1.21.2 to 1.21.3) | port gate | - | Sonnet | long | branch mc/1.21.3 | 1 | in progress |
 | V1206 | 1.20.6 (1.20.5 to 1.20.6) | port gate | - | Sonnet | long | branch mc/1.20.6 | 1 | in progress |
-| V1202 | 1.20.2 | port gate | V1201S for shapes | Sonnet | long | branch mc/1.20.2 | 1 | in progress |
+| V1202 | 1.20.2 | port gate | V1201S for shapes | Sonnet | long | branch mc/1.20.2 | 1 | step 3 of 6 done, tests running |
 | V1194 | 1.19.4 | port gate | V1201S for shapes | Sonnet | long | branch mc/1.19.4 | 1 | in progress |
 | V12110 | 1.21.10 (1.21.9 to 1.21.10) | port gate | V12111 for fixes | Sonnet | long | branch mc/1.21.10 | 1 | steps 1-4 done, waits for V12111 |
 | V1214 | 1.21.4 | port gate | V1213 | Sonnet | long | branch mc/1.21.4 | 2 | open |
-| V1204 | 1.20.4 (1.20.3 to 1.20.4) | port gate | V1202 | Sonnet | long | branch mc/1.20.4 | 2 | open |
+| V1204 | 1.20.4 (1.20.3 to 1.20.4) | port gate | V1202 | Sonnet | long | branch mc/1.20.4 | 2 | ready to start, needs a fresh worker |
 | V1193 | 1.19.3 | port gate | V1194 | Sonnet | long | branch mc/1.19.3 | 2 | open |
 | V1218 | 1.21.8 (1.21.6 to 1.21.8) | port gate | V12110 | Sonnet | long | branch mc/1.21.8 | 2 | step 1 of 4 done, needs a fresh worker |
 | V264 | 26.4 (guide 20ec9e6b1) | port gate | V263 | Sonnet | long | branch mc/26.4 | 4 | open |
