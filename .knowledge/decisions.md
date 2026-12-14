@@ -114,3 +114,4 @@ S23: CurseForge 1.1.3 tags restricted to 1.21.1 (jar range ~1.21.1 expands to 1.
 - S24: Opus for fabric-12111 (unverified rendering core, anchor of 8 versions) and fabric-263 (new rendering API generation, 1600 changed upstream files); all others Sonnet.
 - S24: 1.20.1 gets all 63 missing 1.21.1 block types (33 of 1.1.0, then 30 upstream 10.x ones); the 4 renamed prism ids keep their old 1.20.1 names, because existing worlds use them.
 - S24: the merge of upstream/26.3 (worker fabric-263, e8a4efe19) is dropped: 115 rejected hunks, half NeoForge code, no compile. 26.x now goes 1.21.11 -> 26.1 -> 26.2 -> 26.3 -> 26.4 with only the author's "Initial ... update" commits as the guide; Opus again for 26.1 (new rendering API, unobfuscated).
+- S24: 1.21.11 client verified with Indigo (115d5a6aa); mc/1.21.11 and mc/26.1 moved there.
