@@ -30,3 +30,8 @@
 
 ## Update
 - Compile had 100 errors from missing PaneDirs board tables; added (e7c84d0ab). NOT verified: compile b8fzjnn7l still running.
+
+## Update
+- Boards compile verified: exit 0, 0 errors (b8fzjnn7l).
+- Arches/crown moldings ported (33774944c). NOT verified: compile bbxdlsnyx still running.
+- Open: banners, pillar/brace, quickTest, 1.1.1-1.1.6 fixes, tests/lang/version.
