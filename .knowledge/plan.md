@@ -252,7 +252,7 @@ Session 23 DONE: both releases on CurseForge, branches pushed, all workers clean
 Done for a port = `assemble` green, gametests green, dedicated server "Done", client smoke test PASS, full 1.21.1 shape set, jar range covers the group, version 1.1.6+mc<ver>, merged and pushed.
 | # | Task | Definition of done | Depends | Model | Size | Files | Wave | Status |
 |---|---|---|---|---|---|---|---|---|
-| T1 | Fast test setup (1.21.1, then 1.20.1) | gametest < 60 s, client smoke < 90 s warm, `build` runs no game | - | Sonnet | long | `build.gradle`, `src/gametest` | 1 | in progress |
+| T1 | Fast test setup (1.21.1, then 1.20.1) | gametest < 60 s, client smoke < 90 s warm, `build` runs no game | - | Sonnet | long | `build.gradle`, `src/gametest` | 1 | done |
 | V1201S | Shapes of 1.1.0 and later fixes into 1.20.1 | port gate | - | Sonnet | long | branch mc/1.20.1 | 1 | in progress |
 | V12111 | Finish 1.21.11: shapes, gametests, client | port gate | - | Opus | long | branch mc/1.21.11 | 1 | in progress |
 | V261 | 26.1 (26.1 to 26.1.2), adapted from our 1.21.11 code | port gate | V12111 for fixes | Opus | long | branch mc/26.1 | 1 | open, waits for a worker start |
