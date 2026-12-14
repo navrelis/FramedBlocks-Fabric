@@ -73,7 +73,6 @@ public final class ClientTestHarness
 {
     private static final Logger LOGGER = LoggerFactory.getLogger(LogCapture.HARNESS_LOGGER);
     private static final String CONTINUITY_ID = "continuity";
-    private static final String JEI_ID = "jei";
     private static final String CONTINUITY_PACK_ID = "continuity:default";
     private static final long SECOND = 1_000_000_000L;
     private static final long STABLE_TIME = SECOND;
@@ -140,7 +139,6 @@ public final class ClientTestHarness
     private ShowcaseDirector showcase = null;
     private BehaviorChecks behavior = null;
     private SawChecks saw = null;
-    private JeiSearchCheck jeiSearch = null;
 
     public static void init()
     {
@@ -387,7 +385,6 @@ public final class ClientTestHarness
             case CREATIVE -> creative(fromTick);
             case BEHAVIOR -> behavior(fromTick);
             case SAW -> saw(fromTick);
-            case JEI_SEARCH -> jeiSearch(fromTick);
             case LAYERED_CUBE -> layeredCube();
             case MODEL_COMMANDS -> modelCommands();
             case SHOWCASE -> showcase.step(fromTick);
@@ -1165,16 +1162,7 @@ public final class ClientTestHarness
 
     private void afterSaw()
     {
-        enter(FabricLoader.getInstance().isModLoaded(JEI_ID) ? Phase.JEI_SEARCH : Phase.MODEL_COMMANDS);
-    }
-
-    private void jeiSearch(boolean fromTick)
-    {
-        if (jeiSearch == null)
-        {
-            jeiSearch = new JeiSearchCheck(report, this::fail, this::screenshot, () -> enter(Phase.MODEL_COMMANDS));
-        }
-        jeiSearch.step(fromTick);
+        enter(Phase.MODEL_COMMANDS);
     }
     // endregion
 
@@ -1364,7 +1352,6 @@ public final class ClientTestHarness
         BEHAVIOR(300),
         LAYERED_CUBE(60),
         SAW(420),
-        JEI_SEARCH(300),
         MODEL_COMMANDS(MODEL_COMMAND_TIMEOUT / SECOND),
         SHOWCASE(1500);
 

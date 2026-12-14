@@ -25,14 +25,8 @@
     "client": [
       "xfacthd.framedblocks.client.FBClient"
     ],
-    "jei_mod_plugin": [
-      "xfacthd.framedblocks.common.compat.jei.FramedJeiPlugin"
-    ],
     "rei_client": [
       "xfacthd.framedblocks.common.compat.rei.FramedReiPlugin"
-    ],
-    "emi": [
-      "xfacthd.framedblocks.common.compat.emi.FramedEmiPlugin"
     ],
     "jade": [
       "xfacthd.framedblocks.common.compat.jade.FramedJadePlugin"
@@ -50,15 +44,13 @@
   "accessWidener": "framedblocks_fabric.accesswidener",
   "depends": {
     "fabricloader": ">=0.19.0",
-    "minecraft": "~1.21.1",
+    "minecraft": ">=1.21.2 <=1.21.3",
     "java": ">=21",
     "fabric-api": "*",
     "forgeconfigapiport": "*"
   },
   "suggests": {
-    "jei": "*",
     "roughlyenoughitems": "*",
-    "emi": "*",
     "jade": "*",
     "athena": "*",
     "diagonalblocks": "*",
