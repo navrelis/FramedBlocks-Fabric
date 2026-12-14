@@ -9,3 +9,13 @@
 - compat_runtime integrations only compiled against, not run.
 - Comments in gradle.properties may still name 1.21.11-era details.
 - run/server.properties (untracked) uses port 25610.
+
+# fabric-12110: 1.21.8 port (branch fabric-1218, from mc/1.21.8)
+- Step 1 done: 801a84280 build setup (fapi 0.136.1+1.21.8, fcap 21.8.2, Parchment 2025.09.14, JEI 24.2.0.6 Fabric exists on the maven, Jade 19.3.2, DiagBlocks 21.8.1, AtlasViewer 13.0.1, AP 3Z0vcjeE, range >=1.21.6 <=1.21.8). compileJava resolves all deps; 273 errors left.
+- Stopped before step 2 (context); steps 2-4 open. Working tree clean.
+## Recipe for step 2/3 (tried, then reset)
+1. `git diff --binary c54f072f4 339ee2bac~1 -- src/main/java > p` (c54f072f4 = upstream 1.21.10, matches our names), then `git -c core.autocrlf=false apply --3way p`.
+2. apply is atomic: collect the `error:` paths (files we don't have: outline renderers and others), add each as `:(exclude)path` to the diff, apply again.
+3. Result: 30 clean, 12 added, 5 deleted, 83 conflicted; 71 conflict hunks are imports only, 115 real hunks in 58 files.
+- Helpers in this folder: javac-errors.js <compile log> (German javac output -> one line per file), hunks.js (conflict hunk parser).
+- Likely from the 1.21.10 work to keep or revisit: BakedQuadHelper int[] layout, FluidModel without PartCache, AccessWidener ModelBakerImpl.

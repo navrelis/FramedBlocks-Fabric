@@ -1,0 +1,2 @@
+let t=require("fs").readFileSync(process.argv[2],"utf8").split(/\n(?=.*: Fehler:)/);const m={};for(const b of t){const h=b.match(/framedblocks[\\\/](.*?)\.java:(\d+): Fehler: (.*)/);if(!h)continue;const s=b.match(/Symbol: (.*)/);const k=h[2]+" "+(s?s[1].replace("Klasse","K").replace("Methode","M").replace("Variable","V"):h[3].slice(0,90));(m[h[1]]??=[]).push(k)}
+let n=0;for(const[f,v]of Object.entries(m)){n+=v.length;console.log(f.replace(/\\/g,'/')+": "+v.join("; ").slice(0,400))}console.log(n)
