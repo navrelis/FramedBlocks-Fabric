@@ -69,3 +69,11 @@
 
 ## Update
 - First pillar/brace apply only added the skip predicate (ShowcaseScenes.java absent); reapplied (58c9f76cf). NOT verified: compile bx9hmz62j still running.
+
+## Stopped at the context limit
+- Pillar/brace compile (bx9hmz62j): exit 1 7 (exit 0 and 0 errors = compiles).
+- Done: merge, steps 1-5 of the brief; quickTest green up to the banners (887/887, client PASS). Pillar/brace not yet in a test run.
+- Left: brief step 6 (1.1.1-1.1.6 fixes of mc/1.21.1), step 7 (gametests, lang incl. tag framedblocks_fabric:disable_intangible, loot/recipes/tags check, mod_version=1.1.6+mc1.20.1), final quickTest incl. -Pcompat_runtime=sodium, skip predicate zero-diff check, list of missing BlockTypes.
+- Note: quickTest can fail randomly: the known-failing-test skip sometimes skips 0 (mod init order in dev).
+- Tooling: session scratchpad s/step.sh (EXCL= for files absent on 1.20.1, check that nothing is silently skipped), adv.js fixes advancement item predicates.
+- No background tasks of this worker are running.
