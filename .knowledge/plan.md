@@ -254,7 +254,7 @@ Done for a port = `assemble` green, gametests green, dedicated server "Done", cl
 |---|---|---|---|---|---|---|---|---|
 | T1 | Fast test setup (1.21.1, then 1.20.1) | gametest < 60 s, client smoke < 90 s warm, `build` runs no game | - | Sonnet | long | `build.gradle`, `src/gametest` | 1 | done |
 | V1201S | Shapes of 1.1.0 and later fixes into 1.20.1 | port gate | - | Sonnet | long | branch mc/1.20.1 | 1 | in progress, second worker |
-| V12111 | Finish 1.21.11: shapes, gametests, client | port gate | - | Opus | long | branch mc/1.21.11 | 1 | in progress, second worker |
+| V12111 | Finish 1.21.11: shapes, gametests, client | port gate | - | Opus | long | branch mc/1.21.11 | 1 | tests green with Indigo and Sodium (5445a389d, pushed), 14 shapes in progress |
 | V261 | 26.1 (26.1 to 26.1.2), adapted from our 1.21.11 code | port gate | V12111 for fixes | Opus | long | branch mc/26.1 | 1 | client half compiles (1f5414807, fabric-264); 318 common errors left, split between fabric-262 and fabric-264 |
 | V1213 | 1.21.3 (1.21.2 to 1.21.3) | port gate | - | Sonnet | long | branch mc/1.21.3 | 1 | in progress, second worker |
 | V1206 | 1.20.6 (1.20.5 to 1.20.6) | port gate | - | Sonnet | long | branch mc/1.20.6 | 1 | green, range fix and quickTest merge running |
