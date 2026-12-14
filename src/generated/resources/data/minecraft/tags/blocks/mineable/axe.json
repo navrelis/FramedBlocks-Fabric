@@ -208,6 +208,12 @@
     "framedblocks_fabric:framed_small_inner_prism_corner_slope_panel",
     "framedblocks_fabric:framed_small_inner_prism_corner_slope_panel_w",
     "framedblocks_fabric:framed_large_inner_prism_corner_slope_panel",
-    "framedblocks_fabric:framed_large_inner_prism_corner_slope_panel_w"
+    "framedblocks_fabric:framed_large_inner_prism_corner_slope_panel_w",
+    "framedblocks_fabric:framed_wall_shelf",
+    "framedblocks_fabric:framed_window_frame",
+    "framedblocks_fabric:framed_table",
+    "framedblocks_fabric:framed_chair",
+    "framedblocks_fabric:framed_stool",
+    "framedblocks_fabric:framed_corbel"
   ]
 }

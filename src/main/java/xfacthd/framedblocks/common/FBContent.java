@@ -30,6 +30,7 @@ import xfacthd.framedblocks.common.block.interactive.*;
 import xfacthd.framedblocks.common.block.pane.*;
 import xfacthd.framedblocks.common.block.pillar.*;
 import xfacthd.framedblocks.common.block.prism.*;
+import xfacthd.framedblocks.common.block.rect.*;
 import xfacthd.framedblocks.common.block.rail.*;
 import xfacthd.framedblocks.common.block.slab.*;
 import xfacthd.framedblocks.common.block.slope.*;
@@ -302,6 +303,12 @@ public final class FBContent
     // region Special Blocks
     public static final RegistryObject<Block> BLOCK_FRAMING_SAW = registerBlock("framing_saw", FramingSawBlock::new);
     public static final RegistryObject<Block> BLOCK_POWERED_FRAMING_SAW = registerBlock("powered_framing_saw", PoweredFramingSawBlock::new);
+    public static final RegistryObject<Block> BLOCK_FRAMED_WALL_SHELF = registerBlock(FramedWallMountedBlock::new, BlockType.FRAMED_WALL_SHELF);
+    public static final RegistryObject<Block> BLOCK_FRAMED_WINDOW_FRAME = registerBlock(FramedWindowFrameBlock::new, BlockType.FRAMED_WINDOW_FRAME);
+    public static final RegistryObject<Block> BLOCK_FRAMED_TABLE = registerBlock(FramedTableBlock::new, BlockType.FRAMED_TABLE);
+    public static final RegistryObject<Block> BLOCK_FRAMED_CHAIR = registerBlock(FramedChairBlock::new, BlockType.FRAMED_CHAIR);
+    public static final RegistryObject<Block> BLOCK_FRAMED_STOOL = registerBlock(FramedStoolBlock::new, BlockType.FRAMED_STOOL);
+    public static final RegistryObject<Block> BLOCK_FRAMED_CORBEL = registerBlock(FramedWallMountedBlock::new, BlockType.FRAMED_CORBEL);
     // endregion
 
     // region Items
