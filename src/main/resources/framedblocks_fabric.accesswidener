@@ -65,3 +65,7 @@ accessible	field	net/minecraft/world/item/crafting/Ingredient	values	Lnet/minecr
 # --- N-C4b: MixinRailState reads the position of the other RailState in connectTo() (NeoForge patch: connections.remove(state.pos))
 accessible	field	net/minecraft/world/level/block/RailState	pos	Lnet/minecraft/core/BlockPos;
 accessible	method	net/minecraft/client/renderer/item/CuboidItemModelWrapper	<init>	(Ljava/util/List;Lnet/minecraft/client/resources/model/geometry/QuadCollection;Lnet/minecraft/client/renderer/item/ModelRenderProperties;Lorg/joml/Matrix4fc;)V
+accessible	field	net/minecraft/client/gui/GuiGraphicsExtractor	guiRenderState	Lnet/minecraft/client/renderer/state/gui/GuiRenderState;
+accessible	field	net/minecraft/client/gui/GuiGraphicsExtractor	scissorStack	Lnet/minecraft/client/gui/GuiGraphicsExtractor$ScissorStack;
+accessible	class	net/minecraft/client/gui/GuiGraphicsExtractor$ScissorStack
+accessible	method	net/minecraft/client/gui/GuiGraphicsExtractor$ScissorStack	peek	()Lnet/minecraft/client/gui/navigation/ScreenRectangle;
