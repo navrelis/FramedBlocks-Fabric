@@ -12,3 +12,5 @@
 - BlockType set equals NeoForge 1.21.11; vs mc/1.21.1 it lacks banners/boards variants/glowing cube and has board/copper lantern/torches (upstream version differences).
 - Lead is now local_1752dd60-174c-4d39-9c78-d95edc874895.
 - quickTest after shapes: CLIENT PASS, GAMETEST 712/744 with 5 beacon tint failures (missing NON_TINTING entries); fixed, runGameTest rerunning, UNVERIFIED.
+- Step 3 done: runGameTest 739 cases, 0 failed, 27 optional skipped; CLIENT PASS (Indigo). New shapes not looked at in screenshots, Sodium not rerun since (step 5).
+- Not ported from the fork: src/test smoke tests, datagen providers (generated JSON copied), docs.
