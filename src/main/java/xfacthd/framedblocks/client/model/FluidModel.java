@@ -128,7 +128,7 @@ public final class FluidModel implements BakedModel, IBakedModelExtension
         boolean singleTexture = flowingSprite == stillSprite;
 
         ModelManager modelManager = Minecraft.getInstance().getModelManager();
-        BakedModel bareModel = modelManager.getModel(singleTexture ? BARE_MODEL_SINGLE : BARE_MODEL);
+        BakedModel bareModel = modelManager.getModel(ModelBridge.id(singleTexture ? BARE_MODEL_SINGLE : BARE_MODEL));
         Preconditions.checkState(bareModel != modelManager.getMissingModel(), "Bare fluid model not loaded!");
 
         Map<Direction, List<BakedQuad>> quads = new EnumMap<>(Direction.class);
