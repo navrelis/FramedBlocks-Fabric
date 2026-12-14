@@ -12,7 +12,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.CraftingContainer;
-import net.minecraft.world.inventory.TransientCraftingContainer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.level.Level;
@@ -47,7 +46,7 @@ public final class RecipeCollisions
                 .map(CraftingRecipe.class::cast)
                 .toList();
 
-        TransientCraftingContainer container = new TransientCraftingContainer(new DummyMenu(), 3, 3); // A dummy menu avoids crafting grid updates in the menu of the player
+        CraftingContainer container = new CraftingContainer(new DummyMenu(), 3, 3); // A dummy menu avoids crafting grid updates in the menu of the player
 
         Multimap<ResourceLocation, ResourceLocation> collisions = ArrayListMultimap.create();
         MutableInt combinations = new MutableInt(0);

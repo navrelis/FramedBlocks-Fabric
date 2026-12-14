@@ -76,7 +76,7 @@ public final class BlockStateInfo
 
         Component exportMsg = SpecialTestCommand.writeResultToFile("blockstate_info", "md", dump);
         Component resultMsg = Component.literal(RESULT_MSG.formatted(TYPES.length, watch)).append(exportMsg);
-        ctx.getSource().sendSuccess(() -> resultMsg, true);
+        ctx.getSource().sendSuccess(resultMsg, true);
 
         return Command.SINGLE_SUCCESS;
     }

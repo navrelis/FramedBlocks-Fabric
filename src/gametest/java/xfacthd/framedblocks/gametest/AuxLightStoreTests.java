@@ -46,7 +46,7 @@ public class AuxLightStoreTests implements FabricGameTest
         }
         setNanos = System.nanoTime() - setNanos;
         assertLights(helper, chunk, positions, false);
-        helper.assertFalse(AuxLight.set(chunk, positions.get(0), initialLight(0)), "Set with the same value reported a change");
+        helper.assertTrue(!(AuxLight.set(chunk, positions.get(0), initialLight(0))), "Set with the same value reported a change");
         helper.assertTrue(AuxLight.get(chunk, positions.get(0).above()) == 0, "Unset position has a stored emission");
 
         long overwriteNanos = System.nanoTime();
@@ -81,7 +81,7 @@ public class AuxLightStoreTests implements FabricGameTest
         helper.assertTrue(((AuxLightHolder) chunk).framedblocks$getAuxLight() == null, "Empty store was not released");
         CompoundTag emptyTag = new CompoundTag();
         AuxLight.save(chunk, emptyTag);
-        helper.assertFalse(emptyTag.contains(CHUNK_DATA_KEY, Tag.TAG_COMPOUND), "Empty store was saved");
+        helper.assertTrue(!(emptyTag.contains(CHUNK_DATA_KEY, Tag.TAG_COMPOUND)), "Empty store was saved");
 
         LOGGER.info(
                 "Aux light store with {} positions in one chunk: set {} ms, overwrite {} ms, save+load {} ms, remove {} ms",

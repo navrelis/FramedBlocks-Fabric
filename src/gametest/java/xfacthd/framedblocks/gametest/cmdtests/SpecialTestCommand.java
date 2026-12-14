@@ -87,7 +87,7 @@ public final class SpecialTestCommand
     {
         return ctx ->
         {
-            ctx.getSource().sendSuccess(() -> Component.literal("Starting " + testName + " test"), false);
+            ctx.getSource().sendSuccess(Component.literal("Starting " + testName + " test"), false);
 
             Consumer<Component> appender = msg -> ctx.getSource().getServer().submit(() ->
                     ctx.getSource().sendSystemMessage(msg)

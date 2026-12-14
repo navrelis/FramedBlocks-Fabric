@@ -120,7 +120,7 @@ public final class RecipePresent
                 .append(resultMsg);
 
         Component resultMsgFinal = resultMsg;
-        ctx.getSource().sendSuccess(() -> resultMsgFinal, true);
+        ctx.getSource().sendSuccess(resultMsgFinal, true);
 
         return Command.SINGLE_SUCCESS;
     }

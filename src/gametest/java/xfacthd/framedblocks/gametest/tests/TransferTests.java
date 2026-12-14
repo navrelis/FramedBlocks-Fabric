@@ -121,7 +121,7 @@ public class TransferTests implements FabricGameTest
             outer.abort();
         }
         check(helper, countItems(storage, STONE), 0L, "stone count after aborted outer transaction");
-        helper.assertFalse(chunk.isUnsaved(), "Aborted transaction marked the chunk as changed");
+        helper.assertTrue(!(chunk.isUnsaved()), "Aborted transaction marked the chunk as changed");
 
         try (Transaction tx = Transaction.openOuter())
         {
@@ -178,7 +178,7 @@ public class TransferTests implements FabricGameTest
             check(helper, storage.insert(DIAMOND, 3, tx), 3L, "inserted amount");
             tx.abort();
         }
-        helper.assertFalse(chunk.isUnsaved(), "Aborted transaction marked the chunk as changed");
+        helper.assertTrue(!(chunk.isUnsaved()), "Aborted transaction marked the chunk as changed");
         check(helper, countItems(storage, DIAMOND), 0L, "diamond count after abort");
 
         try (Transaction tx = Transaction.openOuter())
@@ -251,14 +251,14 @@ public class TransferTests implements FabricGameTest
 
         helper.assertTrue(FluidCamoContainer.isFluidContainer(water), "Water bucket is not a fluid container");
         helper.assertTrue(FluidCamoContainer.isFluidContainer(empty), "Empty bucket is not a fluid container");
-        helper.assertFalse(FluidCamoContainer.isFluidContainer(stone), "Stone is a fluid container");
-        helper.assertFalse(FluidCamoContainer.isFluidContainer(ItemStack.EMPTY), "Empty stack is a fluid container");
+        helper.assertTrue(!(FluidCamoContainer.isFluidContainer(stone)), "Stone is a fluid container");
+        helper.assertTrue(!(FluidCamoContainer.isFluidContainer(ItemStack.EMPTY)), "Empty stack is a fluid container");
         helper.assertTrue(CamoFactories.getFactory(water) == FBContent.FACTORY_FLUID.get(), "Wrong factory for water bucket");
         helper.assertTrue(CamoFactories.getFactory(stone) == FBContent.FACTORY_BLOCK.get(), "Wrong factory for stone");
 
         CamoContainer.Factory factory = FBContent.FACTORY_FLUID.get();
         CamoContainer camo = factory.fromItem(water);
-        helper.assertFalse(camo.isEmpty(), "No camo created from water bucket");
+        helper.assertTrue(!(camo.isEmpty()), "No camo created from water bucket");
         check(helper, camo.getFluid(), Fluids.WATER, "camo fluid");
         helper.assertTrue(factory.fromItem(empty).isEmpty(), "Camo created from empty bucket");
         helper.assertTrue(factory.fromItem(ItemStack.EMPTY).isEmpty(), "Camo created from empty stack");

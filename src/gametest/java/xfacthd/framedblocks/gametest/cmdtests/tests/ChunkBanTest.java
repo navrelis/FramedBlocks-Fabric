@@ -122,9 +122,9 @@ public final class ChunkBanTest
         int minY = player.getLevel().getMinBuildHeight();
         startPos = placePos = SectionPos.of(chunk, SectionPos.blockToSectionCoord(minY)).origin().above();
         dimension = player.getLevel().dimension();
-        resultMsgConsumer = msg -> ctx.getSource().sendSuccess(() -> msg, true);
+        resultMsgConsumer = msg -> ctx.getSource().sendSuccess(msg, true);
 
-        ctx.getSource().sendSuccess(() -> Component.literal("Starting chunkban test preparation in chunk " + chunk), true);
+        ctx.getSource().sendSuccess(Component.literal("Starting chunkban test preparation in chunk " + chunk), true);
 
         return 1;
     }

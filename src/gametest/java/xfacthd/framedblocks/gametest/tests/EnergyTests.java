@@ -44,7 +44,7 @@ public class EnergyTests implements FabricGameTest
 
         EnergyStorage storage = lookup(helper, saw);
         helper.assertTrue(storage.supportsInsertion(), "Storage does not support insertion");
-        helper.assertFalse(storage.supportsExtraction(), "Storage supports extraction");
+        helper.assertTrue(!(storage.supportsExtraction()), "Storage supports extraction");
         check(helper, storage.getCapacity(), (long) PoweredFramingSawBlockEntity.ENERGY_CAPACITY, "capacity");
 
         helper.succeed();
