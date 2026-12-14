@@ -138,10 +138,6 @@ public class FramedPaneModel extends FramedBlockModel
 
     public static BakedModel createPaneModel(BlockState state, BakedModel baseModel)
     {
-        if (Platform.isModLoaded("diagonalwindows"))
-        {
-            return new FramedDiagonalPaneModel(state, baseModel);
-        }
         return new FramedPaneModel(state, baseModel);
     }
 }

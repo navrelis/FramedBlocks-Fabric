@@ -1,7 +1,8 @@
 package xfacthd.framedblocks.client.screen;
 
+import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.systems.RenderSystem;
-import net.minecraft.client.gui.GuiGraphics;
+import xfacthd.framedblocks.platform.client.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.resources.ResourceLocation;
@@ -21,16 +22,18 @@ public class FramedStorageScreen extends AbstractContainerScreen<FramedStorageMe
     }
 
     @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks)
+    public void render(PoseStack pose, int mouseX, int mouseY, float partialTicks)
     {
-        this.renderBackground(graphics);
-        super.render(graphics, mouseX, mouseY, partialTicks);
-        this.renderTooltip(graphics, mouseX, mouseY);
+        GuiGraphics graphics = new GuiGraphics(pose);
+        this.renderBackground(graphics.pose());
+        super.render(pose, mouseX, mouseY, partialTicks);
+        this.renderTooltip(pose, mouseX, mouseY);
     }
 
     @Override
-    protected void renderBg(GuiGraphics graphics, float partialTicks, int x, int y)
+    protected void renderBg(PoseStack pose, float partialTicks, int x, int y)
     {
+        GuiGraphics graphics = new GuiGraphics(pose);
         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
 
         int left = (this.width - this.imageWidth) / 2;

@@ -10,7 +10,7 @@ import com.mojang.math.Axis;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import xfacthd.framedblocks.platform.client.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.font.TextFieldHelper;
 import net.minecraft.client.gui.screens.Screen;
@@ -149,11 +149,12 @@ public class FramedSignScreen extends Screen
     }
 
     @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks)
+    public void render(PoseStack pose, int mouseX, int mouseY, float partialTicks)
     {
+        GuiGraphics graphics = new GuiGraphics(pose);
         Lighting.setupForEntityInInventory();
 
-        renderBackground(graphics);
+        renderBackground(graphics.pose());
         //noinspection ConstantConditions
         graphics.drawCenteredString(font, title, width / 2, 40, ChatFormatting.WHITE.getColor());
 
@@ -162,7 +163,7 @@ public class FramedSignScreen extends Screen
         drawText(graphics);
 
         Lighting.setupFor3DItems();
-        super.render(graphics, mouseX, mouseY, partialTicks);
+        super.render(pose, mouseX, mouseY, partialTicks);
     }
 
     private void drawSignBlock(GuiGraphics graphics)

@@ -1,11 +1,11 @@
 package xfacthd.framedblocks.client.screen.overlay;
 
+import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.screens.inventory.tooltip.TooltipRenderUtil;
+import xfacthd.framedblocks.platform.client.GuiGraphics;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -55,8 +55,9 @@ public abstract class BlockInteractOverlay implements HudRenderCallback
     }
 
     @Override
-    public void onHudRender(GuiGraphics graphics, float partialTick)
+    public void onHudRender(PoseStack pose, float partialTick)
     {
+        GuiGraphics graphics = new GuiGraphics(pose);
         Mode mode = modeGetter.get();
         if (mode == Mode.HIDDEN || player().isSpectator() || Minecraft.getInstance().options.hideGui)
         {
@@ -189,13 +190,9 @@ public abstract class BlockInteractOverlay implements HudRenderCallback
         return NO_TARGET;
     }
 
-    @SuppressWarnings("deprecation")
     private static void drawTooltipBackground(GuiGraphics graphics, int x, int y, int width, int height)
     {
-        graphics.drawManaged(() -> TooltipRenderUtil.renderTooltipBackground(
-                graphics,
-                x - 2, y - 2, width + 4, height + 4, 0
-        ));
+        graphics.renderTooltipBackground(x - 2, y - 2, width + 4, height + 4, 0);
     }
 
     protected record Texture(

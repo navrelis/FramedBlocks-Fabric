@@ -1,9 +1,10 @@
 package xfacthd.framedblocks.common.compat.emi;
 
+import com.mojang.blaze3d.vertex.PoseStack;
 import dev.emi.emi.api.EmiDragDropHandler;
 import dev.emi.emi.api.stack.EmiIngredient;
 import dev.emi.emi.api.stack.EmiStack;
-import net.minecraft.client.gui.GuiGraphics;
+import xfacthd.framedblocks.platform.client.GuiGraphics;
 import net.minecraft.world.item.Item;
 import xfacthd.framedblocks.client.screen.PoweredFramingSawScreen;
 import xfacthd.framedblocks.common.crafting.FramingSawRecipeCache;
@@ -11,8 +12,9 @@ import xfacthd.framedblocks.common.crafting.FramingSawRecipeCache;
 public final class PoweredFramingSawDragDropHandler implements EmiDragDropHandler<PoweredFramingSawScreen>
 {
     @Override
-    public void render(PoweredFramingSawScreen screen, EmiIngredient dragged, GuiGraphics graphics, int mouseX, int mouseY, float delta)
+    public void render(PoweredFramingSawScreen screen, EmiIngredient dragged, PoseStack pose, int mouseX, int mouseY, float delta)
     {
+        GuiGraphics graphics = new GuiGraphics(pose);
         if (isFramedBlock(dragged))
         {
             int x = screen.getTargetStackX() - 1;

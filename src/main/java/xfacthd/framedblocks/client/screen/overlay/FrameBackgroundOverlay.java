@@ -1,6 +1,7 @@
 package xfacthd.framedblocks.client.screen.overlay;
 
-import net.minecraft.client.gui.GuiGraphics;
+import com.mojang.blaze3d.vertex.PoseStack;
+import xfacthd.framedblocks.platform.client.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;

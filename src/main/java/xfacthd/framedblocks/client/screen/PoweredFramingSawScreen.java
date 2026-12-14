@@ -1,8 +1,9 @@
 package xfacthd.framedblocks.client.screen;
 
+import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.platform.Window;
 import net.minecraft.client.MouseHandler;
-import net.minecraft.client.gui.GuiGraphics;
+import xfacthd.framedblocks.platform.client.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.network.chat.*;
@@ -85,16 +86,18 @@ public class PoweredFramingSawScreen extends AbstractContainerScreen<PoweredFram
     }
 
     @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick)
+    public void render(PoseStack pose, int mouseX, int mouseY, float partialTick)
     {
-        super.render(graphics, mouseX, mouseY, partialTick);
-        renderTooltip(graphics, mouseX, mouseY);
+        GuiGraphics graphics = new GuiGraphics(pose);
+        super.render(pose, mouseX, mouseY, partialTick);
+        renderTooltip(pose, mouseX, mouseY);
     }
 
     @Override
-    protected void renderBg(GuiGraphics graphics, float partialTick, int mouseX, int mouseY)
+    protected void renderBg(PoseStack pose, float partialTick, int mouseX, int mouseY)
     {
-        renderBackground(graphics);
+        GuiGraphics graphics = new GuiGraphics(pose);
+        renderBackground(graphics.pose());
 
         graphics.blit(BACKGROUND, leftPos, topPos, 0, 0, imageWidth, imageHeight);
 
@@ -201,8 +204,9 @@ public class PoweredFramingSawScreen extends AbstractContainerScreen<PoweredFram
     }
 
     @Override
-    protected void renderTooltip(GuiGraphics graphics, int mouseX, int mouseY)
+    protected void renderTooltip(PoseStack pose, int mouseX, int mouseY)
     {
+        GuiGraphics graphics = new GuiGraphics(pose);
         if (menu.getCarried().isEmpty() && hoveredSlot != null && hoveredSlot.hasItem())
         {
             renderHoveredItemTooltip(graphics, mouseX, mouseY, hoveredSlot.getItem());
@@ -220,7 +224,7 @@ public class PoweredFramingSawScreen extends AbstractContainerScreen<PoweredFram
     private void renderHoveredItemTooltip(GuiGraphics graphics, int mouseX, int mouseY, ItemStack stack)
     {
         //noinspection ConstantConditions
-        List<Component> components = new ArrayList<>(getTooltipFromItem(minecraft, stack));
+        List<Component> components = new ArrayList<>(getTooltipFromItem(stack));
         Optional<TooltipComponent> tooltip = stack.getTooltipImage();
 
         int material = cache.getMaterialValue(stack.getItem());

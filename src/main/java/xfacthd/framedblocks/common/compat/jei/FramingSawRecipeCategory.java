@@ -1,5 +1,6 @@
 package xfacthd.framedblocks.common.compat.jei;
 
+import com.mojang.blaze3d.vertex.PoseStack;
 import com.google.common.collect.Lists;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.builder.IRecipeSlotBuilder;
@@ -8,7 +9,7 @@ import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.*;
 import mezz.jei.api.recipe.category.IRecipeCategory;
-import net.minecraft.client.gui.GuiGraphics;
+import xfacthd.framedblocks.platform.client.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.SimpleContainer;
@@ -168,8 +169,9 @@ public final class FramingSawRecipeCategory implements IRecipeCategory<FramingSa
     }
 
     @Override
-    public void draw(FramingSawRecipe recipe, IRecipeSlotsView slots, GuiGraphics graphics, double mouseX, double mouseY)
+    public void draw(FramingSawRecipe recipe, IRecipeSlotsView slots, PoseStack pose, double mouseX, double mouseY)
     {
+        GuiGraphics graphics = new GuiGraphics(pose);
         ItemStack input = slots.findSlotByName("input")
                 .orElseThrow()
                 .getDisplayedItemStack()
@@ -180,7 +182,7 @@ public final class FramingSawRecipeCategory implements IRecipeCategory<FramingSa
             graphics.pose().pushPose();
             graphics.pose().scale(WARNING_SCALE, WARNING_SCALE, 1F);
             graphics.pose().translate(WARNING_X * (1F / WARNING_SCALE), WARNING_Y * (1F / WARNING_SCALE), 0);
-            warning.draw(graphics);
+            warning.draw(graphics.pose());
             graphics.pose().popPose();
         }
     }

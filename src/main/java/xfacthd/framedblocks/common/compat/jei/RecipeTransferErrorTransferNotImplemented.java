@@ -1,9 +1,10 @@
 package xfacthd.framedblocks.common.compat.jei;
 
+import com.mojang.blaze3d.vertex.PoseStack;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
 import mezz.jei.api.recipe.transfer.IRecipeTransferError;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import xfacthd.framedblocks.platform.client.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 
 import java.util.List;
@@ -18,8 +19,9 @@ public final class RecipeTransferErrorTransferNotImplemented implements IRecipeT
     }
 
     @Override
-    public void showError(GuiGraphics graphics, int mouseX, int mouseY, IRecipeSlotsView recipeSlotsView, int recipeX, int recipeY)
+    public void showError(PoseStack pose, int mouseX, int mouseY, IRecipeSlotsView recipeSlotsView, int recipeX, int recipeY)
     {
+        GuiGraphics graphics = new GuiGraphics(pose);
         Screen screen = Minecraft.getInstance().screen;
         if (screen != null)
         {

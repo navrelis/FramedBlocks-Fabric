@@ -259,17 +259,6 @@ public final class ModelBridge
     )
     {
         int culledFaces = emitUncullable ? 0 : (1 << DIRECTIONS.length);
-        if (!context.hasTransform())
-        {
-            for (int i = 0; i < DIRECTIONS.length; i++)
-            {
-                if (context.isFaceCulled(DIRECTIONS[i]))
-                {
-                    culledFaces |= 1 << i;
-                }
-            }
-        }
-
         QuadEmitter emitter = context.getEmitter();
         List<RenderType> renderTypes = model.getRenderTypes(state, randSupplier.get(), data).asList();
         for (int i = 0; i < renderTypes.size(); i++)

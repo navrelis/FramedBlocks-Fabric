@@ -1,6 +1,7 @@
 package xfacthd.framedblocks.gametest.clienttest;
 
-import net.minecraft.client.gui.GuiGraphics;
+import com.mojang.blaze3d.vertex.PoseStack;
+import xfacthd.framedblocks.platform.client.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -37,8 +38,9 @@ public final class ItemGridScreen extends Screen
     }
 
     @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick)
+    public void render(PoseStack pose, int mouseX, int mouseY, float partialTick)
     {
+        GuiGraphics graphics = new GuiGraphics(pose);
         graphics.fill(0, 0, width, height, 0xFF2B2B2B);
         graphics.drawString(font, heading + " (" + stacks.size() + " stacks)", MARGIN, 3, 0xFFFFFFFF);
 

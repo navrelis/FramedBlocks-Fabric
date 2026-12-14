@@ -164,12 +164,6 @@ final class QuadCapturer implements RenderContext, RenderContext.BakedModelConsu
     }
 
     @Override
-    public boolean hasTransform()
-    {
-        return !transforms.isEmpty();
-    }
-
-    @Override
     public void pushTransform(QuadTransform transform)
     {
         transforms.add(Objects.requireNonNull(transform));
@@ -179,12 +173,6 @@ final class QuadCapturer implements RenderContext, RenderContext.BakedModelConsu
     public void popTransform()
     {
         transforms.remove(transforms.size() - 1);
-    }
-
-    @Override
-    public boolean isFaceCulled(@Nullable Direction face)
-    {
-        return false;
     }
 
     @Override

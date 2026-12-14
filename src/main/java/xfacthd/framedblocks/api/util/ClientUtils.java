@@ -1,8 +1,9 @@
 package xfacthd.framedblocks.api.util;
 
+import com.mojang.blaze3d.systems.RenderSystem;
 import com.google.common.base.Suppliers;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import xfacthd.framedblocks.platform.client.GuiGraphics;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.BlockModelShaper;
 import net.minecraft.client.renderer.block.model.BakedQuad;
@@ -255,7 +256,9 @@ public final class ClientUtils
     public static void renderTransparentFakeItem(GuiGraphics graphics, ItemStack stack, int x, int y)
     {
         graphics.renderFakeItem(stack, x, y);
-        graphics.fill(RenderType.guiGhostRecipeOverlay(), x, y, x + 16, y + 16, 0x80888888);
+        RenderSystem.depthFunc(516);
+        graphics.fill(x, y, x + 16, y + 16, 0x80888888);
+        RenderSystem.depthFunc(515);
     }
 
     private static final List<ClientTask> tasks = new ArrayList<>();

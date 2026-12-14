@@ -1,12 +1,13 @@
 package xfacthd.framedblocks.client.screen;
 
+import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.platform.Window;
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.MouseHandler;
-import net.minecraft.client.gui.GuiGraphics;
+import xfacthd.framedblocks.platform.client.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
@@ -84,16 +85,18 @@ public class FramingSawScreen extends AbstractContainerScreen<FramingSawMenu>
     }
 
     @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick)
+    public void render(PoseStack pose, int mouseX, int mouseY, float partialTick)
     {
-        super.render(graphics, mouseX, mouseY, partialTick);
-        renderTooltip(graphics, mouseX, mouseY);
+        GuiGraphics graphics = new GuiGraphics(pose);
+        super.render(pose, mouseX, mouseY, partialTick);
+        renderTooltip(pose, mouseX, mouseY);
     }
 
     @Override
-    protected void renderBg(GuiGraphics graphics, float partialTick, int mouseX, int mouseY)
+    protected void renderBg(PoseStack pose, float partialTick, int mouseX, int mouseY)
     {
-        renderBackground(graphics);
+        GuiGraphics graphics = new GuiGraphics(pose);
+        renderBackground(graphics.pose());
 
         RenderSystem.setShader(GameRenderer::getPositionTexShader);
         RenderSystem.setShaderColor(1F, 1F, 1F, 1F);
@@ -159,8 +162,9 @@ public class FramingSawScreen extends AbstractContainerScreen<FramingSawMenu>
     }
 
     @Override
-    protected void renderTooltip(GuiGraphics graphics, int mouseX, int mouseY)
+    protected void renderTooltip(PoseStack pose, int mouseX, int mouseY)
     {
+        GuiGraphics graphics = new GuiGraphics(pose);
         if (menu.getCarried().isEmpty() && hoveredSlot != null && hoveredSlot.hasItem())
         {
             renderItemTooltip(graphics, mouseX, mouseY, hoveredSlot.getItem(), null);
@@ -196,7 +200,7 @@ public class FramingSawScreen extends AbstractContainerScreen<FramingSawMenu>
     private void renderItemTooltip(GuiGraphics graphics, int mouseX, int mouseY, ItemStack stack, FramingSawMenu.RecipeHolder recipeHolder)
     {
         //noinspection ConstantConditions
-        List<Component> components = new ArrayList<>(getTooltipFromItem(minecraft, stack));
+        List<Component> components = new ArrayList<>(getTooltipFromItem(stack));
         Optional<TooltipComponent> tooltip = stack.getTooltipImage();
 
         int material = cache.getMaterialValue(stack.getItem());
