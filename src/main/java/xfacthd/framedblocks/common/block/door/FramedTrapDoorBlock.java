@@ -58,7 +58,8 @@ public class FramedTrapDoorBlock extends TrapDoorBlock implements IFramedBlock
     )
     {
         InteractionResult result = handleUse(state, level, pos, player, hand, hit);
-        return result.consumesAction() ? result : super.use(state, level, pos, player, hand, hit);
+        if (result.consumesAction()) { return result; }
+        return material == FramedDoorBlock.IRON_WOOD ? InteractionResult.PASS : super.use(state, level, pos, player, hand, hit);
     }
 
     @Override
@@ -157,7 +158,7 @@ public class FramedTrapDoorBlock extends TrapDoorBlock implements IFramedBlock
     {
         return new FramedTrapDoorBlock(
                 BlockType.FRAMED_IRON_TRAPDOOR,
-                IFramedBlock.createProperties(BlockType.FRAMED_IRON_TRAPDOOR)
+                IFramedBlock.createProperties(BlockType.FRAMED_IRON_TRAPDOOR, FramedDoorBlock.IRON_WOOD)
                         .requiresCorrectToolForDrops(),
                 BlockSetType.IRON
         );

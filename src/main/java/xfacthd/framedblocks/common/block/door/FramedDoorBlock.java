@@ -1,5 +1,6 @@
 package xfacthd.framedblocks.common.block.door;
 
+import net.minecraft.world.level.material.Material;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -57,7 +58,8 @@ public class FramedDoorBlock extends DoorBlock implements IFramedBlock
     )
     {
         InteractionResult result = handleUse(state, level, pos, player, hand, hit);
-        return result.consumesAction() ? result : super.use(state, level, pos, player, hand, hit);
+        if (result.consumesAction()) { return result; }
+        return material == FramedDoorBlock.IRON_WOOD ? InteractionResult.PASS : super.use(state, level, pos, player, hand, hit);
     }
 
     @Override
@@ -141,6 +143,12 @@ public class FramedDoorBlock extends DoorBlock implements IFramedBlock
 
 
 
+    // Fake wooden material: vanilla 1.19.4 treats Material.WOOD doors as openable by mobs
+    static final Material IRON_WOOD = new Material(
+            Material.WOOD.getColor(), Material.WOOD.isLiquid(), Material.WOOD.isSolid(), Material.WOOD.blocksMotion(),
+            Material.WOOD.isSolidBlocking(), Material.WOOD.isFlammable(), Material.WOOD.isReplaceable(), Material.WOOD.getPushReaction()
+    );
+
     public static FramedDoorBlock wood()
     {
         return new FramedDoorBlock(
@@ -154,7 +162,7 @@ public class FramedDoorBlock extends DoorBlock implements IFramedBlock
     {
         return new FramedDoorBlock(
                 BlockType.FRAMED_IRON_DOOR,
-                IFramedBlock.createProperties(BlockType.FRAMED_IRON_DOOR)
+                IFramedBlock.createProperties(BlockType.FRAMED_IRON_DOOR, IRON_WOOD)
                         .requiresCorrectToolForDrops(),
                 BlockSetType.IRON
         );

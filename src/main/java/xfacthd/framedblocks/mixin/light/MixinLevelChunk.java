@@ -1,5 +1,7 @@
 package xfacthd.framedblocks.mixin.light;
 
+import net.minecraft.world.level.block.state.BlockState;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.FriendlyByteBuf;
@@ -28,6 +30,20 @@ public class MixinLevelChunk
         if ((Object) chunk instanceof AuxLightHolder source && (Object) this instanceof AuxLightHolder target)
         {
             target.framedblocks$setAuxLight(source.framedblocks$getAuxLight());
+        }
+    }
+
+    /**
+     * The cached emission of a framed block does not change with its glowing property, vanilla would therefore not
+     * queue a light check for it
+     */
+    @Inject(method = "setBlockState", at = @At("RETURN"))
+    private void framedblocks$checkGlowingChanged(BlockPos pos, BlockState state, boolean moving, CallbackInfoReturnable<BlockState> cir)
+    {
+        BlockState oldState = cir.getReturnValue();
+        if (oldState != null && AuxLight.isGlowingFramedBlock(oldState) != AuxLight.isGlowingFramedBlock(state))
+        {
+            ((LevelChunk) (Object) this).getLevel().getLightEngine().checkBlock(pos);
         }
     }
 
