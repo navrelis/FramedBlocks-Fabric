@@ -11,6 +11,8 @@ import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.Connection;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -112,9 +114,15 @@ public final class FramedChiseledBookshelfBlockEntity extends ChiseledBookShelfB
     }
 
     @Override
+    public Packet<ClientGamePacketListener> getUpdatePacket()
+    {
+        return delegate.getUpdatePacket();
+    }
+
+    @Override
     public void onDataPacket(Connection net, ValueInput input)
     {
-        delegate.onDataPacket(net, input, (con, in) -> super.loadWithComponents(in));
+        delegate.onDataPacket(net, input);
     }
 
     @Override

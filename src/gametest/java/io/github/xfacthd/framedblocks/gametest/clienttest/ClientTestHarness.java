@@ -1,11 +1,11 @@
 package io.github.xfacthd.framedblocks.gametest.clienttest;
 
-import com.mojang.blaze3d.platform.GlUtil;
 import com.mojang.blaze3d.platform.NativeImage;
+import com.mojang.blaze3d.systems.RenderSystem;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents;
-import net.fabricmc.fabric.api.renderer.v1.RendererAccess;
+import net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents;
+import net.fabricmc.fabric.api.renderer.v1.Renderer;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.SharedConstants;
 import net.minecraft.client.Minecraft;
@@ -16,6 +16,7 @@ import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
 import net.minecraft.client.tutorial.TutorialSteps;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.sounds.SoundSource;
@@ -24,12 +25,16 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.LevelSettings;
 import net.minecraft.world.level.WorldDataConfiguration;
+import net.minecraft.world.flag.FeatureFlags;
+import net.minecraft.world.level.gamerules.GameRuleMap;
+import net.minecraft.world.level.gamerules.GameRules;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.WorldOptions;
 import net.minecraft.world.level.levelgen.presets.WorldPresets;
@@ -37,9 +42,11 @@ import net.minecraft.world.phys.Vec3;
 import org.apache.logging.log4j.LogManager;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import io.github.xfacthd.framedblocks.api.block.blockentity.FramedBlockEntity;
-import io.github.xfacthd.framedblocks.client.util.FramedClientUtils;
+import io.github.xfacthd.framedblocks.api.block.IFramedBlock;
+import io.github.xfacthd.framedblocks.api.block.blockentity.IFramedBlockEntity;
+import io.github.xfacthd.framedblocks.client.util.CacheCleaner;
 import io.github.xfacthd.framedblocks.common.FBContent;
+import io.github.xfacthd.framedblocks.platform.model.FaceCullingHooks;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -52,6 +59,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Supplier;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
@@ -65,6 +73,7 @@ import java.util.stream.Stream;
 public final class ClientTestHarness
 {
     private static final Logger LOGGER = LoggerFactory.getLogger(LogCapture.HARNESS_LOGGER);
+    private static final String JEI_ID = "jei";
     private static final long SECOND = 1_000_000_000L;
     private static final long STABLE_TIME = SECOND;
     private static final long DEFAULT_PHASE_TIMEOUT = 120 * SECOND;
@@ -88,6 +97,10 @@ public final class ClientTestHarness
     private final List<Long> frameSamples = new ArrayList<>();
     private Phase phase = Phase.WAIT_TITLE;
     private boolean finished = false;
+    private static final int MAX_SCREENSHOT_WAIT_TICKS = 200;
+    private final AtomicInteger pendingShots = new AtomicInteger();
+    private ClientTestReport.Verdict deferredVerdict = null;
+    private int deferredTicks = 0;
     private long tickCount = 0;
     private long frameCount = 0;
     private long lastFrameNs = 0;
@@ -127,6 +140,9 @@ public final class ClientTestHarness
     private boolean modelCommandsSent = false;
 
     private ShowcaseDirector showcase = null;
+    private BehaviorChecks behavior = null;
+    private SawChecks saw = null;
+    private JeiSearchCheck jeiSearch = null;
 
     public static void init()
     {
@@ -158,7 +174,7 @@ public final class ClientTestHarness
             throw new IllegalStateException("Failed to prepare the client test output directory", e);
         }
 
-        report.environment("Minecraft", SharedConstants.getCurrentVersion().getName());
+        report.environment("Minecraft", SharedConstants.getCurrentVersion().name());
         FabricLoader.getInstance().getModContainer("framedblocks_fabric").ifPresent(
                 mod -> report.environment("FramedBlocks", mod.getMetadata().getVersion().getFriendlyString())
         );
@@ -181,9 +197,14 @@ public final class ClientTestHarness
         ClientTickEvents.END_CLIENT_TICK.register(client ->
         {
             tickCount++;
+            if (deferredVerdict != null)
+            {
+                finish(deferredVerdict);
+                return;
+            }
             step(true);
         });
-        WorldRenderEvents.END.register(ctx -> onFrame());
+        WorldRenderEvents.END_MAIN.register(ctx -> onFrame());
 
         Thread watchdog = new Thread(this::watchdog, "FBClientTest-Watchdog");
         watchdog.setDaemon(true);
@@ -260,6 +281,12 @@ public final class ClientTestHarness
         {
             return;
         }
+        // Screenshots are read back from the GPU asynchronously, give the pending ones a few ticks to be written
+        if (pendingShots.get() > 0 && deferredTicks++ < MAX_SCREENSHOT_WAIT_TICKS)
+        {
+            deferredVerdict = verdict;
+            return;
+        }
         finished = true;
         report.setPhase(phase.name());
         report.setRenderer(detectRenderer());
@@ -292,8 +319,15 @@ public final class ClientTestHarness
     private String detectRenderer()
     {
         boolean sodium = FabricLoader.getInstance().isModLoaded("sodium");
-        var renderer = RendererAccess.INSTANCE.getRenderer();
-        String rendererClass = renderer != null ? renderer.getClass().getName() : "none";
+        String rendererClass;
+        try
+        {
+            rendererClass = Renderer.get().getClass().getName();
+        }
+        catch (RuntimeException e)
+        {
+            rendererClass = "none";
+        }
         return (sodium ? "Sodium" : "Indigo") + " (Fabric Rendering API renderer: " + rendererClass + ")";
     }
     // endregion
@@ -371,6 +405,9 @@ public final class ClientTestHarness
             case VIEWPOINTS -> runViewpoints(fromTick);
             case ITEMS -> items(fromTick);
             case CREATIVE -> creative(fromTick);
+            case BEHAVIOR -> behavior(fromTick);
+            case SAW -> saw(fromTick);
+            case JEI_SEARCH -> jeiSearch(fromTick);
             case MODEL_COMMANDS -> modelCommands();
             case SHOWCASE -> showcase.step(fromTick);
         }
@@ -392,16 +429,18 @@ public final class ClientTestHarness
         }
 
         applyOptions();
-        report.environment("GL renderer", GlUtil.getRenderer());
-        report.environment("GL version", GlUtil.getOpenGLVersion());
+        report.environment("GL renderer", RenderSystem.getDevice().getRenderer());
+        report.environment("GL version", RenderSystem.getDevice().getBackendName() + " " + RenderSystem.getDevice().getVersion());
         report.environment("Window", mc.getWindow().getWidth() + "x" + mc.getWindow().getHeight());
 
         deleteRecursively(mc.getLevelSource().getBaseDir().resolve(ClientTestConfig.WORLD_NAME));
 
-        GameRules rules = new GameRules();
-        rules.getRule(GameRules.RULE_DAYLIGHT).set(false, null);
-        rules.getRule(GameRules.RULE_WEATHER_CYCLE).set(false, null);
-        rules.getRule(GameRules.RULE_DOMOBSPAWNING).set(false, null);
+        GameRuleMap ruleMap = new GameRuleMap.Builder()
+                .set(GameRules.ADVANCE_TIME, false)
+                .set(GameRules.ADVANCE_WEATHER, false)
+                .set(GameRules.SPAWN_MOBS, false)
+                .build();
+        GameRules rules = new GameRules(FeatureFlags.DEFAULT_FLAGS, ruleMap);
         LevelSettings settings = new LevelSettings(
                 ClientTestConfig.WORLD_NAME, GameType.CREATIVE, false, Difficulty.PEACEFUL, true, rules, WorldDataConfiguration.DEFAULT
         );
@@ -410,8 +449,8 @@ public final class ClientTestHarness
                 ClientTestConfig.WORLD_NAME,
                 settings,
                 options,
-                access -> access.registryOrThrow(Registries.WORLD_PRESET)
-                        .getHolderOrThrow(WorldPresets.FLAT)
+                access -> access.lookupOrThrow(Registries.WORLD_PRESET)
+                        .getOrThrow(WorldPresets.FLAT)
                         .value()
                         .createWorldDimensions(),
                 screen
@@ -469,7 +508,7 @@ public final class ClientTestHarness
                 level.setDayTime(6000);
                 level.setWeatherParameters(6000, 0, false, false);
 
-                BlockPos spawn = level.getSharedSpawnPos();
+                BlockPos spawn = level.getRespawnData().pos();
                 int surface = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, spawn.getX(), spawn.getZ());
                 int floor = surface - 1;
                 TestGrid probe = new TestGrid(BlockPos.ZERO);
@@ -596,6 +635,7 @@ public final class ClientTestHarness
             if (next == Phase.VIEWPOINTS)
             {
                 reportMeshRatios();
+                checkExternalFaceHiding();
             }
             if (next == Phase.BASELINE_FRAMES || next == Phase.FRAMED_FRAMES)
             {
@@ -662,7 +702,7 @@ public final class ClientTestHarness
     {
         if (phase == Phase.FRAMED_COLD_CACHE)
         {
-            FramedClientUtils.clearModelCaches();
+            CacheCleaner.clearModelCaches(CacheCleaner.Reason.MANUAL);
         }
         BlockPos min = grid.origin().offset(-1, -1, -1);
         BlockPos max = grid.origin().offset(grid.sizeX() + 1, 4, grid.sizeZ() + 1);
@@ -722,7 +762,7 @@ public final class ClientTestHarness
             if (placed.state().getBlock() instanceof EntityBlock)
             {
                 BlockEntity be = mc.level.getBlockEntity(placed.cell().pos());
-                if (!(be instanceof FramedBlockEntity framedBe))
+                if (!(be instanceof IFramedBlockEntity framedBe))
                 {
                     waitDetail = describe(placed) + ": client block entity is " + be;
                     return false;
@@ -735,6 +775,47 @@ public final class ClientTestHarness
             }
         }
         return true;
+    }
+
+    /**
+     * Runs the face hiding hook for a non-solid block (glass) next to every placed framed block. That is the only path
+     * on which the render mixins call IFramedBlock.hidesNeighborFace(). The grid itself has no such neighbours
+     */
+    private void checkExternalFaceHiding()
+    {
+        if (mc.level == null)
+        {
+            return;
+        }
+        BlockState glass = Blocks.GLASS.defaultBlockState();
+        int checked = 0;
+        for (GridBuilder.Placed placed : meshExpected)
+        {
+            BlockPos framedPos = placed.cell().pos();
+            if (!(mc.level.getBlockState(framedPos).getBlock() instanceof IFramedBlock))
+            {
+                continue;
+            }
+            for (Direction dir : Direction.values())
+            {
+                try
+                {
+                    FaceCullingHooks.hidesNeighborFace(mc.level, glass, mc.level.getBlockState(framedPos), framedPos, dir.getOpposite());
+                    checked++;
+                }
+                catch (Throwable t)
+                {
+                    LOGGER.error("External face hiding check failed for {}", describe(placed), t);
+                    fail("Face hiding check with glass next to " + describe(placed) + " threw " + t);
+                    return;
+                }
+            }
+        }
+        LOGGER.info("External face hiding check: {} glass faces next to framed blocks evaluated without error", checked);
+        if (checked == 0)
+        {
+            fail("External face hiding check found no framed blocks in the client level");
+        }
     }
 
     private static String describe(GridBuilder.Placed placed)
@@ -875,7 +956,7 @@ public final class ClientTestHarness
         ServerPlayer player = mc.getSingleplayerServer().getPlayerList().getPlayers().get(0);
         player.getAbilities().flying = true;
         player.onUpdateAbilities();
-        player.teleportTo(mc.getSingleplayerServer().overworld(), view.pos.x, view.pos.y, view.pos.z, view.yaw, view.pitch);
+        player.teleportTo(mc.getSingleplayerServer().overworld(), view.pos.x, view.pos.y, view.pos.z, Set.of(), view.yaw, view.pitch, true);
         player.setDeltaMovement(Vec3.ZERO);
     }
 
@@ -1002,7 +1083,7 @@ public final class ClientTestHarness
         {
             screenshot("creative_framedblocks_tab");
             mc.setScreen(null);
-            enter(Phase.MODEL_COMMANDS);
+            enter(Phase.BEHAVIOR);
         }
     }
 
@@ -1014,6 +1095,46 @@ public final class ClientTestHarness
         }
     }
     // endregion
+
+    // region behaviour
+    private void behavior(boolean fromTick)
+    {
+        if (behavior == null)
+        {
+            behavior = new BehaviorChecks(report, this::fail, this::screenshot, this::afterBehavior);
+        }
+        behavior.step(fromTick);
+    }
+
+    private void afterBehavior()
+    {
+        enter(Phase.SAW);
+    }
+
+    private void saw(boolean fromTick)
+    {
+        if (saw == null)
+        {
+            saw = new SawChecks(report, this::fail, this::screenshot, this::afterSaw);
+        }
+        saw.step(fromTick);
+    }
+
+    private void afterSaw()
+    {
+        enter(FabricLoader.getInstance().isModLoaded(JEI_ID) ? Phase.JEI_SEARCH : Phase.MODEL_COMMANDS);
+    }
+
+    private void jeiSearch(boolean fromTick)
+    {
+        if (jeiSearch == null)
+        {
+            jeiSearch = new JeiSearchCheck(report, this::fail, this::screenshot, () -> enter(Phase.MODEL_COMMANDS));
+        }
+        jeiSearch.step(fromTick);
+    }
+    // endregion
+
 
     // region model commands
     private void modelCommands()
@@ -1113,11 +1234,25 @@ public final class ClientTestHarness
             Path dir = outDir.resolve("screenshots");
             Files.createDirectories(dir);
             String fileName = String.format("%02d_%s.png", ++shotCounter, name);
-            try (NativeImage image = Screenshot.takeScreenshot(mc.getMainRenderTarget()))
+            Path target = dir.resolve(fileName);
+            pendingShots.incrementAndGet();
+            Screenshot.takeScreenshot(mc.getMainRenderTarget(), image ->
             {
-                image.writeToFile(dir.resolve(fileName));
-            }
-            report.screenshot("screenshots/" + fileName);
+                try (image)
+                {
+                    image.writeToFile(target);
+                    report.screenshot("screenshots/" + fileName);
+                }
+                catch (Exception e)
+                {
+                    LOGGER.error("Failed to write screenshot {}", name, e);
+                    report.failure("Failed to write screenshot " + name + ": " + e);
+                }
+                finally
+                {
+                    pendingShots.decrementAndGet();
+                }
+            });
         }
         catch (Exception e)
         {
@@ -1198,6 +1333,9 @@ public final class ClientTestHarness
         VIEWPOINTS(300),
         ITEMS(120),
         CREATIVE(60),
+        BEHAVIOR(300),
+        SAW(420),
+        JEI_SEARCH(300),
         MODEL_COMMANDS(MODEL_COMMAND_TIMEOUT / SECOND),
         SHOWCASE(1500);
 

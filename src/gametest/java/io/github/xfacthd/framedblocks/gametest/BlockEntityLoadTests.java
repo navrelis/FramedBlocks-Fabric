@@ -1,20 +1,21 @@
 package io.github.xfacthd.framedblocks.gametest;
 
-import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
 import net.minecraft.core.BlockPos;
-import net.minecraft.gametest.framework.GameTest;
+import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.util.ProblemReporter;
+import net.minecraft.world.level.storage.TagValueInput;
 import net.minecraft.world.level.block.Blocks;
 import io.github.xfacthd.framedblocks.api.block.FramedProperties;
 import io.github.xfacthd.framedblocks.api.block.blockentity.FramedBlockEntity;
 import io.github.xfacthd.framedblocks.common.FBContent;
 
-public class BlockEntityLoadTests implements FabricGameTest
+public class BlockEntityLoadTests
 {
     private static final BlockPos POS = new BlockPos(1, 1, 1);
 
-    @GameTest(template = EMPTY_STRUCTURE)
+    @GameTest(maxTicks = 100)
     public void glowingDataLoadedAfterPlacementIsAppliedOnNextTick(GameTestHelper helper)
     {
         helper.setBlock(POS, FBContent.BLOCK_FRAMED_CUBE.value());
@@ -24,7 +25,7 @@ public class BlockEntityLoadTests implements FabricGameTest
         helper.succeedWhen(() -> helper.assertBlockProperty(POS, FramedProperties.GLOWING, true));
     }
 
-    @GameTest(template = EMPTY_STRUCTURE)
+    @GameTest(maxTicks = 100)
     public void blockEntityRemovedBeforeNextTickIsSkipped(GameTestHelper helper)
     {
         helper.setBlock(POS, FBContent.BLOCK_FRAMED_CUBE.value());
@@ -38,7 +39,7 @@ public class BlockEntityLoadTests implements FabricGameTest
         });
     }
 
-    @GameTest(template = EMPTY_STRUCTURE)
+    @GameTest(maxTicks = 100)
     public void replacedBlockEntityIsLoadedIndependently(GameTestHelper helper)
     {
         helper.setBlock(POS, FBContent.BLOCK_FRAMED_CUBE.value());
@@ -55,13 +56,13 @@ public class BlockEntityLoadTests implements FabricGameTest
 
     private static void loadGlowingData(GameTestHelper helper)
     {
-        if (!(helper.getBlockEntity(POS) instanceof FramedBlockEntity be))
+        if (!(helper.getLevel().getBlockEntity(helper.absolutePos(POS)) instanceof FramedBlockEntity be))
         {
             throw new IllegalStateException("Framed cube has no framed block entity");
         }
 
         CompoundTag tag = new CompoundTag();
         tag.putBoolean("glowing", true);
-        be.loadWithComponents(tag, helper.getLevel().registryAccess());
+        be.loadWithComponents(TagValueInput.create(ProblemReporter.DISCARDING, helper.getLevel().registryAccess(), tag));
     }
 }

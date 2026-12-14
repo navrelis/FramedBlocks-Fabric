@@ -3,13 +3,13 @@ package io.github.xfacthd.framedblocks.gametest;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.fabric.api.event.Event;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import io.github.xfacthd.framedblocks.gametest.clienttest.ClientTestHarness;
 import io.github.xfacthd.framedblocks.gametest.selftest.client.SelfTestClient;
 
 public final class FramedBlocksTestClient implements ClientModInitializer
 {
-    private static final ResourceLocation SELF_TEST_PHASE = ResourceLocation.fromNamespaceAndPath("framedblocks_fabric_gametest", "self_test");
+    private static final Identifier SELF_TEST_PHASE = Identifier.fromNamespaceAndPath("framedblocks_fabric_gametest", "self_test");
 
     @Override
     public void onInitializeClient()

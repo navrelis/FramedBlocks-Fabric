@@ -1,6 +1,15 @@
 package io.github.xfacthd.framedblocks.gametest.cmdtests.tests;
 
 import com.mojang.brigadier.context.CommandContext;
+import io.github.xfacthd.framedblocks.api.block.FramedProperties;
+import io.github.xfacthd.framedblocks.api.block.cache.StateCache;
+import io.github.xfacthd.framedblocks.api.model.wrapping.WrapHelper;
+import io.github.xfacthd.framedblocks.api.predicate.cull.SideSkipPredicate;
+import io.github.xfacthd.framedblocks.gametest.cmdtests.SpecialTestCommand;
+import io.github.xfacthd.framedblocks.common.FBContent;
+import io.github.xfacthd.framedblocks.common.data.BlockType;
+import io.github.xfacthd.framedblocks.gametest.selftest.tests.SkipPredicatePresenceConsistency;
+import io.github.xfacthd.framedblocks.gametest.util.AsyncTypeTest;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.core.BlockPos;
@@ -12,18 +21,11 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.Property;
-import io.github.xfacthd.framedblocks.api.block.FramedProperties;
-import io.github.xfacthd.framedblocks.api.block.IFramedBlock;
-import io.github.xfacthd.framedblocks.api.block.cache.StateCache;
-import io.github.xfacthd.framedblocks.api.model.wrapping.WrapHelper;
-import io.github.xfacthd.framedblocks.api.predicate.cull.SideSkipPredicate;
-import io.github.xfacthd.framedblocks.gametest.cmdtests.SpecialTestCommand;
-import io.github.xfacthd.framedblocks.common.FBContent;
-import io.github.xfacthd.framedblocks.common.data.BlockType;
-import io.github.xfacthd.framedblocks.gametest.selftest.tests.SkipPredicatePresenceConsistency;
-import io.github.xfacthd.framedblocks.gametest.util.AsyncTypeTest;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
 import java.util.function.Consumer;
 import java.util.function.LongConsumer;
 import java.util.stream.Collectors;
@@ -40,7 +42,7 @@ public final class SkipPredicateConsistency
     private static final BlockPos CENTER = new BlockPos(1, 1, 1);
     private static final Set<Property<?>> IGNORED_PROPERTIES = Stream.of(
             WrapHelper.IGNORE_DEFAULT_LOCK,
-            Set.of(BlockStateProperties.POWERED, FramedProperties.Y_SLOPE, FramedProperties.OFFSET)
+            Set.of(BlockStateProperties.POWERED, FramedProperties.ALT_SLOPE, FramedProperties.OFFSET)
     ).flatMap(Set::stream).collect(Collectors.toSet());
 
     public static void testSkipPredicates(
@@ -110,8 +112,8 @@ public final class SkipPredicateConsistency
                     {
                         if (!type.isDoubleBlock() && !adjType.isDoubleBlock())
                         {
-                            StateCache cache = ((IFramedBlock) block).getCache(state);
-                            StateCache adjCache = ((IFramedBlock) adjBlock).getCache(adjState);
+                            StateCache cache = state.framedblocks$getCache();
+                            StateCache adjCache = adjState.framedblocks$getCache();
                             if (!cache.isFullFace(side) && !adjCache.isFullFace(side.getOpposite()))
                             {
                                 try
