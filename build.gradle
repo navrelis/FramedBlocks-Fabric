@@ -19,6 +19,9 @@ java {
 // Dev runtime only: Sodium 0.5.x refuses to start when the LWJGL jar of the dev environment reports 3.3.2-snapshot instead
 // of 3.3.1 (Sodium issue 2561), although the jar is the one Minecraft ships. Only used when Sodium is requested
 var sodiumRequested = (findProperty('compat_runtime')?.toString()?.toLowerCase() ?: 'false').split(',').collect { it.trim() }.contains('sodium')
+// -Pperf=true adds the meshing/frame benchmarks to the client test, -Pall_tests=true runs the known failing gametests too
+var perfRun = findProperty('perf')?.toString()?.toLowerCase() == 'true'
+var allTests = findProperty('all_tests')?.toString()?.toLowerCase() == 'true'
 
 loom {
     accessWidenerPath = file('src/main/resources/framedblocks_fabric.accesswidener')
@@ -42,6 +45,10 @@ loom {
             source 'gametest'
             runDir 'run/clienttest'
             vmArg '-Dframedblocks.clienttest=true'
+            if (perfRun)
+            {
+                vmArg '-Dframedblocks.clienttest.perf=true'
+            }
             programArg '--width'
             programArg '1600'
             programArg '--height'
@@ -61,6 +68,67 @@ fabricApi {
         modId = 'framedblocks_fabric_gametest'
         enableGameTests = true
         enableClientGameTests = false
+    }
+}
+
+var gametestReport = layout.buildDirectory.file('gametest-report.xml').get().asFile
+loom.runs.named('gameTest') {
+    vmArg "-Dfabric-api.gametest.report-file=${gametestReport}"
+    if (allTests)
+    {
+        vmArg '-Dframedblocks.alltests=true'
+    }
+}
+
+// build and check don't start a game, the gametests only run through runGameTest and quickTest
+tasks.named('check') {
+    setDependsOn(dependsOn.findAll { !it.toString().contains('runGameTest') })
+}
+
+// Runs the gametests and the client smoke test and prints one summary line for each
+var quickRun = gradle.startParameter.taskNames.any { it.endsWith('quickTest') }
+var clientResult = file('run/clienttest/clienttest/result.json')
+tasks.matching { it.name in ['runGameTest', 'runClientTest'] }.configureEach {
+    var stale = name == 'runGameTest' ? gametestReport : clientResult
+    doFirst { stale.delete() }
+    if (quickRun)
+    {
+        ignoreExitValue = true
+    }
+}
+tasks.matching { it.name == 'runClientTest' }.configureEach { mustRunAfter 'runGameTest' }
+tasks.register('quickTest') {
+    group = 'verification'
+    dependsOn 'runGameTest', 'runClientTest'
+    var gametestFile = gametestReport
+    var clientFile = clientResult
+    doLast {
+        var gametestOk = false
+        var gametestLine = 'no report, the server did not finish'
+        if (gametestFile.exists())
+        {
+            var cases = new groovy.xml.XmlSlurper().parse(gametestFile).'**'.findAll { it.name() == 'testcase' }
+            var failed = cases.findAll { it.failure.size() > 0 }
+            var passed = cases.size() - failed.size() - cases.count { it.skipped.size() > 0 }
+            gametestOk = failed.isEmpty() && !cases.isEmpty()
+            gametestLine = "${passed}/${cases.size()}"
+            failed.take(20).each { gametestLine += "\n  ${it.@name}: ${it.failure.@message}" }
+        }
+        var clientOk = false
+        var problems = ['no result.json, the client did not finish']
+        if (clientFile.exists())
+        {
+            var result = new groovy.json.JsonSlurper().parse(clientFile)
+            clientOk = result.result == 'PASS'
+            problems = clientOk ? [] : result.failureReasons + result.selfTestFindings +
+                    result.crashReports + result.logEventsOurCode.collect { "${it.level} ${it.message}" }
+        }
+        println "GAMETEST ${gametestOk ? 'PASS' : 'FAIL'} ${gametestLine}"
+        println "CLIENT ${clientOk ? 'PASS' : 'FAIL'}" + problems.take(20).collect { "\n  " + it.toString().readLines().first() }.join('')
+        if (!gametestOk || !clientOk)
+        {
+            throw new GradleException('quickTest failed')
+        }
     }
 }
 

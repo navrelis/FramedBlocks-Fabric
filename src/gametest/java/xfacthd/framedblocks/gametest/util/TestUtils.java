@@ -55,7 +55,7 @@ public final class TestUtils
     private static final BlockPos BEACON_TINT_BEACON = new BlockPos(0, 0, 0);
     private static final Predicate<float[]> BEACON_PREDICATE_RED = arr -> Arrays.equals(arr, DyeColor.RED.getTextureDiffuseColors());
     private static final String BEACON_COLOR_TEXT_RED = Arrays.toString(DyeColor.RED.getTextureDiffuseColors());
-    private static final long LIGHT_TIMEOUT_SECONDS = 10;
+    private static final long LIGHT_TIMEOUT_SECONDS = 2;
     private static final long LIGHT_TIMEOUT_NANOS = TimeUnit.SECONDS.toNanos(LIGHT_TIMEOUT_SECONDS);
     private static final long LIGHT_POLL_INTERVAL_NANOS = TimeUnit.MICROSECONDS.toNanos(100);
 

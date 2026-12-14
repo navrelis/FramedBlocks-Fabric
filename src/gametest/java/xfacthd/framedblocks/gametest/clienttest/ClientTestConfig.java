@@ -18,6 +18,14 @@ public final class ClientTestConfig
         return Boolean.getBoolean(PROPERTY);
     }
 
+    /**
+     * @return whether to also run the meshing and frame time benchmarks, which check nothing about correctness
+     */
+    public static boolean isPerf()
+    {
+        return Boolean.getBoolean("framedblocks.clienttest.perf");
+    }
+
     public static long watchdogMillis()
     {
         return Long.getLong(WATCHDOG_PROPERTY, 10 * 60 * 1000L);
