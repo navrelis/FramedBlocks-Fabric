@@ -48,9 +48,9 @@
   "accessWidener": "framedblocks_fabric.accesswidener",
   "depends": {
     "fabricloader": ">=0.19.5",
-    "minecraft": "1.19.4",
+    "minecraft": "1.19.3",
     "java": ">=17",
-    "fabric-api": ">=0.87.2",
+    "fabric-api": ">=0.76.1",
     "forgeconfigapiport": "*"
   },
   "suggests": {
@@ -58,7 +58,6 @@
     "roughlyenoughitems": "*",
     "emi": "*",
     "jade": "*",
-    "supplementaries": "*",
     "diagonalfences": "*",
     "team_reborn_energy": "*",
     "indium": "*"
