@@ -46,7 +46,7 @@ public final class FluidResource implements Resource
      */
     public static FluidResource of(FluidVariant variant)
     {
-        return variant.isBlank() ? EMPTY : new FluidResource(variant.getFluid(), variant.getComponents());
+        return variant.isBlank() ? EMPTY : new FluidResource(variant.getFluid(), variant.getComponentsPatch());
     }
 
     public static FluidResource of(FluidStack stack)

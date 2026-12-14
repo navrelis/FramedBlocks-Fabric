@@ -45,7 +45,7 @@ public record JeiCamoApplicationDummyIngredient(DummyIngredientType dummyType) i
         }
 
         @Override
-        public StreamCodec<RegistryFriendlyByteBuf, JeiCamoApplicationDummyIngredient> getPacketCodec()
+        public StreamCodec<RegistryFriendlyByteBuf, JeiCamoApplicationDummyIngredient> getStreamCodec()
         {
             return STREAM_CODEC.cast();
         }
@@ -58,7 +58,7 @@ public record JeiCamoApplicationDummyIngredient(DummyIngredientType dummyType) i
     }
 
     @Override
-    public Stream<Holder<Item>> getMatchingItems()
+    public Stream<Holder<Item>> items()
     {
         return Stream.empty();
     }
@@ -76,7 +76,7 @@ public record JeiCamoApplicationDummyIngredient(DummyIngredientType dummyType) i
     }
 
     @Override
-    public SlotDisplay toDisplay()
+    public SlotDisplay display()
     {
         return SlotDisplay.Empty.INSTANCE;
     }

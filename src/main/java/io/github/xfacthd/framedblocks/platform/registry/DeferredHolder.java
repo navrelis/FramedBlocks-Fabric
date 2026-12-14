@@ -2,6 +2,7 @@ package io.github.xfacthd.framedblocks.platform.registry;
 
 import com.mojang.datafixers.util.Either;
 import net.minecraft.core.Holder;
+import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.HolderOwner;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -98,6 +99,20 @@ public class DeferredHolder<R, T extends R> implements Holder<R>, Supplier<T>
     {
         bind(false);
         return holder != null ? holder.tags() : Stream.empty();
+    }
+
+    @Override
+    public DataComponentMap components()
+    {
+        bind(false);
+        return holder != null ? holder.components() : DataComponentMap.EMPTY;
+    }
+
+    @Override
+    public boolean areComponentsBound()
+    {
+        bind(false);
+        return holder != null && holder.areComponentsBound();
     }
 
     @Override

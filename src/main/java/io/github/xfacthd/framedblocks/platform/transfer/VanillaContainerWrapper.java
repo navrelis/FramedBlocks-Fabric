@@ -1,6 +1,6 @@
 package io.github.xfacthd.framedblocks.platform.transfer;
 
-import net.fabricmc.fabric.api.transfer.v1.item.InventoryStorage;
+import net.fabricmc.fabric.api.transfer.v1.item.ContainerStorage;
 import net.fabricmc.fabric.api.transfer.v1.item.ItemVariant;
 import net.fabricmc.fabric.api.transfer.v1.storage.SlottedStorage;
 import net.fabricmc.fabric.api.transfer.v1.storage.base.SingleSlotStorage;
@@ -13,7 +13,7 @@ import java.util.Objects;
 
 /**
  * Stand-in for NeoForge's {@code VanillaContainerWrapper}: exposes a vanilla {@link Container} as a {@link ResourceHandler}.
- * The wrapper is a thin view over Fabric's {@link InventoryStorage}, which owns the (single, per container slot)
+ * The wrapper is a thin view over Fabric's {@link ContainerStorage}, which owns the (single, per container slot)
  * snapshot participants; the wrapper itself is stateless. Fabric's own special handling of vanilla containers
  * (hoppers, chiseled bookshelves, furnaces, ...) therefore applies. When a wrapper is exposed to the Fabric Transfer API
  * again, {@link #storage()} is returned instead of wrapping the wrapper
@@ -32,7 +32,7 @@ public final class VanillaContainerWrapper implements ResourceHandler<ItemResour
         this.container = container;
         this.sidedContainer = side != null && container instanceof WorldlyContainer worldly ? worldly : null;
         this.side = this.sidedContainer != null ? side : null;
-        this.storage = InventoryStorage.of(container, side);
+        this.storage = ContainerStorage.of(container, side);
     }
 
     public static VanillaContainerWrapper of(Container container)

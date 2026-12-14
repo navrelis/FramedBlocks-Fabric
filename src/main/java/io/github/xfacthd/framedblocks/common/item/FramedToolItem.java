@@ -23,16 +23,9 @@ public class FramedToolItem extends Item implements ItemAbilityProvider
     }
 
     @Override
-    public ItemStackTemplate getCraftingRemainder(ItemInstance inst)
+    public ItemStackTemplate getCraftingRemainder(ItemStack stack)
     {
-        // TODO: this sucks, the parameter should probably just be a stack instead of the super-interface
-        DataComponentPatch patch = switch (inst)
-        {
-            case ItemStack stack -> stack.getComponentsPatch();
-            case ItemStackTemplate template -> template.components();
-            default -> DataComponentPatch.EMPTY;
-        };
-        return new ItemStackTemplate(inst.typeHolder(), 1, patch);
+        return new ItemStackTemplate(stack.typeHolder(), 1, stack.getComponentsPatch());
     }
 
     /**

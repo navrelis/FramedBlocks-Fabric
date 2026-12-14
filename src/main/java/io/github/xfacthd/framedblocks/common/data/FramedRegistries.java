@@ -16,7 +16,7 @@ public final class FramedRegistries
 
     private static <T> Registry<T> create(ResourceKey<Registry<T>> key, boolean sync)
     {
-        FabricRegistryBuilder<T, ?> builder = FabricRegistryBuilder.createSimple(key);
+        FabricRegistryBuilder<T, ?> builder = FabricRegistryBuilder.create(key);
         if (sync)
         {
             builder.attribute(RegistryAttribute.SYNCED);

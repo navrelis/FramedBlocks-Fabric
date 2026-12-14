@@ -4,7 +4,6 @@ import io.github.xfacthd.framedblocks.api.block.blockentity.FramedBlockEntity;
 import io.github.xfacthd.framedblocks.api.block.blockentity.NetworkValueInput;
 import io.github.xfacthd.framedblocks.api.blueprint.BlueprintData;
 import io.github.xfacthd.framedblocks.common.FBContent;
-import io.github.xfacthd.framedblocks.common.data.component.TargetColor;
 import io.github.xfacthd.framedblocks.platform.model.ModelData;
 import io.github.xfacthd.framedblocks.platform.model.ModelProperty;
 import net.minecraft.core.BlockPos;

@@ -1,9 +1,9 @@
 package io.github.xfacthd.framedblocks.common.compat.diagonalblocks;
 
-import fuzs.diagonalblocks.api.v2.block.DiagonalBlock;
-import fuzs.diagonalblocks.api.v2.block.DiagonalGlassPaneBlock;
-import fuzs.diagonalblocks.api.v2.block.StarCollisionBlock;
-import fuzs.diagonalblocks.api.v2.util.EightWayDirection;
+import fuzs.diagonalblocks.common.api.v2.block.DiagonalBlock;
+import fuzs.diagonalblocks.common.api.v2.block.DiagonalGlassPaneBlock;
+import fuzs.diagonalblocks.common.api.v2.block.StarCollisionBlock;
+import fuzs.diagonalblocks.common.api.v2.util.EightWayDirection;
 import io.github.xfacthd.framedblocks.api.block.BlockUtils;
 import io.github.xfacthd.framedblocks.api.block.FramedProperties;
 import io.github.xfacthd.framedblocks.api.block.ShapeLockableBlock;

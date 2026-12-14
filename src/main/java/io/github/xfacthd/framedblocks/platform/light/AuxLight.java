@@ -167,7 +167,7 @@ public final class AuxLight
      */
     public static boolean isGlowing(BlockState state)
     {
-        return Boolean.TRUE.equals(state.getValues().get(FramedProperties.GLOWING));
+        return state.hasProperty(FramedProperties.GLOWING) && state.getValue(FramedProperties.GLOWING);
     }
 
     /**
