@@ -13,3 +13,8 @@
 - Evidence: runServer 1.21.3 "Done (5.209s)", BUILD SUCCESSFUL; the LightEngine fix came after that run and is not yet re-verified.
 - Running: runGameTest in background (bv3bmccfa, log scratchpad gametest.log).
 - Not verified: client mixins (incl. rail multi-target on client, Indigo face hiding), client smoke tests, 1.21.2.
+
+### Update 2
+- Gametests green on 1.21.3: `runGameTest` BUILD SUCCESSFUL, 1002 tests, only 27 optional (known) failures. Test structure positions shifted by y-1 (1.21.2 relative coordinates).
+- Running: `quickTest` (gametests + client, Indigo), background bs6wl7y2b, log scratchpad quick.log. Client not verified yet.
+- Left: client result, Sodium run, message lead, 1.21.2 server start.
