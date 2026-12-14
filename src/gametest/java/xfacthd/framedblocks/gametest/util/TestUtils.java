@@ -550,7 +550,7 @@ public final class TestUtils
 
                     Player player = helper.makeMockPlayer(GameType.SURVIVAL);
                     CollisionContext ctx = CollisionContext.of(player);
-                    BuiltInRegistries.ITEM.getTag(Utils.DISABLE_INTANGIBLE)
+                    BuiltInRegistries.ITEM.get(Utils.DISABLE_INTANGIBLE)
                             .stream()
                             .flatMap(HolderSet::stream)
                             .forEach(item ->

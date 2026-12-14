@@ -29,7 +29,7 @@ public final class DoubleBlockSolidSideConsistency
                     DoubleBlockStateCache cache = block.getCache(state);
                     Utils.forAllDirections(false, side ->
                     {
-                        VoxelShape faceShape = state.getFaceOcclusionShape(EmptyBlockGetter.INSTANCE, BlockPos.ZERO, side);
+                        VoxelShape faceShape = state.getFaceOcclusionShape(side);
                         boolean solidShape = !Shapes.joinIsNotEmpty(faceShape, Shapes.block(), BooleanOp.ONLY_SECOND);
                         boolean solidCache = cache.getSolidityCheck(side) != SolidityCheck.NONE;
 

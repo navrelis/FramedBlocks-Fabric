@@ -179,7 +179,7 @@ public final class SawChecks
         level.setBlockAndUpdate(base.east(2), FBContent.BLOCK_POWERED_FRAMING_SAW.value().defaultBlockState());
 
         ServerPlayer player = mc.getSingleplayerServer().getPlayerList().getPlayers().get(0);
-        player.teleportTo(level, base.getX() + 1.5, base.getY(), base.getZ() + 2.5, 180F, 45F);
+        player.teleportTo(level, base.getX() + 1.5, base.getY(), base.getZ() + 2.5, java.util.Set.of(), 180F, 45F, false);
         return base;
     }
 

@@ -697,7 +697,7 @@ public final class BehaviorChecks
         player.onUpdateAbilities();
         player.teleportTo(
                 mc.getSingleplayerServer().overworld(),
-                origin.getX() + pose.x, origin.getY() + pose.y, origin.getZ() + pose.z, pose.yaw, pose.pitch
+                origin.getX() + pose.x, origin.getY() + pose.y, origin.getZ() + pose.z, java.util.Set.of(), pose.yaw, pose.pitch, false
         );
         player.setDeltaMovement(Vec3.ZERO);
     }

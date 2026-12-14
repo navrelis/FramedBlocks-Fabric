@@ -371,7 +371,7 @@ public class TransferTests implements FabricGameTest
 
     private static void resetUnsaved(List<LevelChunk> chunks)
     {
-        chunks.forEach(chunk -> chunk.setUnsaved(false));
+        chunks.forEach(chunk -> chunk.tryMarkSaved());
     }
 
     private static boolean isUnsaved(List<LevelChunk> chunks)

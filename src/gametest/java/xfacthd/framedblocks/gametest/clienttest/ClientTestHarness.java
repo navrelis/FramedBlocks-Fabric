@@ -1,5 +1,6 @@
 package xfacthd.framedblocks.gametest.clienttest;
 
+import net.minecraft.world.flag.FeatureFlags;
 import com.mojang.blaze3d.platform.GlUtil;
 import com.mojang.blaze3d.platform.NativeImage;
 import net.fabricmc.api.ClientModInitializer;
@@ -419,7 +420,7 @@ public final class ClientTestHarness
 
         deleteRecursively(mc.getLevelSource().getBaseDir().resolve(ClientTestConfig.WORLD_NAME));
 
-        GameRules rules = new GameRules();
+        GameRules rules = new GameRules(FeatureFlags.DEFAULT_FLAGS);
         rules.getRule(GameRules.RULE_DAYLIGHT).set(false, null);
         rules.getRule(GameRules.RULE_WEATHER_CYCLE).set(false, null);
         rules.getRule(GameRules.RULE_DOMOBSPAWNING).set(false, null);
@@ -431,8 +432,8 @@ public final class ClientTestHarness
                 ClientTestConfig.WORLD_NAME,
                 settings,
                 options,
-                access -> access.registryOrThrow(Registries.WORLD_PRESET)
-                        .getHolderOrThrow(WorldPresets.FLAT)
+                access -> access.lookupOrThrow(Registries.WORLD_PRESET)
+                        .getOrThrow(WorldPresets.FLAT)
                         .value()
                         .createWorldDimensions(),
                 screen
@@ -826,7 +827,7 @@ public final class ClientTestHarness
             {
                 try
                 {
-                    Block.shouldRenderFace(glass, mc.level, framedPos.relative(dir), dir.getOpposite(), framedPos);
+                    Block.shouldRenderFace(glass, mc.level.getBlockState(framedPos), dir.getOpposite());
                     checked++;
                 }
                 catch (Throwable t)
@@ -982,7 +983,7 @@ public final class ClientTestHarness
         ServerPlayer player = mc.getSingleplayerServer().getPlayerList().getPlayers().get(0);
         player.getAbilities().flying = true;
         player.onUpdateAbilities();
-        player.teleportTo(mc.getSingleplayerServer().overworld(), view.pos.x, view.pos.y, view.pos.z, view.yaw, view.pitch);
+        player.teleportTo(mc.getSingleplayerServer().overworld(), view.pos.x, view.pos.y, view.pos.z, java.util.Set.of(), view.yaw, view.pitch, false);
         player.setDeltaMovement(Vec3.ZERO);
     }
 

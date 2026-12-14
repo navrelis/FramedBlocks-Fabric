@@ -1,5 +1,8 @@
 package xfacthd.framedblocks.gametest.selftest.tests;
 
+import net.minecraft.world.item.crafting.ShapelessRecipe;
+import net.minecraft.world.item.crafting.ShapedRecipe;
+import net.minecraft.world.item.crafting.CraftingInput;
 import com.google.common.collect.Sets;
 import net.minecraft.core.Holder;
 import net.minecraft.core.RegistryAccess;
@@ -34,19 +37,17 @@ public final class RecipePresence
         MutableInt craftCount = new MutableInt(0);
         MutableInt sawCount = new MutableInt(0);
 
-        List<? extends Recipe<?>> fbRecipes = recipeManager.getRecipeIds()
-                .filter(id -> id.getNamespace().equals(FramedConstants.MOD_ID))
-                .map(recipeManager::byKey)
-                .filter(Optional::isPresent)
-                .map(Optional::get)
+        List<? extends Recipe<?>> fbRecipes = recipeManager.getRecipes()
+                .stream()
+                .filter(holder -> holder.id().location().getNamespace().equals(FramedConstants.MOD_ID))
                 .map(RecipeHolder::value)
                 .toList();
 
         Set<ItemLike> craftResults = fbRecipes.stream()
-                .filter(CraftingRecipe.class::isInstance)
+                .filter(r -> r instanceof ShapedRecipe || r instanceof ShapelessRecipe)
                 .map(CraftingRecipe.class::cast)
                 .peek(r -> craftCount.increment())
-                .map(r -> r.getResultItem(registryAccess))
+                .map(r -> r.assemble(CraftingInput.EMPTY, registryAccess))
                 .map(ItemStack::getItem)
                 .map(ItemLike.class::cast)
                 .collect(Collectors.toSet());

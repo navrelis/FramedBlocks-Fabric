@@ -44,6 +44,7 @@
         "client.AccessorMultiPlayerGameMode",
         "client.AccessorWeightedBakedModel",
         "client.MixinBlockFaceHiding",
+        "client.MixinIndigoFaceHiding",
         "client.MixinLevelRenderer",
         "client.MixinLevelRendererBreakSound",
         "client.MixinParticleEngine",

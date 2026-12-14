@@ -39,12 +39,10 @@ public final class RecipeCollisions
 
         Stopwatch watch = Stopwatch.createStarted();
 
-        RecipeManager recipeManager = level.getRecipeManager();
-        List<RecipeHolder<CraftingRecipe>> recipes = recipeManager.getRecipeIds()
-                .filter(id -> id.getNamespace().equals(FramedConstants.MOD_ID))
-                .map(recipeManager::byKey)
-                .filter(Optional::isPresent)
-                .map(Optional::get)
+        RecipeManager recipeManager = level.getServer().getRecipeManager();
+        List<RecipeHolder<CraftingRecipe>> recipes = recipeManager.getRecipes()
+                .stream()
+                .filter(h -> h.id().location().getNamespace().equals(FramedConstants.MOD_ID))
                 .filter(h -> h.value() instanceof CraftingRecipe)
                 .map(h -> (RecipeHolder<CraftingRecipe>) h)
                 .toList();
@@ -57,7 +55,9 @@ public final class RecipeCollisions
         recipes.forEach(holder ->
         {
             CraftingRecipe recipe = holder.value();
-            List<Ingredient> ingredients = recipe.getIngredients();
+            List<Optional<Ingredient>> ingredients = recipe instanceof ShapedRecipe shaped ?
+                    shaped.getIngredients() :
+                    recipe.placementInfo().ingredients().stream().map(Optional::of).toList();
 
             for (int x = 0; x < 3; x++)
             {
@@ -76,9 +76,9 @@ public final class RecipeCollisions
                         srcIdx = x + (y * shaped.getWidth());
                     }
 
-                    if (srcIdx < ingredients.size() && !ingredients.get(srcIdx).isEmpty())
+                    if (srcIdx < ingredients.size() && ingredients.get(srcIdx).isPresent())
                     {
-                        items.set(destIdx, ingredients.get(srcIdx).getItems()[0]);
+                        items.set(destIdx, new ItemStack(ingredients.get(srcIdx).get().items().getFirst()));
                     }
                     else
                     {
@@ -93,7 +93,7 @@ public final class RecipeCollisions
                     {
                         if (other.value().matches(container.asCraftInput(), level))
                         {
-                            collisions.put(holder.id(), other.id());
+                            collisions.put(holder.id().location(), other.id().location());
                         }
 
                         int value = combinations.incrementAndGet();

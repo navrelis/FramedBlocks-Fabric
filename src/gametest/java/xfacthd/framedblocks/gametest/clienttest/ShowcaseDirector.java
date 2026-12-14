@@ -7,7 +7,7 @@ import net.minecraft.client.CloudStatus;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.MouseHandler;
 import net.minecraft.client.Options;
-import net.minecraft.client.ParticleStatus;
+import net.minecraft.server.level.ParticleStatus;
 import net.minecraft.client.Screenshot;
 import net.minecraft.client.GraphicsStatus;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -436,7 +436,7 @@ public final class ShowcaseDirector
         boolean variant = camIndex > 0;
 
         mc.gui.getChat().clearMessages(true);
-        mc.getToasts().clear();
+        mc.getToastManager().clear();
 
         String name = stripExtension(shot.file());
         Path target = variant ? outDir.resolve("debug").resolve(name + "_v" + camIndex + ".png") : outDir.resolve(shot.file());
@@ -565,7 +565,7 @@ public final class ShowcaseDirector
         ServerPlayer player = mc.getSingleplayerServer().getPlayerList().getPlayers().get(0);
         player.getAbilities().flying = true;
         player.onUpdateAbilities();
-        player.teleportTo(mc.getSingleplayerServer().overworld(), view.pos.x, view.pos.y, view.pos.z, view.yaw, view.pitch);
+        player.teleportTo(mc.getSingleplayerServer().overworld(), view.pos.x, view.pos.y, view.pos.z, java.util.Set.of(), view.yaw, view.pitch, false);
         player.setDeltaMovement(Vec3.ZERO);
     }
 
