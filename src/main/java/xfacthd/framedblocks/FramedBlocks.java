@@ -62,6 +62,7 @@ public final class FramedBlocks implements ModInitializer
         SideSkipPredicates.PREDICATES.initialize();
         ConnectionPredicates.PREDICATES.initialize();
 
+        CompatHandler.initEarly();
         FBContent.init();
         TransferSetup.init();
 
