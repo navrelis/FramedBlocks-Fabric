@@ -6,7 +6,7 @@
 - JEI 18: the camo application recipe output no longer follows the cycling inputs (no onDisplayedIngredientsUpdate).
 - Amendments integration inactive (no build). Athena compile-only 3.4.0 (1.20.5 artifact).
 - REI/EMI compiled, not run. Client smoke test ran on 1.20.6 only.
-- mc/1.21.1 test-speed work had not landed, so not merged.
+- mc/1.21.1 faster tests merged afterwards without conflicts; version files kept.
 
 ## Changes
 Build/deps, plural data folders, c: item tags missing in Fabric API 0.100.8, own platform/crafting/RecipeInput for Container recipes, old VertexConsumer, ModelResourceLocation and model baking, mixins (chunk serializer, beacon colour, level renderer), JEI 18 API.
@@ -19,3 +19,4 @@ Build/deps, plural data folders, c: item tags missing in Fabric API 0.100.8, own
 - Block set: FBContent and generated assets unchanged against 3aea56093.
 - assemble: build/libs/FramedBlocksFabric-1.1.6+mc1.20.6.jar
 - No background tasks left running.
+- After merging mc/1.21.1: quickTest BUILD SUCCESSFUL in 2m 58s, 1002 required passed, 27 optional failed, client smoke PASS.
