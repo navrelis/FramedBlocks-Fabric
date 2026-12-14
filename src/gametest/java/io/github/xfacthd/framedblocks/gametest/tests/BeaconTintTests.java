@@ -67,6 +67,9 @@ public final class BeaconTintTests
             BlockType.FRAMED_POST,
             BlockType.FRAMED_DIAGONAL_BRACE,
             BlockType.FRAMED_WALL_SHELF,
+            BlockType.FRAMED_HALF_BOARD,
+            BlockType.FRAMED_CORNER_BOARD,
+            BlockType.FRAMED_INNER_CORNER_BOARD,
             BlockType.FRAMED_WINDOW_FRAME,
             BlockType.FRAMED_CROWN_MOLDING,
             BlockType.FRAMED_OUTER_CROWN_MOLDING_CORNER,
@@ -187,6 +190,7 @@ public final class BeaconTintTests
         return switch ((BlockType) type)
         {
             case FRAMED_DIVIDED_SLAB,
+                 FRAMED_DIVIDED_BOARD,
                  FRAMED_DOUBLE_PANEL,
                  FRAMED_DOUBLE_SLOPE_PANEL,
                  FRAMED_INV_DOUBLE_SLOPE_PANEL,
