@@ -50,3 +50,6 @@
 
 ## Update
 - Fixed misplaced banner registrations (172b41097). NOT verified: compile bnylpk2pp still running.
+
+## Update
+- Banner renderer/BE adapted to 1.20.1 (ffccce328). NOT verified: compile still running.
