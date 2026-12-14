@@ -41,3 +41,9 @@
 
 ## Update
 - Main sources compile after the curved-quad fix; one gametest syntax error fixed (dc20d6470). NOT verified: compile bwejs6siz still running.
+
+## Update
+- Arches/moldings compile verified (bwejs6siz: exit 0, 0 errors).
+- Banners ported, item renderer reads camo from BlockEntityTag NBT (1fe2d6e47). NOT verified: compile blc6noum5 still running.
+- Lead is now local_1752dd60-174c-4d39-9c78-d95edc874895.
+- Open: pillar/brace, quickTest, 1.1.1-1.1.6 fixes, tests/lang/version.
