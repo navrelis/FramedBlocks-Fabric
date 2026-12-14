@@ -7,9 +7,9 @@ import io.github.xfacthd.framedblocks.client.render.util.AreaMaskSource;
 import io.github.xfacthd.framedblocks.platform.Platform;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
-import xfacthd.atlasviewer.client.api.RegisterSpriteSourceDetailsEvent;
-import xfacthd.atlasviewer.client.api.RegisterSpriteSourceDetailsEvent.PrimaryResourceGetterRegistrar;
-import xfacthd.atlasviewer.client.api.RegisterSpriteSourceDetailsEvent.TooltipAppenderRegistrar;
+import io.github.xfacthd.atlasviewer.client.api.RegisterSpriteSourceDetailsEvent;
+import io.github.xfacthd.atlasviewer.client.api.RegisterSpriteSourceDetailsEvent.PrimaryResourceGetterRegistrar;
+import io.github.xfacthd.atlasviewer.client.api.RegisterSpriteSourceDetailsEvent.TooltipAppenderRegistrar;
 
 public final class AtlasViewerCompat
 {

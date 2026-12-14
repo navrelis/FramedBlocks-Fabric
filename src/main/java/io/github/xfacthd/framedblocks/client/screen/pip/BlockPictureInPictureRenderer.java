@@ -14,11 +14,9 @@ import io.github.xfacthd.framedblocks.client.model.block.AdvancedBlockModelRende
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.render.pip.PictureInPictureRenderer;
-import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.client.renderer.block.model.BlockDisplayContext;
-import net.minecraft.client.renderer.feature.FeatureRenderDispatcher;
 import net.minecraft.client.renderer.state.gui.pip.PictureInPictureRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
@@ -33,31 +31,20 @@ import java.util.function.Consumer;
 
 public final class BlockPictureInPictureRenderer extends PictureInPictureRenderer<BlockPictureInPictureRenderer.RenderState>
 {
-    private final FeatureRenderDispatcher featureRenderDispatcher;
-    private final SubmitNodeCollector collector;
     private RenderConfig lastConfig = RenderConfig.DEFAULT;
     @Nullable
     private BlockState lastSignState;
     private BlockPos lastSignPos = BlockPos.ZERO;
     private FramedBlockData lastBlockData = FramedBlockData.EMPTY;
 
-    public BlockPictureInPictureRenderer(MultiBufferSource.BufferSource bufferSource)
-    {
-        super(bufferSource);
-        this.featureRenderDispatcher = Minecraft.getInstance().gameRenderer.getFeatureRenderDispatcher();
-        this.collector = featureRenderDispatcher.getSubmitNodeStorage();
-    }
-
     @Override
-    protected void renderToTexture(RenderState renderState, PoseStack poseStack)
+    protected void renderToTexture(RenderState renderState, PoseStack poseStack, SubmitNodeCollector collector)
     {
         RenderConfig config = renderState.config;
         config.poseTransform.accept(poseStack);
 
-        Minecraft.getInstance().gameRenderer.getLighting().setupFor(config.lighting);
+        Minecraft.getInstance().gameRenderer.lighting().setupFor(config.lighting);
         renderState.modelRenderState.submit(poseStack, collector, LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, 0);
-        featureRenderDispatcher.renderAllFeatures();
-        bufferSource.endBatch();
 
         lastConfig = config;
         lastSignState = renderState.state;

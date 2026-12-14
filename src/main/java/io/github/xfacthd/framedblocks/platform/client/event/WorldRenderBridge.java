@@ -7,8 +7,7 @@ import io.github.xfacthd.framedblocks.platform.event.ModEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelExtractionContext;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.state.level.BlockOutlineRenderState;
 import net.minecraft.client.renderer.state.level.LevelRenderState;
 import net.minecraft.util.context.ContextKey;
@@ -24,13 +23,9 @@ import java.util.List;
  * full mapping:
  * <ul>
  *     <li>{@link ExtractBlockOutlineRenderStateEvent}: {@code AFTER_BLOCK_OUTLINE_EXTRACTION} (posting, cancelling),
- *     {@code BEFORE_BLOCK_OUTLINE} (custom renderers of the pass the outline state is rendered in, cancelling the
- *     vanilla outline) and {@code END_MAIN} (custom renderers of the translucent pass for non-translucent outline
- *     states, which vanilla renders but no Fabric event covers)</li>
+ *     {@code BEFORE_BLOCK_OUTLINE} (custom renderers, cancelling the vanilla outline)</li>
  *     <li>{@link ExtractLevelRenderStateEvent}: {@code END_EXTRACTION}</li>
  *     <li>{@link RenderLevelStageEvent.CollectSubmits}: {@code COLLECT_SUBMITS}</li>
- *     <li>{@link RenderLevelStageEvent.AfterParticles}: no Fabric event, posted by the particle pass mixin
- *     ({@code MixinLevelRendererParticlePass}) through {@link #onAfterParticles}</li>
  * </ul>
  * <p>
  * Owner: N-B3
@@ -46,16 +41,6 @@ public final class WorldRenderBridge
         LevelRenderEvents.END_EXTRACTION.register(WorldRenderBridge::onEndExtraction);
         LevelRenderEvents.COLLECT_SUBMITS.register(WorldRenderBridge::onCollectSubmits);
         LevelRenderEvents.BEFORE_BLOCK_OUTLINE.register(WorldRenderBridge::onBeforeBlockOutline);
-        LevelRenderEvents.END_MAIN.register(WorldRenderBridge::onEndMain);
-    }
-
-    /**
-     * Called from the particle pass of the frame graph after the particles were rendered, see
-     * {@code MixinLevelRendererParticlePass}
-     */
-    public static void onAfterParticles(LevelRenderState levelRenderState)
-    {
-        ModEvents.post(new RenderLevelStageEvent.AfterParticles(levelRenderState, new PoseStack()));
     }
 
     private static void onAfterBlockOutlineExtraction(LevelExtractionContext context, @Nullable HitResult hit)
@@ -95,7 +80,7 @@ public final class WorldRenderBridge
     }
 
     /**
-     * Called by Fabric in the pass (opaque or translucent) the outline state is rendered in, after vanilla's pass check
+     * Called by Fabric when the block outline is submitted
      */
     private static boolean onBeforeBlockOutline(LevelRenderContext context, BlockOutlineRenderState outlineState)
     {
@@ -104,44 +89,22 @@ public final class WorldRenderBridge
         PoseStack poseStack = context.poseStack();
         if (renderers == null || poseStack == null) return true;
 
-        boolean suppressVanilla = runCustomRenderers(renderers, outlineState, context.bufferSource(), poseStack, outlineState.isTranslucent(), levelRenderState);
+        boolean suppressVanilla = runCustomRenderers(renderers, outlineState, context.submitNodeCollector(), poseStack, levelRenderState);
         return !suppressVanilla;
-    }
-
-    /**
-     * Vanilla renders the block outline twice, in the opaque and in the translucent pass, and Fabric only calls
-     * {@code BEFORE_BLOCK_OUTLINE} in the pass matching {@link BlockOutlineRenderState#isTranslucent()}. NeoForge calls
-     * the custom renderers in both passes, so the translucent pass of non-translucent outline states (the case of the
-     * collapsible block indicator) is run here, directly after the translucent pass of the vanilla outline
-     */
-    private static void onEndMain(LevelRenderContext context)
-    {
-        LevelRenderState levelRenderState = context.levelState();
-        BlockOutlineRenderState outlineState = levelRenderState.blockOutlineRenderState;
-        PoseStack poseStack = context.poseStack();
-        if (outlineState == null || outlineState.isTranslucent() || poseStack == null) return;
-
-        List<ExtractBlockOutlineRenderStateEvent.CustomBlockOutlineRenderer> renderers = RenderStateData.get(levelRenderState, OUTLINE_RENDERERS_KEY);
-        if (renderers == null) return;
-
-        MultiBufferSource.BufferSource bufferSource = Minecraft.getInstance().renderBuffers().bufferSource();
-        runCustomRenderers(renderers, outlineState, bufferSource, poseStack, true, levelRenderState);
-        bufferSource.endLastBatch();
     }
 
     private static boolean runCustomRenderers(
             List<ExtractBlockOutlineRenderStateEvent.CustomBlockOutlineRenderer> renderers,
             BlockOutlineRenderState outlineState,
-            MultiBufferSource buffer,
+            SubmitNodeCollector collector,
             PoseStack poseStack,
-            boolean translucentPass,
             LevelRenderState levelRenderState
     )
     {
         boolean suppressVanilla = false;
         for (ExtractBlockOutlineRenderStateEvent.CustomBlockOutlineRenderer renderer : renderers)
         {
-            suppressVanilla |= renderer.render(outlineState, buffer, poseStack, translucentPass, levelRenderState);
+            suppressVanilla |= renderer.render(outlineState, collector, poseStack, levelRenderState);
         }
         return suppressVanilla;
     }

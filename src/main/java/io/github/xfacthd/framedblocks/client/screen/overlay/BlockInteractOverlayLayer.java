@@ -36,7 +36,7 @@ public final class BlockInteractOverlayLayer implements HudElement
     public void extractRenderState(GuiGraphicsExtractor graphics, DeltaTracker delta)
     {
         Player player = Objects.requireNonNull(Minecraft.getInstance().player);
-        if (player.isSpectator() || Minecraft.getInstance().options.hideGui) return;
+        if (player.isSpectator() || Minecraft.getInstance().gui.hud.isHidden()) return;
 
         OverlayDisplayMode cfgMode = ClientConfig.VIEW.getMaxOverlayMode();
         String renderedOverlay = null;

@@ -12,7 +12,6 @@ public final class FramedRenderTypes
             RenderSetup.builder(FramedRenderPipelines.LINES_NO_DEPTH)
                     .setLayeringTransform(LayeringTransform.VIEW_OFFSET_Z_LAYERING)
                     .setOutputTarget(OutputTarget.ITEM_ENTITY_TARGET)
-                    .bufferSize(256)
                     .createRenderSetup()
     );
     public static final RenderType DEBUG_QUADS_DEPTH = RenderType.create(

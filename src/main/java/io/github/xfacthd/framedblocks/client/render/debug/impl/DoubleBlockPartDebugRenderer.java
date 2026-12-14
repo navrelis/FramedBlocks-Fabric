@@ -18,8 +18,6 @@ import io.github.xfacthd.framedblocks.platform.client.RenderStateData;
 import io.github.xfacthd.framedblocks.platform.model.ModelData;
 import net.minecraft.client.Minecraft;
 import net.minecraft.util.LightCoordsUtil;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.OutlineBufferSource;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.LevelRenderState;
@@ -68,7 +66,6 @@ public class DoubleBlockPartDebugRenderer implements BlockDebugRenderer<FramedDo
         BlockDisplayContext context = new FramedBlockDisplayContext(level, be.getBlockPos(), state, modelData);
         new BlockModelResolver(Minecraft.getInstance().getModelManager()).update(partRenderState, partState, context);
 
-        renderState.haveGlowingEntities = true;
         RenderStateData.set(renderState, DATA_KEY, partRenderState);
     }
 

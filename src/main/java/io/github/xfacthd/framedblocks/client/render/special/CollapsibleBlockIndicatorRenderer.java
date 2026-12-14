@@ -44,31 +44,29 @@ public final class CollapsibleBlockIndicatorRenderer
         Vec3 offset = Vec3.atLowerCornerOf(pos).subtract(event.getCamera().position());
         float[] vY = TargetCalculator.getVertexHeights(be, be.getCollapsedFace());
 
-        event.addCustomRenderer((_, buffer, poseStack, translucentPass, _) ->
+        event.addCustomRenderer((_, collector, poseStack, _) ->
         {
-            if (translucentPass)
+            poseStack.pushPose();
+            poseStack.translate(offset.x + .5, offset.y + .5, offset.z + .5);
+            if (target.face() == Direction.DOWN)
             {
-                poseStack.pushPose();
-                poseStack.translate(offset.x + .5, offset.y + .5, offset.z + .5);
-                if (target.face() == Direction.DOWN)
-                {
-                    poseStack.mulPose(Quaternions.XP_180);
-                }
-                else if (target.face() != Direction.UP)
-                {
-                    poseStack.mulPose(OutlineRenderer.YN_DIR[target.face().get2DDataValue()]);
-                    poseStack.mulPose(Quaternions.XP_90);
-                }
-                poseStack.translate(-.5, -.5, -.5);
+                poseStack.mulPose(Quaternions.XP_180);
+            }
+            else if (target.face() != Direction.UP)
+            {
+                poseStack.mulPose(OutlineRenderer.YN_DIR[target.face().get2DDataValue()]);
+                poseStack.mulPose(Quaternions.XP_90);
+            }
+            poseStack.translate(-.5, -.5, -.5);
 
-                OutlineRenderer.LineDrawer drawer = new BlockOutlineRenderer.DefaultLineDrawer(
-                        poseStack.last(), buffer.getBuffer(FramedRenderTypes.LINES_NO_DEPTH), LINE_COLOR
-                );
+            float lineWidth = Minecraft.getInstance().getWindow().getAppropriateLineWidth();
+            BlockOutlineRenderer.submitLineDraw(collector, poseStack, FramedRenderTypes.LINES_NO_DEPTH, LINE_COLOR, lineWidth, true, drawer ->
+            {
                 drawSectionOverlay(drawer, vY);
                 drawCornerMarkers(drawer, target.face(), target.pos(), vY);
+            });
 
-                poseStack.popPose();
-            }
+            poseStack.popPose();
             return false;
         });
     }

@@ -16,13 +16,15 @@ import io.github.xfacthd.framedblocks.platform.client.event.ExtractBlockOutlineR
 import io.github.xfacthd.framedblocks.platform.event.ModEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.SubmitNodeCollector;
+import io.github.xfacthd.framedblocks.platform.client.SubmitPhases;
+import org.joml.Vector3f;
+import java.util.function.Consumer;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.BlockOutlineRenderState;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.CommonColors;
-import net.minecraft.util.Mth;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
@@ -90,22 +92,27 @@ public final class BlockOutlineRenderer
 
             Vec3 offset = Vec3.atLowerCornerOf(result.getBlockPos()).subtract(event.getCamera().position());
             boolean highContrast = event.isHighContrast();
-            event.addCustomRenderer((renderState, buffer, poseStack, translucentPass, _) ->
+            event.addCustomRenderer((renderState, collector, poseStack, _) ->
             {
-                if (translucentPass == renderState.isTranslucent())
+                poseStack.pushPose();
+                poseStack.translate(offset.x + .5, offset.y + .5, offset.z + .5);
+                renderer.rotateMatrix(poseStack, state);
+                poseStack.translate(-.5, -.5, -.5);
+
+                float lineWidth = Minecraft.getInstance().getWindow().getAppropriateLineWidth();
+                Consumer<OutlineRenderer.LineDrawer> lines = drawer -> renderer.draw(state, data, drawer);
+                boolean translucent = renderState.isTranslucent();
+                if (highContrast)
                 {
-                    poseStack.pushPose();
-                    poseStack.translate(offset.x, offset.y, offset.z);
-                    poseStack.translate(.5, .5, .5);
-                    renderer.rotateMatrix(poseStack, state);
-                    poseStack.translate(-.5, -.5, -.5);
-
-                    AbstractLineDrawer drawer = createDrawer(poseStack.last(), buffer, highContrast);
-                    renderer.draw(state, data, drawer);
-                    drawer.finish();
-
-                    poseStack.popPose();
+                    submitLineDraw(collector, poseStack, RenderTypes.secondaryBlockOutline(), CommonColors.BLACK, 7F, translucent, lines);
+                    submitLineDraw(collector, poseStack, RenderTypes.lines(), CommonColors.HIGH_CONTRAST_DIAMOND, lineWidth, translucent, lines);
                 }
+                else
+                {
+                    submitLineDraw(collector, poseStack, RenderTypes.lines(), DEFAULT_LINE_COLOR, lineWidth, translucent, lines);
+                }
+
+                poseStack.popPose();
                 return true;
             });
         }
@@ -118,13 +125,18 @@ public final class BlockOutlineRenderer
         return (OutlineRenderer<Object>) OUTLINE_RENDERERS.get(type);
     }
 
-    private static AbstractLineDrawer createDrawer(PoseStack.Pose pose, MultiBufferSource buffer, boolean highContrast)
+    static void submitLineDraw(
+            SubmitNodeCollector collector,
+            PoseStack poseStack,
+            RenderType renderType,
+            int color,
+            float lineWidth,
+            boolean afterTerrain,
+            Consumer<OutlineRenderer.LineDrawer> lines
+    )
     {
-        if (highContrast)
-        {
-            return new HighContrastLineDrawer(pose, buffer);
-        }
-        return new DefaultLineDrawer(pose, buffer.getBuffer(RenderTypes.lines()), DEFAULT_LINE_COLOR);
+        SubmitPhases.submitGeometry(collector, poseStack, renderType, afterTerrain,
+                (pose, buffer) -> lines.accept(new LineDrawerImpl(pose, buffer, color, lineWidth)));
     }
 
     public static void init()
@@ -145,96 +157,24 @@ public final class BlockOutlineRenderer
         return OUTLINE_RENDERERS.containsKey(type);
     }
 
-    private static abstract class AbstractLineDrawer implements SimpleOutlineRenderer.LineDrawer
-    {
-        final PoseStack.Pose pose;
-        final float lineWidth;
-
-        AbstractLineDrawer(PoseStack.Pose pose)
-        {
-            this.pose = pose;
-            this.lineWidth = Minecraft.getInstance().getWindow().getAppropriateLineWidth();
-        }
-
-        abstract void finish();
-
-        final void drawLine(VertexConsumer builder, float x1, float y1, float z1, float x2, float y2, float z2, int color, float lineWidth)
-        {
-            float nX = x2 - x1;
-            float nY = y2 - y1;
-            float nZ = z2 - z1;
-            float nLen = Mth.sqrt(nX * nX + nY * nY + nZ * nZ);
-
-            nX = nX / nLen;
-            nY = nY / nLen;
-            nZ = nZ / nLen;
-
-            builder.addVertex(pose, x1, y1, z1).setColor(color).setNormal(pose, nX, nY, nZ).setLineWidth(lineWidth);
-            builder.addVertex(pose, x2, y2, z2).setColor(color).setNormal(pose, nX, nY, nZ).setLineWidth(lineWidth);
-        }
-    }
-
-    static final class DefaultLineDrawer extends AbstractLineDrawer
-    {
-        private final VertexConsumer builder;
-        private final int lineColor;
-
-        DefaultLineDrawer(PoseStack.Pose pose, VertexConsumer builder, int lineColor)
-        {
-            super(pose);
-            this.builder = builder;
-            this.lineColor = lineColor;
-        }
-
-        @Override
-        public void drawLine(float x1, float y1, float z1, float x2, float y2, float z2)
-        {
-            drawLine(builder, x1, y1, z1, x2, y2, z2, lineColor, lineWidth);
-        }
-
-        @Override
-        public void drawLines(float[] vertices)
-        {
-            for (int i = 0; i < vertices.length; i += 6)
-            {
-                drawLine(vertices[i], vertices[i + 1], vertices[i + 2], vertices[i + 3], vertices[i + 4], vertices[i + 5]);
-            }
-        }
-
-        @Override
-        void finish() { }
-    }
-
-    private static final class HighContrastLineDrawer extends AbstractLineDrawer
+    private record LineDrawerImpl(PoseStack.Pose pose, VertexConsumer buffer, int lineColor, float lineWidth, Vector3f normal)
+            implements SimpleOutlineRenderer.LineDrawer
     {
         private static final int LINE_STRIDE = 6;
-        private static final int INITIAL_LINE_COUNT = 32;
         private static final String STRIDE_ERROR = "Packed vertex array size must be multiple of " + LINE_STRIDE;
 
-        private final MultiBufferSource buffer;
-        private float[] lines;
-        private int pointer;
-
-        HighContrastLineDrawer(PoseStack.Pose pose, MultiBufferSource buffer)
+        LineDrawerImpl(PoseStack.Pose pose, VertexConsumer buffer, int lineColor, float lineWidth)
         {
-            super(pose);
-            this.buffer = buffer;
-            this.lines = new float[INITIAL_LINE_COUNT * LINE_STRIDE];
+            this(pose, buffer, lineColor, lineWidth, new Vector3f());
         }
 
         @Override
         public void drawLine(float x1, float y1, float z1, float x2, float y2, float z2)
         {
-            ensureCapacity(pointer + LINE_STRIDE);
+            normal.set(x2 - x1, y2 - y1, z2 - z1).normalize();
 
-            lines[pointer] = x1;
-            lines[pointer + 1] = y1;
-            lines[pointer + 2] = z1;
-            lines[pointer + 3] = x2;
-            lines[pointer + 4] = y2;
-            lines[pointer + 5] = z2;
-
-            pointer += LINE_STRIDE;
+            buffer.addVertex(pose, x1, y1, z1).setColor(lineColor).setNormal(pose, normal).setLineWidth(lineWidth);
+            buffer.addVertex(pose, x2, y2, z2).setColor(lineColor).setNormal(pose, normal).setLineWidth(lineWidth);
         }
 
         @Override
@@ -242,35 +182,9 @@ public final class BlockOutlineRenderer
         {
             Preconditions.checkArgument(vertices.length % LINE_STRIDE == 0, STRIDE_ERROR);
 
-            ensureCapacity(pointer + vertices.length);
-            System.arraycopy(vertices, 0, lines, pointer, vertices.length);
-            pointer += vertices.length;
-        }
-
-        private void ensureCapacity(int size)
-        {
-            if (size > lines.length)
+            for (int i = 0; i < vertices.length; i += LINE_STRIDE)
             {
-                int newSize = Math.max(lines.length + (INITIAL_LINE_COUNT * LINE_STRIDE), size);
-                float[] newLines = new float[newSize];
-                System.arraycopy(lines, 0, newLines, 0, lines.length);
-                lines = newLines;
-            }
-        }
-
-        @Override
-        void finish()
-        {
-            drawBufferedLines(RenderTypes.secondaryBlockOutline(), CommonColors.BLACK, 7F);
-            drawBufferedLines(RenderTypes.lines(), CommonColors.HIGH_CONTRAST_DIAMOND, lineWidth);
-        }
-
-        private void drawBufferedLines(RenderType renderType, int color, float lineWidth)
-        {
-            VertexConsumer builder = buffer.getBuffer(renderType);
-            for (int i = 0; i < pointer; i += LINE_STRIDE)
-            {
-                drawLine(builder, lines[i], lines[i + 1], lines[i + 2], lines[i + 3], lines[i + 4], lines[i + 5], color, lineWidth);
+                drawLine(vertices[i], vertices[i + 1], vertices[i + 2], vertices[i + 3], vertices[i + 4], vertices[i + 5]);
             }
         }
     }

@@ -4,18 +4,8 @@ import net.minecraft.util.RandomSource;
 import io.github.xfacthd.framedblocks.platform.model.ModelHelper;
 import io.github.xfacthd.framedblocks.platform.model.DelegateBlockStateModel;
 import com.google.common.base.Preconditions;
-import com.mojang.blaze3d.buffers.GpuBuffer;
-import com.mojang.blaze3d.buffers.GpuBufferSlice;
-import com.mojang.blaze3d.pipeline.RenderPipeline;
-import com.mojang.blaze3d.pipeline.RenderTarget;
-import com.mojang.blaze3d.systems.RenderPass;
-import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.vertex.BufferBuilder;
-import com.mojang.blaze3d.vertex.ByteBufferBuilder;
-import com.mojang.blaze3d.vertex.MeshData;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.mojang.blaze3d.vertex.VertexFormat;
 import io.github.xfacthd.framedblocks.api.block.overlay.BlockOverlay;
 import io.github.xfacthd.framedblocks.api.camo.CamoList;
 import io.github.xfacthd.framedblocks.api.ghost.GhostRenderBehaviour;
@@ -39,6 +29,10 @@ import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
 import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.state.level.LevelRenderState;
+import net.minecraft.client.renderer.Sheets;
+import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+import io.github.xfacthd.framedblocks.platform.client.SubmitPhases;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.block.BlockQuadOutput;
@@ -60,17 +54,12 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
-import org.joml.Matrix4f;
-import org.joml.Vector3f;
 import org.joml.Vector3fc;
-import org.joml.Vector4f;
 
 import java.util.ArrayList;
 import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.OptionalDouble;
-import java.util.OptionalInt;
 
 @SuppressWarnings("ConstantConditions")
 public final class GhostBlockRenderer
@@ -79,7 +68,6 @@ public final class GhostBlockRenderer
     private static final GhostRenderBehaviour DEFAULT_BEHAVIOUR = new GhostRenderBehaviour() {};
     private static final String DEBUG_NAME = FramedConstants.MOD_ID + "_ghost_block";
     private static final float SCALE = 1.0001F;
-    private static final ByteBufferBuilder BUFFER_BUILDER = new ByteBufferBuilder(RenderType.TRANSIENT_BUFFER_SIZE);
     private static final ContextKey<List<GhostRenderState>> DATA_KEY = new ContextKey<>(Utils.id("placement_preview"));
 
     private static void onExtractRenderState(ExtractLevelRenderStateEvent event)
@@ -106,8 +94,6 @@ public final class GhostBlockRenderer
             category.setDetail("Held item", Utils.formatItemStack(mc().player.getMainHandItem()));
             category.setDetail("Level", mc().level);
             category.setDetail("Hit result", Utils.formatHitResult(mc().hitResult));
-            // Nuke pointless stacktrace spam
-            category.trimStacktrace(category.getStacktrace().length);
 
             throw new ReportedException(report);
         }
@@ -220,63 +206,47 @@ public final class GhostBlockRenderer
         return true;
     }
 
-    private static void onRenderLevelStage(RenderLevelStageEvent.AfterParticles event)
+    private static void onSubmitGeometry(RenderLevelStageEvent.CollectSubmits event)
     {
-        ProfilerFiller profiler = Profiler.get();
-        profiler.push(DEBUG_NAME);
-
         List<GhostRenderState> renderStates = RenderStateData.get(event.getLevelRenderState(), DATA_KEY);
         if (renderStates == null)
         {
-            profiler.pop(); // DEBUG_NAME
             return;
         }
 
-        profiler.push("setup_buffer");
-        GhostBlockRenderConfig config = GhostBlockRenderConfig.get();
-        RenderPipeline pipeline = config.getPipeline();
-        BufferBuilder buffer = new BufferBuilder(BUFFER_BUILDER, pipeline.getVertexFormatMode(), pipeline.getVertexFormat());
-        VertexConsumer ghostBuffer = new GhostVertexConsumer(buffer, ClientConfig.VIEW.getGhostRenderOpacity());
-        profiler.pop(); //setup_buffer
+        ProfilerFiller profiler = Profiler.get();
+        profiler.push(DEBUG_NAME);
 
         profiler.push("get_renderer");
         boolean ao = mc().options.ambientOcclusion().get();
         ModelBlockRenderer blockRenderer = new ModelBlockRenderer(ao, false, mc().getBlockColors());
+        RenderType renderType = ClientConfig.VIEW.useAltGhostRenderer() ? Sheets.translucentBlockItemSheet() : RenderTypes.translucentMovingBlock();
+        int opacity = ClientConfig.VIEW.getGhostRenderOpacity();
         profiler.pop(); // get_renderer
 
-        profiler.push("render_all");
         PoseStack poseStack = event.getPoseStack();
+        Vec3 cameraPos = event.getLevelRenderState().cameraRenderState.pos;
         for (GhostRenderState renderState : renderStates)
         {
-            doRenderGhostBlock(blockRenderer, ghostBuffer, poseStack, profiler, renderState);
+            doRenderGhostBlock(blockRenderer, renderType, opacity, event.getSubmitNodeCollector(), poseStack, cameraPos, renderState);
         }
-        profiler.pop(); // render_all
 
-        profiler.push("upload");
-        MeshData meshData = buffer.build();
-        if (meshData != null)
-        {
-            try (meshData)
-            {
-                uploadAndDraw(config, meshData);
-            }
-        }
-        profiler.pop(); //upload
-
-        profiler.pop();
+        profiler.pop(); // DEBUG_NAME
     }
 
-    private static void doRenderGhostBlock(ModelBlockRenderer blockRenderer, VertexConsumer builder, PoseStack poseStack, ProfilerFiller profiler, GhostRenderState renderState)
+    private static void doRenderGhostBlock(
+            ModelBlockRenderer blockRenderer,
+            RenderType renderType,
+            int opacity,
+            SubmitNodeCollector collector,
+            PoseStack poseStack,
+            Vec3 cameraPos,
+            GhostRenderState renderState
+    )
     {
-        profiler.push("prepare");
         BlockPos pos = renderState.pos;
         BlockState state = renderState.state;
-        Vec3 offset = Vec3.atLowerCornerOf(pos).subtract(mc().gameRenderer.getMainCamera().position());
-        BlockQuadOutput output = (_, _, _, quad, instance) ->
-                builder.putBakedQuad(poseStack.last(), quad, instance);
-        profiler.pop(); //prepare
-
-        profiler.push("render");
+        Vec3 offset = Vec3.atLowerCornerOf(pos).subtract(cameraPos);
         // The vanilla tesselator collects the parts without level context, which would drop the camo
         BlockStateModel model = new DelegateBlockStateModel(ModelUtils.getModel(state))
         {
@@ -292,59 +262,13 @@ public final class GhostBlockRenderer
         poseStack.translate(offset.x + .5, offset.y + .5, offset.z + .5);
         poseStack.scale(SCALE, SCALE, SCALE); // Scale up very slightly to avoid z-fighting with replaceable blocks like snow layers
         poseStack.translate(-.5F, -.5F, -.5F);
-        blockRenderer.tesselateBlock(output, 0, 0, 0, renderState, pos, state, model, 0);
+        SubmitPhases.submitGeometry(collector, poseStack, renderType, true, (pose, buffer) ->
+        {
+            VertexConsumer builder = new GhostVertexConsumer(buffer, opacity);
+            BlockQuadOutput output = (_, _, _, quad, instance) -> builder.putBakedQuad(pose, quad, instance);
+            blockRenderer.tesselateBlock(output, 0, 0, 0, renderState, pos, state, model, 0);
+        });
         poseStack.popPose();
-        profiler.pop(); //render
-    }
-
-    private static void uploadAndDraw(GhostBlockRenderConfig config, MeshData meshData)
-    {
-        meshData.sortQuads(BUFFER_BUILDER, RenderSystem.getProjectionType().vertexSorting());
-
-        RenderPipeline pipeline = config.getPipeline();
-        VertexFormat vertexFormat = pipeline.getVertexFormat();
-        GpuBuffer vertexBuffer = vertexFormat.uploadImmediateVertexBuffer(meshData.vertexBuffer());
-        GpuBuffer indexBuffer;
-        VertexFormat.IndexType indexType;
-        if (meshData.indexBuffer() != null)
-        {
-            indexBuffer = vertexFormat.uploadImmediateIndexBuffer(meshData.indexBuffer());
-            indexType = meshData.drawState().indexType();
-        }
-        else
-        {
-            RenderSystem.AutoStorageIndexBuffer autoIndexBuffer = RenderSystem.getSequentialBuffer(meshData.drawState().mode());
-            indexBuffer = autoIndexBuffer.getBuffer(meshData.drawState().indexCount());
-            indexType = autoIndexBuffer.type();
-        }
-
-        GpuBufferSlice dynamicUniforms = RenderSystem.getDynamicUniforms()
-                .writeTransform(
-                        RenderSystem.getModelViewMatrix(),
-                        new Vector4f(1.0F, 1.0F, 1.0F, 1.0F),
-                        new Vector3f(),
-                        new Matrix4f()
-                );
-
-        RenderTarget target = config.getRenderTarget();
-        try (RenderPass renderPass = RenderSystem.getDevice().createCommandEncoder().createRenderPass(
-                () -> DEBUG_NAME,
-                target.getColorTextureView(),
-                OptionalInt.empty(),
-                target.getDepthTextureView(),
-                OptionalDouble.empty()
-        ))
-        {
-            renderPass.setPipeline(pipeline);
-            RenderSystem.bindDefaultUniforms(renderPass);
-            renderPass.setUniform("DynamicTransforms", dynamicUniforms);
-            renderPass.setVertexBuffer(0, vertexBuffer);
-            renderPass.setIndexBuffer(indexBuffer, indexType);
-
-            config.setupSamplers(renderPass);
-
-            renderPass.drawIndexed(0, 0, meshData.drawState().indexCount(), 1);
-        }
     }
 
     public static void init()
@@ -375,9 +299,9 @@ public final class GhostBlockRenderer
                 }
         ));
 
-        // Posted by WorldRenderBridge: END_EXTRACTION for the extraction, the particle pass mixin for AfterParticles
+        // Posted by WorldRenderBridge: END_EXTRACTION for the extraction, COLLECT_SUBMITS for the submission
         ModEvents.addListener(ExtractLevelRenderStateEvent.class, GhostBlockRenderer::onExtractRenderState);
-        ModEvents.addListener(RenderLevelStageEvent.AfterParticles.class, GhostBlockRenderer::onRenderLevelStage);
+        ModEvents.addListener(RenderLevelStageEvent.CollectSubmits.class, GhostBlockRenderer::onSubmitGeometry);
     }
 
     public static GhostRenderBehaviour getBehaviour(Item item)

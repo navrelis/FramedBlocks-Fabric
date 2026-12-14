@@ -18,7 +18,6 @@ import net.minecraft.util.TriState;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.BlockAndLightGetter;
 import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.EmptyBlockGetter;
 import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.SoundType;
@@ -99,7 +98,7 @@ public final class BlockCamoContent extends CamoContent<BlockCamoContent> implem
     @Override
     public boolean isEmissive()
     {
-        return state.emissiveRendering(EmptyBlockGetter.INSTANCE, BlockPos.ZERO);
+        return state.emissiveRendering();
     }
 
     @Override

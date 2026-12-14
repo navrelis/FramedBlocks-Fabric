@@ -2,7 +2,7 @@ package io.github.xfacthd.framedblocks.platform.client.event;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Camera;
-import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.state.level.BlockOutlineRenderState;
 import net.minecraft.client.renderer.state.level.LevelRenderState;
 import net.minecraft.world.phys.BlockHitResult;
@@ -91,9 +91,8 @@ public final class ExtractBlockOutlineRenderStateEvent
          */
         boolean render(
                 BlockOutlineRenderState renderState,
-                MultiBufferSource buffer,
+                SubmitNodeCollector collector,
                 PoseStack poseStack,
-                boolean translucentPass,
                 LevelRenderState levelRenderState
         );
     }

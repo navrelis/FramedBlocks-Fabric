@@ -37,7 +37,7 @@ public final class KeyMappings
     public static void onClientTick()
     {
         Level level = Minecraft.getInstance().level;
-        if (level == null || Minecraft.getInstance().screen != null)
+        if (level == null || Minecraft.getInstance().gui.screen() != null)
         {
             return;
         }

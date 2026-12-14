@@ -10,12 +10,6 @@ import net.minecraft.world.level.block.state.BlockState;
 
 final class FramedBlockInternals
 {
-    static boolean isEmissiveRendering(@SuppressWarnings("unused") BlockState state, BlockGetter level, BlockPos pos)
-    {
-        AbstractFramedBlockData fbData = ModelDataHelper.get(level, pos).get(AbstractFramedBlockData.PROPERTY);
-        return fbData != null && fbData.isCamoEmissive();
-    }
-
     static boolean isViewBlocking(BlockState state, BlockGetter level, BlockPos pos)
     {
         AbstractFramedBlockData fbData = ModelDataHelper.get(level, pos).get(AbstractFramedBlockData.PROPERTY);

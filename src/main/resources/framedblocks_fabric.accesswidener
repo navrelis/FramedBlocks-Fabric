@@ -31,8 +31,8 @@ accessible	method	net/minecraft/data/recipes/ShapedRecipeBuilder	<init>	(Lnet/mi
 accessible	field	net/minecraft/client/particle/ParticleEngine	random	Lnet/minecraft/util/RandomSource;
 accessible	method	net/minecraft/server/network/ServerGamePacketListenerImpl	filterTextPacket	(Ljava/util/List;)Ljava/util/concurrent/CompletableFuture;
 extendable	method	net/minecraft/world/level/block/WallBlock	makeShapes	(FF)Ljava/util/function/Function;
-accessible	method	net/minecraft/data/recipes/RecipeProvider	has	(Lnet/minecraft/world/level/ItemLike;)Lnet/minecraft/advancements/Criterion;
-accessible	method	net/minecraft/data/recipes/RecipeProvider	has	(Lnet/minecraft/tags/TagKey;)Lnet/minecraft/advancements/Criterion;
+accessible	method	net/minecraft/data/recipes/RecipeProvider	has	(Lnet/minecraft/world/level/ItemLike;)Lnet/minecraft/advancements/triggers/Criterion;
+accessible	method	net/minecraft/data/recipes/RecipeProvider	has	(Lnet/minecraft/tags/TagKey;)Lnet/minecraft/advancements/triggers/Criterion;
 accessible	method	net/minecraft/world/level/block/WallBlock	connectsTo	(Lnet/minecraft/world/level/block/state/BlockState;ZLnet/minecraft/core/Direction;)Z
 extendable	method	net/minecraft/world/level/block/WallBlock	connectsTo	(Lnet/minecraft/world/level/block/state/BlockState;ZLnet/minecraft/core/Direction;)Z
 accessible	method	net/minecraft/world/level/block/IronBarsBlock	attachsTo	(Lnet/minecraft/world/level/block/state/BlockState;Z)Z
@@ -47,8 +47,8 @@ accessible	field	net/minecraft/data/recipes/ShapelessRecipeBuilder	group	Ljava/l
 accessible	method	net/minecraft/world/level/storage/TagValueOutput	<init>	(Lnet/minecraft/util/ProblemReporter;Lcom/mojang/serialization/DynamicOps;Lnet/minecraft/nbt/CompoundTag;)V
 accessible	field	net/minecraft/world/level/block/entity/HangingSignBlockEntity	MAX_TEXT_LINE_WIDTH	I
 accessible	field	net/minecraft/world/level/block/entity/HangingSignBlockEntity	TEXT_LINE_HEIGHT	I
-accessible	field	net/minecraft/client/gui/screens/inventory/SignEditScreen	TEXT_SCALE	Lorg/joml/Vector3f;
-accessible	field	net/minecraft/client/gui/screens/inventory/HangingSignEditScreen	TEXT_SCALE	Lorg/joml/Vector3f;
+accessible	field	net/minecraft/client/gui/screens/inventory/SignEditScreen	TEXT_SCALE	Lorg/joml/Vector3fc;
+accessible	field	net/minecraft/client/gui/screens/inventory/HangingSignEditScreen	TEXT_SCALE	Lorg/joml/Vector3fc;
 
 # --- Access that NeoForge's own access transformers provide and the upstream sources rely on (found by the first compile; append further entries here)
 accessible	class	net/minecraft/world/level/block/entity/BlockEntityType$BlockEntitySupplier
@@ -58,8 +58,8 @@ accessible	field	net/minecraft/world/entity/ai/village/poi/PoiType	matchingState
 mutable	field	net/minecraft/world/entity/ai/village/poi/PoiType	matchingStates	Ljava/util/Set;
 accessible	method	net/minecraft/world/entity/ai/village/poi/PoiTypes	registerBlockStates	(Lnet/minecraft/core/Holder;Ljava/util/Set;)V
 accessible	method	net/minecraft/world/level/block/entity/BlockEntityType	<init>	(Lnet/minecraft/world/level/block/entity/BlockEntityType$BlockEntitySupplier;Ljava/util/Set;)V
-accessible	field	net/minecraft/world/level/block/entity/BlockEntityType	OP_ONLY_CUSTOM_DATA	Ljava/util/Set;
-mutable	field	net/minecraft/world/level/block/entity/BlockEntityType	OP_ONLY_CUSTOM_DATA	Ljava/util/Set;
+accessible	field	net/minecraft/world/level/block/entity/BlockEntityTypes	OP_ONLY_CUSTOM_DATA	Ljava/util/Set;
+mutable	field	net/minecraft/world/level/block/entity/BlockEntityTypes	OP_ONLY_CUSTOM_DATA	Ljava/util/Set;
 accessible	field	net/minecraft/world/item/crafting/Ingredient	values	Lnet/minecraft/core/HolderSet;
 
 # --- N-C4b: MixinRailState reads the position of the other RailState in connectTo() (NeoForge patch: connections.remove(state.pos))
@@ -69,3 +69,6 @@ accessible	field	net/minecraft/client/gui/GuiGraphicsExtractor	guiRenderState	Ln
 accessible	field	net/minecraft/client/gui/GuiGraphicsExtractor	scissorStack	Lnet/minecraft/client/gui/GuiGraphicsExtractor$ScissorStack;
 accessible	class	net/minecraft/client/gui/GuiGraphicsExtractor$ScissorStack
 accessible	method	net/minecraft/client/gui/GuiGraphicsExtractor$ScissorStack	peek	()Lnet/minecraft/client/gui/navigation/ScreenRectangle;
+
+# 26.2 sealed Holder to Direct/Reference, DeferredHolder implements it like on NeoForge
+extendable	class	net/minecraft/core/Holder

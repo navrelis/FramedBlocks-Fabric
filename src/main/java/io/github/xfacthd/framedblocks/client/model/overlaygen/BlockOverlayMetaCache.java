@@ -131,7 +131,7 @@ final class BlockOverlayMetaCache
 
     private static Material.Baked getMaterial(Identifier texture)
     {
-        TextureAtlasSprite sprite = RuntimeMaterialBaker.getSprite(texture);
+        TextureAtlasSprite sprite = RuntimeMaterialBaker.getInstance().getMaterial(new Material(texture)).sprite();
         return new Material.Baked(sprite, sprite.transparency().hasTranslucent());
     }
 

@@ -70,8 +70,8 @@ public final class ClientUtils
         return switch (chunkLayer)
         {
             case SOLID -> RenderTypes.entitySolid(TextureAtlas.LOCATION_BLOCKS);
-            case CUTOUT -> Sheets.cutoutBlockSheet();
-            case TRANSLUCENT -> Sheets.translucentBlockSheet();
+            case CUTOUT -> Sheets.cutoutBlockItemSheet();
+            case TRANSLUCENT -> Sheets.translucentBlockItemSheet();
         };
     }
 

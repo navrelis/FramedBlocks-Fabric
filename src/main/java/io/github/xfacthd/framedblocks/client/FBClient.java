@@ -122,6 +122,7 @@ import net.fabricmc.fabric.api.client.rendering.v1.PictureInPictureRendererRegis
 import net.fabricmc.fabric.api.client.rendering.v1.SpriteSourceRegistry;
 import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
 import net.minecraft.server.packs.PackType;
+import net.minecraft.server.packs.resources.PreparableReloadListener;
 
 import java.util.Set;
 import java.util.function.Function;
@@ -157,7 +158,7 @@ public final class FBClient implements ClientModInitializer
         registerClientEffects();
         KeyMappings.register();
         BlockInteractOverlayLayer.register();
-        ResourceLoader.get(PackType.CLIENT_RESOURCES).registerReloadListener(RuntimeMaterialBaker.LISTENER_ID, RuntimeMaterialBaker.INSTANCE);
+        ResourceLoader.get(PackType.CLIENT_RESOURCES).registerReloadListener(RuntimeMaterialBaker.LISTENER_ID, (PreparableReloadListener) RuntimeMaterialBaker::reload);
         BuiltInBlockModelsCallback.EVENT.register(ModelWrappingManager::onRegisterBlockModels);
         FramedRenderPipelines.register();
 
@@ -221,8 +222,8 @@ public final class FBClient implements ClientModInitializer
 
     private static void registerPictureInPictureRenderers()
     {
-        PictureInPictureRendererRegistry.register(ctx -> new SpinningItemPictureInPictureRenderer(ctx.bufferSource()));
-        PictureInPictureRendererRegistry.register(ctx -> new BlockPictureInPictureRenderer(ctx.bufferSource()));
+        PictureInPictureRendererRegistry.register(ctx -> new SpinningItemPictureInPictureRenderer());
+        PictureInPictureRendererRegistry.register(ctx -> new BlockPictureInPictureRenderer());
     }
 
     private static void registerClientEffects()

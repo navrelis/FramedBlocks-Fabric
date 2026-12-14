@@ -51,7 +51,7 @@ public class MixinBeaconBlockEntity
             if (color != null)
             {
                 tint.set(color);
-                return Blocks.WHITE_STAINED_GLASS.defaultBlockState();
+                return Blocks.STAINED_GLASS.pick(DyeColor.WHITE).defaultBlockState();
             }
         }
         return state;

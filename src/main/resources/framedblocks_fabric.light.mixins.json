@@ -15,7 +15,7 @@
         "compat.MixinStarLightEngine"
     ],
     "client": [
-        "client.MixinLevelRendererLight",
+        "client.MixinLightCoordsUtil",
         "client.MixinRenderSectionRegion"
     ],
     "injectors": {

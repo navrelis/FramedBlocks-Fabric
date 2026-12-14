@@ -6,7 +6,7 @@ import net.minecraft.client.renderer.state.level.LevelRenderState;
 
 /**
  * Stand-in for NeoForge's {@code RenderLevelStageEvent} and the stages used by FramedBlocks.
- * Fabric counterparts: {@code WorldRenderEvents.AFTER_ENTITIES} and, for {@link AfterParticles}, none
+ * Fabric counterparts: {@code WorldRenderEvents.AFTER_ENTITIES}
  * (see the port map, risk 1 / section 3.1)
  * <p>
  * Owner: N-B3 (posts the events through {@link io.github.xfacthd.framedblocks.platform.event.ModEvents})
@@ -45,14 +45,6 @@ public abstract class RenderLevelStageEvent
         public SubmitNodeCollector getSubmitNodeCollector()
         {
             return submitNodeCollector;
-        }
-    }
-
-    public static final class AfterParticles extends RenderLevelStageEvent
-    {
-        public AfterParticles(LevelRenderState levelRenderState, PoseStack poseStack)
-        {
-            super(levelRenderState, poseStack);
         }
     }
 }

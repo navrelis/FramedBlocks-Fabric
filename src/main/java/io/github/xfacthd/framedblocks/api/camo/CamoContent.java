@@ -72,7 +72,7 @@ public abstract class CamoContent<C extends CamoContent<C>>
 
     /**
      * {@return whether this camo is emissive}
-     * @see BlockBehaviour.BlockStateBase#emissiveRendering(BlockGetter, BlockPos)
+     * @see BlockBehaviour.BlockStateBase#emissiveRendering()
      */
     public abstract boolean isEmissive();
 

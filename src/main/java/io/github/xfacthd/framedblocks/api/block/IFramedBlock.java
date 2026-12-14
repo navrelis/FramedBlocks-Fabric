@@ -80,7 +80,6 @@ public interface IFramedBlock extends EntityBlock, FabricBlock
                 .instrument(NoteBlockInstrument.BASS)
                 .strength(2F)
                 .sound(SoundType.WOOD)
-                .emissiveRendering(FramedBlockInternals::isEmissiveRendering)
                 .isViewBlocking(FramedBlockInternals::isViewBlocking)
                 .isSuffocating(FramedBlockInternals::isSuffocating);
 

@@ -11,6 +11,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.entity.BlockEntityTypes;
 
 import java.util.Set;
 import java.util.function.Supplier;
@@ -41,8 +42,8 @@ public final class DeferredBlockEntityRegister extends DeferredRegister<BlockEnt
             if (opOnlyNbt)
             {
                 // NeoForge's constructor takes the flag, on Fabric the set is replaced (see the access widener)
-                BlockEntityType.OP_ONLY_CUSTOM_DATA = ImmutableSet.<BlockEntityType<?>>builder()
-                        .addAll(BlockEntityType.OP_ONLY_CUSTOM_DATA)
+                BlockEntityTypes.OP_ONLY_CUSTOM_DATA = ImmutableSet.<BlockEntityType<?>>builder()
+                        .addAll(BlockEntityTypes.OP_ONLY_CUSTOM_DATA)
                         .add(type)
                         .build();
             }
