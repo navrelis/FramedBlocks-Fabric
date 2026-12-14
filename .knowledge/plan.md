@@ -256,7 +256,7 @@ Done for a port = `assemble` green, gametests green, dedicated server "Done", cl
 | V1201S | Shapes of 1.1.0 and later fixes into 1.20.1 | port gate | - | Sonnet | long | branch mc/1.20.1 | 1 | barrel, boards, arches ported; banners, pillar/brace, fixes open (shapes-1201b), then shapes-1201c |
 | V12111 | Finish 1.21.11: shapes, gametests, client | port gate | - | Opus | long | branch mc/1.21.11 | 1 | all shapes in, gametests + Indigo green (9de026787, pushed); fixes 1.1.1-1.1.6 and final Sodium run open (fabric-12111b) |
 | V261 | 26.1 (26.1 to 26.1.2), adapted from our 1.21.11 code | port gate | V12111 for fixes | Opus | long | branch mc/26.1 | 1 | main + tests compile, server starts; client runs by fabric-264, shapes merge by spare-new |
-| V1213 | 1.21.3 (1.21.2 to 1.21.3) | port gate | - | Sonnet | long | branch mc/1.21.3 | 1 | green and pushed (120146fe7); range narrowed to 1.21.3 by fabric-1213b |
+| V1213 | 1.21.3 (1.21.2 to 1.21.3) | port gate | - | Sonnet | long | branch mc/1.21.3 | 1 | done, pushed (fa754a689), jar for 1.21.3 only |
 | V1206 | 1.20.6 (1.20.5 to 1.20.6) | port gate | - | Sonnet | long | branch mc/1.20.6 | 1 | done, pushed (0395a2403) |
 | V1202 | 1.20.2 | port gate | V1201S for shapes | Sonnet | long | branch mc/1.20.2 | 1 | green and pushed, 1.1.0 shapes follow from V1201S |
 | V1194 | 1.19.4 | port gate | V1201S for shapes | Sonnet | long | branch mc/1.19.4 | 1 | green and pushed, quickTest and 1.1.0 shapes follow from V1201S |
@@ -267,7 +267,7 @@ Done for a port = `assemble` green, gametests green, dedicated server "Done", cl
 | V1218 | 1.21.8 (1.21.6 to 1.21.8) | port gate | V12110 | Sonnet | long | branch mc/1.21.8 | 2 | in progress |
 | V264 | 26.4 (guide 20ec9e6b1) | port gate | V263 | Sonnet | long | branch mc/26.4 | 4 | worker port-264 waits for 26.3 |
 | V262 | 26.2 (guide 46200d175) | port gate | V261 | Sonnet | long | branch mc/26.2 | 2 | in progress from fe0c1ade4 (port-262) |
-| V1192 | 1.19.2 (1.19 to 1.19.2) | port gate | V1193 | Sonnet | long | branch mc/1.19.2 | 3 | in progress from c8f651b56 |
+| V1192 | 1.19.2 (1.19 to 1.19.2) | port gate | V1193 | Sonnet | long | branch mc/1.19.2 | 3 | in progress (fabric-1192); check at the end whether 1.19 and 1.19.1 can join the range |
 | V1215 | 1.21.5 | port gate | V1218 | Sonnet | long | branch mc/1.21.5 | 3 | worker started, waits for its base version |
 | V263 | 26.3 (guide 1f18a0e39) | port gate | V262 | Sonnet | long | branch mc/26.3 | 3 | worker port-263 waits for 26.2 |
-| REL | Listing text, README, versions table, final report | all ports merged | all | Haiku + lead | short | `docs`, `README.md` | 4 | open |
+| REL | Listing text, README, versions table, final report | all ports merged | all | Haiku + lead | short | `docs`, `README.md` | 4 | open; also narrow the mc/1.21.1 range from ~1.21.1 (matches up to 1.21.11) to 1.21.1 |
