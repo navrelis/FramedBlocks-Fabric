@@ -55,6 +55,22 @@
     "team_reborn_energy": "*"
   },
   "custom": {
-    "loom:injected_interfaces": {}
+    "loom:injected_interfaces": {
+      "net/minecraft/client/multiplayer/MultiPlayerGameMode": [
+        "io/github/xfacthd/framedblocks/client/util/duck/DefaultedAccessorMultiPlayerGameMode"
+      ],
+      "net/minecraft/client/renderer/block/BlockStateModelSet": [
+        "io/github/xfacthd/framedblocks/client/util/duck/DefaultedAccessorBlockStateModelSet"
+      ],
+      "net/minecraft/client/resources/model/ModelManager": [
+        "io/github/xfacthd/framedblocks/client/util/duck/DefaultedAccessorModelManager"
+      ],
+      "net/minecraft/world/level/block/state/BlockBehaviour$BlockStateBase": [
+        "io/github/xfacthd/framedblocks/api/internal/duck/StateCacheAccessor"
+      ],
+      "net/minecraft/world/level/block/state/StateDefinition$Builder": [
+        "io/github/xfacthd/framedblocks/api/internal/duck/StateDefinitionBuilderAccessor"
+      ]
+    }
   }
 }
