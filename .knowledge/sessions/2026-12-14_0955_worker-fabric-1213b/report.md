@@ -16,3 +16,6 @@
 - Not checked visually: sign screen, tooltip, GUI blits (screenshots seen: world overview, camo item page).
 - From the previous report, unchanged: camo `light_emission` dropped in ExtendedBakedQuad; no recipe displays for the framing saw; README/listings may still mention JEI/EMI.
 - Commits are on this worktree's branch; mc/1.21.3 (worktree hopeful-mendeleev-dd1774) was not moved.
+
+## Task: narrow range to 1.21.3 (done)
+- fabric.mod.json "minecraft": "1.21.3" (not ~1.21.3, that would match 1.21.4); `assemble` exit 0, range checked inside the jar. Supersedes the 1.21.2 open point. No background tasks.
