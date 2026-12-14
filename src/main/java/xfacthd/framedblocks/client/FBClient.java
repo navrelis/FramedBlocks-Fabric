@@ -1,5 +1,7 @@
 package xfacthd.framedblocks.client;
 
+import xfacthd.framedblocks.common.data.property.CompoundDirection;
+import xfacthd.framedblocks.common.data.PropertyHolder;
 import xfacthd.framedblocks.api.model.geometry.GeometryModel;
 import xfacthd.framedblocks.api.model.wrapping.GeometryFactory;
 import com.google.common.base.Stopwatch;
@@ -124,8 +126,6 @@ public final class FBClient implements ClientModInitializer
 
         BlockOutlineRenderers.register();
         GhostBlockRenderer.init();
-        wrapDoubleModel(FBContent.BLOCK_FRAMED_DIVIDED_BOARD, NullCullPredicate.NEVER, WrapHelper.IGNORE_DEFAULT);
-        wrapDoubleModel(FBContent.BLOCK_FRAMED_DOUBLE_CORNER_BOARD, NullCullPredicate.NEVER, WrapHelper.IGNORE_DEFAULT);
         GhostRenderBehaviours.register();
 
         registerKeyMappings();
@@ -323,6 +323,9 @@ public final class FBClient implements ClientModInitializer
         ClientUtils.replaceModels(FBContent.BLOCK_FRAMED_SLAB, registry, FramedSlabModel::new, ClientUtils.IGNORE_DEFAULT);
         ClientUtils.replaceModels(FBContent.BLOCK_FRAMED_SLAB_EDGE, registry, FramedSlabEdgeModel::new, ClientUtils.IGNORE_WATERLOGGED);
         ClientUtils.replaceModels(FBContent.BLOCK_FRAMED_SLAB_CORNER, registry, FramedSlabCornerModel::new, ClientUtils.IGNORE_WATERLOGGED);
+        replaceDoubleBlockModels(FBContent.BLOCK_FRAMED_DIVIDED_BOARD, registry, FBContent.BLOCK_FRAMED_DIVIDED_BOARD.get().defaultBlockState(), ClientUtils.IGNORE_DEFAULT);
+        replaceDoubleBlockModels(FBContent.BLOCK_FRAMED_DOUBLE_CORNER_BOARD, registry, FBContent.BLOCK_FRAMED_DOUBLE_CORNER_BOARD.get().defaultBlockState()
+                .setValue(PropertyHolder.FACING_DIR, CompoundDirection.DOWN_SOUTH), ClientUtils.IGNORE_DEFAULT);
         replaceDoubleBlockModels(FBContent.BLOCK_FRAMED_DIVIDED_SLAB, registry, null, ClientUtils.IGNORE_DEFAULT);
         ClientUtils.replaceModels(FBContent.BLOCK_FRAMED_PANEL, registry, FramedPanelModel::new, ClientUtils.IGNORE_DEFAULT);
         ClientUtils.replaceModels(FBContent.BLOCK_FRAMED_CORNER_PILLAR, registry, FramedCornerPillarModel::new, ClientUtils.IGNORE_WATERLOGGED);
