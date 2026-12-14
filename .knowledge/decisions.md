@@ -121,3 +121,5 @@ S23: CurseForge 1.1.3 tags restricted to 1.21.1 (jar range ~1.21.1 expands to 1.
 - S24: fb-gradle.sh now waits for 10 GB of free memory instead of "under 8 Java processes", with 5 Gradle slots and 2 clients: idle Gradle daemons kept the count at 14 and blocked every run for 10 minutes, at 17 % CPU and 28 GB free. The purpose of the user rule (no overload) stays.
 - S24: new Sonnet sessions port-262, port-263, port-264 and fabric-1214b, plus spare-old and spare-new for takeovers, started waiting, because sessions can only be started in a turn the user begins.
 - S24: 1.21.2 and 1.21.9 are not supported, the jars are for 1.21.3 and 1.21.10 only: Forge Config API Port has no 1.21.2 build, and the 1.21.9 Fabric API lacks recipe sync and the world render events (23 compile errors).
+- S24: finished workers are archived although Handoffer cleanup refuses them (user yes, 2026-12-14); last commits of those without a version branch are kept as refs/backup/s24/*.
+- S24: shapes go into the finished versions by three merge workers: sync-121 (1.21.10, 1.21.8, 1.21.5), sync-120 (1.20.2, 1.20.4), sync-119 (1.19.4, 1.19.3, 1.19.2).

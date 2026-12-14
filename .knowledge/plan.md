@@ -255,7 +255,7 @@ Done for a port = `assemble` green, gametests green, dedicated server "Done", cl
 | T1 | Fast test setup (1.21.1, then 1.20.1) | gametest < 60 s, client smoke < 90 s warm, `build` runs no game | - | Sonnet | long | `build.gradle`, `src/gametest` | 1 | done |
 | V1201S | Shapes of 1.1.0 and later fixes into 1.20.1 | port gate | - | Sonnet | long | branch mc/1.20.1 | 1 | 33 types in (f3cd21a63, compiles); 13 types + fixes by shapes-1201c (port/1.20.1-shapes-a), 17 types by spare-old (port/1.20.1-shapes-b), then lead merge |
 | V12111 | Finish 1.21.11: shapes, gametests, client | port gate | - | Opus | long | branch mc/1.21.11 | 1 | 52f3dd3c7 green and pushed with fixes; 7 types (5 boards, 2 banners from upstream/26.1) by fabric-12111b |
-| V261 | 26.1 (26.1 to 26.1.2), adapted from our 1.21.11 code | port gate | V12111 for fixes | Opus | long | branch mc/26.1 | 1 | main + tests compile, server starts; client runs by fabric-264, shapes merge by spare-new |
+| V261 | 26.1 (26.1 to 26.1.2), adapted from our 1.21.11 code | port gate | V12111 for fixes | Opus | long | branch mc/26.1 | 1 | client runs by fabric-264; shapes merged and compiling on port/26.1-shapes (913d89a40, spare-new) |
 | V1213 | 1.21.3 (1.21.2 to 1.21.3) | port gate | - | Sonnet | long | branch mc/1.21.3 | 1 | done, pushed (fa754a689), jar for 1.21.3 only |
 | V1206 | 1.20.6 (1.20.5 to 1.20.6) | port gate | - | Sonnet | long | branch mc/1.20.6 | 1 | done, pushed (0395a2403) |
 | V1202 | 1.20.2 | port gate | V1201S for shapes | Sonnet | long | branch mc/1.20.2 | 1 | green and pushed, 1.1.0 shapes follow from V1201S |
@@ -266,8 +266,8 @@ Done for a port = `assemble` green, gametests green, dedicated server "Done", cl
 | V1193 | 1.19.3 | port gate | V1194 | Sonnet | long | branch mc/1.19.3 | 2 | green and pushed (8e7f63f5b, 797 gametests, Indigo + Sodium), 1.1.0 shapes follow from V1201S |
 | V1218 | 1.21.8 (1.21.6 to 1.21.8) | port gate | V12110 | Sonnet | long | branch mc/1.21.8 | 2 | compiles, server starts (b9f559073); finished by sync-old on port/1.21.8 |
 | V264 | 26.4 (guide 20ec9e6b1) | port gate | V263 | Sonnet | long | branch mc/26.4 | 4 | worker port-264 waits for 26.3 |
-| V262 | 26.2 (guide 46200d175) | port gate | V261 | Sonnet | long | branch mc/26.2 | 2 | in progress from fe0c1ade4 (port-262) |
+| V262 | 26.2 (guide 46200d175) | port gate | V261 | Sonnet | long | branch mc/26.2 | 2 | compiles, server starts (def057f44, port/26.2); port-262b merges 26.1 and runs the tests |
 | V1192 | 1.19.2 (1.19 to 1.19.2) | port gate | V1193 | Sonnet | long | branch mc/1.19.2 | 3 | in progress (fabric-1192); check at the end whether 1.19 and 1.19.1 can join the range |
 | V1215 | 1.21.5 | port gate | V1218 | Sonnet | long | branch mc/1.21.5 | 3 | in progress from 60ee6a1e6 (fabric-1215, port/1.21.5) |
-| V263 | 26.3 (guide 1f18a0e39) | port gate | V262 | Sonnet | long | branch mc/26.3 | 3 | worker port-263 waits for 26.2 |
+| V263 | 26.3 (guide 1f18a0e39) | port gate | V262 | Sonnet | long | branch mc/26.3 | 3 | in progress from 0a5c9884c (port-263) |
 | REL | Listing text, README, versions table, final report | all ports merged | all | Haiku + lead | short | `docs`, `README.md` | 4 | open; also narrow the mc/1.21.1 range from ~1.21.1 (matches up to 1.21.11) to 1.21.1 |
