@@ -7,3 +7,4 @@
 - Steps 3 to 5 not started.
 - Update: `quickTest` (Indigo) GAMETEST PASS 685/712 (27 optional failures, same count as the 1.21.1 known list, so 43c67703f is not needed), CLIENT PASS.
 - First Sodium client run failed only on Sodium's vertex writer hint for GhostVertexConsumer; marked benign in ClientTestReport. Rerun running in the background, UNVERIFIED.
+- Step 2 done: Sodium client test PASS (result.json). Sent lead 5445a389d.
