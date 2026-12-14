@@ -15,7 +15,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.render.pip.PictureInPictureRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.client.renderer.block.model.BlockDisplayContext;
 import net.minecraft.client.renderer.feature.FeatureRenderDispatcher;
@@ -33,8 +32,6 @@ import java.util.function.Consumer;
 
 public final class BlockPictureInPictureRenderer extends PictureInPictureRenderer<BlockPictureInPictureRenderer.RenderState>
 {
-    private final FeatureRenderDispatcher featureRenderDispatcher;
-    private final SubmitNodeCollector collector;
     private RenderConfig lastConfig = RenderConfig.DEFAULT;
     @Nullable
     private BlockState lastSignState;
@@ -44,8 +41,6 @@ public final class BlockPictureInPictureRenderer extends PictureInPictureRendere
     public BlockPictureInPictureRenderer(MultiBufferSource.BufferSource bufferSource)
     {
         super(bufferSource);
-        this.featureRenderDispatcher = Minecraft.getInstance().gameRenderer.getFeatureRenderDispatcher();
-        this.collector = featureRenderDispatcher.getSubmitNodeStorage();
     }
 
     @Override
@@ -55,7 +50,8 @@ public final class BlockPictureInPictureRenderer extends PictureInPictureRendere
         config.poseTransform.accept(poseStack);
 
         Minecraft.getInstance().gameRenderer.getLighting().setupFor(config.lighting);
-        renderState.modelRenderState.submit(poseStack, collector, LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, 0);
+        FeatureRenderDispatcher featureRenderDispatcher = Minecraft.getInstance().gameRenderer.getFeatureRenderDispatcher();
+        renderState.modelRenderState.submit(poseStack, featureRenderDispatcher.getSubmitNodeStorage(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, 0);
         featureRenderDispatcher.renderAllFeatures();
         bufferSource.endBatch();
 

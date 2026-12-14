@@ -12,10 +12,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /**
  * Fabric API has no world render event after the particles are drawn (NeoForge's {@code RenderLevelStageEvent.AfterParticles}
- * which the ghost block preview renders in). The particle pass of the frame graph is the synthetic lambda
- * {@code method_62213(GpuBufferSlice, ResourceHandle, ResourceHandle)V} of {@code LevelRenderer#addParticlesPass}
- * (same naming as Fabric API's own {@code LevelRendererMixin} uses for {@code method_62214}, the main pass lambda), the
- * injection at its RETURN runs after {@code renderAllFeatures()} drew the particles and {@code ParticlesRenderState#reset()}
+ * which the ghost block preview renders in). The particles are drawn last in the main pass of the frame graph, the
+ * synthetic lambda of {@code LevelRenderer#addMainPass}
  */
 @Mixin(LevelRenderer.class)
 public abstract class MixinLevelRendererParticlePass
@@ -24,7 +22,14 @@ public abstract class MixinLevelRendererParticlePass
     @Final
     private LevelRenderState levelRenderState;
 
-    @Inject(method = "method_62213", at = @At("RETURN"))
+    @Inject(
+            method = "lambda$addMainPass$0",
+            at = @At(
+                    value = "INVOKE",
+                    target = "Lnet/minecraft/client/renderer/feature/FeatureRenderDispatcher;renderTranslucentParticles()V",
+                    shift = At.Shift.AFTER
+            )
+    )
     private void framedblocks$postAfterParticles(CallbackInfo ci)
     {
         WorldRenderBridge.onAfterParticles(levelRenderState);
