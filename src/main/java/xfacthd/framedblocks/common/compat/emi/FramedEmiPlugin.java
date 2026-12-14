@@ -1,5 +1,6 @@
 package xfacthd.framedblocks.common.compat.emi;
 
+import xfacthd.framedblocks.common.crafting.FramingSawRecipe;
 import com.google.common.base.Stopwatch;
 import dev.emi.emi.api.*;
 import dev.emi.emi.api.recipe.EmiRecipe;
@@ -50,8 +51,9 @@ public final class FramedEmiPlugin implements EmiPlugin
         FramingSawRecipeCache cache = FramingSawRecipeCache.get(true);
         Set<Item> inputItems = ClientConfig.showAllRecipePermutationsInEmi ? cache.getKnownItems() : Set.of(FBContent.BLOCK_FRAMED_CUBE.get().asItem());
         Container dummyContainer = new SimpleContainer(1);
-        cache.getRecipes().forEach(recipe ->
+        cache.getRecipes().forEach(holder ->
         {
+            FramingSawRecipe recipe = holder.value();
             for (Item item : inputItems)
             {
                 if (recipe.getResult().is(item))
@@ -74,7 +76,7 @@ public final class FramedEmiPlugin implements EmiPlugin
                         })
                         .toList();
                 EmiStack output = EmiStack.of(recipe.getResult(), outputCount);
-                registry.addRecipe(FramingSawEmiRecipe.make(recipe, input, additives, output));
+                registry.addRecipe(FramingSawEmiRecipe.make(holder, input, additives, output));
 
                 recipeCount[0]++;
             }

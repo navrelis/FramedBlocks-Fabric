@@ -1,5 +1,6 @@
 package xfacthd.framedblocks.common.compat.rei;
 
+import net.minecraft.world.item.crafting.RecipeHolder;
 import me.shedaniel.rei.api.common.category.CategoryIdentifier;
 import me.shedaniel.rei.api.common.display.Display;
 import me.shedaniel.rei.api.common.entry.EntryIngredient;
@@ -19,14 +20,14 @@ public final class FramingSawDisplay implements Display
     private final boolean inputWithAdditives;
 
     public FramingSawDisplay(
-            FramingSawRecipe recipe,
+            RecipeHolder<FramingSawRecipe> holder,
             List<EntryIngredient> inputs,
             EntryIngredient output,
             boolean inputWithAdditives
     )
     {
-        this.recipe = recipe;
-        this.location = Optional.of(recipe.getId());
+        this.recipe = holder.value();
+        this.location = Optional.of(holder.id());
         this.inputs = inputs;
         this.output = List.of(output);
         this.inputWithAdditives = inputWithAdditives;

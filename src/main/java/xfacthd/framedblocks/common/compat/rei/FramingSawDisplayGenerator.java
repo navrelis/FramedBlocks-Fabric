@@ -1,5 +1,6 @@
 package xfacthd.framedblocks.common.compat.rei;
 
+import net.minecraft.world.item.crafting.RecipeHolder;
 import me.shedaniel.rei.api.client.registry.display.DynamicDisplayGenerator;
 import me.shedaniel.rei.api.client.view.ViewSearchBuilder;
 import me.shedaniel.rei.api.common.entry.EntryIngredient;
@@ -23,7 +24,7 @@ public final class FramingSawDisplayGenerator implements DynamicDisplayGenerator
         {
             ItemStack input = new ItemStack(FBContent.BLOCK_FRAMED_CUBE.get());
             ItemStack output = entry.castValue();
-            FramingSawRecipe recipe = FramingSawRecipeCache.get(true).findRecipeFor(output);
+            RecipeHolder<FramingSawRecipe> recipe = FramingSawRecipeCache.get(true).findRecipeFor(output);
             if (recipe != null)
             {
                 return Optional.of(List.of(makeDisplay(recipe, input)));
@@ -46,21 +47,21 @@ public final class FramingSawDisplayGenerator implements DynamicDisplayGenerator
             FramingSawRecipeCache cache = FramingSawRecipeCache.get(true);
             if (cache.getMaterialValue(input.getItem()) > -1)
             {
-                List<FramingSawRecipe> recipes = cache.getRecipes();
+                List<RecipeHolder<FramingSawRecipe>> recipes = cache.getRecipes();
                 List<FramingSawDisplay> displays = new ArrayList<>(recipes.size());
-                for (FramingSawRecipe recipe : recipes)
+                for (RecipeHolder<FramingSawRecipe> recipe : recipes)
                 {
                     displays.add(makeDisplay(recipe, input));
                 }
                 return Optional.of(displays);
             }
 
-            List<FramingSawRecipe> recipes = cache.getRecipesWithAdditive(input);
+            List<RecipeHolder<FramingSawRecipe>> recipes = cache.getRecipesWithAdditive(input);
             if (!recipes.isEmpty())
             {
                 List<FramingSawDisplay> displays = new ArrayList<>(recipes.size());
                 input = new ItemStack(FBContent.BLOCK_FRAMED_CUBE.get());
-                for (FramingSawRecipe recipe : recipes)
+                for (RecipeHolder<FramingSawRecipe> recipe : recipes)
                 {
                     displays.add(makeDisplay(recipe, input));
                 }
@@ -82,8 +83,9 @@ public final class FramingSawDisplayGenerator implements DynamicDisplayGenerator
 
 
 
-    private static FramingSawDisplay makeDisplay(FramingSawRecipe recipe, ItemStack input)
+    private static FramingSawDisplay makeDisplay(RecipeHolder<FramingSawRecipe> holder, ItemStack input)
     {
+        FramingSawRecipe recipe = holder.value();
         boolean inputWithAdditives = FramingSawRecipeCache.get(true).containsAdditive(input.getItem());
 
         List<FramingSawRecipeAdditive> additives = recipe.getAdditives();
@@ -112,6 +114,6 @@ public final class FramingSawDisplayGenerator implements DynamicDisplayGenerator
         result.setCount(outputCount);
         EntryIngredient output = EntryIngredient.of(EntryStacks.of(result));
 
-        return new FramingSawDisplay(recipe, inputs, output, inputWithAdditives);
+        return new FramingSawDisplay(holder, inputs, output, inputWithAdditives);
     }
 }

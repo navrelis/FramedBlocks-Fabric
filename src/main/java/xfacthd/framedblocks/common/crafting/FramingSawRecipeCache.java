@@ -1,5 +1,6 @@
 package xfacthd.framedblocks.common.crafting;
 
+import net.minecraft.world.item.crafting.RecipeHolder;
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
 import it.unimi.dsi.fastutil.objects.Object2IntOpenCustomHashMap;
 import net.minecraft.Util;
@@ -20,9 +21,9 @@ public final class FramingSawRecipeCache
     private static final FramingSawRecipeCache SERVER_INSTANCE = new FramingSawRecipeCache();
     private static final FramingSawRecipeCache CLIENT_INSTANCE = new FramingSawRecipeCache();
 
-    private final List<FramingSawRecipe> recipes = new ArrayList<>();
-    private final Map<Item, FramingSawRecipe> recipesByResult = new IdentityHashMap<>();
-    private final Map<Item, FramingSawRecipe> recipesWithAdditives = new IdentityHashMap<>();
+    private final List<RecipeHolder<FramingSawRecipe>> recipes = new ArrayList<>();
+    private final Map<Item, RecipeHolder<FramingSawRecipe>> recipesByResult = new IdentityHashMap<>();
+    private final Map<Item, RecipeHolder<FramingSawRecipe>> recipesWithAdditives = new IdentityHashMap<>();
     private final Object2IntMap<Item> materialValues = new Object2IntOpenCustomHashMap<>(Util.identityStrategy());
 
     public void update(RecipeManager recipeManager)
@@ -32,8 +33,9 @@ public final class FramingSawRecipeCache
         recipes.addAll(recipeManager.getAllRecipesFor(FBContent.RECIPE_TYPE_FRAMING_SAW_RECIPE.get()));
         recipes.sort(FramingSawRecipeCache::sortRecipes);
 
-        recipes.forEach(recipe ->
+        recipes.forEach(holder ->
         {
+            FramingSawRecipe recipe = holder.value();
             ItemStack result = recipe.getResult();
 
             int materialValue = recipe.getMaterialAmount();
@@ -41,17 +43,18 @@ public final class FramingSawRecipeCache
         });
 
         // Remove disabled recipes after extracting material values
-        recipes.removeIf(FramingSawRecipe::isDisabled);
+        recipes.removeIf(holder -> holder.value().isDisabled());
 
-        recipes.forEach(recipe ->
+        recipes.forEach(holder ->
         {
+            FramingSawRecipe recipe = holder.value();
             ItemStack result = recipe.getResult();
 
-            recipesByResult.put(result.getItem(), recipe);
+            recipesByResult.put(result.getItem(), holder);
 
             if (!recipe.getAdditives().isEmpty())
             {
-                recipesWithAdditives.put(result.getItem(), recipe);
+                recipesWithAdditives.put(result.getItem(), holder);
             }
         });
     }
@@ -64,13 +67,18 @@ public final class FramingSawRecipeCache
         materialValues.clear();
     }
 
-    public List<FramingSawRecipe> getRecipes()
+    public List<RecipeHolder<FramingSawRecipe>> getRecipes()
     {
         return Collections.unmodifiableList(recipes);
     }
 
+    public List<FramingSawRecipe> getRecipeValues()
+    {
+        return recipes.stream().map(RecipeHolder::value).toList();
+    }
+
     @Nullable
-    public FramingSawRecipe findRecipeFor(ItemStack result)
+    public RecipeHolder<FramingSawRecipe> findRecipeFor(ItemStack result)
     {
         return recipesByResult.get(result.getItem());
     }
@@ -90,11 +98,11 @@ public final class FramingSawRecipeCache
         return recipesWithAdditives.containsKey(item);
     }
 
-    public List<FramingSawRecipe> getRecipesWithAdditive(ItemStack additive)
+    public List<RecipeHolder<FramingSawRecipe>> getRecipesWithAdditive(ItemStack additive)
     {
         return recipesWithAdditives.values()
                 .stream()
-                .filter(recipe -> recipe.getAdditives()
+                .filter(holder -> holder.value().getAdditives()
                         .stream()
                         .map(FramingSawRecipeAdditive::ingredient)
                         .anyMatch(ing -> ing.test(additive))
@@ -127,8 +135,10 @@ public final class FramingSawRecipeCache
         }
     }
 
-    private static int sortRecipes(FramingSawRecipe r1, FramingSawRecipe r2)
+    private static int sortRecipes(RecipeHolder<FramingSawRecipe> h1, RecipeHolder<FramingSawRecipe> h2)
     {
+        FramingSawRecipe r1 = h1.value();
+        FramingSawRecipe r2 = h2.value();
         return sortRecipes(r1.getResult(), r2.getResult(), r1.getResultType(), r2.getResultType());
     }
 

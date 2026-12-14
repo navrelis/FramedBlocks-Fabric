@@ -1,68 +1,42 @@
 package xfacthd.framedblocks.common.crafting;
 
-import com.google.gson.*;
+import com.mojang.serialization.DataResult;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.GsonHelper;
-import net.minecraft.world.item.BlockItem;
+import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.CraftingRecipeCodecs;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeSerializer;
-import net.minecraft.world.item.crafting.ShapedRecipe;
-import xfacthd.framedblocks.api.block.IFramedBlock;
-import xfacthd.framedblocks.api.type.IBlockType;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public final class FramingSawRecipeSerializer implements RecipeSerializer<FramingSawRecipe>
 {
+    private static final Codec<FramingSawRecipe> CODEC = RecordCodecBuilder.create(inst -> inst.group(
+            ExtraCodecs.POSITIVE_INT.fieldOf("material").forGetter(FramingSawRecipe::getMaterialAmount),
+            ExtraCodecs.strictOptionalField(
+                    ExtraCodecs.validate(FramingSawRecipeAdditive.CODEC.listOf(), list -> list.size() > FramingSawRecipe.MAX_ADDITIVE_COUNT
+                            ? DataResult.error(() -> "More than 3 additives are not supported")
+                            : DataResult.success(list)
+                    ),
+                    "additives",
+                    List.of()
+            ).forGetter(FramingSawRecipe::getAdditives),
+            CraftingRecipeCodecs.ITEMSTACK_OBJECT_CODEC.fieldOf("result").forGetter(FramingSawRecipe::getResult),
+            ExtraCodecs.strictOptionalField(Codec.BOOL, "disabled", false).forGetter(FramingSawRecipe::isDisabled)
+    ).apply(inst, FramingSawRecipe::new));
+
     @Override
-    public FramingSawRecipe fromJson(ResourceLocation recipeId, JsonObject json)
+    public Codec<FramingSawRecipe> codec()
     {
-        boolean disabled = GsonHelper.getAsBoolean(json, "disabled", false);
-
-        int material = GsonHelper.getAsInt(json, "material");
-        if (material <= 0)
-        {
-            throw new JsonSyntaxException("Value of 'material' must be greater than 0");
-        }
-
-        List<FramingSawRecipeAdditive> additives = new ArrayList<>();
-        if (json.has("additives"))
-        {
-            JsonArray additiveArr = GsonHelper.getAsJsonArray(json, "additives");
-            if (additiveArr.size() > FramingSawRecipe.MAX_ADDITIVE_COUNT)
-            {
-                throw new JsonSyntaxException("More than 3 additives are not supported");
-            }
-
-            for (JsonElement additiveElem : additiveArr)
-            {
-                JsonObject additiveObj = additiveElem.getAsJsonObject();
-                Ingredient additive = Ingredient.fromJson(additiveObj.get("ingredient"));
-                if (additive.getCustomIngredient() != null)
-                {
-                    throw new JsonSyntaxException("Custom ingredients are not supported");
-                }
-                int additiveCount = GsonHelper.getAsInt(additiveObj, "count");
-                if (additiveCount <= 0)
-                {
-                    throw new JsonSyntaxException("Value of 'additive_count' must be greater than 0");
-                }
-                additives.add(new FramingSawRecipeAdditive(additive, additiveCount));
-            }
-        }
-
-        JsonObject resultObj = GsonHelper.getAsJsonObject(json, "result");
-        ItemStack result = ShapedRecipe.itemStackFromJson(resultObj);
-        IBlockType resultType = findResultType(result);
-
-        return new FramingSawRecipe(recipeId, material, additives, result, resultType, disabled);
+        return CODEC;
     }
 
     @Override
-    public FramingSawRecipe fromNetwork(ResourceLocation recipeId, FriendlyByteBuf buffer)
+    public FramingSawRecipe fromNetwork(FriendlyByteBuf buffer)
     {
         int material = buffer.readInt();
 
@@ -76,10 +50,9 @@ public final class FramingSawRecipeSerializer implements RecipeSerializer<Framin
         }
 
         ItemStack result = buffer.readItem();
-        IBlockType resultType = findResultType(result);
         boolean disabled = buffer.readBoolean();
 
-        return new FramingSawRecipe(recipeId, material, additives, result, resultType, disabled);
+        return new FramingSawRecipe(material, additives, result, disabled);
     }
 
     @Override
@@ -99,16 +72,4 @@ public final class FramingSawRecipeSerializer implements RecipeSerializer<Framin
         buffer.writeBoolean(recipe.isDisabled());
     }
 
-    private static IBlockType findResultType(ItemStack result)
-    {
-        if (!(result.getItem() instanceof BlockItem item))
-        {
-            throw new JsonSyntaxException("Result items must be BlockItems");
-        }
-        if (!(item.getBlock() instanceof IFramedBlock block))
-        {
-            throw new JsonSyntaxException("Block of result items must be IFramedBlocks");
-        }
-        return block.getBlockType();
-    }
 }

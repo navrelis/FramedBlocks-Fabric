@@ -1,5 +1,6 @@
 package xfacthd.framedblocks.common.blockentity.special;
 
+import net.minecraft.world.item.crafting.RecipeHolder;
 import net.fabricmc.fabric.api.transfer.v1.item.ItemVariant;
 import net.fabricmc.fabric.api.transfer.v1.storage.Storage;
 import net.minecraft.core.BlockPos;
@@ -65,7 +66,7 @@ public class PoweredFramingSawBlockEntity extends BlockEntity
     );
     private FramingSawRecipeCache cache = null;
     private ResourceLocation selectedRecipeId = null;
-    private FramingSawRecipe selectedRecipe = null;
+    private RecipeHolder<FramingSawRecipe> selectedRecipe = null;
     private boolean active = false;
     private long lastActive = 0;
     private boolean recipeSatisfied = false;
@@ -107,11 +108,11 @@ public class PoweredFramingSawBlockEntity extends BlockEntity
             {
                 be.progress = 0;
 
-                ItemStack result = be.selectedRecipe.getResult().copy();
+                ItemStack result = be.selectedRecipe.value().getResult().copy();
                 result.setCount(be.outputCount);
                 be.internalAccess = true;
                 be.inhibitUpdate = true;
-                for (int i = 0; i < be.selectedRecipe.getAdditives().size(); i++)
+                for (int i = 0; i < be.selectedRecipe.value().getAdditives().size(); i++)
                 {
                     int slot = i + FramingSawMenu.SLOT_ADDITIVE_FIRST;
                     be.itemHandler.extractItem(slot, be.calculation.getAdditiveCount(i), false);
@@ -147,7 +148,7 @@ public class PoweredFramingSawBlockEntity extends BlockEntity
         if (ServerConfig.poweredSawRequiresEnergy && energyStorage.getEnergyStored() < ENERGY_CONSUMPTION) return false;
 
         ItemStack output = itemHandler.getStackInSlot(FramingSawMenu.SLOT_RESULT);
-        if (!output.isEmpty() && output.getItem() != selectedRecipe.getResult().getItem()) return false;
+        if (!output.isEmpty() && output.getItem() != selectedRecipe.value().getResult().getItem()) return false;
         if (output.getCount() + outputCount > output.getMaxStackSize()) return false;
 
         return true;
@@ -157,7 +158,7 @@ public class PoweredFramingSawBlockEntity extends BlockEntity
     {
         if (selectedRecipe != null)
         {
-            matchResult = selectedRecipe.matchWithResult(container, level);
+            matchResult = selectedRecipe.value().matchWithResult(container, level);
             recipeSatisfied = matchResult.success();
         }
         else
@@ -168,7 +169,7 @@ public class PoweredFramingSawBlockEntity extends BlockEntity
 
         if (recipeSatisfied)
         {
-            calculation = selectedRecipe.makeCraftingCalculation(container, false);
+            calculation = selectedRecipe.value().makeCraftingCalculation(container, false);
             outputCount = calculation.getOutputCount();
         }
         else
@@ -200,7 +201,7 @@ public class PoweredFramingSawBlockEntity extends BlockEntity
             if (selectedRecipe != null)
             {
                 int idx = slot - FramingSawMenu.SLOT_ADDITIVE_FIRST;
-                List<FramingSawRecipeAdditive> additives = selectedRecipe.getAdditives();
+                List<FramingSawRecipeAdditive> additives = selectedRecipe.value().getAdditives();
                 if (!additives.isEmpty() && idx < additives.size())
                 {
                     return additives.get(idx).ingredient().test(stack);
@@ -216,11 +217,11 @@ public class PoweredFramingSawBlockEntity extends BlockEntity
         throw new IllegalArgumentException("Invalid slot: " + slot);
     }
 
-    public void selectRecipe(FramingSawRecipe recipe)
+    public void selectRecipe(RecipeHolder<FramingSawRecipe> recipe)
     {
         ResourceLocation lastId = selectedRecipeId;
         selectedRecipe = recipe;
-        selectedRecipeId = recipe == null ? null : recipe.getId();
+        selectedRecipeId = recipe == null ? null : recipe.id();
         checkRecipeSatisfied();
         if (!Objects.equals(lastId, selectedRecipeId))
         {
@@ -228,7 +229,7 @@ public class PoweredFramingSawBlockEntity extends BlockEntity
         }
     }
 
-    public FramingSawRecipe getSelectedRecipe()
+    public RecipeHolder<FramingSawRecipe> getSelectedRecipe()
     {
         return selectedRecipe;
     }
@@ -292,9 +293,10 @@ public class PoweredFramingSawBlockEntity extends BlockEntity
         cache = FramingSawRecipeCache.get(level.isClientSide());
         if (selectedRecipeId != null && !level.isClientSide())
         {
-            FramingSawRecipe recipe = level.getRecipeManager().byKey(selectedRecipeId)
-                    .filter(FramingSawRecipe.class::isInstance)
-                    .map(FramingSawRecipe.class::cast)
+            @SuppressWarnings("unchecked")
+            RecipeHolder<FramingSawRecipe> recipe = (RecipeHolder<FramingSawRecipe>) level.getRecipeManager()
+                    .byKey(selectedRecipeId)
+                    .filter(holder -> holder.value() instanceof FramingSawRecipe)
                     .orElse(null);
             selectRecipe(recipe);
         }
@@ -316,7 +318,7 @@ public class PoweredFramingSawBlockEntity extends BlockEntity
         super.saveAdditional(tag);
         if (selectedRecipe != null)
         {
-            tag.putString("recipe", selectedRecipe.getId().toString());
+            tag.putString("recipe", selectedRecipe.id().toString());
         }
         tag.put("inventory", itemHandler.serializeNBT());
     }

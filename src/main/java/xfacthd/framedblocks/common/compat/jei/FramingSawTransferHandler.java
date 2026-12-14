@@ -59,7 +59,7 @@ public final class FramingSawTransferHandler implements IRecipeTransferHandler<F
     @Nullable
     public IRecipeTransferError transferRecipe(FramingSawMenu menu, FramingSawRecipe recipe, IRecipeSlotsView recipeSlots, Player player, boolean maxTransfer, boolean doTransfer)
     {
-        int idx = FramingSawRecipeCache.get(true).getRecipes().indexOf(recipe);
+        int idx = FramingSawRecipeCache.get(true).getRecipeValues().indexOf(recipe);
         if (idx != -1 && menu.isValidRecipeIndex(idx))
         {
             //TODO: https://github.com/mezz/JustEnoughItems/issues/3146

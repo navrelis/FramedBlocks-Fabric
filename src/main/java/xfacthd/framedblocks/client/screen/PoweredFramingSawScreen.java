@@ -1,5 +1,6 @@
 package xfacthd.framedblocks.client.screen;
 
+import net.minecraft.world.item.crafting.RecipeHolder;
 import com.mojang.blaze3d.platform.Window;
 import net.minecraft.client.MouseHandler;
 import net.minecraft.client.gui.GuiGraphics;
@@ -94,15 +95,13 @@ public class PoweredFramingSawScreen extends AbstractContainerScreen<PoweredFram
     @Override
     protected void renderBg(GuiGraphics graphics, float partialTick, int mouseX, int mouseY)
     {
-        renderBackground(graphics);
-
         graphics.blit(BACKGROUND, leftPos, topPos, 0, 0, imageWidth, imageHeight);
 
         int tx = leftPos + TITLE_TARGETBLOCK_X - font.width(TITLE_TARGETBLOCK);
         int ty = topPos + TITLE_TARGETBLOCK_Y;
         graphics.drawString(font, TITLE_TARGETBLOCK, tx, ty, 0x404040, false);
 
-        FramingSawRecipe recipe = menu.getSelectedRecipe();
+        FramingSawRecipe recipe = getSelectedRecipeValue();
         FramingSawRecipeMatchResult match = menu.getMatchResult();
 
         drawRecipeInfo(graphics, recipe, match);
@@ -170,7 +169,7 @@ public class PoweredFramingSawScreen extends AbstractContainerScreen<PoweredFram
         else if (match != null && !match.success())
         {
             status = status.append(MSG_STATUS_NO_MATCH);
-            statusTooltip = FramingSawScreen.appendRecipeFailure(new ArrayList<>(), cache, menu.getSelectedRecipe(), match, menu);
+            statusTooltip = FramingSawScreen.appendRecipeFailure(new ArrayList<>(), cache, recipe, match, menu);
             width = font.width(MSG_STATUS_NO_MATCH);
         }
         else
@@ -254,7 +253,7 @@ public class PoweredFramingSawScreen extends AbstractContainerScreen<PoweredFram
             double mouseX = mouseHandler.xpos() * (double) window.getGuiScaledWidth() / (double) window.getScreenWidth();
             double mouseY = mouseHandler.ypos() * (double) window.getGuiScaledHeight() / (double) window.getScreenHeight();
 
-            FramingSawRecipe recipe = menu.getSelectedRecipe();
+            FramingSawRecipe recipe = getSelectedRecipeValue();
             if (recipe != null && isMouseOverRecipeSlot(mouseX, mouseY) && RECIPE_VIEWER.handleShowRecipeRequest(recipe.getResult(), target))
             {
                 return true;
@@ -262,6 +261,12 @@ public class PoweredFramingSawScreen extends AbstractContainerScreen<PoweredFram
         }
 
         return super.keyPressed(keyCode, scanCode, modifiers);
+    }
+
+    private FramingSawRecipe getSelectedRecipeValue()
+    {
+        RecipeHolder<FramingSawRecipe> holder = menu.getSelectedRecipe();
+        return holder == null ? null : holder.value();
     }
 
     public boolean isMouseOverRecipeSlot(double mouseX, double mouseY)
@@ -273,7 +278,7 @@ public class PoweredFramingSawScreen extends AbstractContainerScreen<PoweredFram
     {
         if (cursorStack.isEmpty() || cache.getMaterialValue(cursorStack.getItem()) != -1)
         {
-            FramingSawRecipe recipe = cache.findRecipeFor(cursorStack);
+            RecipeHolder<FramingSawRecipe> recipe = cache.findRecipeFor(cursorStack);
             if (recipe == menu.getSelectedRecipe())
             {
                 return;

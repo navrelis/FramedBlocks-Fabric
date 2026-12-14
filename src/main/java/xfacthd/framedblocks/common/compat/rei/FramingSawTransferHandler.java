@@ -20,7 +20,7 @@ public final class FramingSawTransferHandler implements TransferHandler
             return Result.createNotApplicable();
         }
 
-        int idx = FramingSawRecipeCache.get(true).getRecipes().indexOf(display.getRecipe());
+        int idx = FramingSawRecipeCache.get(true).getRecipeValues().indexOf(display.getRecipe());
         if (idx > -1 && sawMenu.isValidRecipeIndex(idx))
         {
             // TODO: implement actual transfer (can't defer to basic transfer handler)

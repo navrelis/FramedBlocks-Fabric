@@ -1,5 +1,6 @@
 package xfacthd.framedblocks.common.compat.emi;
 
+import net.minecraft.world.item.crafting.RecipeHolder;
 import dev.emi.emi.api.recipe.BasicEmiRecipe;
 import dev.emi.emi.api.render.EmiTexture;
 import dev.emi.emi.api.stack.EmiIngredient;
@@ -102,10 +103,10 @@ public final class FramingSawEmiRecipe extends BasicEmiRecipe
 
 
 
-    public static FramingSawEmiRecipe make(FramingSawRecipe recipe, EmiStack input, List<EmiIngredient> additives, EmiStack output)
+    public static FramingSawEmiRecipe make(RecipeHolder<FramingSawRecipe> holder, EmiStack input, List<EmiIngredient> additives, EmiStack output)
     {
         boolean showOnRecipeRequest = input.getItemStack().is(FBContent.BLOCK_FRAMED_CUBE.get().asItem());
-        ResourceLocation id = showOnRecipeRequest ? recipe.getId() : null;
-        return new FramingSawEmiRecipe(recipe, id, input, additives, output);
+        ResourceLocation id = showOnRecipeRequest ? holder.id() : null;
+        return new FramingSawEmiRecipe(holder.value(), id, input, additives, output);
     }
 }

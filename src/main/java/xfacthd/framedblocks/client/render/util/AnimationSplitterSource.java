@@ -1,5 +1,6 @@
 package xfacthd.framedblocks.client.render.util;
 
+import net.minecraft.server.packs.resources.ResourceMetadata;
 import com.google.common.base.Preconditions;
 import com.mojang.blaze3d.platform.NativeImage;
 import com.mojang.serialization.Codec;
@@ -91,7 +92,7 @@ public class AnimationSplitterSource implements SpriteSource
         }
 
         @Override
-        public SpriteContents get()
+        public SpriteContents apply(SpriteResourceLoader loader)
         {
             try
             {
@@ -117,7 +118,7 @@ public class AnimationSplitterSource implements SpriteSource
 
                 NativeImage imageOut = new NativeImage(NativeImage.Format.RGBA, frameW, frameH, false);
                 image.copyRect(imageOut, srcX, srcY, 0, 0, frameW, frameH, false, false);
-                return postProcess(new SpriteContents(frame.outLoc, new FrameSize(frameW, frameH), imageOut, AnimationMetadataSection.EMPTY));
+                return postProcess(new SpriteContents(frame.outLoc, new FrameSize(frameW, frameH), imageOut, ResourceMetadata.EMPTY));
             }
             catch (Exception e)
             {

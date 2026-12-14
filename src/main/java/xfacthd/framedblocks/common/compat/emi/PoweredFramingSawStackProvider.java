@@ -1,5 +1,6 @@
 package xfacthd.framedblocks.common.compat.emi;
 
+import net.minecraft.world.item.crafting.RecipeHolder;
 import dev.emi.emi.api.EmiApi;
 import dev.emi.emi.api.EmiStackProvider;
 import dev.emi.emi.api.stack.EmiStack;
@@ -12,12 +13,12 @@ public class PoweredFramingSawStackProvider implements EmiStackProvider<PoweredF
     @Override
     public EmiStackInteraction getStackAt(PoweredFramingSawScreen screen, int x, int y)
     {
-        FramingSawRecipe recipe = screen.getMenu().getSelectedRecipe();
+        RecipeHolder<FramingSawRecipe> recipe = screen.getMenu().getSelectedRecipe();
         if (screen.isMouseOverRecipeSlot(x, y) && recipe != null)
         {
             return new EmiStackInteraction(
-                    EmiStack.of(recipe.getResult()),
-                    EmiApi.getRecipeManager().getRecipe(recipe.getId()),
+                    EmiStack.of(recipe.value().getResult()),
+                    EmiApi.getRecipeManager().getRecipe(recipe.id()),
                     false
             );
         }

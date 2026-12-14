@@ -1,5 +1,6 @@
 package xfacthd.framedblocks.common.menu;
 
+import net.minecraft.world.item.crafting.RecipeHolder;
 import com.google.common.base.Preconditions;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
@@ -30,7 +31,7 @@ public class PoweredFramingSawMenu extends AbstractContainerMenu implements IFra
     private final DataSlot recipeStatusSlot;
     private final DataSlot energySlot;
     private final FramingSawRecipeCache cache;
-    private FramingSawRecipe lastRecipe = null;
+    private RecipeHolder<FramingSawRecipe> lastRecipe = null;
 
     public PoweredFramingSawMenu(int windowId, Inventory inv, FriendlyByteBuf buf)
     {
@@ -79,7 +80,7 @@ public class PoweredFramingSawMenu extends AbstractContainerMenu implements IFra
     public void broadcastChanges()
     {
         progressSlot.set(blockEntity.getProgress());
-        FramingSawRecipe recipe = blockEntity.getSelectedRecipe();
+        RecipeHolder<FramingSawRecipe> recipe = blockEntity.getSelectedRecipe();
         if (lastRecipe != recipe)
         {
             recipeIdxSlot.set(recipe == null ? -1 : cache.getRecipes().indexOf(recipe));
@@ -92,10 +93,10 @@ public class PoweredFramingSawMenu extends AbstractContainerMenu implements IFra
         super.broadcastChanges();
     }
 
-    private void handleRecipeChange(FramingSawRecipe recipe)
+    private void handleRecipeChange(RecipeHolder<FramingSawRecipe> recipe)
     {
         lastRecipe = recipe;
-        int additiveCount = recipe != null ? recipe.getAdditives().size() : FramingSawRecipe.MAX_ADDITIVE_COUNT;
+        int additiveCount = recipe != null ? recipe.value().getAdditives().size() : FramingSawRecipe.MAX_ADDITIVE_COUNT;
         for (int i = 0; i < FramingSawRecipe.MAX_ADDITIVE_COUNT; i++)
         {
             AdditiveSlot slot = (AdditiveSlot) getSlot(FramingSawMenu.SLOT_ADDITIVE_FIRST + i);
@@ -112,7 +113,7 @@ public class PoweredFramingSawMenu extends AbstractContainerMenu implements IFra
             return true;
         }
 
-        List<FramingSawRecipe> recipes = cache.getRecipes();
+        List<RecipeHolder<FramingSawRecipe>> recipes = cache.getRecipes();
         if (id >= 0 && id < recipes.size())
         {
             blockEntity.selectRecipe(recipes.get(id));
@@ -121,7 +122,7 @@ public class PoweredFramingSawMenu extends AbstractContainerMenu implements IFra
         return super.clickMenuButton(player, id);
     }
 
-    public FramingSawRecipe getSelectedRecipe()
+    public RecipeHolder<FramingSawRecipe> getSelectedRecipe()
     {
         return lastRecipe;
     }

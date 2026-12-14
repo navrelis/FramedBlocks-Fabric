@@ -151,9 +151,10 @@ public class FramedSignScreen extends Screen
     @Override
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks)
     {
+        super.render(graphics, mouseX, mouseY, partialTicks);
+
         Lighting.setupForEntityInInventory();
 
-        renderBackground(graphics);
         //noinspection ConstantConditions
         graphics.drawCenteredString(font, title, width / 2, 40, ChatFormatting.WHITE.getColor());
 
@@ -162,7 +163,6 @@ public class FramedSignScreen extends Screen
         drawText(graphics);
 
         Lighting.setupFor3DItems();
-        super.render(graphics, mouseX, mouseY, partialTicks);
     }
 
     private void drawSignBlock(GuiGraphics graphics)
