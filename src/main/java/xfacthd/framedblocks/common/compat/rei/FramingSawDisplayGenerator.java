@@ -100,7 +100,7 @@ public final class FramingSawDisplayGenerator implements DynamicDisplayGenerator
         for (FramingSawRecipeAdditive additive : additives)
         {
             int addCount = additive.count() * (outputCount / recipe.getResult().getCount());
-            List<EntryStack<ItemStack>> additiveStacks = additive.ingredient().items().stream().map(ItemStack::new)
+            List<EntryStack<ItemStack>> additiveStacks = additive.ingredient().items().map(ItemStack::new)
                     .map(ItemStack::copy)
                     .peek(s -> s.setCount(addCount))
                     .map(EntryStacks::of)

@@ -1,5 +1,7 @@
 package xfacthd.framedblocks.client.screen;
 
+import net.minecraft.client.renderer.item.ItemStackRenderState;
+import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.client.renderer.RenderType;
@@ -199,11 +201,18 @@ public class FramingSawScreen extends AbstractContainerScreen<FramingSawMenu> im
         return false;
     }
 
+    private boolean usesBlockLight(ItemStack stack)
+    {
+        ItemStackRenderState state = new ItemStackRenderState();
+        minecraft.getItemModelResolver().updateForTopItem(state, stack, ItemDisplayContext.GUI, false, null, null, 0);
+        return state.usesBlockLight();
+    }
+
     protected boolean drawAdditiveStackHint(GuiGraphics graphics, int index, ItemStack additive, List<FramingSawRecipeAdditive> additives, int y)
     {
         if (additive.isEmpty())
         {
-            ItemStack[] items = additives.get(index).ingredient().items().stream().map(ItemStack::new).toArray(ItemStack[]::new);
+            ItemStack[] items = additives.get(index).ingredient().items().map(ItemStack::new).toArray(ItemStack[]::new);
             int t = (int) (System.currentTimeMillis() / 1700) % items.length;
             ClientUtils.renderTransparentFakeItem(graphics, items[t], leftPos + 20, y);
             return true;
@@ -288,7 +297,7 @@ public class FramingSawScreen extends AbstractContainerScreen<FramingSawMenu> im
         {
             appendRecipeFailure(components, recipeHolder);
         }
-        if (recipeHolder != null && minecraft.getItemRenderer().getModel(stack, null, null, 0).usesBlockLight())
+        if (recipeHolder != null && usesBlockLight(stack))
         {
             tooltip = Optional.of(new BlockPreviewTooltipComponent.Component(stack));
         }
@@ -427,14 +436,14 @@ public class FramingSawScreen extends AbstractContainerScreen<FramingSawMenu> im
     private static void appendAdditiveItemOptions(List<Component> components, FramingSawRecipe recipe, int additiveSlot)
     {
         FramingSawRecipeAdditive additive = recipe.getAdditives().get(additiveSlot);
-        if (!additive.isTagBased() && additive.ingredient().items().size() <= 1)
+        if (!additive.isTagBased() && additive.ingredient().items().count() <= 1)
         {
             return;
         }
 
         if (hasShiftDown())
         {
-            for (ItemStack option : additive.ingredient().items().stream().map(ItemStack::new).toArray(ItemStack[]::new))
+            for (ItemStack option : additive.ingredient().items().map(ItemStack::new).toArray(ItemStack[]::new))
             {
                 components.add(Component.literal("- ").append(option.getItem().getName()).withStyle(ChatFormatting.GOLD));
             }
@@ -460,7 +469,7 @@ public class FramingSawScreen extends AbstractContainerScreen<FramingSawMenu> im
             );
         }
 
-        ItemStack[] options = additive.ingredient().items().stream().map(ItemStack::new).toArray(ItemStack[]::new);
+        ItemStack[] options = additive.ingredient().items().map(ItemStack::new).toArray(ItemStack[]::new);
         return Component.translatable(
                 options.length > 1 ? TOOLTIP_HAVE_X_BUT_NEED_Y_ITEM_MULTI : TOOLTIP_HAVE_X_BUT_NEED_Y_ITEM,
                 present,

@@ -86,7 +86,7 @@ public final class OverlayLoader
             Map<ResourceLocation, UnbakedModel> models, ModelLoadingPlugin.Context context
     )
     {
-        context.resolveModel().register(ctx -> models.get(ctx.id()));
+        context.modifyModelOnLoad().register((model, ctx) -> models.getOrDefault(ctx.id(), model));
     }
 
     private static OverlayGeometry read(JsonObject obj) throws JsonParseException

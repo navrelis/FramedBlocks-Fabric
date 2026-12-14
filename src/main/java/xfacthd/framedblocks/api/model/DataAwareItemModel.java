@@ -1,7 +1,8 @@
 package xfacthd.framedblocks.api.model;
 
+import net.fabricmc.fabric.api.renderer.v1.mesh.QuadEmitter;
+import java.util.function.Predicate;
 import net.fabricmc.fabric.api.renderer.v1.material.BlendMode;
-import net.fabricmc.fabric.api.renderer.v1.render.RenderContext;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.resources.model.BakedModel;
@@ -71,6 +72,11 @@ public final class DataAwareItemModel extends BakedModelWrapper<BakedModel>
         return ChunkRenderTypeSet.of(renderType);
     }
 
+    public RenderType getItemRenderType()
+    {
+        return renderTypeList.get(0);
+    }
+
     @Override
     public List<RenderType> getRenderTypes(ItemStack stack, boolean fabulous)
     {
@@ -90,14 +96,14 @@ public final class DataAwareItemModel extends BakedModelWrapper<BakedModel>
     }
 
     @Override
-    public void emitBlockQuads(BlockAndTintGetter level, BlockState state, BlockPos pos, Supplier<RandomSource> randSupplier, RenderContext context)
+    public void emitBlockQuads(QuadEmitter emitter, BlockAndTintGetter level, BlockState state, BlockPos pos, Supplier<RandomSource> randSupplier, Predicate<Direction> cullTest)
     {
-        ModelBridge.emitBlockQuads(this, state, itemData, randSupplier, context);
+        ModelBridge.emitBlockQuads(this, state, itemData, randSupplier, emitter, cullTest);
     }
 
     @Override
-    public void emitItemQuads(ItemStack stack, Supplier<RandomSource> randSupplier, RenderContext context)
+    public void emitItemQuads(QuadEmitter emitter, Supplier<RandomSource> randSupplier)
     {
-        ModelBridge.emitItemQuads(this, null, itemData, renderType, randSupplier, context);
+        ModelBridge.emitItemQuads(this, null, itemData, renderType, randSupplier, emitter);
     }
 }

@@ -58,7 +58,7 @@ public class FramedBannerRenderer implements BlockEntityRenderer<FramedBannerBlo
 
     public FramedBannerRenderer(BlockEntityRendererProvider.Context ctx)
     {
-        ModelPart root = ctx.bakeLayer(ModelLayers.BANNER);
+        ModelPart root = ctx.bakeLayer(ModelLayers.STANDING_BANNER);
         this.pole = root.getChild("pole");
         this.bar = root.getChild("bar");
     }
@@ -207,7 +207,7 @@ public class FramedBannerRenderer implements BlockEntityRenderer<FramedBannerBlo
      */
     public static ModelPart bakeBannerModel(EntityModelSet modelSet)
     {
-        return modelSet.bakeLayer(ModelLayers.BANNER);
+        return modelSet.bakeLayer(ModelLayers.STANDING_BANNER);
     }
 
 

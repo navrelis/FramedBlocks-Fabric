@@ -5,7 +5,6 @@
     "client": [
         "AccessorModelBakerImpl",
         "AccessorModelBakery",
-        "InvokerModelBakerImpl",
         "MixinItemRenderer"
     ],
     "injectors": {

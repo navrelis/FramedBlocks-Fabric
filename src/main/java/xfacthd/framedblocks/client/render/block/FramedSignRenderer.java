@@ -1,5 +1,6 @@
 package xfacthd.framedblocks.client.render.block;
 
+import net.minecraft.client.renderer.blockentity.AbstractSignRenderer;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
@@ -118,7 +119,7 @@ public class FramedSignRenderer implements BlockEntityRenderer<FramedSignBlockEn
         if (text.hasGlowingText())
         {
             textColor = text.getColor().getTextColor();
-            outline = SignRenderer.isOutlineVisible(pos, textColor);
+            outline = AbstractSignRenderer.isOutlineVisible(pos, textColor);
             textLight = LightTexture.FULL_BRIGHT;
         }
         else

@@ -1,12 +1,12 @@
 package xfacthd.framedblocks.platform.model;
 
-import net.minecraft.world.item.ItemDisplayContext;
+import net.fabricmc.fabric.api.renderer.v1.mesh.QuadEmitter;
+import net.fabricmc.fabric.api.renderer.v1.Renderer;
+import net.fabricmc.fabric.api.renderer.v1.mesh.MutableMesh;
 import com.mojang.logging.LogUtils;
-import net.fabricmc.fabric.api.renderer.v1.RendererAccess;
 import net.fabricmc.fabric.api.renderer.v1.material.BlendMode;
 import net.fabricmc.fabric.api.renderer.v1.material.RenderMaterial;
 import net.fabricmc.fabric.api.renderer.v1.mesh.*;
-import net.fabricmc.fabric.api.renderer.v1.render.RenderContext;
 import net.fabricmc.fabric.api.util.TriState;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.block.model.BakedQuad;
@@ -18,8 +18,6 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
-import org.joml.Vector2f;
-import org.joml.Vector3f;
 import org.slf4j.Logger;
 
 import java.util.*;
@@ -27,22 +25,14 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Supplier;
 
 /**
- * {@link RenderContext} which records the quads a model implementing the Fabric Rendering API emits instead of
- * rendering them, in order to make them available as {@link BakedQuad}s.
+ * Records the quads a model implementing the Fabric Rendering API emits instead of rendering them, in order to make
+ * them available as {@link BakedQuad}s. The model emits into a mesh of the active renderer, the quads of which are
+ * then copied into an int buffer in the vanilla vertex format together with the relevant material properties.
  * <p>
- * The model writes into the emitter of a {@link MeshBuilder} of the active renderer, which is used as scratch
- * storage for a single quad only. When the model emits the quad, the transforms pushed by the model are applied,
- * the quad is copied into an int buffer in the vanilla vertex format together with the relevant material
- * properties and the scratch quad is reset by re-acquiring the emitter. Face culling is disabled as the quads
- * are processed and culled by the model requesting the capture.
- * <p>
- * All state is confined to the thread-local instance, captures may run on any thread
- * <p>
- * Models may rely on the context being the one of the active renderer, which can make them throw when they are
- * handed this one. If the emission of a model throws, the capture falls back to the plain vanilla quads of the model
+ * All state is confined to the thread-local instance, captures may run on any thread. If the emission of a model
+ * throws, the capture falls back to the plain vanilla quads of the model
  */
-@SuppressWarnings("removal")
-final class QuadCapturer implements RenderContext, Supplier<RandomSource>
+final class QuadCapturer implements Supplier<RandomSource>
 {
     static final int VERTEX_DATA_SIZE = QuadView.VANILLA_QUAD_STRIDE;
     private static final ThreadLocal<QuadCapturer> INSTANCES = ThreadLocal.withInitial(QuadCapturer::new);
@@ -50,9 +40,8 @@ final class QuadCapturer implements RenderContext, Supplier<RandomSource>
     private static final Direction[] DIRECTIONS = Direction.values();
     private static final Set<String> FALLBACK_LOGGED = ConcurrentHashMap.newKeySet();
 
-    private final MeshBuilder meshBuilder = RendererAccess.INSTANCE.getRenderer().meshBuilder();
-    private final Emitter emitter = new Emitter();
-    private final ArrayList<QuadTransform> transforms = new ArrayList<>();
+    private MutableMesh mesh;
+    private QuadEmitter emitter;
     private final RandomSource random = RandomSource.create();
     private final CapturedQuads.Key probeKey = new CapturedQuads.Key();
     private int[] buffer = new int[CapturedQuads.QUAD_STRIDE * 12];
@@ -73,7 +62,17 @@ final class QuadCapturer implements RenderContext, Supplier<RandomSource>
         if (capturer.active)
         {
             // Captures can only nest when a captured model requests a capture itself
+            QuadCapturer outer = capturer;
             capturer = new QuadCapturer();
+            INSTANCES.set(capturer);
+            try
+            {
+                return capturer.run(model, level, state, pos, seed);
+            }
+            finally
+            {
+                INSTANCES.set(outer);
+            }
         }
         return capturer.run(model, level, state, pos, seed);
     }
@@ -84,11 +83,13 @@ final class QuadCapturer implements RenderContext, Supplier<RandomSource>
         this.state = state;
         this.seed = seed;
         this.size = 0;
+        this.mesh = Renderer.get().mutableMesh();
+        this.emitter = mesh.emitter();
         try
         {
             try
             {
-                model.emitBlockQuads(level, state, pos, this, this);
+                model.emitBlockQuads(emitter, level, state, pos, this, face -> false);
             }
             catch (RuntimeException | LinkageError e)
             {
@@ -99,17 +100,20 @@ final class QuadCapturer implements RenderContext, Supplier<RandomSource>
                             model.getClass().getName(), state, e
                     );
                 }
-                size = 0;
-                transforms.clear();
+                // The mesh may have been left with transforms of the failed model
+                this.mesh = Renderer.get().mutableMesh();
+                this.emitter = mesh.emitter();
                 accept(model, state);
             }
+            mesh.forEach(this::record);
             return CapturedQuads.intern(probeKey.set(model, state, buffer, size));
         }
         finally
         {
             this.active = false;
             this.state = null;
-            this.transforms.clear();
+            this.mesh = null;
+            this.emitter = null;
             this.probeKey.clear();
         }
     }
@@ -145,7 +149,7 @@ final class QuadCapturer implements RenderContext, Supplier<RandomSource>
             meta |= CapturedQuads.META_FLAG_SHADE;
         }
         buffer[size + CapturedQuads.META_OFFSET] = meta;
-        buffer[size + CapturedQuads.TINT_OFFSET] = material.disableColorIndex() ? -1 : quad.colorIndex();
+        buffer[size + CapturedQuads.TINT_OFFSET] = quad.tintIndex();
 
         size += CapturedQuads.QUAD_STRIDE;
     }
@@ -157,333 +161,21 @@ final class QuadCapturer implements RenderContext, Supplier<RandomSource>
         return random;
     }
 
-    @Override
-    public QuadEmitter getEmitter()
+    static boolean emitVanilla(BakedModel model, @Nullable BlockState state, QuadEmitter emitter)
     {
-        emitter.reset();
-        return emitter;
+        QuadCapturer capturer = INSTANCES.get();
+        if (!capturer.active || capturer.emitter != emitter) return false;
+        capturer.accept(model, state);
+        return true;
     }
 
-    @Override
-    public boolean hasTransform()
+    private void accept(BakedModel model, @Nullable BlockState state)
     {
-        return !transforms.isEmpty();
-    }
-
-    @Override
-    public void pushTransform(QuadTransform transform)
-    {
-        transforms.add(Objects.requireNonNull(transform));
-    }
-
-    @Override
-    public void popTransform()
-    {
-        transforms.removeLast();
-    }
-
-    @Override
-    public boolean isFaceCulled(@Nullable Direction face)
-    {
-        return false;
-    }
-
-    @Override
-    public ItemDisplayContext itemTransformationMode()
-    {
-        return ItemDisplayContext.NONE;
-    }
-
-    /**
-     * Emit the vanilla quads of the given model into this capture
-     */
-    public void accept(BakedModel model, @Nullable BlockState state)
-    {
-        emitter.reset();
         int ao = model.useAmbientOcclusion() ? ModelBridge.AO_DEFAULT : ModelBridge.AO_FALSE;
         for (int i = 0; i <= DIRECTIONS.length; i++)
         {
             Direction cullFace = i < DIRECTIONS.length ? DIRECTIONS[i] : null;
             ModelBridge.emitQuads(emitter, model.getQuads(state, cullFace, get()), cullFace, BlendMode.DEFAULT.ordinal(), ao, null);
-        }
-    }
-
-
-
-    /**
-     * {@link QuadEmitter} forwarding everything to the scratch quad of the mesh builder, intercepting only
-     * {@link #emit()}
-     */
-    private final class Emitter implements QuadEmitter
-    {
-        private QuadEmitter delegate = meshBuilder.getEmitter();
-
-        /**
-         * Acquiring the emitter of a mesh builder invalidates and thereby clears the previously written quad
-         */
-        void reset()
-        {
-            delegate = meshBuilder.getEmitter();
-        }
-
-        @Override
-        public QuadEmitter emit()
-        {
-            QuadEmitter quad = delegate;
-            boolean accepted = true;
-            for (int i = transforms.size() - 1; i >= 0; i--)
-            {
-                if (!transforms.get(i).transform(quad))
-                {
-                    accepted = false;
-                    break;
-                }
-            }
-            if (accepted)
-            {
-                record(quad);
-            }
-            reset();
-            return this;
-        }
-
-        @Override
-        public QuadEmitter pos(int vertexIndex, float x, float y, float z)
-        {
-            delegate.pos(vertexIndex, x, y, z);
-            return this;
-        }
-
-        @Override
-        public QuadEmitter color(int vertexIndex, int color)
-        {
-            delegate.color(vertexIndex, color);
-            return this;
-        }
-
-        @Override
-        public QuadEmitter uv(int vertexIndex, float u, float v)
-        {
-            delegate.uv(vertexIndex, u, v);
-            return this;
-        }
-
-        @Override
-        public QuadEmitter spriteBake(TextureAtlasSprite sprite, int bakeFlags)
-        {
-            delegate.spriteBake(sprite, bakeFlags);
-            return this;
-        }
-
-        @Override
-        public QuadEmitter lightmap(int vertexIndex, int lightmap)
-        {
-            delegate.lightmap(vertexIndex, lightmap);
-            return this;
-        }
-
-        @Override
-        public QuadEmitter normal(int vertexIndex, float x, float y, float z)
-        {
-            delegate.normal(vertexIndex, x, y, z);
-            return this;
-        }
-
-        @Override
-        public QuadEmitter cullFace(@Nullable Direction face)
-        {
-            delegate.cullFace(face);
-            return this;
-        }
-
-        @Override
-        public QuadEmitter nominalFace(@Nullable Direction face)
-        {
-            delegate.nominalFace(face);
-            return this;
-        }
-
-        @Override
-        public QuadEmitter material(RenderMaterial material)
-        {
-            delegate.material(material);
-            return this;
-        }
-
-        @Override
-        public QuadEmitter colorIndex(int colorIndex)
-        {
-            delegate.colorIndex(colorIndex);
-            return this;
-        }
-
-        @Override
-        public QuadEmitter tag(int tag)
-        {
-            delegate.tag(tag);
-            return this;
-        }
-
-        @Override
-        public QuadEmitter copyFrom(QuadView quad)
-        {
-            delegate.copyFrom(quad);
-            return this;
-        }
-
-        @Override
-        public QuadEmitter fromVanilla(int[] quadData, int startIndex)
-        {
-            delegate.fromVanilla(quadData, startIndex);
-            return this;
-        }
-
-        @Override
-        public QuadEmitter fromVanilla(BakedQuad quad, RenderMaterial material, @Nullable Direction cullFace)
-        {
-            delegate.fromVanilla(quad, material, cullFace);
-            return this;
-        }
-
-        @Override
-        public float x(int vertexIndex)
-        {
-            return delegate.x(vertexIndex);
-        }
-
-        @Override
-        public float y(int vertexIndex)
-        {
-            return delegate.y(vertexIndex);
-        }
-
-        @Override
-        public float z(int vertexIndex)
-        {
-            return delegate.z(vertexIndex);
-        }
-
-        @Override
-        public float posByIndex(int vertexIndex, int coordinateIndex)
-        {
-            return delegate.posByIndex(vertexIndex, coordinateIndex);
-        }
-
-        @Override
-        public Vector3f copyPos(int vertexIndex, @Nullable Vector3f target)
-        {
-            return delegate.copyPos(vertexIndex, target);
-        }
-
-        @Override
-        public int color(int vertexIndex)
-        {
-            return delegate.color(vertexIndex);
-        }
-
-        @Override
-        public float u(int vertexIndex)
-        {
-            return delegate.u(vertexIndex);
-        }
-
-        @Override
-        public float v(int vertexIndex)
-        {
-            return delegate.v(vertexIndex);
-        }
-
-        @Override
-        public Vector2f copyUv(int vertexIndex, @Nullable Vector2f target)
-        {
-            return delegate.copyUv(vertexIndex, target);
-        }
-
-        @Override
-        public int lightmap(int vertexIndex)
-        {
-            return delegate.lightmap(vertexIndex);
-        }
-
-        @Override
-        public boolean hasNormal(int vertexIndex)
-        {
-            return delegate.hasNormal(vertexIndex);
-        }
-
-        @Override
-        public float normalX(int vertexIndex)
-        {
-            return delegate.normalX(vertexIndex);
-        }
-
-        @Override
-        public float normalY(int vertexIndex)
-        {
-            return delegate.normalY(vertexIndex);
-        }
-
-        @Override
-        public float normalZ(int vertexIndex)
-        {
-            return delegate.normalZ(vertexIndex);
-        }
-
-        @Nullable
-        @Override
-        public Vector3f copyNormal(int vertexIndex, @Nullable Vector3f target)
-        {
-            return delegate.copyNormal(vertexIndex, target);
-        }
-
-        @Nullable
-        @Override
-        public Direction cullFace()
-        {
-            return delegate.cullFace();
-        }
-
-        @Override
-        public Direction lightFace()
-        {
-            return delegate.lightFace();
-        }
-
-        @Nullable
-        @Override
-        public Direction nominalFace()
-        {
-            return delegate.nominalFace();
-        }
-
-        @Override
-        public Vector3f faceNormal()
-        {
-            return delegate.faceNormal();
-        }
-
-        @Override
-        public RenderMaterial material()
-        {
-            return delegate.material();
-        }
-
-        @Override
-        public int colorIndex()
-        {
-            return delegate.colorIndex();
-        }
-
-        @Override
-        public int tag()
-        {
-            return delegate.tag();
-        }
-
-        @Override
-        public void toVanilla(int[] target, int targetIndex)
-        {
-            delegate.toVanilla(target, targetIndex);
         }
     }
 }

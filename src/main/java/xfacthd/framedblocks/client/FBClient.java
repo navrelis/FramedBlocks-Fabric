@@ -8,7 +8,6 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.particle.v1.ParticleFactoryRegistry;
-import net.fabricmc.fabric.api.client.rendering.v1.BuiltinItemRendererRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.ColorProviderRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
 import net.fabricmc.fabric.api.client.rendering.v1.TooltipComponentCallback;
@@ -16,20 +15,103 @@ import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents;
 import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
 import net.fabricmc.fabric.api.resource.ResourceReloadListenerKeys;
 import net.fabricmc.fabric.api.resource.SimpleSynchronousResourceReloadListener;
+import net.minecraft.client.renderer.item.ItemModels;
+import net.minecraft.client.renderer.item.properties.conditional.ConditionalItemModelProperties;
+import net.minecraft.client.renderer.special.SpecialModelRenderers;
+import xfacthd.framedblocks.client.itemmodel.FramedBlockItemModel;
+import xfacthd.framedblocks.client.itemmodel.TankItemModel;
+import xfacthd.framedblocks.client.render.item.BlueprintProperty;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.item.ItemModels;
+import net.minecraft.client.renderer.item.properties.conditional.ConditionalItemModelProperties;
+import net.minecraft.client.renderer.special.SpecialModelRenderers;
+import xfacthd.framedblocks.client.itemmodel.FramedBlockItemModel;
+import xfacthd.framedblocks.client.itemmodel.TankItemModel;
+import xfacthd.framedblocks.client.render.item.BlueprintProperty;
 import net.minecraft.client.gui.screens.MenuScreens;
+import net.minecraft.client.renderer.item.ItemModels;
+import net.minecraft.client.renderer.item.properties.conditional.ConditionalItemModelProperties;
+import net.minecraft.client.renderer.special.SpecialModelRenderers;
+import xfacthd.framedblocks.client.itemmodel.FramedBlockItemModel;
+import xfacthd.framedblocks.client.itemmodel.TankItemModel;
+import xfacthd.framedblocks.client.render.item.BlueprintProperty;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.item.ItemModels;
+import net.minecraft.client.renderer.item.properties.conditional.ConditionalItemModelProperties;
+import net.minecraft.client.renderer.special.SpecialModelRenderers;
+import xfacthd.framedblocks.client.itemmodel.FramedBlockItemModel;
+import xfacthd.framedblocks.client.itemmodel.TankItemModel;
+import xfacthd.framedblocks.client.render.item.BlueprintProperty;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
+import net.minecraft.client.renderer.item.ItemModels;
+import net.minecraft.client.renderer.item.properties.conditional.ConditionalItemModelProperties;
+import net.minecraft.client.renderer.special.SpecialModelRenderers;
+import xfacthd.framedblocks.client.itemmodel.FramedBlockItemModel;
+import xfacthd.framedblocks.client.itemmodel.TankItemModel;
+import xfacthd.framedblocks.client.render.item.BlueprintProperty;
 import net.minecraft.client.renderer.texture.TextureAtlas;
+import net.minecraft.client.renderer.item.ItemModels;
+import net.minecraft.client.renderer.item.properties.conditional.ConditionalItemModelProperties;
+import net.minecraft.client.renderer.special.SpecialModelRenderers;
+import xfacthd.framedblocks.client.itemmodel.FramedBlockItemModel;
+import xfacthd.framedblocks.client.itemmodel.TankItemModel;
+import xfacthd.framedblocks.client.render.item.BlueprintProperty;
 import net.minecraft.client.renderer.texture.atlas.SpriteSources;
+import net.minecraft.client.renderer.item.ItemModels;
+import net.minecraft.client.renderer.item.properties.conditional.ConditionalItemModelProperties;
+import net.minecraft.client.renderer.special.SpecialModelRenderers;
+import xfacthd.framedblocks.client.itemmodel.FramedBlockItemModel;
+import xfacthd.framedblocks.client.itemmodel.TankItemModel;
+import xfacthd.framedblocks.client.render.item.BlueprintProperty;
 import net.minecraft.core.Holder;
+import net.minecraft.client.renderer.item.ItemModels;
+import net.minecraft.client.renderer.item.properties.conditional.ConditionalItemModelProperties;
+import net.minecraft.client.renderer.special.SpecialModelRenderers;
+import xfacthd.framedblocks.client.itemmodel.FramedBlockItemModel;
+import xfacthd.framedblocks.client.itemmodel.TankItemModel;
+import xfacthd.framedblocks.client.render.item.BlueprintProperty;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.client.renderer.item.ItemModels;
+import net.minecraft.client.renderer.item.properties.conditional.ConditionalItemModelProperties;
+import net.minecraft.client.renderer.special.SpecialModelRenderers;
+import xfacthd.framedblocks.client.itemmodel.FramedBlockItemModel;
+import xfacthd.framedblocks.client.itemmodel.TankItemModel;
+import xfacthd.framedblocks.client.render.item.BlueprintProperty;
 import net.minecraft.server.packs.PackType;
+import net.minecraft.client.renderer.item.ItemModels;
+import net.minecraft.client.renderer.item.properties.conditional.ConditionalItemModelProperties;
+import net.minecraft.client.renderer.special.SpecialModelRenderers;
+import xfacthd.framedblocks.client.itemmodel.FramedBlockItemModel;
+import xfacthd.framedblocks.client.itemmodel.TankItemModel;
+import xfacthd.framedblocks.client.render.item.BlueprintProperty;
 import net.minecraft.server.packs.resources.ResourceManager;
+import net.minecraft.client.renderer.item.ItemModels;
+import net.minecraft.client.renderer.item.properties.conditional.ConditionalItemModelProperties;
+import net.minecraft.client.renderer.special.SpecialModelRenderers;
+import xfacthd.framedblocks.client.itemmodel.FramedBlockItemModel;
+import xfacthd.framedblocks.client.itemmodel.TankItemModel;
+import xfacthd.framedblocks.client.render.item.BlueprintProperty;
 import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
-import net.minecraft.world.level.ItemLike;
+import net.minecraft.client.renderer.item.ItemModels;
+import net.minecraft.client.renderer.item.properties.conditional.ConditionalItemModelProperties;
+import net.minecraft.client.renderer.special.SpecialModelRenderers;
+import xfacthd.framedblocks.client.itemmodel.FramedBlockItemModel;
+import xfacthd.framedblocks.client.itemmodel.TankItemModel;
+import xfacthd.framedblocks.client.render.item.BlueprintProperty;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.client.renderer.item.ItemModels;
+import net.minecraft.client.renderer.item.properties.conditional.ConditionalItemModelProperties;
+import net.minecraft.client.renderer.special.SpecialModelRenderers;
+import xfacthd.framedblocks.client.itemmodel.FramedBlockItemModel;
+import xfacthd.framedblocks.client.itemmodel.TankItemModel;
+import xfacthd.framedblocks.client.render.item.BlueprintProperty;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.client.renderer.item.ItemModels;
+import net.minecraft.client.renderer.item.properties.conditional.ConditionalItemModelProperties;
+import net.minecraft.client.renderer.special.SpecialModelRenderers;
+import xfacthd.framedblocks.client.itemmodel.FramedBlockItemModel;
+import xfacthd.framedblocks.client.itemmodel.TankItemModel;
+import xfacthd.framedblocks.client.render.item.BlueprintProperty;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import org.jetbrains.annotations.Nullable;
@@ -76,9 +158,7 @@ import xfacthd.framedblocks.client.render.color.FramedFlowerPotColor;
 import xfacthd.framedblocks.client.render.color.FramedTargetBlockColor;
 import xfacthd.framedblocks.client.render.debug.FramedBlockDebugRenderer;
 import xfacthd.framedblocks.client.render.debug.impl.*;
-import xfacthd.framedblocks.client.render.item.BlueprintPropertyOverride;
 import xfacthd.framedblocks.client.render.item.BannerItemRenderer;
-import xfacthd.framedblocks.client.render.item.TankItemRenderer;
 import xfacthd.framedblocks.client.render.particle.ClientBlockEffects;
 import xfacthd.framedblocks.client.render.particle.FluidSpriteParticle;
 import xfacthd.framedblocks.client.render.special.*;
@@ -149,7 +229,6 @@ public final class FBClient implements ClientModInitializer
         // Config screen provided by Forge Config API Port, shown through Mod Menu
         ConfigScreenFactoryRegistry.INSTANCE.register(FramedConstants.MOD_ID, ConfigurationScreen::new);
 
-        BlueprintPropertyOverride.register();
 
         // Hooks the "framedblocks_fabric:overlay" model type into model loading
         OverlayLoader.init();
@@ -192,17 +271,6 @@ public final class FBClient implements ClientModInitializer
         ColorProviderRegistry.BLOCK.register(FramedBlockColor.INSTANCE, blocks);
         ColorProviderRegistry.BLOCK.register(FramedFlowerPotColor.INSTANCE, FBContent.BLOCK_FRAMED_FLOWER_POT.value());
         ColorProviderRegistry.BLOCK.register(FramedTargetBlockColor.INSTANCE, FBContent.BLOCK_FRAMED_TARGET.value());
-
-        ItemLike[] items = FBContent.getRegisteredBlocks()
-                .stream()
-                .map(Holder::value)
-                .filter(IFramedBlock.class::isInstance)
-                .map(IFramedBlock.class::cast)
-                .filter(FBClient::useDefaultColorHandler)
-                .toArray(ItemLike[]::new);
-
-        ColorProviderRegistry.ITEM.register(FramedBlockColor.INSTANCE, items);
-        ColorProviderRegistry.ITEM.register(FramedTargetBlockColor.INSTANCE, FBContent.BLOCK_FRAMED_TARGET.value());
     }
 
     // The "render_type" key of the model JSONs is ignored by the Fabric Rendering API
@@ -244,8 +312,10 @@ public final class FBClient implements ClientModInitializer
 
     private static void registerItemRenderers()
     {
-        BuiltinItemRendererRegistry.INSTANCE.register(FBContent.BLOCK_FRAMED_TANK.value().asItem(), new TankItemRenderer());
-        BuiltinItemRendererRegistry.INSTANCE.register(FBContent.BLOCK_FRAMED_BANNER.value().asItem(), new BannerItemRenderer());
+        ItemModels.ID_MAPPER.put(FramedBlockItemModel.Unbaked.ID, FramedBlockItemModel.Unbaked.CODEC);
+        ItemModels.ID_MAPPER.put(TankItemModel.Unbaked.ID, TankItemModel.Unbaked.CODEC);
+        SpecialModelRenderers.ID_MAPPER.put(BannerItemRenderer.Unbaked.ID, BannerItemRenderer.Unbaked.CODEC);
+        ConditionalItemModelProperties.ID_MAPPER.put(BlueprintProperty.HAS_DATA, BlueprintProperty.TYPE);
     }
 
     private static void registerSpriteSources()

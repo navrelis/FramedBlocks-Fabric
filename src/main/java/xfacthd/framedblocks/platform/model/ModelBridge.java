@@ -1,12 +1,11 @@
 package xfacthd.framedblocks.platform.model;
 
+import java.util.function.Predicate;
+import net.fabricmc.fabric.api.client.model.loading.v1.UnwrappableBakedModel;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.fabricmc.fabric.api.renderer.v1.Renderer;
-import net.fabricmc.fabric.api.renderer.v1.RendererAccess;
 import net.fabricmc.fabric.api.renderer.v1.material.*;
 import net.fabricmc.fabric.api.renderer.v1.mesh.QuadEmitter;
-import net.fabricmc.fabric.api.renderer.v1.model.WrapperBakedModel;
-import net.fabricmc.fabric.api.renderer.v1.render.RenderContext;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.model.BakedQuad;
@@ -247,10 +246,10 @@ public final class ModelBridge
      * @param data The fully resolved model data, see {@link IBakedModelExtension#getModelData(BlockAndTintGetter, BlockPos, BlockState, ModelData)}
      */
     public static void emitBlockQuads(
-            IBakedModelExtension model, BlockState state, ModelData data, Supplier<RandomSource> randSupplier, RenderContext context
+            IBakedModelExtension model, BlockState state, ModelData data, Supplier<RandomSource> randSupplier, QuadEmitter emitter, Predicate<Direction> cullTest
     )
     {
-        emitBlockQuads(model, state, data, randSupplier, context, true, null, AuxLight.isGlowing(state));
+        emitBlockQuads(model, state, data, randSupplier, emitter, cullTest, true, null, AuxLight.isGlowing(state));
     }
 
     /**
@@ -269,25 +268,22 @@ public final class ModelBridge
             BlockState state,
             ModelData data,
             Supplier<RandomSource> randSupplier,
-            RenderContext context,
+            QuadEmitter emitter,
+            Predicate<Direction> cullTest,
             boolean emitUncullable,
             @Nullable TintIndexMapper tintMapper,
             boolean noDefaultAo
     )
     {
         int culledFaces = emitUncullable ? 0 : (1 << DIRECTIONS.length);
-        if (!context.hasTransform())
+        for (int i = 0; i < DIRECTIONS.length; i++)
         {
-            for (int i = 0; i < DIRECTIONS.length; i++)
+            if (cullTest.test(DIRECTIONS[i]))
             {
-                if (context.isFaceCulled(DIRECTIONS[i]))
-                {
-                    culledFaces |= 1 << i;
-                }
+                culledFaces |= 1 << i;
             }
         }
 
-        QuadEmitter emitter = context.getEmitter();
         List<RenderType> renderTypes = model.getRenderTypes(state, randSupplier.get(), data).asList();
         for (int i = 0; i < renderTypes.size(); i++)
         {
@@ -317,10 +313,9 @@ public final class ModelBridge
      * @param renderType The chunk render type determining the blend mode of the quads
      */
     public static void emitItemQuads(
-            IBakedModelExtension model, @Nullable BlockState state, ModelData data, RenderType renderType, Supplier<RandomSource> randSupplier, RenderContext context
+            IBakedModelExtension model, @Nullable BlockState state, ModelData data, RenderType renderType, Supplier<RandomSource> randSupplier, QuadEmitter emitter
     )
     {
-        QuadEmitter emitter = context.getEmitter();
         int blendMode = RenderTypeHelper.getBlendMode(renderType).ordinal();
         for (int i = 0; i <= DIRECTIONS.length; i++)
         {
@@ -337,10 +332,9 @@ public final class ModelBridge
      *                  block or item being rendered
      */
     public static void emitVanillaQuads(
-            BakedModel model, @Nullable BlockState state, BlendMode blendMode, Supplier<RandomSource> randSupplier, RenderContext context
+            BakedModel model, @Nullable BlockState state, BlendMode blendMode, Supplier<RandomSource> randSupplier, QuadEmitter emitter
     )
     {
-        QuadEmitter emitter = context.getEmitter();
         int ambientOcclusion = model.useAmbientOcclusion() ? AO_DEFAULT : AO_FALSE;
         for (int i = 0; i <= DIRECTIONS.length; i++)
         {
@@ -352,19 +346,14 @@ public final class ModelBridge
 
     /**
      * Capture hook for foreign models whose emission ends up in the default implementation of
-     * {@link BakedModel#emitBlockQuads(BlockAndTintGetter, BlockState, BlockPos, Supplier, RenderContext)}, which
+     * {@code BakedModel#emitBlockQuads()}, which
      * is replaced by renderers that expect their own render context (Sodium). If the given context is a capture
      * context, the vanilla quads of the model are emitted into it.
      * @return true if the quads were emitted and the default implementation must not run
      */
-    public static boolean emitVanillaIntoCapture(BakedModel model, @Nullable BlockState state, RenderContext context)
+    public static boolean emitVanillaIntoCapture(BakedModel model, @Nullable BlockState state, QuadEmitter emitter)
     {
-        if (context instanceof QuadCapturer capturer)
-        {
-            capturer.accept(model, state);
-            return true;
-        }
-        return false;
+        return QuadCapturer.emitVanilla(model, state, emitter);
     }
 
     /**
@@ -372,12 +361,13 @@ public final class ModelBridge
      * that the wrapped model is one of ours. Capturing such a wrapper would make a framed block without camo capture
      * itself indefinitely, as its no-camo content refers to its own state. The wrapped model is therefore used directly.
      */
-    private static BakedModel unwrapOwnModel(BakedModel model)
+    public static BakedModel unwrapOwnModel(BakedModel model)
     {
         BakedModel inner = model;
-        while (inner instanceof WrapperBakedModel wrapper)
+        BakedModel next;
+        while (inner instanceof UnwrappableBakedModel wrapper && (next = wrapper.getWrappedModel()) != null && next != inner)
         {
-            inner = wrapper.getWrappedModel();
+            inner = next;
         }
         return inner instanceof IBakedModelExtension ? inner : model;
     }
@@ -404,7 +394,7 @@ public final class ModelBridge
             emitter.fromVanilla(quad, materials[idx], cullFace);
             if (tintMapper != null && quad.isTinted())
             {
-                emitter.colorIndex(tintMapper.map(quad.getTintIndex()));
+                emitter.tintIndex(tintMapper.map(quad.getTintIndex()));
             }
             emitter.emit();
         }
@@ -443,12 +433,7 @@ public final class ModelBridge
 
         private static RenderMaterial[] build()
         {
-            Renderer renderer = RendererAccess.INSTANCE.getRenderer();
-            if (renderer == null)
-            {
-                throw new IllegalStateException("No renderer implementing the Fabric Rendering API is present");
-            }
-
+            Renderer renderer = Renderer.get();
             net.fabricmc.fabric.api.util.TriState[] aoModes = new net.fabricmc.fabric.api.util.TriState[] {
                     net.fabricmc.fabric.api.util.TriState.FALSE,
                     net.fabricmc.fabric.api.util.TriState.DEFAULT,

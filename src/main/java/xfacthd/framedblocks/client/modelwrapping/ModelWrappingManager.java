@@ -90,44 +90,39 @@ public final class ModelWrappingManager
         counter = new ModelCounter();
 
         context.addModels(ADDITIONAL_MODELS);
+        context.modifyBlockModelAfterBake().register(ModelModifier.WRAP_PHASE, ModelWrappingManager::modifyBlockModelAfterBake);
         context.modifyModelAfterBake().register(ModelModifier.WRAP_PHASE, ModelWrappingManager::modifyModelAfterBake);
     }
 
     private static BakedModel modifyModelAfterBake(@Nullable BakedModel model, ModelModifier.AfterBake.Context context)
     {
-        ModelResourceLocation location = context.topLevelId();
-        if (location == null)
+        if (model != null && context.settings() == BlockModelRotation.X0_Y0)
         {
-            if (model != null && context.settings() == BlockModelRotation.X0_Y0)
+            ResourceLocation id = context.id();
+            if (id.equals(ReinforcementModel.LOCATION.id()))
             {
-                ResourceLocation id = context.resourceId();
-                if (id.equals(ReinforcementModel.LOCATION.id()))
-                {
-                    ReinforcementModel.reload(model);
-                }
-                else if (id.equals(ErrorModel.LOCATION.id()))
-                {
-                    ErrorModel.reload(model);
-                }
+                ReinforcementModel.reload(model);
             }
-            return model;
+            else if (id.equals(ErrorModel.LOCATION.id()))
+            {
+                ErrorModel.reload(model);
+            }
         }
+        return model;
+    }
 
+    private static BakedModel modifyBlockModelAfterBake(@Nullable BakedModel model, ModelModifier.AfterBakeBlock.Context context)
+    {
+        ModelResourceLocation location = context.id();
         ModelWrappingHandler handler = HANDLERS_BY_ID.get(location.id());
         if (handler == null)
         {
             return model;
         }
 
-        ModelLookup modelLookup = new BakingModelLookup(context);
-        TextureLookup textureLookup = TextureLookup.bindBlockAtlas(context.textureGetter());
-        model = handle(handler, location, model, modelLookup, textureLookup, counter);
-
-        if (FramedTankItemModel.isTankItemModel(location))
-        {
-            model = FramedTankItemModel.wrap(model);
-        }
-        return model;
+        ModelLookup modelLookup = new BakingModelLookup(context.baker());
+        TextureLookup textureLookup = TextureLookup.bindBlockAtlas(context.baker().sprites()::get);
+        return handle(handler, location, model, modelLookup, textureLookup, counter);
     }
 
     public static BakedModel handle(ModelResourceLocation id, BakedModel model, ModelLookup modelLookup, TextureLookup textureLookup)
@@ -149,20 +144,12 @@ public final class ModelWrappingManager
             @Nullable ModelCounter counter
     )
     {
-        if (!id.getVariant().equals(ModelResourceLocation.INVENTORY_VARIANT))
+        BlockState state = StateLocationCache.getStateFromLocation(id.id(), handler.getBlock(), id);
+        if (state == null)
         {
-            BlockState state = StateLocationCache.getStateFromLocation(id.id(), handler.getBlock(), id);
-            if (state == null)
-            {
-                return model;
-            }
-            return handler.wrapBlockModel(model, state, modelLookup, textureLookup, counter);
+            return model;
         }
-        else if (handler.handlesItemModel())
-        {
-            return handler.replaceItemModel(modelLookup, textureLookup, counter);
-        }
-        return model;
+        return handler.wrapBlockModel(model, state, modelLookup, textureLookup, counter);
     }
 
     /**
@@ -177,8 +164,8 @@ public final class ModelWrappingManager
         if (counter != null)
         {
             FramedBlocks.LOGGER.debug(
-                    "Wrapped {} unique block models ({} total) and {} item models for {} blocks",
-                    counter.getDistinctCount(), counter.getTotalCount(), counter.getItemCount(), HANDLERS.size()
+                    "Wrapped {} unique block models ({} total) for {} blocks",
+                    counter.getDistinctCount(), counter.getTotalCount(), HANDLERS.size()
             );
         }
     }

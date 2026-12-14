@@ -1,10 +1,13 @@
 package xfacthd.framedblocks.client.render.item;
 
+import com.mojang.serialization.MapCodec;
+import net.minecraft.client.model.geom.EntityModelSet;
+import net.minecraft.client.renderer.special.SpecialModelRenderer;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.ARGB;
+import xfacthd.framedblocks.api.util.ConfigView;
+import xfacthd.framedblocks.api.util.Utils;
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.fabricmc.fabric.api.client.rendering.v1.BuiltinItemRendererRegistry;
-import net.fabricmc.fabric.api.client.rendering.v1.ColorProviderRegistry;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.color.item.ItemColor;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.world.item.ItemDisplayContext;
@@ -23,28 +26,19 @@ import xfacthd.framedblocks.platform.model.ModelData;
  * swing, with the camo stored on the item applied to the flag. The item model inherits the display transforms of
  * {@code minecraft:item/template_banner}, which are applied by the item renderer before this renderer is invoked
  */
-public final class BannerItemRenderer implements BuiltinItemRendererRegistry.DynamicItemRenderer
+public final class BannerItemRenderer implements SpecialModelRenderer<ItemStack>
 {
-    @Nullable
-    private ModelPart pole = null;
-    @Nullable
-    private ModelPart bar = null;
+    private final ModelPart pole;
+    private final ModelPart bar;
     @Nullable
     private CamoContent<?> lastCamo = null;
     private ModelData lastModelData = ModelData.EMPTY;
 
     @Override
-    public void render(ItemStack stack, ItemDisplayContext ctx, PoseStack poseStack, MultiBufferSource buffer, int light, int overlay)
+    public void render(ItemStack stack, ItemDisplayContext ctx, PoseStack poseStack, MultiBufferSource buffer, int light, int overlay, boolean glint)
     {
-        Minecraft mc = Minecraft.getInstance();
-        if (pole == null || bar == null)
-        {
-            ModelPart root = FramedBannerRenderer.bakeBannerModel(mc.getEntityModels());
-            pole = root.getChild("pole");
-            bar = root.getChild("bar");
-        }
-
-        CamoContent<?> camo = stack.getOrDefault(FBContent.DC_TYPE_CAMO_LIST.value(), CamoList.EMPTY).getCamo(0).getContent();
+        CamoList camos = stack.getOrDefault(FBContent.DC_TYPE_CAMO_LIST.value(), CamoList.EMPTY);
+        CamoContent<?> camo = camos.getCamo(0).getContent();
         if (!camo.equals(lastCamo))
         {
             lastCamo = camo;
@@ -52,8 +46,38 @@ public final class BannerItemRenderer implements BuiltinItemRendererRegistry.Dyn
         }
 
         BlockState state = FBContent.BLOCK_FRAMED_BANNER.value().defaultBlockState();
-        ItemColor itemColor = ColorProviderRegistry.ITEM.get(stack.getItem());
-        int color = itemColor != null ? itemColor.getColor(stack, 0) : -1;
+        boolean showCamo = ConfigView.Client.INSTANCE.shouldRenderItemModelsWithCamo();
+        int color = showCamo ? ARGB.opaque(camos.getCamo(0).getTintColor(stack, 0)) : -1;
         FramedBannerRenderer.renderBanner(state, pole, bar, lastModelData, color, 0F, poseStack, buffer, light, overlay);
+    }
+    @Override
+    public ItemStack extractArgument(ItemStack stack)
+    {
+        return stack;
+    }
+
+    private BannerItemRenderer(EntityModelSet entityModels)
+    {
+        ModelPart root = FramedBannerRenderer.bakeBannerModel(entityModels);
+        pole = root.getChild("pole");
+        bar = root.getChild("bar");
+    }
+
+    public record Unbaked() implements SpecialModelRenderer.Unbaked
+    {
+        public static final ResourceLocation ID = Utils.rl("banner");
+        public static final MapCodec<Unbaked> CODEC = MapCodec.unit(new Unbaked());
+
+        @Override
+        public SpecialModelRenderer<?> bake(EntityModelSet entityModels)
+        {
+            return new BannerItemRenderer(entityModels);
+        }
+
+        @Override
+        public MapCodec<Unbaked> type()
+        {
+            return CODEC;
+        }
     }
 }

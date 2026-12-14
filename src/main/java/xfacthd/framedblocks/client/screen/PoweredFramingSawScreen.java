@@ -136,7 +136,7 @@ public class PoweredFramingSawScreen extends AbstractContainerScreen<PoweredFram
                 }
                 else if (!additiveSlot.hasItem())
                 {
-                    ItemStack[] items = additives.get(i).ingredient().items().stream().map(ItemStack::new).toArray(ItemStack[]::new);
+                    ItemStack[] items = additives.get(i).ingredient().items().map(ItemStack::new).toArray(ItemStack[]::new);
                     int t = (int) (System.currentTimeMillis() / 1700) % items.length;
                     int ax = leftPos + additiveSlot.x;
                     int ay = topPos + additiveSlot.y;

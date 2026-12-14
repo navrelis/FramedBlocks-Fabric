@@ -6,7 +6,7 @@ import com.mojang.blaze3d.platform.NativeImage;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents;
-import net.fabricmc.fabric.api.renderer.v1.RendererAccess;
+import net.fabricmc.fabric.api.renderer.v1.Renderer;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.SharedConstants;
 import net.minecraft.client.Minecraft;
@@ -305,8 +305,8 @@ public final class ClientTestHarness
     private String detectRenderer()
     {
         boolean sodium = FabricLoader.getInstance().isModLoaded("sodium");
-        var renderer = RendererAccess.INSTANCE.getRenderer();
-        String rendererClass = renderer != null ? renderer.getClass().getName() : "none";
+        var renderer = Renderer.get();
+        String rendererClass = renderer.getClass().getName();
         return (sodium ? "Sodium" : "Indigo") + " (Fabric Rendering API renderer: " + rendererClass + ")";
     }
     // endregion

@@ -91,12 +91,6 @@ public final class FluidModel implements BakedModel, IBakedModelExtension
     }
 
     @Override
-    public boolean isCustomRenderer()
-    {
-        return false;
-    }
-
-    @Override
     public TextureAtlasSprite getParticleIcon()
     {
         return particles;

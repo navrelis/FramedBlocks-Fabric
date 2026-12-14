@@ -61,29 +61,6 @@ public final class ModelWrappingHandler
         }
     }
 
-    public synchronized BakedModel replaceItemModel(ModelLookup modelLookup, TextureLookup textureLookup, @Nullable ModelCounter counter)
-    {
-        if (itemModelSource == null)
-        {
-            ResourceLocation key = Utils.getKeyOrThrow(block).location();
-            throw new IllegalStateException(
-                    "ModelWrappingHandler for block '" + key + "' does not support item model wrapping"
-            );
-        }
-
-        BakedModel model = visitedStates.get(itemModelSource);
-        if (model == null)
-        {
-            BakedModel srcModel = modelLookup.get(StateLocationCache.getLocationFromState(itemModelSource, null));
-            model = wrapBlockModel(srcModel, itemModelSource, modelLookup, textureLookup, null);
-        }
-        if (counter != null)
-        {
-            counter.incrementItem();
-        }
-        return model;
-    }
-
     private void updateItemModelSource()
     {
         BlockState itemSource = null;
@@ -110,11 +87,6 @@ public final class ModelWrappingHandler
         visitedStates.clear();
         blockModelFactory.reset();
         updateItemModelSource();
-    }
-
-    public boolean handlesItemModel()
-    {
-        return itemModelSource != null;
     }
 
     public StateMerger getStateMerger()

@@ -78,7 +78,7 @@ public final class RecipeCollisions
 
                     if (srcIdx < ingredients.size() && ingredients.get(srcIdx).isPresent())
                     {
-                        items.set(destIdx, new ItemStack(ingredients.get(srcIdx).get().items().getFirst()));
+                        items.set(destIdx, new ItemStack(ingredients.get(srcIdx).get().items().findFirst().orElseThrow()));
                     }
                     else
                     {

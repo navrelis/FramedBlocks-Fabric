@@ -67,7 +67,7 @@ public record AnimationSplitterSource(ResourceLocation resource, List<Frame> fra
             try
             {
                 ResourceMetadata srcMeta = resource.metadata();
-                Optional<AnimationMetadataSection> optAnim = srcMeta.getSection(AnimationMetadataSection.SERIALIZER);
+                Optional<AnimationMetadataSection> optAnim = srcMeta.getSection(AnimationMetadataSection.TYPE);
                 if (optAnim.isEmpty())
                 {
                     throw new IllegalArgumentException("Texture '%s' is not an animated texture".formatted(texPath));
@@ -108,14 +108,14 @@ public record AnimationSplitterSource(ResourceLocation resource, List<Frame> fra
         {
             boolean[] frameFound = new boolean[1];
             int[] maxIdx = new int[] { -1 };
-            anim.forEachFrame((idx, time) ->
+            anim.frames().ifPresent(frames -> frames.forEach(animFrame ->
             {
-                maxIdx[0] = Math.max(maxIdx[0], idx);
-                if (idx == frameIdx)
+                maxIdx[0] = Math.max(maxIdx[0], animFrame.index());
+                if (animFrame.index() == frameIdx)
                 {
                     frameFound[0] = true;
                 }
-            });
+            }));
             if (!frameFound[0] && (maxIdx[0] != -1 || frameIdx >= frameCount))
             {
                 int max = maxIdx[0] != -1 ? maxIdx[0] : frameCount;

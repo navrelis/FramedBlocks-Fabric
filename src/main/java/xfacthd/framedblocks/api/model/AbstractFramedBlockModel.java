@@ -1,14 +1,16 @@
 package xfacthd.framedblocks.api.model;
 
+import net.minecraft.core.Direction;
+import org.jetbrains.annotations.Nullable;
+import net.fabricmc.fabric.api.renderer.v1.mesh.QuadEmitter;
+import java.util.function.Predicate;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.fabricmc.fabric.api.renderer.v1.material.BlendMode;
-import net.fabricmc.fabric.api.renderer.v1.render.RenderContext;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemDisplayContext;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.block.state.BlockState;
 import xfacthd.framedblocks.api.block.IFramedBlock;
@@ -22,10 +24,8 @@ import java.util.function.Supplier;
 
 public abstract class AbstractFramedBlockModel extends BakedModelWrapper<BakedModel>
 {
-    private final List<BakedModel> defaultItemRenderPass = List.of(this);
     protected final BlockState state;
     private final ItemModelInfo itemModelInfo;
-    private final boolean dataRequired;
     private final Map<CamoList, List<BakedModel>> itemModelCache;
 
     protected AbstractFramedBlockModel(BakedModel baseModel, BlockState state, ItemModelInfo itemModelInfo)
@@ -34,7 +34,6 @@ public abstract class AbstractFramedBlockModel extends BakedModelWrapper<BakedMo
         this.state = state;
         boolean isItemModel = state.getBlock() instanceof IFramedBlock block && block.getItemModelSource() == state;
         this.itemModelInfo = isItemModel ? itemModelInfo : null;
-        this.dataRequired = isItemModel && itemModelInfo.isDataRequired();
         this.itemModelCache = isItemModel ? new ConcurrentHashMap<>() : null;
     }
 
@@ -45,27 +44,16 @@ public abstract class AbstractFramedBlockModel extends BakedModelWrapper<BakedMo
     }
 
     @Override
-    public void emitBlockQuads(BlockAndTintGetter level, BlockState state, BlockPos pos, Supplier<RandomSource> randSupplier, RenderContext context)
+    public void emitBlockQuads(QuadEmitter emitter, BlockAndTintGetter level, BlockState state, BlockPos pos, Supplier<RandomSource> randSupplier, Predicate<Direction> cullTest)
     {
         ModelData data = getModelData(level, pos, state, ModelDataHelper.get(level, pos));
-        ModelBridge.emitBlockQuads(this, state, data, randSupplier, context);
+        ModelBridge.emitBlockQuads(this, state, data, randSupplier, emitter, cullTest);
     }
 
     @Override
-    @SuppressWarnings("ForLoopReplaceableByForEach")
-    public void emitItemQuads(ItemStack stack, Supplier<RandomSource> randSupplier, RenderContext context)
+    public void emitItemQuads(QuadEmitter emitter, Supplier<RandomSource> randSupplier)
     {
-        List<BakedModel> renderPasses = getRenderPasses(stack, true);
-        if (renderPasses == defaultItemRenderPass)
-        {
-            ModelBridge.emitVanillaQuads(this, null, BlendMode.CUTOUT, randSupplier, context);
-            return;
-        }
-
-        for (int i = 0; i < renderPasses.size(); i++)
-        {
-            renderPasses.get(i).emitItemQuads(stack, randSupplier, context);
-        }
+        ModelBridge.emitVanillaQuads(this, null, BlendMode.CUTOUT, randSupplier, emitter);
     }
 
     @Override
@@ -85,18 +73,20 @@ public abstract class AbstractFramedBlockModel extends BakedModelWrapper<BakedMo
         return this;
     }
 
-    @Override
-    public List<BakedModel> getRenderPasses(ItemStack stack, boolean cull)
+    /**
+     * {@return the item transform and camo data handler of this model, or null if it is not the item model source}
+     */
+    @Nullable
+    public ItemModelInfo getItemModelInfo()
     {
-        boolean showCamo = ConfigView.Client.INSTANCE.shouldRenderItemModelsWithCamo();
-        if (itemModelInfo == null || (!dataRequired && !showCamo))
-        {
-            return defaultItemRenderPass;
-        }
+        return itemModelInfo;
+    }
 
-        CamoList camos = showCamo ? stack.getOrDefault(Utils.DC_TYPE_CAMO_LIST.get(), CamoList.EMPTY) : CamoList.EMPTY;
-        if (!dataRequired && camos.isEmpty()) return defaultItemRenderPass;
-
+    /**
+     * {@return one model per render type showing the given camos, only usable if this model is the item model source}
+     */
+    public List<BakedModel> getItemRenderPasses(CamoList camos)
+    {
         List<BakedModel> models = itemModelCache.get(camos);
         if (models == null)
         {

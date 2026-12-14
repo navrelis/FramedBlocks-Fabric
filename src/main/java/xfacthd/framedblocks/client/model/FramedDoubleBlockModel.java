@@ -1,6 +1,7 @@
 package xfacthd.framedblocks.client.model;
 
-import net.fabricmc.fabric.api.renderer.v1.render.RenderContext;
+import net.fabricmc.fabric.api.renderer.v1.mesh.QuadEmitter;
+import java.util.function.Predicate;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.BlockRenderDispatcher;
@@ -84,7 +85,7 @@ public final class FramedDoubleBlockModel extends AbstractFramedBlockModel
      * built by {@link #getQuads(BlockState, Direction, RandomSource, ModelData, RenderType)}
      */
     @Override
-    public void emitBlockQuads(BlockAndTintGetter level, BlockState state, BlockPos pos, Supplier<RandomSource> randSupplier, RenderContext context)
+    public void emitBlockQuads(QuadEmitter emitter, BlockAndTintGetter level, BlockState state, BlockPos pos, Supplier<RandomSource> randSupplier, Predicate<Direction> cullTest)
     {
         ModelData data = getModelData(level, pos, state, ModelDataHelper.get(level, pos));
         ModelData dataLeft = Objects.requireNonNullElse(data.get(IFramedDoubleBlockEntity.DATA_ONE), EMPTY_FRAME);
@@ -96,12 +97,12 @@ public final class FramedDoubleBlockModel extends AbstractFramedBlockModel
             boolean leftVisible = !canCullLeft || !hasSolidCamo(dataRight);
             boolean rightVisible = !canCullRight || !hasSolidCamo(dataLeft);
             boolean glowing = AuxLight.isGlowing(state);
-            ModelBridge.emitBlockQuads(modelLeft, dummyStates.getA(), dataLeft, randSupplier, context, leftVisible, null, glowing);
-            ModelBridge.emitBlockQuads(modelRight, dummyStates.getB(), dataRight, randSupplier, context, rightVisible, SECONDARY_TINT_MAPPER, glowing);
+            ModelBridge.emitBlockQuads(modelLeft, dummyStates.getA(), dataLeft, randSupplier, emitter, cullTest, leftVisible, null, glowing);
+            ModelBridge.emitBlockQuads(modelRight, dummyStates.getB(), dataRight, randSupplier, emitter, cullTest, rightVisible, SECONDARY_TINT_MAPPER, glowing);
         }
         else
         {
-            ModelBridge.emitBlockQuads(this, state, data, randSupplier, context);
+            ModelBridge.emitBlockQuads(this, state, data, randSupplier, emitter, cullTest);
         }
     }
 

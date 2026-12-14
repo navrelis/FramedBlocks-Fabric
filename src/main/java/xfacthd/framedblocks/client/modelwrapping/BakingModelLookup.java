@@ -1,11 +1,11 @@
 package xfacthd.framedblocks.client.modelwrapping;
 
+import net.minecraft.client.resources.model.ModelBaker;
+import net.minecraft.client.renderer.block.model.UnbakedBlockStateModel;
 import xfacthd.framedblocks.mixin.client.render.AccessorModelBakerImpl;
-import net.fabricmc.fabric.api.client.model.loading.v1.ModelModifier;
 import net.minecraft.client.resources.model.*;
 import xfacthd.framedblocks.api.model.wrapping.ModelLookup;
 import xfacthd.framedblocks.mixin.client.render.AccessorModelBakery;
-import xfacthd.framedblocks.mixin.client.render.InvokerModelBakerImpl;
 import xfacthd.framedblocks.platform.model.ModelBridge;
 
 /**
@@ -17,11 +17,11 @@ import xfacthd.framedblocks.platform.model.ModelBridge;
  */
 final class BakingModelLookup implements ModelLookup
 {
-    private final ModelModifier.AfterBake.Context context;
+    private final ModelBaker baker;
 
-    BakingModelLookup(ModelModifier.AfterBake.Context context)
+    BakingModelLookup(ModelBaker baker)
     {
-        this.context = context;
+        this.baker = baker;
     }
 
     @Override
@@ -29,21 +29,11 @@ final class BakingModelLookup implements ModelLookup
     {
         if (ModelBridge.isStandalone(id))
         {
-            return context.baker().bake(id.id(), BlockModelRotation.X0_Y0);
+            return baker.bake(id.id(), BlockModelRotation.X0_Y0);
         }
 
-        ModelBakery bakery = ((AccessorModelBakerImpl) context.baker()).framedblocks$getBakery();
-        BakedModel model = bakery.getBakedTopLevelModels().get(id);
-        if (model == null)
-        {
-            UnbakedModel unbakedModel = ((AccessorModelBakery) bakery).framedblocks$getTopLevelModels().get(id);
-            if (unbakedModel != null)
-            {
-                ModelBakery.TextureGetter textureGetter = (location, material) -> context.textureGetter().apply(material);
-                ModelBakery.ModelBakerImpl baker = bakery.new ModelBakerImpl(textureGetter, id);
-                model = ((InvokerModelBakerImpl) baker).framedblocks$bakeUncached(unbakedModel, BlockModelRotation.X0_Y0);
-            }
-        }
-        return model;
+        ModelBakery bakery = ((AccessorModelBakerImpl) baker).framedblocks$getBakery();
+        UnbakedBlockStateModel unbakedModel = ((AccessorModelBakery) bakery).framedblocks$getBlockStateModels().get(id);
+        return unbakedModel == null ? null : unbakedModel.bake(baker);
     }
 }

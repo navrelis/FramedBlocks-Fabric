@@ -1,6 +1,8 @@
 package xfacthd.framedblocks.mixin.client.sodium;
 
-import net.fabricmc.fabric.api.renderer.v1.render.RenderContext;
+import net.fabricmc.fabric.api.renderer.v1.mesh.QuadEmitter;
+import java.util.function.Predicate;
+import net.minecraft.core.Direction;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
@@ -25,15 +27,16 @@ public interface MixinBakedModelSodiumCapture
 {
     @Inject(method = "emitBlockQuads", at = @At("HEAD"), cancellable = true, remap = false)
     private void framedblocks$emitIntoCapture(
+            QuadEmitter emitter,
             BlockAndTintGetter blockView,
             BlockState state,
             BlockPos pos,
             Supplier<RandomSource> randomSupplier,
-            RenderContext context,
+            Predicate<Direction> cullTest,
             CallbackInfo ci
     )
     {
-        if (ModelBridge.emitVanillaIntoCapture((BakedModel) this, state, context))
+        if (ModelBridge.emitVanillaIntoCapture((BakedModel) this, state, emitter))
         {
             ci.cancel();
         }

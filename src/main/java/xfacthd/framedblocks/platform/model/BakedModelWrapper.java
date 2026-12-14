@@ -1,7 +1,8 @@
 package xfacthd.framedblocks.platform.model;
 
+import net.fabricmc.fabric.api.renderer.v1.mesh.QuadEmitter;
+import java.util.function.Predicate;
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.fabricmc.fabric.api.renderer.v1.render.RenderContext;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.model.*;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
@@ -57,12 +58,6 @@ public abstract class BakedModelWrapper<T extends BakedModel> implements BakedMo
     }
 
     @Override
-    public boolean isCustomRenderer()
-    {
-        return originalModel.isCustomRenderer();
-    }
-
-    @Override
     public TextureAtlasSprite getParticleIcon()
     {
         return originalModel.getParticleIcon();
@@ -72,12 +67,6 @@ public abstract class BakedModelWrapper<T extends BakedModel> implements BakedMo
     public ItemTransforms getTransforms()
     {
         return originalModel.getTransforms();
-    }
-
-    @Override
-    public BakedOverrides overrides()
-    {
-        return originalModel.overrides();
     }
 
     @Override
@@ -144,14 +133,14 @@ public abstract class BakedModelWrapper<T extends BakedModel> implements BakedMo
     }
 
     @Override
-    public void emitBlockQuads(BlockAndTintGetter level, BlockState state, BlockPos pos, Supplier<RandomSource> randSupplier, RenderContext context)
+    public void emitBlockQuads(QuadEmitter emitter, BlockAndTintGetter level, BlockState state, BlockPos pos, Supplier<RandomSource> randSupplier, Predicate<Direction> cullTest)
     {
-        originalModel.emitBlockQuads(level, state, pos, randSupplier, context);
+        originalModel.emitBlockQuads(emitter, level, state, pos, randSupplier, cullTest);
     }
 
     @Override
-    public void emitItemQuads(ItemStack stack, Supplier<RandomSource> randSupplier, RenderContext context)
+    public void emitItemQuads(QuadEmitter emitter, Supplier<RandomSource> randSupplier)
     {
-        originalModel.emitItemQuads(stack, randSupplier, context);
+        originalModel.emitItemQuads(emitter, randSupplier);
     }
 }
