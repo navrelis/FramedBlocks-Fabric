@@ -44,7 +44,6 @@ public class FramedFancyPoweredRailBlock extends PoweredRailBlock implements IFr
         super(IFramedBlock.applyDefaultProperties(props, type)
                 .noCollision()
         );
-        this.type = type;
         this.poweredRail = isPoweredRail;
         BlockUtils.configureStandardProperties(this);
     }
