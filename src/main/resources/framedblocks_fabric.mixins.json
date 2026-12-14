@@ -49,7 +49,7 @@
         "client.AccessorModelManager",
         "client.AccessorMultiPlayerGameMode",
         "client.MixinClientPacketListenerSync",
-        "client.MixinLevelRenderer",
+        "client.MixinLevelExtractor",
         "client.MixinMultiPlayerGameMode"
     ],
     "injectors": {
