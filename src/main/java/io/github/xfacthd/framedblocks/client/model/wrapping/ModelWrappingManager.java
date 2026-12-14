@@ -20,8 +20,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.Property;
-import net.neoforged.fml.ModLoader;
-import net.neoforged.neoforge.client.event.RegisterBlockModelsEvent;
+import net.minecraft.client.renderer.block.BuiltInBlockModels;
 import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 
@@ -96,9 +95,10 @@ public final class ModelWrappingManager
         );
     }
 
-    public static void onRegisterBlockModels(RegisterBlockModelsEvent event)
+    public static void onRegisterBlockModels(BuiltInBlockModels.Builder builder)
     {
-        HANDLERS.values().forEach(handler -> handler.registerBlockModelFactory(event));
+        fireRegistration();
+        HANDLERS.values().forEach(handler -> handler.registerBlockModelFactory(builder));
     }
 
     public static void register(Holder<Block> block, ModelWrappingHandler handler)

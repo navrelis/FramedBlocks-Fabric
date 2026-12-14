@@ -1,8 +1,6 @@
 package io.github.xfacthd.framedblocks.platform.model;
 
 import io.github.xfacthd.framedblocks.api.block.IFramedBlock;
-import net.minecraft.client.renderer.ItemBlockRenderTypes;
-import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.client.renderer.block.BlockAndTintGetter;
@@ -15,7 +13,7 @@ import net.minecraft.world.level.material.FluidState;
  * Replacements for the NeoForge rendering hooks {@code IBlockExtension#hidesNeighborFace()} and
  * {@code IBlockExtension#shouldDisplayFluidOverlay()}, called from the render mixins (vanilla
  * {@code ModelBlockRenderer}, Indigo's {@code BlockRenderInfo}, Sodium's {@code FabricBlockAccess},
- * vanilla {@code LiquidBlockRenderer})
+ * vanilla {@code FluidRenderer})
  * <p>
  * Owner: N-B1
  */
@@ -36,7 +34,7 @@ public final class FaceCullingHooks
     public static boolean hidesNeighborFace(BlockGetter level, BlockState state, BlockState adjState, BlockPos adjPos, Direction face)
     {
         return adjState.getBlock() instanceof IFramedBlock block &&
-               ItemBlockRenderTypes.getChunkRenderType(state) != ChunkSectionLayer.SOLID &&
+               !state.canOcclude() &&
                block.hidesNeighborFace(level, adjPos, adjState, state, face.getOpposite());
     }
 

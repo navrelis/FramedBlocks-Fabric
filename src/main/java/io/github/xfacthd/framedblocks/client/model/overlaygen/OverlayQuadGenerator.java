@@ -7,7 +7,7 @@ import net.minecraft.core.Direction;
 import com.mojang.blaze3d.platform.Transparency;
 import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.world.level.lighting.LightEngine;
-import net.neoforged.neoforge.client.model.quad.MutableQuad;
+import io.github.xfacthd.framedblocks.platform.model.MutableQuad;
 import org.joml.Vector3fc;
 
 import java.util.ArrayList;

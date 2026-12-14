@@ -1,5 +1,6 @@
 package io.github.xfacthd.framedblocks.client.render.debug.impl;
 
+import net.minecraft.client.renderer.block.BlockModelResolver;
 import com.mojang.blaze3d.vertex.PoseStack;
 import io.github.xfacthd.framedblocks.api.block.IFramedBlock;
 import io.github.xfacthd.framedblocks.api.block.blockentity.FramedDoubleBlockEntity;
@@ -15,7 +16,6 @@ import io.github.xfacthd.framedblocks.common.FBContent;
 import io.github.xfacthd.framedblocks.common.config.DevToolsConfig;
 import io.github.xfacthd.framedblocks.platform.client.RenderStateData;
 import io.github.xfacthd.framedblocks.platform.model.ModelData;
-import net.fabricmc.fabric.api.renderer.v1.render.FabricBlockModelRenderer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -66,7 +66,7 @@ public class DoubleBlockPartDebugRenderer implements BlockDebugRenderer<FramedDo
         BlockAndTintGetter level = ClientUtils.asTintGetter(be.level());
         ModelData modelData = be.getModelData().derive().with(AbstractFramedBlockData.PROPERTY, MODEL_DATA.get()).build();
         BlockDisplayContext context = new FramedBlockDisplayContext(level, be.getBlockPos(), state, modelData);
-        Minecraft.getInstance().getBlockModelResolver().update(partRenderState, partState, context);
+        new BlockModelResolver(Minecraft.getInstance().getModelManager()).update(partRenderState, partState, context);
 
         renderState.haveGlowingEntities = true;
         RenderStateData.set(renderState, DATA_KEY, partRenderState);

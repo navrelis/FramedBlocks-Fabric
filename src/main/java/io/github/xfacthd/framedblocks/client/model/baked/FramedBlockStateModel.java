@@ -363,7 +363,7 @@ public final class FramedBlockStateModel extends AbstractFramedBlockStateModel
     public int materialFlags(BlockAndTintGetter level, BlockPos pos, BlockState unusedState)
     {
         int flags = 0;
-        ModelData modelData = level.getModelData(pos);
+        ModelData modelData = ModelDataHelper.get(level, pos);
         FramedBlockData blockData = AbstractFramedBlockData.getOrDefault(modelData, state, DEFAULT_DATA);
         CamoContent<?> camoContent = blockData.getCamoContent();
         if (!camoContent.isEmpty())

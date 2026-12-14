@@ -1,5 +1,6 @@
 package io.github.xfacthd.framedblocks.client.model.geometry.cube;
 
+import io.github.xfacthd.framedblocks.platform.model.ModelHelper;
 import io.github.xfacthd.framedblocks.api.model.data.FramedBlockData;
 import io.github.xfacthd.framedblocks.api.model.data.QuadMapBuilder;
 import io.github.xfacthd.framedblocks.api.model.geometry.Geometry;
@@ -80,6 +81,6 @@ public class FramedOneWayWindowGeometry extends Geometry
     @Override
     public int getMaterialFlags(BlockAndTintGetter level, BlockPos pos, ModelData modelData, FramedBlockData blockData)
     {
-        return face != NullableDirection.NONE ? tintedGlassModel.get().materialFlags(level, pos, GLASS_STATE) : 0;
+        return face != NullableDirection.NONE ? ModelHelper.materialFlags(tintedGlassModel.get(), level, pos, GLASS_STATE) : 0;
     }
 }

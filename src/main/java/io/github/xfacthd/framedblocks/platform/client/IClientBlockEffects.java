@@ -1,5 +1,7 @@
 package io.github.xfacthd.framedblocks.platform.client;
 
+import it.unimi.dsi.fastutil.ints.IntList;
+import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.client.particle.ParticleEngine;
 import net.minecraft.client.sounds.SoundManager;
 import net.minecraft.core.BlockPos;
@@ -52,4 +54,9 @@ public interface IClientBlockEffects
     {
         return false;
     }
+
+    /**
+     * Collect the tint colors of the block at the given position, indexed by the tint index of its model quads
+     */
+    default void collectDynamicTintValues(BlockState state, BlockAndTintGetter level, BlockPos pos, IntList tintValues) { }
 }

@@ -1,12 +1,14 @@
 package io.github.xfacthd.framedblocks.client.render.item;
 
+import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
+import net.fabricmc.fabric.api.transfer.v1.client.fluid.FluidVariantRendering;
+import net.minecraft.client.color.block.BlockTintSource;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.serialization.MapCodec;
 import io.github.xfacthd.framedblocks.api.model.util.ModelUtils;
 import io.github.xfacthd.framedblocks.api.util.Utils;
 import io.github.xfacthd.framedblocks.client.render.block.FramedTankRenderer;
 import io.github.xfacthd.framedblocks.common.FBContent;
-import io.github.xfacthd.framedblocks.platform.client.IClientFluidTypeExtensions;
 import io.github.xfacthd.framedblocks.platform.transfer.SimpleFluidContent;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.SubmitNodeCollector;
@@ -14,7 +16,6 @@ import net.minecraft.client.renderer.block.FluidModel;
 import net.minecraft.client.renderer.special.SpecialModelRenderer;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.client.fluid.FluidTintSource;
 import org.joml.Vector3fc;
 import org.jspecify.annotations.Nullable;
 
@@ -32,8 +33,8 @@ public final class TankItemRenderer implements SpecialModelRenderer<SimpleFluidC
         if (content == null || content.isEmpty()) return;
 
         FluidModel fluidModel = ModelUtils.getFluidModel(content.getFluid().defaultFluidState());
-        FluidTintSource tintSource = fluidModel.fluidTintSource();
-        int tint = tintSource != null ? tintSource.colorAsStack(content.copy()) : -1;
+        BlockTintSource tintSource = fluidModel.tintSource();
+        int tint = tintSource != null ? FluidVariantRendering.getColor(FluidVariant.of(content.getFluid())) : -1;
         FramedTankRenderer.submitContents(poseStack, collector, fluidModel, content.getAmount(), tint, light);
     }
 

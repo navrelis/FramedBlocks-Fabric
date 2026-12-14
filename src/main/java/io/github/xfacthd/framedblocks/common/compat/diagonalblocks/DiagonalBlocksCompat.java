@@ -15,6 +15,7 @@ import io.github.xfacthd.framedblocks.platform.Platform;
 import io.github.xfacthd.framedblocks.platform.client.ClientBlockEffects;
 import io.github.xfacthd.framedblocks.platform.event.ModEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
+import net.fabricmc.fabric.api.client.rendering.v1.BlockColorRegistry;
 import net.fabricmc.fabric.api.event.registry.RegistryEntryAddedCallback;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -180,10 +181,18 @@ public final class DiagonalBlocksCompat
         private static void registerBlockEffects()
         {
             GuardedAccess.getBlock(DiagonalBlockTypes.FENCE, FBContent.BLOCK_FRAMED_FENCE).ifPresent(
-                    holder -> ClientBlockEffects.register(FramedClientBlockExtensions.INSTANCE, holder.value())
+                    holder ->
+                    {
+                        ClientBlockEffects.register(FramedClientBlockExtensions.INSTANCE, holder.value());
+                        BlockColorRegistry.register(ClientBlockEffects.TINTS_FACTORY, holder.value());
+                    }
             );
             GuardedAccess.getBlock(DiagonalBlockTypes.WINDOW, FBContent.BLOCK_FRAMED_PANE).ifPresent(
-                    holder -> ClientBlockEffects.register(FramedClientBlockExtensions.INSTANCE, holder.value())
+                    holder ->
+                    {
+                        ClientBlockEffects.register(FramedClientBlockExtensions.INSTANCE, holder.value());
+                        BlockColorRegistry.register(ClientBlockEffects.TINTS_FACTORY, holder.value());
+                    }
             );
         }
     }

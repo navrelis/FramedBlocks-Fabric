@@ -21,9 +21,6 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.fml.ModLoader;
-import net.neoforged.neoforge.client.event.SubmitCustomGeometryEvent;
-import net.neoforged.neoforge.common.NeoForge;
 
 import java.util.IdentityHashMap;
 import java.util.Map;
@@ -71,7 +68,7 @@ public final class FramedBlockDebugRenderer
         RenderStateData.set(renderState, DATA_KEY, new DebugRenderState(pos, renderers));
     }
 
-    private static void onSubmitCustomGeometry(SubmitCustomGeometryEvent event)
+    private static void onCollectSubmits(RenderLevelStageEvent.CollectSubmits event)
     {
         LevelRenderState levelRenderState = event.getLevelRenderState();
         DebugRenderState renderState = RenderStateData.get(levelRenderState, DATA_KEY);
@@ -103,9 +100,9 @@ public final class FramedBlockDebugRenderer
             RENDERERS.add(renderer);
         }));
 
-        // Posted by WorldRenderBridge: END_EXTRACTION and AFTER_ENTITIES
+        // Posted by WorldRenderBridge: END_EXTRACTION and COLLECT_SUBMITS
         ModEvents.addListener(ExtractLevelRenderStateEvent.class, FramedBlockDebugRenderer::onExtractRenderState);
-        ModEvents.addListener(RenderLevelStageEvent.AfterEntities.class, FramedBlockDebugRenderer::onRenderLevelStage);
+        ModEvents.addListener(RenderLevelStageEvent.CollectSubmits.class, FramedBlockDebugRenderer::onCollectSubmits);
     }
 
     private record DebugRenderState(BlockPos pos, Set<BlockDebugRenderer<?>> renderers) { }

@@ -71,7 +71,7 @@ public sealed class QuadModifier permits QuadModifierPool.LeakDetectingQuadModif
         ensureValid();
         if (failed) return null;
 
-        mutableQuad.recomputeNormals(true);
+        mutableQuad.resetNormals();
         BakedQuad newQuad = mutableQuad.toBakedQuad();
         QuadModifierPool.release(this);
         return newQuad;

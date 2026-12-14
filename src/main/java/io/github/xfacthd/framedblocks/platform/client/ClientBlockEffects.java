@@ -1,5 +1,6 @@
 package io.github.xfacthd.framedblocks.platform.client;
 
+import net.fabricmc.fabric.api.client.rendering.v1.BlockTintsFactory;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -18,6 +19,9 @@ public final class ClientBlockEffects
 {
     private static final IClientBlockEffects VANILLA = new IClientBlockEffects() { };
     private static final Map<Block, IClientBlockEffects> EFFECTS = new IdentityHashMap<>();
+
+    public static final BlockTintsFactory TINTS_FACTORY =
+            (state, level, pos, tintValues) -> of(state).collectDynamicTintValues(state, level, pos, tintValues);
 
     public static void register(IClientBlockEffects effects, Block... blocks)
     {

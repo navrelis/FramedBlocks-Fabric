@@ -1,5 +1,7 @@
 package io.github.xfacthd.framedblocks.client.render.debug.impl;
 
+import io.github.xfacthd.framedblocks.platform.model.BakedQuadHelper;
+import io.github.xfacthd.framedblocks.platform.model.ModelDataHelper;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import io.github.xfacthd.framedblocks.api.block.blockentity.IFramedBlockEntity;
@@ -11,7 +13,6 @@ import io.github.xfacthd.framedblocks.api.util.Utils;
 import io.github.xfacthd.framedblocks.common.config.DevToolsConfig;
 import io.github.xfacthd.framedblocks.platform.client.RenderStateData;
 import io.github.xfacthd.framedblocks.platform.model.ModelData;
-import io.github.xfacthd.framedblocks.platform.model.ModelDataHelper;
 import io.github.xfacthd.framedblocks.platform.model.ModelHelper;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import net.minecraft.client.Minecraft;
@@ -55,7 +56,7 @@ public class QuadWindingDebugRenderer implements BlockDebugRenderer<IFramedBlock
         BlockState state = be.getBlockState();
         LocalPlayer player = Objects.requireNonNull(Minecraft.getInstance().player);
 
-        ModelData modelData = Objects.requireNonNull(be.getLevel()).getModelData(pos);
+        ModelData modelData = ModelDataHelper.get(Objects.requireNonNull(be.getLevel()), pos);
         BlockStateModel model = ModelUtils.getModel(state);
         Vec3 eyePos = player.getEyePosition(partialTick).subtract(pos.getX(), pos.getY(), pos.getZ());
         Vec3 viewVector = player.getViewVector(partialTick).normalize();
@@ -80,7 +81,7 @@ public class QuadWindingDebugRenderer implements BlockDebugRenderer<IFramedBlock
             {
                 for (BakedQuad quad : part.getQuads(side))
                 {
-                    BakedNormals.unpack(quad.bakedNormals().normal(0), vertNorm);
+                    BakedNormals.unpack(BakedQuadHelper.normals(quad).normal(0), vertNorm);
                     float dot = vertNorm.dot((float) viewVector.x, (float) viewVector.y, (float) viewVector.z);
                     if (dot > -.75F) continue;
 

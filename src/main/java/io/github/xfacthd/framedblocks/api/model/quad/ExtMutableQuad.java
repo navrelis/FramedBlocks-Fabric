@@ -2,7 +2,7 @@ package io.github.xfacthd.framedblocks.api.model.quad;
 
 import io.github.xfacthd.framedblocks.api.model.util.ModelUtils;
 import net.minecraft.client.resources.model.geometry.BakedQuad;
-import net.neoforged.neoforge.client.model.quad.MutableQuad;
+import io.github.xfacthd.framedblocks.platform.model.MutableQuad;
 
 public final class ExtMutableQuad extends MutableQuad
 {

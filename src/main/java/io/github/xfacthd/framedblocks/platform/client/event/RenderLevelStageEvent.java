@@ -1,5 +1,6 @@
 package io.github.xfacthd.framedblocks.platform.client.event;
 
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.state.level.LevelRenderState;
 
@@ -31,11 +32,19 @@ public abstract class RenderLevelStageEvent
         return poseStack;
     }
 
-    public static final class AfterEntities extends RenderLevelStageEvent
+    public static final class CollectSubmits extends RenderLevelStageEvent
     {
-        public AfterEntities(LevelRenderState levelRenderState, PoseStack poseStack)
+        private final SubmitNodeCollector submitNodeCollector;
+
+        public CollectSubmits(LevelRenderState levelRenderState, PoseStack poseStack, SubmitNodeCollector submitNodeCollector)
         {
             super(levelRenderState, poseStack);
+            this.submitNodeCollector = submitNodeCollector;
+        }
+
+        public SubmitNodeCollector getSubmitNodeCollector()
+        {
+            return submitNodeCollector;
         }
     }
 

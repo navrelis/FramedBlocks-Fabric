@@ -67,9 +67,7 @@ public final class BlockInteractOverlayLayer implements HudElement
         // below all screens, same as with NeoForge. The call site of the player list is only reached while the HUD is
         // visible, which the layer checks as well
         HudElementRegistry.attachElementAfter(VanillaHudElements.PLAYER_LIST, Utils.id("block_interact"), new BlockInteractOverlayLayer());
-        ResourceLoader.get(PackType.CLIENT_RESOURCES).registerReloader(
-                LISTENER_ID, (ResourceManagerReloadListener) BlockInteractOverlayLayer::onResourceReload
-        );
+        ResourceLoader.get(PackType.CLIENT_RESOURCES).registerReloadListener(LISTENER_ID, RELOAD_LISTENER);
     }
 
     private static void init()

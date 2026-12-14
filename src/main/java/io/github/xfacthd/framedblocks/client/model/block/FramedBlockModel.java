@@ -1,5 +1,6 @@
 package io.github.xfacthd.framedblocks.client.model.block;
 
+import io.github.xfacthd.framedblocks.platform.model.ModelHelper;
 import com.mojang.math.Transformation;
 import io.github.xfacthd.framedblocks.api.model.block.FramedBlockDisplayContext;
 import net.minecraft.client.renderer.block.BlockAndTintGetter;
@@ -11,7 +12,7 @@ import net.minecraft.client.renderer.block.model.BlockModel;
 import net.minecraft.client.resources.model.geometry.BakedQuad;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.client.extensions.common.IClientBlockExtensions;
+import io.github.xfacthd.framedblocks.platform.client.ClientBlockEffects;
 import org.joml.Matrix4fc;
 
 import java.util.List;
@@ -43,14 +44,14 @@ public final class FramedBlockModel implements BlockModel
             level = BlockAndTintGetter.EMPTY;
             pos = BlockPos.ZERO;
         }
-        int materialFlags = model.materialFlags(level, pos, state);
+        int materialFlags = ModelHelper.materialFlags(model, level, pos, state);
         List<BlockStateModelPart> partList = output.setupModel(transformation, (materialFlags & BakedQuad.FLAG_TRANSLUCENT) != 0);
-        model.collectParts(level, pos, state, output.scratchRandomSource(seed), partList);
+        ModelHelper.collectParts(model, level, pos, state, output.scratchRandomSource(seed), partList);
         if (output instanceof AdvancedBlockModelRenderState advOut)
         {
             advOut.setAnimated((materialFlags & BakedQuad.FLAG_ANIMATED) != 0);
         }
-        IClientBlockExtensions.of(state).collectDynamicTintValues(state, level, pos, output.tintLayers());
+        ClientBlockEffects.of(state).collectDynamicTintValues(state, level, pos, output.tintLayers());
     }
 
     public BlockStateModel getModel()

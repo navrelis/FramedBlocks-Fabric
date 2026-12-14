@@ -1,5 +1,6 @@
 package io.github.xfacthd.framedblocks.api.model.util;
 
+import io.github.xfacthd.framedblocks.platform.model.ModelHelper;
 import io.github.xfacthd.framedblocks.api.model.AbstractFramedBlockStateModel;
 import io.github.xfacthd.framedblocks.api.model.item.ItemModelInfo;
 import net.minecraft.client.renderer.block.BlockAndTintGetter;
@@ -21,7 +22,7 @@ final class DelegateFramedBlockStateModel extends AbstractFramedBlockStateModel
     @Override
     public int collectParts(BlockAndTintGetter level, BlockPos pos, BlockState state, RandomSource random, List<BlockStateModelPart> parts, int miscTintOffset)
     {
-        delegate.collectParts(level, pos, state, random, parts);
+        ModelHelper.collectParts(delegate, level, pos, state, random, parts);
         return miscTintOffset;
     }
 }

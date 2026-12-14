@@ -3,7 +3,6 @@ package io.github.xfacthd.framedblocks.client.render.particle;
 import io.github.xfacthd.framedblocks.api.model.util.ModelUtils;
 import io.github.xfacthd.framedblocks.api.model.util.TintUtils;
 import io.github.xfacthd.framedblocks.common.particle.FluidParticleOptions;
-import io.github.xfacthd.framedblocks.platform.client.IClientFluidTypeExtensions;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.ParticleProvider;

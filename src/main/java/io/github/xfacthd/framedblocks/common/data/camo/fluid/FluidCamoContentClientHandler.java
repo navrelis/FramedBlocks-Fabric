@@ -1,5 +1,8 @@
 package io.github.xfacthd.framedblocks.common.data.camo.fluid;
 
+import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
+import net.fabricmc.fabric.api.transfer.v1.client.fluid.FluidVariantRendering;
+import net.minecraft.client.color.block.BlockTintSource;
 import io.github.xfacthd.framedblocks.api.camo.CamoContentClientHandler;
 import io.github.xfacthd.framedblocks.api.model.util.ModelUtils;
 import io.github.xfacthd.framedblocks.client.model.FluidCubeModel;
@@ -12,7 +15,6 @@ import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.material.FluidState;
-import net.minecraft.client.color.block.BlockTintSource;
 
 public final class FluidCamoContentClientHandler extends CamoContentClientHandler<FluidCamoContent>
 {
@@ -59,7 +61,7 @@ public final class FluidCamoContentClientHandler extends CamoContentClientHandle
         BlockTintSource tintSource = ModelUtils.getFluidModel(fluidState).tintSource();
         if (tintSource != null)
         {
-            tintList.add(tintSource.color(fluidState.createLegacyBlock()));
+            tintList.add(FluidVariantRendering.getColor(FluidVariant.of(camo.getFluid())));
         }
     }
 }

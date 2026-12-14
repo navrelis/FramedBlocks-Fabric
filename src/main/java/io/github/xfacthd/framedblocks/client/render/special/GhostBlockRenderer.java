@@ -1,5 +1,8 @@
 package io.github.xfacthd.framedblocks.client.render.special;
 
+import net.minecraft.util.RandomSource;
+import io.github.xfacthd.framedblocks.platform.model.ModelHelper;
+import io.github.xfacthd.framedblocks.platform.model.DelegateBlockStateModel;
 import com.google.common.base.Preconditions;
 import com.mojang.blaze3d.buffers.GpuBuffer;
 import com.mojang.blaze3d.buffers.GpuBufferSlice;
@@ -28,7 +31,6 @@ import io.github.xfacthd.framedblocks.platform.client.event.ExtractLevelRenderSt
 import io.github.xfacthd.framedblocks.platform.client.event.RenderLevelStageEvent;
 import io.github.xfacthd.framedblocks.platform.event.ModEvents;
 import io.github.xfacthd.framedblocks.platform.model.ModelData;
-import net.fabricmc.fabric.api.renderer.v1.render.BlockVertexConsumerProvider;
 import net.minecraft.CrashReport;
 import net.minecraft.CrashReportCategory;
 import net.minecraft.ReportedException;
@@ -77,7 +79,6 @@ public final class GhostBlockRenderer
     private static final GhostRenderBehaviour DEFAULT_BEHAVIOUR = new GhostRenderBehaviour() {};
     private static final String DEBUG_NAME = FramedConstants.MOD_ID + "_ghost_block";
     private static final float SCALE = 1.0001F;
-    private static final List<BlockStateModelPart> PART_SCRATCH_LIST = new ObjectArrayList<>();
     private static final ByteBufferBuilder BUFFER_BUILDER = new ByteBufferBuilder(RenderType.TRANSIENT_BUFFER_SIZE);
     private static final ContextKey<List<GhostRenderState>> DATA_KEY = new ContextKey<>(Utils.id("placement_preview"));
 
@@ -219,7 +220,7 @@ public final class GhostBlockRenderer
         return true;
     }
 
-    private static void onRenderLevelStage(RenderLevelStageEvent.AfterTranslucentParticles event)
+    private static void onRenderLevelStage(RenderLevelStageEvent.AfterParticles event)
     {
         ProfilerFiller profiler = Profiler.get();
         profiler.push(DEBUG_NAME);
@@ -233,7 +234,9 @@ public final class GhostBlockRenderer
 
         profiler.push("setup_buffer");
         GhostBlockRenderConfig config = GhostBlockRenderConfig.get();
-        LayerBuffers buffers = new LayerBuffers(config.getPipeline(), ClientConfig.VIEW.getGhostRenderOpacity());
+        RenderPipeline pipeline = config.getPipeline();
+        BufferBuilder buffer = new BufferBuilder(BUFFER_BUILDER, pipeline.getVertexFormatMode(), pipeline.getVertexFormat());
+        VertexConsumer ghostBuffer = new GhostVertexConsumer(buffer, ClientConfig.VIEW.getGhostRenderOpacity());
         profiler.pop(); //setup_buffer
 
         profiler.push("get_renderer");
@@ -250,18 +253,12 @@ public final class GhostBlockRenderer
         profiler.pop(); // render_all
 
         profiler.push("upload");
-        for (int slot = 0; slot < SLOT_COUNT; slot++)
+        MeshData meshData = buffer.build();
+        if (meshData != null)
         {
-            BufferBuilder buffer = buffers.builders[slot];
-            if (buffer == null) continue;
-
-            MeshData meshData = buffer.build();
-            if (meshData != null)
+            try (meshData)
             {
-                try (meshData)
-                {
-                    uploadAndDraw(config, meshData, slot);
-                }
+                uploadAndDraw(config, meshData);
             }
         }
         profiler.pop(); //upload
@@ -280,26 +277,29 @@ public final class GhostBlockRenderer
         profiler.pop(); //prepare
 
         profiler.push("render");
-        BlockStateModel model = ModelUtils.getModel(state);
+        // The vanilla tesselator collects the parts without level context, which would drop the camo
+        BlockStateModel model = new DelegateBlockStateModel(ModelUtils.getModel(state))
+        {
+            @Override
+            public void collectParts(RandomSource random, List<BlockStateModelPart> parts)
+            {
+                ModelHelper.collectParts(delegate, renderState, pos, state, random, parts);
+            }
+        };
         poseStack.pushPose();
         Vector3fc renderOffset = renderState.offset;
         poseStack.translate(renderOffset.x(), renderOffset.y(), renderOffset.z());
         poseStack.translate(offset.x + .5, offset.y + .5, offset.z + .5);
         poseStack.scale(SCALE, SCALE, SCALE); // Scale up very slightly to avoid z-fighting with replaceable blocks like snow layers
         poseStack.translate(-.5F, -.5F, -.5F);
-        model.collectParts(renderState, pos, state, RANDOM, PART_SCRATCH_LIST);
         blockRenderer.tesselateBlock(output, 0, 0, 0, renderState, pos, state, model, 0);
-        PART_SCRATCH_LIST.clear();
         poseStack.popPose();
         profiler.pop(); //render
     }
 
-    private static void uploadAndDraw(GhostBlockRenderConfig config, MeshData meshData, int slot)
+    private static void uploadAndDraw(GhostBlockRenderConfig config, MeshData meshData)
     {
-        if (slot == SLOT_TRANSLUCENT)
-        {
-            meshData.sortQuads(BUFFER_BUILDERS[slot], RenderSystem.getProjectionType().vertexSorting());
-        }
+        meshData.sortQuads(BUFFER_BUILDER, RenderSystem.getProjectionType().vertexSorting());
 
         RenderPipeline pipeline = config.getPipeline();
         VertexFormat vertexFormat = pipeline.getVertexFormat();

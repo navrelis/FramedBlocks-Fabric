@@ -64,7 +64,7 @@ public final class FramedChestRenderer implements BlockEntityRenderer<FramedChes
         poseStack.mulPose(renderState.lidAngle);
         poseStack.translate(-xOff, -9F/16F, -zOff);
 
-        renderState.modelRenderState.submitMultiLayer(poseStack, submitNodeCollector, renderState.lightCoords, OverlayTexture.NO_OVERLAY, 0);
+        renderState.modelRenderState.submit(poseStack, submitNodeCollector, renderState.lightCoords, OverlayTexture.NO_OVERLAY, 0);
 
         poseStack.popPose();
     }
@@ -93,7 +93,7 @@ public final class FramedChestRenderer implements BlockEntityRenderer<FramedChes
         ChestType type = state.getValue(BlockStateProperties.CHEST_TYPE);
         LatchType latch = state.getValue(PropertyHolder.LATCH_TYPE);
 
-        BlockDisplayContext context = new FramedBlockDisplayContext(ClientUtils.asTintGetter(level), pos, state, level.getModelData(pos));
+        BlockDisplayContext context = new FramedBlockDisplayContext(ClientUtils.asTintGetter(level), pos, state, ModelDataHelper.get(level, pos));
         Objects.requireNonNull(lidModel).getModel(dir, type, latch).update(renderState.modelRenderState, state, context, 42L);
 
         var result = FramedChestBlock.combine(blockEntity, true);
