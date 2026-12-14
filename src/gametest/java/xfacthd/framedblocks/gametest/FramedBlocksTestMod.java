@@ -51,7 +51,7 @@ public final class FramedBlocksTestMod implements ModInitializer
     {
         var tests = GameTestRegistry.getAllTestFunctions();
         int total = tests.size();
-        tests.removeIf(test -> !test.required() && KNOWN_FAILING_TESTS.contains(test.testName()));
+        tests.removeIf(test -> !test.isRequired() && KNOWN_FAILING_TESTS.contains(test.getTestName()));
         LogUtils.getLogger().info("Skipped {} known failing tests (run them with -Pall_tests=true)", total - tests.size());
     }
 
