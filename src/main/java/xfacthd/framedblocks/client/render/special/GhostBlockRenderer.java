@@ -1,5 +1,6 @@
 package xfacthd.framedblocks.client.render.special;
 
+import net.minecraft.util.profiling.Profiler;
 import com.google.common.base.Preconditions;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -53,7 +54,7 @@ public final class GhostBlockRenderer
             return;
         }
 
-        ProfilerFiller profiler = mc().getProfiler();
+        ProfilerFiller profiler = Profiler.get();
         profiler.push(PROFILER_KEY);
         try
         {
@@ -187,7 +188,7 @@ public final class GhostBlockRenderer
     )
     {
         RenderType bufferType = ClientConfig.VIEW.useAltGhostRenderer() ?
-                Sheets.translucentCullBlockSheet() :
+                Sheets.translucentItemSheet() :
                 FramedRenderTypes.TRANSLUCENT_ON_PARTICLES_TARGET;
         int opacity = ClientConfig.VIEW.getGhostRenderOpacity();
 

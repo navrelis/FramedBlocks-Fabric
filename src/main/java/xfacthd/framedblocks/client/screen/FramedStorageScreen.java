@@ -1,5 +1,6 @@
 package xfacthd.framedblocks.client.screen;
 
+import net.minecraft.client.renderer.RenderType;
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -40,7 +41,7 @@ public class FramedStorageScreen extends AbstractContainerScreen<FramedStorageMe
         int left = (this.width - this.imageWidth) / 2;
         int top = (this.height - this.imageHeight) / 2;
 
-        graphics.blit(CHEST_GUI_TEXTURE, left, top, 0, 0, imageWidth, invHeight);
-        graphics.blit(CHEST_GUI_TEXTURE, left, top + invHeight, 0, 126, imageWidth, 96);
+        graphics.blit(RenderType::guiTextured, CHEST_GUI_TEXTURE, left, top, 0, 0, imageWidth, invHeight, 256, 256);
+        graphics.blit(RenderType::guiTextured, CHEST_GUI_TEXTURE, left, top + invHeight, 0, 126, imageWidth, 96, 256, 256);
     }
 }

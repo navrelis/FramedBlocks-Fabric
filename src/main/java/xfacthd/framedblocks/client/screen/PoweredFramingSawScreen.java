@@ -1,5 +1,6 @@
 package xfacthd.framedblocks.client.screen;
 
+import net.minecraft.client.renderer.RenderType;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -91,7 +92,7 @@ public class PoweredFramingSawScreen extends AbstractContainerScreen<PoweredFram
     @Override
     protected void renderBg(GuiGraphics graphics, float partialTick, int mouseX, int mouseY)
     {
-        graphics.blit(BACKGROUND, leftPos, topPos, 0, 0, imageWidth, imageHeight);
+        graphics.blit(RenderType::guiTextured, BACKGROUND, leftPos, topPos, 0, 0, imageWidth, imageHeight, 256, 256);
 
         int tx = leftPos + TITLE_TARGETBLOCK_X - font.width(TITLE_TARGETBLOCK);
         int ty = topPos + TITLE_TARGETBLOCK_Y;
@@ -131,11 +132,11 @@ public class PoweredFramingSawScreen extends AbstractContainerScreen<PoweredFram
                 {
                     int ax = leftPos + additiveSlot.x;
                     int ay = topPos + additiveSlot.y;
-                    graphics.blit(BACKGROUND, ax, ay, CROSS_U, CROSS_V, CROSS_SIZE, CROSS_SIZE);
+                    graphics.blit(RenderType::guiTextured, BACKGROUND, ax, ay, CROSS_U, CROSS_V, CROSS_SIZE, CROSS_SIZE, 256, 256);
                 }
                 else if (!additiveSlot.hasItem())
                 {
-                    ItemStack[] items = additives.get(i).ingredient().getItems();
+                    ItemStack[] items = additives.get(i).ingredient().items().stream().map(ItemStack::new).toArray(ItemStack[]::new);
                     int t = (int) (System.currentTimeMillis() / 1700) % items.length;
                     int ax = leftPos + additiveSlot.x;
                     int ay = topPos + additiveSlot.y;
@@ -149,7 +150,7 @@ public class PoweredFramingSawScreen extends AbstractContainerScreen<PoweredFram
                 if (progress > 0F)
                 {
                     int width = Math.round(PROGRESS_WIDTH * progress);
-                    graphics.blit(BACKGROUND, leftPos + PROGRESS_X, topPos + PROGRESS_Y, PROGRESS_U, PROGRESS_V, width, PROGRESS_HEIGHT);
+                    graphics.blit(RenderType::guiTextured, BACKGROUND, leftPos + PROGRESS_X, topPos + PROGRESS_Y, PROGRESS_U, PROGRESS_V, width, PROGRESS_HEIGHT, 256, 256);
                 }
             }
         }
@@ -186,7 +187,7 @@ public class PoweredFramingSawScreen extends AbstractContainerScreen<PoweredFram
         float energy = (float) menu.getEnergy() / (float) menu.getEnergyCapacity();
         int height = (int) (energy * ENERGY_HEIGHT);
         int y = topPos + ENERGY_Y + (ENERGY_HEIGHT - height);
-        graphics.blit(BACKGROUND, leftPos + ENERGY_X, y, ENERGY_U, ENERGY_V + (ENERGY_HEIGHT - height), ENERGY_WIDTH, height);
+        graphics.blit(RenderType::guiTextured, BACKGROUND, leftPos + ENERGY_X, y, ENERGY_U, ENERGY_V + (ENERGY_HEIGHT - height), ENERGY_WIDTH, height, 256, 256);
 
         int minX = leftPos + ENERGY_X;
         int minY = topPos + ENERGY_Y;

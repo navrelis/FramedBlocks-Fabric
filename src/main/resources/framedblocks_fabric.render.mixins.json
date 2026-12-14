@@ -3,6 +3,7 @@
     "package": "xfacthd.framedblocks.mixin.client.render",
     "compatibilityLevel": "JAVA_21",
     "client": [
+        "AccessorModelBakerImpl",
         "AccessorModelBakery",
         "InvokerModelBakerImpl",
         "MixinItemRenderer"

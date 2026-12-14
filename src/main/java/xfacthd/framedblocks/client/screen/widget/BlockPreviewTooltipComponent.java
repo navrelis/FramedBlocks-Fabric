@@ -30,7 +30,7 @@ public final class BlockPreviewTooltipComponent implements ClientTooltipComponen
     }
 
     @Override
-    public void renderImage(Font font, int x, int y, GuiGraphics graphics)
+    public void renderImage(Font font, int x, int y, int width, int height, GuiGraphics graphics)
     {
         graphics.pose().pushPose();
 
@@ -43,16 +43,16 @@ public final class BlockPreviewTooltipComponent implements ClientTooltipComponen
                 .rotate(Axis.YP.rotationDegrees(rotY))
         );
 
-        Minecraft.getInstance().getItemRenderer().renderStatic(
+        graphics.drawSpecial(buffers -> Minecraft.getInstance().getItemRenderer().renderStatic(
                 stack,
                 ItemDisplayContext.FIXED,
                 LightTexture.FULL_BRIGHT,
                 OverlayTexture.NO_OVERLAY,
                 graphics.pose(),
-                graphics.bufferSource(),
+                buffers,
                 null,
                 0
-        );
+        ));
 
         graphics.pose().popPose();
     }
@@ -64,7 +64,7 @@ public final class BlockPreviewTooltipComponent implements ClientTooltipComponen
     }
 
     @Override
-    public int getHeight()
+    public int getHeight(Font font)
     {
         return SIZE;
     }

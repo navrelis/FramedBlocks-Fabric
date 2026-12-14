@@ -1,5 +1,7 @@
 package xfacthd.framedblocks.client.render.special;
 
+import net.minecraft.util.ARGB;
+import net.minecraft.client.renderer.ShapeRenderer;
 import com.google.common.base.Preconditions;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -51,9 +53,9 @@ public final class BlockOutlineRenderer
         if (DevToolsConfig.VIEW.isOcclusionShapeDebugRenderingEnabled())
         {
             VertexConsumer builder = buffers.getBuffer(RenderType.lines());
-            VoxelShape shape = state.getOcclusionShape(Minecraft.getInstance().level, pos);
+            VoxelShape shape = state.getOcclusionShape();
             Vec3 offset = Vec3.atLowerCornerOf(pos).subtract(cameraPos);
-            LevelRenderer.renderShape(Objects.requireNonNull(context.matrixStack()), builder, shape, offset.x, offset.y, offset.z, 0F, 0F, 0F, .4F);
+            ShapeRenderer.renderShape(Objects.requireNonNull(context.matrixStack()), builder, shape, offset.x, offset.y, offset.z, ARGB.colorFromFloat(.4F, 0F, 0F, 0F));
             return false;
         }
 

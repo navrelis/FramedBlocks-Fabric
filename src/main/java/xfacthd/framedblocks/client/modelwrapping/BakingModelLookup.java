@@ -1,5 +1,6 @@
 package xfacthd.framedblocks.client.modelwrapping;
 
+import xfacthd.framedblocks.mixin.client.render.AccessorModelBakerImpl;
 import net.fabricmc.fabric.api.client.model.loading.v1.ModelModifier;
 import net.minecraft.client.resources.model.*;
 import xfacthd.framedblocks.api.model.wrapping.ModelLookup;
@@ -31,7 +32,7 @@ final class BakingModelLookup implements ModelLookup
             return context.baker().bake(id.id(), BlockModelRotation.X0_Y0);
         }
 
-        ModelBakery bakery = context.loader();
+        ModelBakery bakery = ((AccessorModelBakerImpl) context.baker()).framedblocks$getBakery();
         BakedModel model = bakery.getBakedTopLevelModels().get(id);
         if (model == null)
         {

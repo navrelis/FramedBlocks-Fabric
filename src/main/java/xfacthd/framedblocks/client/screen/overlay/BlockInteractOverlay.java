@@ -1,11 +1,11 @@
 package xfacthd.framedblocks.client.screen.overlay;
 
+import net.minecraft.client.renderer.RenderType;
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.tooltip.TooltipRenderUtil;
-import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -231,10 +231,8 @@ abstract class BlockInteractOverlay
     @SuppressWarnings("deprecation")
     private static void drawTooltipBackground(GuiGraphics graphics, int x, int y, int width, int height)
     {
-        graphics.drawManaged(() -> TooltipRenderUtil.renderTooltipBackground(
-                graphics,
-                x - 2, y - 2, width + 4, height + 4, 0
-        ));
+        TooltipRenderUtil.renderTooltipBackground(graphics, x - 2, y - 2, width + 4, height + 4, 0, null);
+        graphics.flush();
     }
 
     protected record Texture(
@@ -247,8 +245,7 @@ abstract class BlockInteractOverlay
             RenderSystem.defaultBlendFunc();
             RenderSystem.disableDepthTest();
             RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-            RenderSystem.setShader(GameRenderer::getPositionTexShader);
-            graphics.blit(location, x, y, 0, xOff, yOff, width, height, texWidth, texHeight);
+            graphics.blit(RenderType::guiTextured, location, x, y, xOff, yOff, width, height, texWidth, texHeight);
         }
     }
 

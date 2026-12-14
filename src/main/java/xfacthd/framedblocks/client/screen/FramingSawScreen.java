@@ -1,5 +1,8 @@
 package xfacthd.framedblocks.client.screen;
 
+import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.client.renderer.RenderType;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
@@ -8,7 +11,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
@@ -118,18 +120,17 @@ public class FramingSawScreen extends AbstractContainerScreen<FramingSawMenu> im
     @Override
     protected void renderBg(GuiGraphics graphics, float partialTick, int mouseX, int mouseY)
     {
-        RenderSystem.setShader(GameRenderer::getPositionTexShader);
         RenderSystem.setShaderColor(1F, 1F, 1F, 1F);
 
-        graphics.blit(getBackground(), leftPos, topPos, 0, 0, imageWidth, imageHeight);
+        graphics.blit(RenderType::guiTextured, getBackground(), leftPos, topPos, 0, 0, imageWidth, imageHeight, 256, 256);
         int offset = (int) ((SCROLL_BAR_HEIGHT - SCROLL_BTN_HEIGHT) * scrollOffset);
         int scrollU = SCROLL_BTN_TEX_X + (isScrollBarActive() ? 0 : SCROLL_BTN_WIDTH);
-        graphics.blit(BACKGROUND, leftPos + SCROLL_BAR_X, topPos + SCROLL_BAR_Y + offset, scrollU, imageHeight, SCROLL_BTN_WIDTH, SCROLL_BTN_HEIGHT);
+        graphics.blit(RenderType::guiTextured, BACKGROUND, leftPos + SCROLL_BAR_X, topPos + SCROLL_BAR_Y + offset, scrollU, imageHeight, SCROLL_BTN_WIDTH, SCROLL_BTN_HEIGHT, 256, 256);
 
         ItemStack input = getInputStack();
         if (!input.isEmpty() && cache.containsAdditive(input.getItem()))
         {
-            graphics.blit(WARNING_ICON, leftPos + WARNING_X, topPos + WARNING_Y, 8, 8, 24, 24, 32, 32);
+            graphics.blit(RenderType::guiTextured, WARNING_ICON, leftPos + WARNING_X, topPos + WARNING_Y, 8, 8, 24, 24, 32, 32);
         }
 
         int idx = menu.getSelectedRecipeIndex();
@@ -202,7 +203,7 @@ public class FramingSawScreen extends AbstractContainerScreen<FramingSawMenu> im
     {
         if (additive.isEmpty())
         {
-            ItemStack[] items = additives.get(index).ingredient().getItems();
+            ItemStack[] items = additives.get(index).ingredient().items().stream().map(ItemStack::new).toArray(ItemStack[]::new);
             int t = (int) (System.currentTimeMillis() / 1700) % items.length;
             ClientUtils.renderTransparentFakeItem(graphics, items[t], leftPos + 20, y);
             return true;
@@ -426,16 +427,16 @@ public class FramingSawScreen extends AbstractContainerScreen<FramingSawMenu> im
     private static void appendAdditiveItemOptions(List<Component> components, FramingSawRecipe recipe, int additiveSlot)
     {
         FramingSawRecipeAdditive additive = recipe.getAdditives().get(additiveSlot);
-        if (!additive.isTagBased() && additive.ingredient().getItems().length <= 1)
+        if (!additive.isTagBased() && additive.ingredient().items().size() <= 1)
         {
             return;
         }
 
         if (hasShiftDown())
         {
-            for (ItemStack option : additive.ingredient().getItems())
+            for (ItemStack option : additive.ingredient().items().stream().map(ItemStack::new).toArray(ItemStack[]::new))
             {
-                components.add(Component.literal("- ").append(option.getItem().getDescription()).withStyle(ChatFormatting.GOLD));
+                components.add(Component.literal("- ").append(option.getItem().getName()).withStyle(ChatFormatting.GOLD));
             }
         }
         else
@@ -459,7 +460,7 @@ public class FramingSawScreen extends AbstractContainerScreen<FramingSawMenu> im
             );
         }
 
-        ItemStack[] options = additive.ingredient().getItems();
+        ItemStack[] options = additive.ingredient().items().stream().map(ItemStack::new).toArray(ItemStack[]::new);
         return Component.translatable(
                 options.length > 1 ? TOOLTIP_HAVE_X_BUT_NEED_Y_ITEM_MULTI : TOOLTIP_HAVE_X_BUT_NEED_Y_ITEM,
                 present,
@@ -504,7 +505,7 @@ public class FramingSawScreen extends AbstractContainerScreen<FramingSawMenu> im
                 RenderSystem.setShaderColor(1F, 1F, 1F, 1F);
             }
 
-            graphics.blit(BACKGROUND, recX, recY, u, imageHeight, RECIPE_WIDTH, RECIPE_HEIGHT);
+            graphics.blit(RenderType::guiTextured, BACKGROUND, recX, recY, u, imageHeight, RECIPE_WIDTH, RECIPE_HEIGHT, 256, 256);
         }
     }
 
@@ -665,7 +666,7 @@ public class FramingSawScreen extends AbstractContainerScreen<FramingSawMenu> im
         query = query.toLowerCase(Locale.ROOT);
         for (FramingSawMenu.FramedRecipeHolder recipe : menu.getRecipes())
         {
-            Component name = recipe.getRecipe().getResult().getItem().getDescription();
+            Component name = recipe.getRecipe().getResult().getItem().getName();
             if (name.getString().toLowerCase(Locale.ROOT).contains(query))
             {
                 recipes.add(recipe);
@@ -709,7 +710,7 @@ public class FramingSawScreen extends AbstractContainerScreen<FramingSawMenu> im
         return new FramingSawScreen(menu, inv, title);
     }
 
-    public record PointedRecipe(ResourceLocation id, FramingSawRecipe recipe, Rect2i area)
+    public record PointedRecipe(ResourceKey<Recipe<?>> id, FramingSawRecipe recipe, Rect2i area)
     {
         private PointedRecipe(RecipeHolder<FramingSawRecipe> recipe, int x, int y)
         {

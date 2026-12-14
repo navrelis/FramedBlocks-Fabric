@@ -75,9 +75,9 @@ public abstract class BakedModelWrapper<T extends BakedModel> implements BakedMo
     }
 
     @Override
-    public ItemOverrides getOverrides()
+    public BakedOverrides overrides()
     {
-        return originalModel.getOverrides();
+        return originalModel.overrides();
     }
 
     @Override

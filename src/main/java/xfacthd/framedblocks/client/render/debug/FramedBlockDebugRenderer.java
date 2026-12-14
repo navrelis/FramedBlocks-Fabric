@@ -1,5 +1,6 @@
 package xfacthd.framedblocks.client.render.debug;
 
+import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents;
 import com.mojang.blaze3d.vertex.PoseStack;
 import it.unimi.dsi.fastutil.objects.ReferenceOpenHashSet;
 import net.minecraft.client.*;
@@ -15,7 +16,6 @@ import xfacthd.framedblocks.platform.Platform;
 import xfacthd.framedblocks.api.block.blockentity.FramedBlockEntity;
 import xfacthd.framedblocks.api.render.debug.AttachDebugRenderersEvent;
 import xfacthd.framedblocks.api.render.debug.BlockDebugRenderer;
-import xfacthd.framedblocks.common.config.DevToolsConfig;
 
 import java.util.*;
 
@@ -23,16 +23,9 @@ public final class FramedBlockDebugRenderer
 {
     private static final Map<BlockEntityType<? extends FramedBlockEntity>, Set<BlockDebugRenderer<? extends FramedBlockEntity>>> RENDERERS_BY_TYPE = new IdentityHashMap<>();
 
-    private static boolean outlineEffectRequested = false;
-
     @SuppressWarnings("unchecked")
     public static void render(DeltaTracker delta, Camera camera, PoseStack poseStack)
     {
-        if (DevToolsConfig.VIEW.isDoubleBlockPartHitDebugRendererEnabled())
-        {
-            outlineEffectRequested = true;
-        }
-
         HitResult hit = Minecraft.getInstance().hitResult;
         if (!(hit instanceof BlockHitResult blockHit)) return;
 
@@ -41,7 +34,7 @@ public final class FramedBlockDebugRenderer
         if (!(level.getBlockEntity(pos) instanceof FramedBlockEntity be)) return;
 
         Set<BlockDebugRenderer<? extends FramedBlockEntity>> renderers = RENDERERS_BY_TYPE.get(be.getType());
-        if (renderers.isEmpty()) return;
+        if (renderers == null || renderers.isEmpty()) return;
 
         Vec3 offset = Vec3.atLowerCornerOf(pos).subtract(camera.getPosition());
         poseStack.pushPose();
@@ -61,17 +54,6 @@ public final class FramedBlockDebugRenderer
         buffer.endBatch();
     }
 
-    /**
-     * {@return whether the entity outline post-processing effect needs to be run for the current frame even if
-     * vanilla did not request it} Resets the request
-     */
-    public static boolean consumeOutlineEffectRequest()
-    {
-        boolean requested = outlineEffectRequested;
-        outlineEffectRequested = false;
-        return requested;
-    }
-
     public static void init()
     {
         if (Platform.isProduction()) return;
@@ -79,6 +61,7 @@ public final class FramedBlockDebugRenderer
         ModEvents.post(new AttachDebugRenderersEvent((type, renderer) ->
                 RENDERERS_BY_TYPE.computeIfAbsent(type, $ -> new ReferenceOpenHashSet<>()).add(renderer)
         ));
+        WorldRenderEvents.AFTER_ENTITIES.register(ctx -> render(ctx.tickCounter(), ctx.camera(), ctx.matrixStack()));
     }
 
     private FramedBlockDebugRenderer() { }

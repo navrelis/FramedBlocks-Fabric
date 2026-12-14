@@ -1,5 +1,6 @@
 package xfacthd.framedblocks.client.loader.overlay;
 
+import java.io.StringReader;
 import com.google.gson.*;
 import net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin;
 import net.fabricmc.fabric.api.client.model.loading.v1.PreparableModelLoadingPlugin;
@@ -96,7 +97,7 @@ public final class OverlayLoader
             throw new JsonSyntaxException("Expected loader '" + ID + "', got '" + loader + "'");
         }
 
-        BlockModel model = BlockModel.fromString(GsonHelper.getAsJsonObject(obj, "model").toString());
+        BlockModel model = BlockModel.fromStream(new StringReader(GsonHelper.getAsJsonObject(obj, "model").toString()));
 
         Vector3f offset = OverlayGeometry.VEC_ZERO;
         Vector3f scale = new Vector3f(DEFAULT_SCALE);

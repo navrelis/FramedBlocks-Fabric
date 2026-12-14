@@ -1,5 +1,7 @@
 package xfacthd.framedblocks.client.render.block;
 
+import net.minecraft.client.renderer.state.MapRenderState;
+import net.minecraft.client.renderer.MapRenderer;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.Camera;
@@ -83,7 +85,10 @@ public class FramedItemFrameRenderer implements BlockEntityRenderer<FramedItemFr
             int mapLight = be.isGlowingFrame() ? 0x00F000D2 : packedLight;
             MapId mapId = item.get(DataComponents.MAP_ID);
             //noinspection ConstantConditions
-            Minecraft.getInstance().gameRenderer.getMapRenderer().render(poseStack, buffer, mapId, mapData, true, mapLight);
+            MapRenderer mapRenderer = Minecraft.getInstance().getMapRenderer();
+            MapRenderState mapState = new MapRenderState();
+            mapRenderer.extractRenderState(mapId, mapData, mapState);
+            mapRenderer.render(mapState, poseStack, buffer, true, mapLight);
         }
         else
         {

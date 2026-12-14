@@ -192,14 +192,14 @@ public class FramedSignScreen extends Screen
         graphics.pose().translate(width / 2F, signConfig.baseYOff, 150F);
         graphics.pose().pushPose();
         Lighting.setupLevel();
-        RenderSystem.runAsFancy(() -> drawSignBlock(graphics));
+        graphics.drawSpecial(buffers -> drawSignBlock(graphics, buffers));
         Lighting.setupForFlatItems();
         graphics.pose().popPose();
         drawText(graphics);
         graphics.pose().popPose();
     }
 
-    private void drawSignBlock(GuiGraphics graphics)
+    private void drawSignBlock(GuiGraphics graphics, MultiBufferSource buffer)
     {
         BlockState state = sign.getBlockState();
 
@@ -212,7 +212,6 @@ public class FramedSignScreen extends Screen
 
         //noinspection ConstantConditions
         BlockRenderDispatcher renderer = minecraft.getBlockRenderer();
-        MultiBufferSource.BufferSource buffer = graphics.bufferSource();
         PoseStack.Pose pose = poseStack.last();
         BakedModel model = renderer.getBlockModel(state);
         ModelData modelData = sign.getModelData();
@@ -240,7 +239,6 @@ public class FramedSignScreen extends Screen
             );
         }
 
-        buffer.endBatch();
     }
 
     private void drawText(GuiGraphics graphics)

@@ -9,6 +9,6 @@ import java.util.Map;
 @Mixin(ModelBakery.class)
 public interface AccessorModelBakery
 {
-    @Accessor("topLevelModels")
+    @Accessor("topModels")
     Map<ModelResourceLocation, UnbakedModel> framedblocks$getTopLevelModels();
 }

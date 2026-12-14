@@ -1,5 +1,6 @@
 package xfacthd.framedblocks.platform.model;
 
+import net.minecraft.world.item.ItemDisplayContext;
 import com.mojang.logging.LogUtils;
 import net.fabricmc.fabric.api.renderer.v1.RendererAccess;
 import net.fabricmc.fabric.api.renderer.v1.material.BlendMode;
@@ -41,7 +42,7 @@ import java.util.function.Supplier;
  * handed this one. If the emission of a model throws, the capture falls back to the plain vanilla quads of the model
  */
 @SuppressWarnings("removal")
-final class QuadCapturer implements RenderContext, RenderContext.BakedModelConsumer, Supplier<RandomSource>
+final class QuadCapturer implements RenderContext, Supplier<RandomSource>
 {
     static final int VERTEX_DATA_SIZE = QuadView.VANILLA_QUAD_STRIDE;
     private static final ThreadLocal<QuadCapturer> INSTANCES = ThreadLocal.withInitial(QuadCapturer::new);
@@ -188,18 +189,14 @@ final class QuadCapturer implements RenderContext, RenderContext.BakedModelConsu
     }
 
     @Override
-    public BakedModelConsumer bakedModelConsumer()
+    public ItemDisplayContext itemTransformationMode()
     {
-        return this;
+        return ItemDisplayContext.NONE;
     }
 
-    @Override
-    public void accept(BakedModel model)
-    {
-        accept(model, state);
-    }
-
-    @Override
+    /**
+     * Emit the vanilla quads of the given model into this capture
+     */
     public void accept(BakedModel model, @Nullable BlockState state)
     {
         emitter.reset();

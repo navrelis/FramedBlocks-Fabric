@@ -55,7 +55,7 @@ public final class TankItemRenderer implements BuiltinItemRendererRegistry.Dynam
         {
             for (RenderType type : ModelBridge.getRenderTypes(pass, stack, true))
             {
-                VertexConsumer consumer = ItemRenderer.getFoilBufferDirect(buffer, type, true, glint);
+                VertexConsumer consumer = ItemRenderer.getFoilBuffer(buffer, type, true, glint);
                 renderer.renderModelLists(pass, stack, light, overlay, poseStack, consumer);
             }
         }
