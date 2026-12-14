@@ -83,7 +83,7 @@ public class FramedSlopeEdgePanelBlock extends FramedBlock implements IComplexSl
     }
 
     @Override
-    protected BlockState rotate(BlockState state, Rotation rot)
+    public BlockState rotate(BlockState state, Rotation rot)
     {
         Direction side = Direction.UP;
         if (state.getValue(PropertyHolder.ROTATION) == HorizontalRotation.UP)
@@ -94,7 +94,7 @@ public class FramedSlopeEdgePanelBlock extends FramedBlock implements IComplexSl
     }
 
     @Override
-    protected BlockState mirror(BlockState state, Mirror mirror)
+    public BlockState mirror(BlockState state, Mirror mirror)
     {
         return FramedSlopePanelBlock.mirrorPanel(state, mirror);
     }
@@ -103,12 +103,6 @@ public class FramedSlopeEdgePanelBlock extends FramedBlock implements IComplexSl
     public BlockState getItemModelSource()
     {
         return defaultBlockState().setValue(FramedProperties.FACING_HOR, Direction.SOUTH);
-    }
-
-    @Override
-    public BlockState getJadeRenderState(BlockState state)
-    {
-        return defaultBlockState();
     }
 
     @Override

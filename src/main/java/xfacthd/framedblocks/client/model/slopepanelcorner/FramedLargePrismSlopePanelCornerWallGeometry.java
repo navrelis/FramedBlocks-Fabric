@@ -71,13 +71,13 @@ public class FramedLargePrismSlopePanelCornerWallGeometry extends Geometry
         Direction quadDir = quad.getDirection();
         if (quadDir == dir)
         {
-            QuadModifier.of(quad)
+            QuadModifier.geometry(quad)
                     .apply(Modifiers.cut(rotDirTwo.getOpposite(), flipSideTris ? 0 : 1, flipSideTris ? 1 : 0))
                     .export(quadMap.get(quadDir));
         }
         else if (quadDir == dir.getOpposite())
         {
-            QuadModifier.of(quad)
+            QuadModifier.geometry(quad)
                     .apply(Modifiers.cut(rotDirTwo.getOpposite(), .5F))
                     .apply(Modifiers.cut(rotDirOne.getOpposite(), flipSideTris ? -.5F : .5F, flipSideTris ? .5F : -.5F))
                     .export(quadMap.get(quadDir));
@@ -89,13 +89,13 @@ public class FramedLargePrismSlopePanelCornerWallGeometry extends Geometry
         }
         else if (quadDir == rotDirOne)
         {
-            QuadModifier.of(quad)
+            QuadModifier.geometry(quad)
                     .apply(Modifiers.cut(rotDirTwo.getOpposite(), flipSideTris ? 1 : .5F, flipSideTris ? .5F : 1))
                     .export(quadMap.get(quadDir));
         }
         else if (quadDir == rotDirTwo)
         {
-            QuadModifier.of(quad)
+            QuadModifier.geometry(quad)
                     .apply(Modifiers.cut(rotDirOne.getOpposite(), flipSideTris ? .5F : 1, flipSideTris ? 1 : .5F))
                     .export(quadMap.get(quadDir));
         }
@@ -109,10 +109,10 @@ public class FramedLargePrismSlopePanelCornerWallGeometry extends Geometry
     {
         if (offset)
         {
-            QuadModifier modOne = QuadModifier.of(quad)
+            QuadModifier modOne = QuadModifier.geometry(quad)
                     .apply(Modifiers.cut(rotDirTwo, .5F))
                     .apply(Modifiers.offset(rotDirTwo, .5F));
-            QuadModifier modTwo = QuadModifier.of(quad)
+            QuadModifier modTwo = QuadModifier.geometry(quad)
                     .apply(Modifiers.cut(rotDirTwo.getOpposite(), .5F))
                     .apply(Modifiers.offset(rotDirTwo.getOpposite(), .5F));
             slopeMaker.accept(quadMap, modTwo);
@@ -120,7 +120,7 @@ public class FramedLargePrismSlopePanelCornerWallGeometry extends Geometry
         }
         else
         {
-            slopeMaker.accept(quadMap, QuadModifier.of(quad));
+            slopeMaker.accept(quadMap, QuadModifier.geometry(quad));
         }
     }
 

@@ -36,14 +36,14 @@ public class FramedSlopeEdgePanelGeometry extends Geometry
         {
             if (front)
             {
-                QuadModifier.of(quad)
+                QuadModifier.geometry(quad)
                         .apply(Modifiers.setPosition(.5F))
                         .export(quadMap.get(null));
             }
         }
         else if (quadDir == dir.getOpposite())
         {
-            QuadModifier.of(quad)
+            QuadModifier.geometry(quad)
                     .apply(Modifiers.cut(backEdge.getOpposite(), .5F))
                     .applyIf(Modifiers.setPosition(.5F), !front)
                     .export(quadMap.get(front ? quadDir : null));
@@ -53,7 +53,7 @@ public class FramedSlopeEdgePanelGeometry extends Geometry
                 boolean vert = Utils.isY(backEdge);
                 boolean topEdge = backEdge == Direction.DOWN;
                 boolean rightEdge = backEdge == dir.getClockWise();
-                QuadModifier.of(quad)
+                QuadModifier.geometry(quad)
                         .apply(Modifiers.cut(backEdge, .5F))
                         .apply(vert ? Modifiers.makeVerticalSlope(topEdge, 45) : Modifiers.makeHorizontalSlope(rightEdge, 45))
                         .applyIf(Modifiers.offset(dir.getOpposite(), .5F), front)
@@ -62,7 +62,7 @@ public class FramedSlopeEdgePanelGeometry extends Geometry
         }
         else if (quadDir == backEdge)
         {
-            QuadModifier.of(quad)
+            QuadModifier.geometry(quad)
                     .apply(Modifiers.cut(front ? dir : dir.getOpposite(), .5F))
                     .export(quadMap.get(quadDir));
         }
@@ -72,7 +72,7 @@ public class FramedSlopeEdgePanelGeometry extends Geometry
             {
                 boolean vert = Utils.isY(backEdge);
                 boolean rightEdge = backEdge == dir.getClockWise();
-                QuadModifier.of(quad)
+                QuadModifier.geometry(quad)
                         .apply(Modifiers.cut(dir.getOpposite(), .5F))
                         .apply(vert ? Modifiers.makeVerticalSlope(dir, -45) : Modifiers.makeHorizontalSlope(rightEdge, -45))
                         .apply(Modifiers.offset(backEdge, 1F))
@@ -85,7 +85,7 @@ public class FramedSlopeEdgePanelGeometry extends Geometry
             boolean flip = Utils.isY(backEdge) ? quadDir == dir.getClockWise() : backEdge == dir.getCounterClockWise();
             float lenOne = (flip ? 0F : 1F) + (front ? .5F : 0F);
             float lenTwo = (flip ? 1F : 0F) + (front ? .5F : 0F);
-            QuadModifier.of(quad)
+            QuadModifier.geometry(quad)
                     .apply(Modifiers.cut(front ? dir : dir.getOpposite(), .5F))
                     .apply(Modifiers.cut(backEdge.getOpposite(), lenOne, lenTwo))
                     .export(quadMap.get(quadDir));

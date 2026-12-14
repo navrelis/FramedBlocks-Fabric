@@ -120,7 +120,7 @@ public final class SideSkipPredicates extends BlockTypeMap<SideSkipPredicate>
         put(BlockType.FRAMED_CORNER_STRIP, new CornerStripSkipPredicate());
         put(BlockType.FRAMED_LATTICE_BLOCK, new LatticeSkipPredicate());
         put(BlockType.FRAMED_THICK_LATTICE, new ThickLatticeSkipPredicate());
-        put(BlockType.FRAMED_CHEST, new ChestSkipPredicate());
+        put(BlockType.FRAMED_CHEST, SideSkipPredicate.FALSE);
         put(BlockType.FRAMED_SECRET_STORAGE, SideSkipPredicate.FALSE);
         put(BlockType.FRAMED_BARS, SideSkipPredicate.FALSE);
         put(BlockType.FRAMED_PANE, new PaneSkipPredicate());
@@ -146,10 +146,10 @@ public final class SideSkipPredicates extends BlockTypeMap<SideSkipPredicate>
         put(BlockType.FRAMED_BOUNCY_CUBE, SideSkipPredicate.FALSE);
         put(BlockType.FRAMED_REDSTONE_BLOCK, SideSkipPredicate.FALSE);
         put(BlockType.FRAMED_PRISM, new PrismSkipPredicate());
-        put(BlockType.FRAMED_INNER_PRISM, new ElevatedInnerPrismSkipPredicate());
+        put(BlockType.FRAMED_INNER_PRISM, new InnerPrismSkipPredicate());
         put(BlockType.FRAMED_DOUBLE_PRISM, SideSkipPredicate.FALSE);
         put(BlockType.FRAMED_SLOPED_PRISM, new SlopedPrismSkipPredicate());
-        put(BlockType.FRAMED_INNER_SLOPED_PRISM, new ElevatedInnerSlopedPrismSkipPredicate());
+        put(BlockType.FRAMED_INNER_SLOPED_PRISM, new InnerSlopedPrismSkipPredicate());
         put(BlockType.FRAMED_DOUBLE_SLOPED_PRISM, SideSkipPredicate.FALSE);
         put(BlockType.FRAMED_SLOPE_SLAB, new SlopeSlabSkipPredicate());
         put(BlockType.FRAMED_ELEVATED_SLOPE_SLAB, new ElevatedSlopeSlabSkipPredicate());
@@ -220,7 +220,7 @@ public final class SideSkipPredicates extends BlockTypeMap<SideSkipPredicate>
         put(BlockType.FRAMED_LARGE_INNER_PRISM_CORNER_SLOPE_PANEL, new LargeInnerPrismSlopePanelCornerSkipPredicate());
         put(BlockType.FRAMED_LARGE_INNER_PRISM_CORNER_SLOPE_PANEL_W, new LargeInnerPrismSlopePanelCornerWallSkipPredicate());
         put(BlockType.FRAMED_GLOWING_CUBE, SideSkipPredicate.FALSE);
-        put(BlockType.FRAMED_PYRAMID, new PyramidSkipPredicate());
+        put(BlockType.FRAMED_PYRAMID, SideSkipPredicate.FALSE);
         put(BlockType.FRAMED_PYRAMID_SLAB, SideSkipPredicate.FALSE);
         put(BlockType.FRAMED_TARGET, SideSkipPredicate.FALSE);
         put(BlockType.FRAMED_GATE, GateSkipPredicate.INSTANCE);

@@ -72,7 +72,7 @@ public final class SlopeEdgePanelShapes implements SplitShapeGenerator
                 case LEFT ->
                 {
                     VoxelShape shape = edgeShapes.get(new SlopeEdgeShapes.ShapeKey(SlopeType.HORIZONTAL, front));
-                    shape = ShapeUtils.rotateShapeAroundY(Direction.NORTH, Direction.EAST, shape);
+                    shape = ShapeUtils.rotateShape(Direction.NORTH, Direction.EAST, shape);
                     if (!front) shape = shape.move(-.5, 0, 0);
                     yield shape;
                 }

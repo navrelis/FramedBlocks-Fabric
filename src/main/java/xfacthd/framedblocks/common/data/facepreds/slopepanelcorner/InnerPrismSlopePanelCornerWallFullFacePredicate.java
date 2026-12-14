@@ -22,7 +22,7 @@ public final class InnerPrismSlopePanelCornerWallFullFacePredicate implements Fu
         HorizontalRotation rot = state.getValue(PropertyHolder.ROTATION);
         if (side == dir)
         {
-            return state.is(FBContent.BLOCK_FRAMED_SMALL_INNER_PRISM_SLOPE_PANEL_CORNER_WALL);
+            return state.is(FBContent.BLOCK_FRAMED_SMALL_INNER_PRISM_SLOPE_PANEL_CORNER_WALL.get());
         }
         return side == rot.withFacing(dir) || side == rot.rotate(Rotation.COUNTERCLOCKWISE_90).withFacing(dir);
     }

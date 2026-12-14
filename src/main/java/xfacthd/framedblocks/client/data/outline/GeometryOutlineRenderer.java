@@ -3,6 +3,7 @@ package xfacthd.framedblocks.client.data.outline;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.core.BlockPos;
@@ -14,7 +15,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import xfacthd.framedblocks.FramedBlocks;
 import xfacthd.framedblocks.api.block.IFramedBlock;
-import xfacthd.framedblocks.api.model.data.QuadMap;
+import xfacthd.framedblocks.api.model.data.QuadTable;
 import xfacthd.framedblocks.api.model.geometry.Geometry;
 import xfacthd.framedblocks.api.model.wrapping.GeometryFactory;
 import xfacthd.framedblocks.api.render.OutlineRenderer;
@@ -22,7 +23,6 @@ import xfacthd.framedblocks.platform.model.IQuadTransformer;
 import xfacthd.framedblocks.platform.model.ModelData;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
@@ -36,6 +36,7 @@ import java.util.Map;
 public final class GeometryOutlineRenderer implements OutlineRenderer
 {
     private static final Direction[] DIRECTIONS = Direction.values();
+    private static final Direction[] SIDES = { Direction.DOWN, Direction.UP, Direction.NORTH, Direction.SOUTH, Direction.WEST, Direction.EAST, null };
 
     private final GeometryFactory geometryFactory;
     private final Map<BlockState, float[]> cachedLines = new IdentityHashMap<>();
@@ -110,10 +111,11 @@ public final class GeometryOutlineRenderer implements OutlineRenderer
         RandomSource random = RandomSource.create();
 
         IFramedBlock block = (IFramedBlock) state.getBlock();
-        Geometry geometry = geometryFactory.create(new GeometryFactory.Context(state, cubeModel, null, null));
+        Geometry geometry = geometryFactory.create(new GeometryFactory.Context(state, cubeModel));
 
         List<float[]> quads = new ArrayList<>();
-        SimpleQuadMap quadMap = new SimpleQuadMap();
+        QuadTable quadMap = new QuadTable();
+        quadMap.initializeForLayer(RenderType.solid());
         for (Direction side : DIRECTIONS)
         {
             boolean fullFace = !geometry.transformAllQuads() && block.getCache(state).isFullFace(side);
@@ -129,9 +131,9 @@ public final class GeometryOutlineRenderer implements OutlineRenderer
                 }
             }
         }
-        for (List<BakedQuad> sideQuads : quadMap.quads.values())
+        for (Direction side : SIDES)
         {
-            for (BakedQuad quad : sideQuads)
+            for (BakedQuad quad : quadMap.get(side))
             {
                 quads.add(readPositions(quad));
             }
@@ -151,22 +153,5 @@ public final class GeometryOutlineRenderer implements OutlineRenderer
             positions[vert * 3 + 2] = Float.intBitsToFloat(vertices[offset + 2]);
         }
         return positions;
-    }
-
-    private static final class SimpleQuadMap implements QuadMap
-    {
-        private final Map<Direction, ArrayList<BakedQuad>> quads = new HashMap<>();
-
-        @Override
-        public ArrayList<BakedQuad> get(Direction side)
-        {
-            return quads.computeIfAbsent(side, $ -> new ArrayList<>());
-        }
-
-        @Override
-        public ArrayList<BakedQuad> put(Direction side, ArrayList<BakedQuad> quadList)
-        {
-            return quads.put(side, quadList);
-        }
     }
 }

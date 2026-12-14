@@ -43,10 +43,4 @@ public class FramedPrismSlopePanelCornerBlock extends FramedCornerSlopePanelBloc
     {
         return defaultBlockState().setValue(FramedProperties.FACING_HOR, Direction.SOUTH);
     }
-
-    @Override
-    public BlockState getJadeRenderState(BlockState state)
-    {
-        return super.getJadeRenderState(state).setValue(FramedProperties.OFFSET, state.getValue(FramedProperties.OFFSET));
-    }
 }

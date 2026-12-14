@@ -1,5 +1,7 @@
 package xfacthd.framedblocks.client;
 
+import xfacthd.framedblocks.api.model.geometry.GeometryModel;
+import xfacthd.framedblocks.api.model.wrapping.GeometryFactory;
 import com.google.common.base.Stopwatch;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
@@ -121,16 +123,6 @@ public final class FBClient implements ClientModInitializer
 
         BlockOutlineRenderers.register();
         GhostBlockRenderer.init();
-        WrapHelper.wrap(FBContent.BLOCK_FRAMED_SLOPE_EDGE_SLAB, FramedSlopeEdgeSlabGeometry::new, WrapHelper.IGNORE_DEFAULT);
-        WrapHelper.wrap(FBContent.BLOCK_FRAMED_SLOPE_EDGE_PANEL, FramedSlopeEdgePanelGeometry::new, WrapHelper.IGNORE_DEFAULT);
-        WrapHelper.wrap(FBContent.BLOCK_FRAMED_SMALL_PRISM_SLOPE_PANEL_CORNER, FramedSmallPrismSlopePanelCornerGeometry::new, WrapHelper.IGNORE_WATERLOGGED);
-        WrapHelper.wrap(FBContent.BLOCK_FRAMED_SMALL_PRISM_SLOPE_PANEL_CORNER_WALL, FramedSmallPrismSlopePanelCornerWallGeometry::new, WrapHelper.IGNORE_WATERLOGGED);
-        WrapHelper.wrap(FBContent.BLOCK_FRAMED_LARGE_PRISM_SLOPE_PANEL_CORNER, FramedLargePrismSlopePanelCornerGeometry::new, WrapHelper.IGNORE_WATERLOGGED);
-        WrapHelper.wrap(FBContent.BLOCK_FRAMED_LARGE_PRISM_SLOPE_PANEL_CORNER_WALL, FramedLargePrismSlopePanelCornerWallGeometry::new, WrapHelper.IGNORE_WATERLOGGED);
-        WrapHelper.wrap(FBContent.BLOCK_FRAMED_SMALL_INNER_PRISM_SLOPE_PANEL_CORNER, FramedSmallInnerPrismSlopePanelCornerGeometry::new, WrapHelper.IGNORE_DEFAULT);
-        WrapHelper.wrap(FBContent.BLOCK_FRAMED_SMALL_INNER_PRISM_SLOPE_PANEL_CORNER_WALL, FramedSmallInnerPrismSlopePanelCornerWallGeometry::new, WrapHelper.IGNORE_DEFAULT);
-        WrapHelper.wrap(FBContent.BLOCK_FRAMED_LARGE_INNER_PRISM_SLOPE_PANEL_CORNER, FramedLargeInnerPrismSlopePanelCornerGeometry::new, WrapHelper.IGNORE_DEFAULT);
-        WrapHelper.wrap(FBContent.BLOCK_FRAMED_LARGE_INNER_PRISM_SLOPE_PANEL_CORNER_WALL, FramedLargeInnerPrismSlopePanelCornerWallGeometry::new, WrapHelper.IGNORE_DEFAULT);
         GhostRenderBehaviours.register();
 
         registerKeyMappings();
@@ -323,6 +315,8 @@ public final class FBClient implements ClientModInitializer
         ClientUtils.replaceModels(FBContent.BLOCK_FRAMED_ELEVATED_SLOPE_EDGE, registry, FramedElevatedSlopeEdgeModel::new, FramedElevatedSlopeEdgeBlock.itemModelSource(), ClientUtils.IGNORE_WATERLOGGED);
         replaceDoubleBlockModels(FBContent.BLOCK_FRAMED_ELEVATED_DOUBLE_SLOPE_EDGE, registry, FramedElevatedDoubleSlopeEdgeBlock.itemModelSource(), ClientUtils.IGNORE_SOLID);
         replaceDoubleBlockModels(FBContent.BLOCK_FRAMED_STACKED_SLOPE_EDGE, registry, FramedStackedSlopeEdgeBlock.itemModelSource(), ClientUtils.IGNORE_SOLID);
+        wrapGeometry(FBContent.BLOCK_FRAMED_SLOPE_EDGE_SLAB, registry, FramedSlopeEdgeSlabGeometry::new, ClientUtils.IGNORE_DEFAULT);
+        wrapGeometry(FBContent.BLOCK_FRAMED_SLOPE_EDGE_PANEL, registry, FramedSlopeEdgePanelGeometry::new, ClientUtils.IGNORE_DEFAULT);
         ClientUtils.replaceModels(FBContent.BLOCK_FRAMED_SLAB, registry, FramedSlabModel::new, ClientUtils.IGNORE_DEFAULT);
         ClientUtils.replaceModels(FBContent.BLOCK_FRAMED_SLAB_EDGE, registry, FramedSlabEdgeModel::new, ClientUtils.IGNORE_WATERLOGGED);
         ClientUtils.replaceModels(FBContent.BLOCK_FRAMED_SLAB_CORNER, registry, FramedSlabCornerModel::new, ClientUtils.IGNORE_WATERLOGGED);
@@ -472,6 +466,14 @@ public final class FBClient implements ClientModInitializer
         replaceDoubleBlockModels(FBContent.BLOCK_FRAMED_STACKED_CORNER_SLOPE_PANEL_WALL, registry, null, ClientUtils.IGNORE_DEFAULT);
         replaceDoubleBlockModels(FBContent.BLOCK_FRAMED_STACKED_INNER_CORNER_SLOPE_PANEL, registry, FramedStackedCornerSlopePanelBlock.itemModelSourceInner(), ClientUtils.IGNORE_DEFAULT); // stacked inner corner
         replaceDoubleBlockModels(FBContent.BLOCK_FRAMED_STACKED_INNER_CORNER_SLOPE_PANEL_WALL, registry, null, ClientUtils.IGNORE_DEFAULT);
+        wrapGeometry(FBContent.BLOCK_FRAMED_SMALL_PRISM_SLOPE_PANEL_CORNER, registry, FramedSmallPrismSlopePanelCornerGeometry::new, ClientUtils.IGNORE_WATERLOGGED);
+        wrapGeometry(FBContent.BLOCK_FRAMED_SMALL_PRISM_SLOPE_PANEL_CORNER_WALL, registry, FramedSmallPrismSlopePanelCornerWallGeometry::new, ClientUtils.IGNORE_WATERLOGGED);
+        wrapGeometry(FBContent.BLOCK_FRAMED_LARGE_PRISM_SLOPE_PANEL_CORNER, registry, FramedLargePrismSlopePanelCornerGeometry::new, ClientUtils.IGNORE_WATERLOGGED);
+        wrapGeometry(FBContent.BLOCK_FRAMED_LARGE_PRISM_SLOPE_PANEL_CORNER_WALL, registry, FramedLargePrismSlopePanelCornerWallGeometry::new, ClientUtils.IGNORE_WATERLOGGED);
+        wrapGeometry(FBContent.BLOCK_FRAMED_SMALL_INNER_PRISM_SLOPE_PANEL_CORNER, registry, FramedSmallInnerPrismSlopePanelCornerGeometry::new, ClientUtils.IGNORE_DEFAULT);
+        wrapGeometry(FBContent.BLOCK_FRAMED_SMALL_INNER_PRISM_SLOPE_PANEL_CORNER_WALL, registry, FramedSmallInnerPrismSlopePanelCornerWallGeometry::new, ClientUtils.IGNORE_DEFAULT);
+        wrapGeometry(FBContent.BLOCK_FRAMED_LARGE_INNER_PRISM_SLOPE_PANEL_CORNER, registry, FramedLargeInnerPrismSlopePanelCornerGeometry::new, ClientUtils.IGNORE_DEFAULT);
+        wrapGeometry(FBContent.BLOCK_FRAMED_LARGE_INNER_PRISM_SLOPE_PANEL_CORNER_WALL, registry, FramedLargeInnerPrismSlopePanelCornerWallGeometry::new, ClientUtils.IGNORE_DEFAULT);
         replaceDoubleBlockModels(FBContent.BLOCK_FRAMED_DOUBLE_STAIRS, registry, FramedDoubleStairsBlock.itemSource(), ClientUtils.IGNORE_SOLID);
         replaceDoubleBlockModels(FBContent.BLOCK_FRAMED_VERTICAL_DOUBLE_STAIRS, registry, FramedVerticalDoubleStairsBlock.itemModelSource(), ClientUtils.IGNORE_SOLID);
         ClientUtils.replaceModels(FBContent.BLOCK_FRAMED_WALL_BOARD, registry, FramedWallBoardModel::new, ClientUtils.IGNORE_DEFAULT);
@@ -528,6 +530,20 @@ public final class FBClient implements ClientModInitializer
         FramedOneWayWindowModel.captureTintedGlassModel(event.getModels());
         FramedCollapsibleBlockModel.captureAltBaseModel(event.getModels());
         FramedCollapsibleCopycatBlockModel.captureAltBaseModel(event.getModels());
+    }
+
+    private static void wrapGeometry(
+            RegistryObject<Block> block, Map<ResourceLocation, BakedModel> models,
+            GeometryFactory factory,
+            @Nullable List<Property<?>> ignoredProps
+    )
+    {
+        ClientUtils.replaceModels(
+                block, models,
+                (state, baseModel) -> new GeometryModel(state, baseModel, factory),
+                ((IFramedBlock) block.get()).getItemModelSource(),
+                ignoredProps
+        );
     }
 
     private static void replaceDoubleBlockModels(

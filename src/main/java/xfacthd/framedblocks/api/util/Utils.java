@@ -49,6 +49,14 @@ import java.util.stream.Collectors;
 public final class Utils
 {
     private static final Direction[] DIRECTIONS = Direction.values();
+    public static void forHorizontalDirections(java.util.function.Consumer<Direction> consumer)
+    {
+        for (Direction dir : Direction.Plane.HORIZONTAL)
+        {
+            consumer.accept(dir);
+        }
+    }
+
     public static final TagKey<Block> FRAMEABLE = blockTag("frameable");
     public static final TagKey<Block> BLACKLIST = blockTag("blacklisted");
     /**Allow other mods to whitelist their BEs, circumventing the config setting*/

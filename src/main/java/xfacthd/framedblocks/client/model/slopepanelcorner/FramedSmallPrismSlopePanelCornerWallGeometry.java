@@ -91,20 +91,20 @@ public class FramedSmallPrismSlopePanelCornerWallGeometry extends Geometry
         Direction quadDir = quad.getDirection();
         if (quadDir == dir)
         {
-            QuadModifier.of(quad)
+            QuadModifier.geometry(quad)
                     .apply(Modifiers.cut(rotDirOne.getOpposite(), .5F))
                     .apply(Modifiers.cut(rotDirTwo.getOpposite(), flipSideTris ? -.5F : .5F, flipSideTris ? .5F : -.5F))
                     .export(quadMap.get(quadDir));
         }
         else if (quadDir == rotDirOne)
         {
-            QuadModifier.of(quad)
+            QuadModifier.geometry(quad)
                     .apply(Modifiers.cut(rotDirTwo.getOpposite(), flipSideTris ? .5F : 0, flipSideTris ? 0 : .5F))
                     .export(quadMap.get(quadDir));
         }
         else if (quadDir == rotDirTwo)
         {
-            QuadModifier.of(quad)
+            QuadModifier.geometry(quad)
                     .apply(Modifiers.cut(rotDirOne.getOpposite(), flipSideTris ? 0 : .5F, flipSideTris ? .5F : 0))
                     .export(quadMap.get(quadDir));
         }
@@ -122,10 +122,10 @@ public class FramedSmallPrismSlopePanelCornerWallGeometry extends Geometry
     {
         if (offset)
         {
-            QuadModifier modOne = QuadModifier.of(quad)
+            QuadModifier modOne = QuadModifier.geometry(quad)
                     .apply(Modifiers.cut(rotDirTwo, .5F))
                     .apply(Modifiers.offset(rotDirTwo, .5F));
-            QuadModifier modTwo = QuadModifier.of(quad)
+            QuadModifier modTwo = QuadModifier.geometry(quad)
                     .apply(Modifiers.cut(rotDirTwo.getOpposite(), .5F))
                     .apply(Modifiers.offset(rotDirTwo.getOpposite(), .5F));
             slopeMaker.accept(quadMap, modTwo);
@@ -133,7 +133,7 @@ public class FramedSmallPrismSlopePanelCornerWallGeometry extends Geometry
         }
         else
         {
-            slopeMaker.accept(quadMap, QuadModifier.of(quad));
+            slopeMaker.accept(quadMap, QuadModifier.geometry(quad));
         }
     }
 

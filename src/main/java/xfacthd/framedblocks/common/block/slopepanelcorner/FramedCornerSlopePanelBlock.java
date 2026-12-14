@@ -148,10 +148,6 @@ public class FramedCornerSlopePanelBlock extends FramedBlock
 
     @Override
     public BlockItem createBlockItem()
-            case FRAMED_SMALL_PRISM_CORNER_SLOPE_PANEL -> FBContent.BLOCK_FRAMED_SMALL_PRISM_SLOPE_PANEL_CORNER_WALL.get();
-            case FRAMED_LARGE_PRISM_CORNER_SLOPE_PANEL -> FBContent.BLOCK_FRAMED_LARGE_PRISM_SLOPE_PANEL_CORNER_WALL.get();
-            case FRAMED_SMALL_INNER_PRISM_CORNER_SLOPE_PANEL -> FBContent.BLOCK_FRAMED_SMALL_INNER_PRISM_SLOPE_PANEL_CORNER_WALL.get();
-            case FRAMED_LARGE_INNER_PRISM_CORNER_SLOPE_PANEL -> FBContent.BLOCK_FRAMED_LARGE_INNER_PRISM_SLOPE_PANEL_CORNER_WALL.get();
     {
         Block other = switch ((BlockType) getBlockType())
         {
@@ -159,6 +155,10 @@ public class FramedCornerSlopePanelBlock extends FramedBlock
             case FRAMED_LARGE_CORNER_SLOPE_PANEL -> FBContent.BLOCK_FRAMED_LARGE_CORNER_SLOPE_PANEL_WALL.get();
             case FRAMED_SMALL_INNER_CORNER_SLOPE_PANEL -> FBContent.BLOCK_FRAMED_SMALL_INNER_CORNER_SLOPE_PANEL_WALL.get();
             case FRAMED_LARGE_INNER_CORNER_SLOPE_PANEL -> FBContent.BLOCK_FRAMED_LARGE_INNER_CORNER_SLOPE_PANEL_WALL.get();
+            case FRAMED_SMALL_PRISM_CORNER_SLOPE_PANEL -> FBContent.BLOCK_FRAMED_SMALL_PRISM_SLOPE_PANEL_CORNER_WALL.get();
+            case FRAMED_LARGE_PRISM_CORNER_SLOPE_PANEL -> FBContent.BLOCK_FRAMED_LARGE_PRISM_SLOPE_PANEL_CORNER_WALL.get();
+            case FRAMED_SMALL_INNER_PRISM_CORNER_SLOPE_PANEL -> FBContent.BLOCK_FRAMED_SMALL_INNER_PRISM_SLOPE_PANEL_CORNER_WALL.get();
+            case FRAMED_LARGE_INNER_PRISM_CORNER_SLOPE_PANEL -> FBContent.BLOCK_FRAMED_LARGE_INNER_PRISM_SLOPE_PANEL_CORNER_WALL.get();
             default -> throw new IllegalStateException("Unexpected type: " + getBlockType());
         };
         return new VerticalAndWallBlockItem(this, other, new Item.Properties());

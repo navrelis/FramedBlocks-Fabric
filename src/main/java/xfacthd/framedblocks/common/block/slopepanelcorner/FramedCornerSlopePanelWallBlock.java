@@ -31,10 +31,6 @@ public class FramedCornerSlopePanelWallBlock extends FramedBlock
         registerDefaultState(defaultBlockState().setValue(FramedProperties.Y_SLOPE, true));
         this.large = type == BlockType.FRAMED_LARGE_CORNER_SLOPE_PANEL_W ||
                      type == BlockType.FRAMED_LARGE_INNER_CORNER_SLOPE_PANEL_W;
-            case FRAMED_SMALL_PRISM_CORNER_SLOPE_PANEL_W -> FBContent.BLOCK_FRAMED_SMALL_PRISM_SLOPE_PANEL_CORNER;
-            case FRAMED_LARGE_PRISM_CORNER_SLOPE_PANEL_W -> FBContent.BLOCK_FRAMED_LARGE_PRISM_SLOPE_PANEL_CORNER;
-            case FRAMED_SMALL_INNER_PRISM_CORNER_SLOPE_PANEL_W -> FBContent.BLOCK_FRAMED_SMALL_INNER_PRISM_SLOPE_PANEL_CORNER;
-            case FRAMED_LARGE_INNER_PRISM_CORNER_SLOPE_PANEL_W -> FBContent.BLOCK_FRAMED_LARGE_INNER_PRISM_SLOPE_PANEL_CORNER;
     }
 
     @Override

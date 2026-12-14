@@ -20,7 +20,7 @@ public final class InnerPrismSlopePanelCornerFullFacePredicate implements FullFa
         Direction downDir = top ? Direction.UP : Direction.DOWN;
         if (side == downDir)
         {
-            return state.is(FBContent.BLOCK_FRAMED_SMALL_INNER_PRISM_SLOPE_PANEL_CORNER);
+            return state.is(FBContent.BLOCK_FRAMED_SMALL_INNER_PRISM_SLOPE_PANEL_CORNER.get());
         }
         return side == dir || side == dir.getCounterClockWise();
     }

@@ -3,7 +3,6 @@ package xfacthd.framedblocks.common.data.skippreds.slope;
 import net.minecraft.core.Direction;
 import xfacthd.framedblocks.api.util.Utils;
 import xfacthd.framedblocks.common.data.property.CornerType;
-import xfacthd.framedblocks.common.data.property.PillarConnection;
 import xfacthd.framedblocks.common.data.property.SlopeType;
 import xfacthd.framedblocks.common.data.skippreds.HalfDir;
 import xfacthd.framedblocks.common.data.skippreds.TriangleDir;
@@ -234,70 +233,6 @@ public final class SlopeDirs
         }
 
         private InnerThreewayCorner() { }
-    }
-
-    public static final class Pyramid
-    {
-        public static boolean testEarlyExit(Direction dir, PillarConnection connection, Direction side)
-        {
-            return side != dir || connection == PillarConnection.NONE;
-        }
-
-        public static boolean isPostDir(Direction dir, PillarConnection connection, Direction side)
-        {
-            return side == dir && connection == PillarConnection.POST;
-        }
-
-        public static boolean isPillarDir(Direction dir, PillarConnection connection, Direction side)
-        {
-            return side == dir && connection == PillarConnection.PILLAR;
-        }
-
-        private Pyramid() { }
-    }
-
-    public static final class ElevatedPyramidSlab
-    {
-        public static boolean isPostDir(Direction dir, PillarConnection connection, Direction side)
-        {
-            return side == dir && connection == PillarConnection.POST;
-        }
-
-        public static boolean isPillarDir(Direction dir, PillarConnection connection, Direction side)
-        {
-            return side == dir && connection == PillarConnection.PILLAR;
-        }
-
-        public static HalfDir getHalfDir(Direction dir, Direction side)
-        {
-            if (side.getAxis() != dir.getAxis())
-            {
-                return HalfDir.fromDirections(side, dir.getOpposite());
-            }
-            return HalfDir.NULL;
-        }
-
-        private ElevatedPyramidSlab() { }
-    }
-
-    public static final class UpperPyramidSlab
-    {
-        public static boolean testEarlyExit(Direction dir, PillarConnection connection, Direction side)
-        {
-            return side != dir || connection == PillarConnection.NONE;
-        }
-
-        public static boolean isPostDir(Direction dir, PillarConnection connection, Direction side)
-        {
-            return side == dir && connection == PillarConnection.POST;
-        }
-
-        public static boolean isPillarDir(Direction dir, PillarConnection connection, Direction side)
-        {
-            return side == dir && connection == PillarConnection.PILLAR;
-        }
-
-        private UpperPyramidSlab() { }
     }
 
     public static final class RailSlope

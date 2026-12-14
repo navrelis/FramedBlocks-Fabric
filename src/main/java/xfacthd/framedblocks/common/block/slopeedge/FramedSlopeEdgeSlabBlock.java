@@ -1,5 +1,6 @@
 package xfacthd.framedblocks.common.block.slopeedge;
 
+import net.minecraft.world.level.BlockGetter;
 import xfacthd.framedblocks.api.block.FramedProperties;
 import xfacthd.framedblocks.api.block.IFramedBlock;
 import xfacthd.framedblocks.api.block.PlacementStateBuilder;
@@ -85,33 +86,27 @@ public class FramedSlopeEdgeSlabBlock extends FramedBlock
     }
 
     @Override
-    protected BlockState rotate(BlockState state, Rotation rot)
+    public BlockState rotate(BlockState state, Rotation rot)
     {
         return rotate(state, Direction.UP, rot);
     }
 
     @Override
-    protected BlockState mirror(BlockState state, Mirror mirror)
+    public BlockState mirror(BlockState state, Mirror mirror)
     {
         return Utils.mirrorFaceBlock(state, mirror);
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, Item.TooltipContext ctx, List<Component> lines, TooltipFlag flag)
+    public void appendHoverText(ItemStack stack, @Nullable BlockGetter level, List<Component> lines, TooltipFlag flag)
     {
         lines.add(FramedSlopeSlabBlock.PLACE_UPSIDE_DOWN);
-        super.appendHoverText(stack, ctx, lines, flag);
+        super.appendHoverText(stack, level, lines, flag);
     }
 
     @Override
     public BlockState getItemModelSource()
     {
         return defaultBlockState().setValue(FramedProperties.FACING_HOR, Direction.SOUTH);
-    }
-
-    @Override
-    public BlockState getJadeRenderState(BlockState state)
-    {
-        return defaultBlockState();
     }
 }

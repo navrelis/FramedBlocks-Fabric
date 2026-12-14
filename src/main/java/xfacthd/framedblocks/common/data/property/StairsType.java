@@ -23,6 +23,17 @@ public enum StairsType implements StringRepresentable
         return this == TOP_CORNER;
     }
 
+    /** Corner stairs on this line are the "both" variants of the 1.21 line */
+    public boolean isForward()
+    {
+        return this != VERTICAL;
+    }
+
+    public boolean isCounterClockwise()
+    {
+        return this != VERTICAL;
+    }
+
     public boolean isBottom()
     {
         return this == BOTTOM_CORNER;

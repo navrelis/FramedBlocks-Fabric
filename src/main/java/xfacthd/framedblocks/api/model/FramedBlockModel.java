@@ -62,8 +62,8 @@ public abstract class FramedBlockModel extends BakedModelProxy
     private final boolean cacheFullRenderTypes;
     private final boolean forceUngeneratedBaseModel;
     private final boolean useBaseModel;
-    private final boolean transformAllQuads;
-    private final boolean useSolidBase;
+    protected boolean transformAllQuads;
+    protected boolean useSolidBase;
     private final StateCache stateCache;
 
     public FramedBlockModel(BlockState state, BakedModel baseModel)

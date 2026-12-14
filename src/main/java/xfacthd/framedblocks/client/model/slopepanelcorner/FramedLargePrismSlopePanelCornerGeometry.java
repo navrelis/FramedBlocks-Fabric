@@ -69,7 +69,7 @@ public class FramedLargePrismSlopePanelCornerGeometry extends Geometry
         if (quadDir == dir || quadDir == dir.getCounterClockWise())
         {
             Direction cutDir = quadDir == dir ? dir.getClockWise() : dir.getOpposite();
-            QuadModifier.of(quad)
+            QuadModifier.geometry(quad)
                     .apply(Modifiers.cut(cutDir, top ? 1F : .5F, top ? .5F : 1F))
                     .export(quadMap.get(quadDir));
         }
@@ -79,7 +79,7 @@ public class FramedLargePrismSlopePanelCornerGeometry extends Geometry
         }
         else if (quadDir == upDir)
         {
-            QuadModifier.of(quad)
+            QuadModifier.geometry(quad)
                     .apply(Modifiers.cut(dir.getClockWise(), .5F))
                     .apply(Modifiers.cut(dir.getOpposite(), .5F, -.5F))
                     .export(quadMap.get(quadDir));
@@ -91,7 +91,7 @@ public class FramedLargePrismSlopePanelCornerGeometry extends Geometry
         }
         else if (quadDir == upDir.getOpposite())
         {
-            QuadModifier.of(quad)
+            QuadModifier.geometry(quad)
                     .apply(Modifiers.cut(dir.getOpposite(), 1F, 0F))
                     .export(quadMap.get(quadDir));
         }
@@ -101,10 +101,10 @@ public class FramedLargePrismSlopePanelCornerGeometry extends Geometry
     {
         if (offset)
         {
-            QuadModifier modOne = QuadModifier.of(quad)
+            QuadModifier modOne = QuadModifier.geometry(quad)
                     .apply(Modifiers.cut(dir.getClockWise(), .5F))
                     .apply(Modifiers.offset(dir.getClockWise(), .5F));
-            QuadModifier modTwo = QuadModifier.of(quad)
+            QuadModifier modTwo = QuadModifier.geometry(quad)
                     .apply(Modifiers.cut(dir.getCounterClockWise(), .5F))
                     .apply(Modifiers.offset(dir.getCounterClockWise(), .5F));
             slopeMaker.accept(quadMap, modTwo);
@@ -112,7 +112,7 @@ public class FramedLargePrismSlopePanelCornerGeometry extends Geometry
         }
         else
         {
-            slopeMaker.accept(quadMap, QuadModifier.of(quad));
+            slopeMaker.accept(quadMap, QuadModifier.geometry(quad));
         }
     }
 

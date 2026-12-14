@@ -635,20 +635,8 @@ final class SkipPredicateGeneratorData
                             new TestDir("TriangleDir", "FrontTri", null, "slope_tri_xz")
                     ),
             entry("FRAMED_GLOWING_CUBE", "cube"),
-            entry("FRAMED_PYRAMID", "slope")
-                    .props(
-                            Property.vanilla("Direction", "dir", "FACING", PropType.PRIMITIVE)
-                                    .withEarlyExit(),
-                            Property.internal("PillarConnection", "connection", "PILLAR_CONNECTION", PropType.CUSTOM)
-                                    .withEarlyExit()
-                    )
-                    .dirs(
-                            new TestDir("boolean", "Post", null, "post_hor", "post_vert")
-                                    .withExcludedTypes("FRAMED_PYRAMID", "FRAMED_ELEVATED_PYRAMID_SLAB", "FRAMED_UPPER_PYRAMID_SLAB"),
-                            new TestDir("boolean", "Pillar", null, "pillar_hor", "pillar_vert")
-                                    .withExcludedTypes("FRAMED_PYRAMID", "FRAMED_ELEVATED_PYRAMID_SLAB", "FRAMED_UPPER_PYRAMID_SLAB")
-                    ),
-            entry("FRAMED_PYRAMID_SLAB", "slope"),
+            entry("FRAMED_PYRAMID", "cube"),
+            entry("FRAMED_PYRAMID_SLAB", "cube"),
             entry("FRAMED_TARGET", IGNORED_PKG),
             entry("FRAMED_GATE", "door")
                     .props(
@@ -728,13 +716,7 @@ final class SkipPredicateGeneratorData
                             new TestDir("DiagCornerDir", "DiagCorner", null, "checker_xz"),
                             new TestDir("CornerDir", "Corner", null, "corner_xz", "corner_y")
                     ),
-            entry("FRAMED_TUBE", "misc")
-                    .props(
-                            Property.vanilla("Direction.Axis", "axis", "AXIS", PropType.PRIMITIVE)
-                                    .withEarlyExit(),
-                            Property.internal("boolean", "thick", "THICK", PropType.PRIMITIVE)
-                    )
-                    .dirs(new TestDir("TubeOpening", "Opening", null, "tube_opening"))
+            entry("FRAMED_TUBE", "cube")
     );
 
     private static EntryBuilder entry(String type, String subPackage)

@@ -7,16 +7,6 @@ import xfacthd.framedblocks.client.render.special.BlockOutlineRenderer;
 import xfacthd.framedblocks.common.data.BlockType;
 
 public final class BlockOutlineRenderers
-        event.register(BlockType.FRAMED_SLOPE_EDGE_SLAB, new SlopeEdgeSlabOutlineRenderer());
-        event.register(BlockType.FRAMED_SLOPE_EDGE_PANEL, new SlopeEdgePanelOutlineRenderer());
-        event.register(BlockType.FRAMED_SMALL_PRISM_CORNER_SLOPE_PANEL, new GeometryOutlineRenderer(FramedSmallPrismSlopePanelCornerGeometry::new));
-        event.register(BlockType.FRAMED_SMALL_PRISM_CORNER_SLOPE_PANEL_W, new GeometryOutlineRenderer(FramedSmallPrismSlopePanelCornerWallGeometry::new));
-        event.register(BlockType.FRAMED_LARGE_PRISM_CORNER_SLOPE_PANEL, new GeometryOutlineRenderer(FramedLargePrismSlopePanelCornerGeometry::new));
-        event.register(BlockType.FRAMED_LARGE_PRISM_CORNER_SLOPE_PANEL_W, new GeometryOutlineRenderer(FramedLargePrismSlopePanelCornerWallGeometry::new));
-        event.register(BlockType.FRAMED_SMALL_INNER_PRISM_CORNER_SLOPE_PANEL, new GeometryOutlineRenderer(FramedSmallInnerPrismSlopePanelCornerGeometry::new));
-        event.register(BlockType.FRAMED_SMALL_INNER_PRISM_CORNER_SLOPE_PANEL_W, new GeometryOutlineRenderer(FramedSmallInnerPrismSlopePanelCornerWallGeometry::new));
-        event.register(BlockType.FRAMED_LARGE_INNER_PRISM_CORNER_SLOPE_PANEL, new GeometryOutlineRenderer(FramedLargeInnerPrismSlopePanelCornerGeometry::new));
-        event.register(BlockType.FRAMED_LARGE_INNER_PRISM_CORNER_SLOPE_PANEL_W, new GeometryOutlineRenderer(FramedLargeInnerPrismSlopePanelCornerWallGeometry::new));
 {
     public static void register()
     {
@@ -30,6 +20,8 @@ public final class BlockOutlineRenderers
         register(BlockType.FRAMED_SLOPE_EDGE, new SlopeEdgeOutlineRenderer());
         register(BlockType.FRAMED_ELEVATED_SLOPE_EDGE, ElevatedSlopeEdgeOutlineRenderer.INSTANCE);
         register(BlockType.FRAMED_STACKED_SLOPE_EDGE, ElevatedSlopeEdgeOutlineRenderer.INSTANCE);
+        register(BlockType.FRAMED_SLOPE_EDGE_SLAB, new SlopeEdgeSlabOutlineRenderer());
+        register(BlockType.FRAMED_SLOPE_EDGE_PANEL, new SlopeEdgePanelOutlineRenderer());
         register(BlockType.FRAMED_RAIL_SLOPE, SlopeOutlineRenderer.INSTANCE);
         register(BlockType.FRAMED_POWERED_RAIL_SLOPE, SlopeOutlineRenderer.INSTANCE);
         register(BlockType.FRAMED_DETECTOR_RAIL_SLOPE, SlopeOutlineRenderer.INSTANCE);
@@ -81,6 +73,14 @@ public final class BlockOutlineRenderers
         register(BlockType.FRAMED_STACKED_CORNER_SLOPE_PANEL_W, new ExtendedCornerSlopePanelWallOutlineRenderer());
         register(BlockType.FRAMED_STACKED_INNER_CORNER_SLOPE_PANEL, new ExtendedInnerCornerSlopePanelOutlineRenderer());
         register(BlockType.FRAMED_STACKED_INNER_CORNER_SLOPE_PANEL_W, new ExtendedInnerCornerSlopePanelWallOutlineRenderer());
+        register(BlockType.FRAMED_SMALL_PRISM_CORNER_SLOPE_PANEL, new GeometryOutlineRenderer(FramedSmallPrismSlopePanelCornerGeometry::new));
+        register(BlockType.FRAMED_SMALL_PRISM_CORNER_SLOPE_PANEL_W, new GeometryOutlineRenderer(FramedSmallPrismSlopePanelCornerWallGeometry::new));
+        register(BlockType.FRAMED_LARGE_PRISM_CORNER_SLOPE_PANEL, new GeometryOutlineRenderer(FramedLargePrismSlopePanelCornerGeometry::new));
+        register(BlockType.FRAMED_LARGE_PRISM_CORNER_SLOPE_PANEL_W, new GeometryOutlineRenderer(FramedLargePrismSlopePanelCornerWallGeometry::new));
+        register(BlockType.FRAMED_SMALL_INNER_PRISM_CORNER_SLOPE_PANEL, new GeometryOutlineRenderer(FramedSmallInnerPrismSlopePanelCornerGeometry::new));
+        register(BlockType.FRAMED_SMALL_INNER_PRISM_CORNER_SLOPE_PANEL_W, new GeometryOutlineRenderer(FramedSmallInnerPrismSlopePanelCornerWallGeometry::new));
+        register(BlockType.FRAMED_LARGE_INNER_PRISM_CORNER_SLOPE_PANEL, new GeometryOutlineRenderer(FramedLargeInnerPrismSlopePanelCornerGeometry::new));
+        register(BlockType.FRAMED_LARGE_INNER_PRISM_CORNER_SLOPE_PANEL_W, new GeometryOutlineRenderer(FramedLargeInnerPrismSlopePanelCornerWallGeometry::new));
         register(BlockType.FRAMED_PYRAMID, new PyramidOutlineRenderer(false));
         register(BlockType.FRAMED_PYRAMID_SLAB, new PyramidOutlineRenderer(true));
         register(BlockType.FRAMED_ITEM_FRAME, NoopOutlineRenderer.INSTANCE);
