@@ -112,3 +112,4 @@ S23: CurseForge 1.1.3 tags restricted to 1.21.1 (jar range ~1.21.1 expands to 1.
 - S24: worker limit for this project 10, Opus 3 (user: "as many workers for sonnet and opus as you need").
 - S24: one Gradle at a time replaced by F:/wt/fb-gradle.sh (4 Gradle, 2 clients, still under 8 Java processes), because the user wants speed; the overload guard stays.
 - S24: Opus for fabric-12111 (unverified rendering core, anchor of 8 versions) and fabric-263 (new rendering API generation, 1600 changed upstream files); all others Sonnet.
+- S24: 1.20.1 gets all 63 missing 1.21.1 block types (33 of 1.1.0, then 30 upstream 10.x ones); the 4 renamed prism ids keep their old 1.20.1 names, because existing worlds use them.
