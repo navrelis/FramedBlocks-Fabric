@@ -3,7 +3,6 @@ package xfacthd.framedblocks.common.compat;
 import xfacthd.framedblocks.common.compat.emi.EmiCompat;
 import xfacthd.framedblocks.common.compat.jei.JeiCompat;
 import xfacthd.framedblocks.common.compat.rei.ReiCompat;
-import xfacthd.framedblocks.common.compat.supplementaries.SupplementariesCompat;
 
 public final class CompatHandler
 {
@@ -14,7 +13,6 @@ public final class CompatHandler
         // TODO(E3): FlywheelCompat.init();
         JeiCompat.init();
         ReiCompat.init();
-        SupplementariesCompat.init();
     }
 
     public static void commonSetup()

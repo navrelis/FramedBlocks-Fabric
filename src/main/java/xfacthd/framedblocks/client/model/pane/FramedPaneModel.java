@@ -10,7 +10,6 @@ import xfacthd.framedblocks.api.model.FramedBlockModel;
 import xfacthd.framedblocks.api.model.quad.Modifiers;
 import xfacthd.framedblocks.api.model.quad.QuadModifier;
 import xfacthd.framedblocks.api.util.Utils;
-import xfacthd.framedblocks.platform.Platform;
 
 import java.util.List;
 import java.util.Map;
@@ -138,10 +137,6 @@ public class FramedPaneModel extends FramedBlockModel
 
     public static BakedModel createPaneModel(BlockState state, BakedModel baseModel)
     {
-        if (Platform.isModLoaded("diagonalwindows"))
-        {
-            return new FramedDiagonalPaneModel(state, baseModel);
-        }
         return new FramedPaneModel(state, baseModel);
     }
 }

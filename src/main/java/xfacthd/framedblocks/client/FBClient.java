@@ -90,7 +90,6 @@ import xfacthd.framedblocks.common.block.slopepanelcorner.*;
 import xfacthd.framedblocks.common.block.slopeslab.*;
 import xfacthd.framedblocks.common.block.stairs.*;
 import xfacthd.framedblocks.common.blockentity.FramedDoubleBlockEntity;
-import xfacthd.framedblocks.common.compat.supplementaries.SupplementariesCompat;
 import xfacthd.framedblocks.common.data.BlockType;
 import xfacthd.framedblocks.common.data.StateCacheBuilder;
 import xfacthd.framedblocks.common.data.doubleblock.FramedDoubleBlockRenderProperties;
@@ -280,11 +279,6 @@ public final class FBClient implements ClientModInitializer
         event.register(FramedTargetModel.OVERLAY_LOCATION);
         event.register(FramedCollapsibleBlockModel.ALT_BASE_MODEL_LOC);
         event.register(FramedCollapsibleCopycatBlockModel.ALT_BASE_MODEL_LOC);
-
-        if (SupplementariesCompat.isLoaded())
-        {
-            event.register(SupplementariesCompat.HANGING_MODEL_LOCATION);
-        }
     }
 
     private static void onModifyBakingResult(final ModelEvent.ModifyBakingResult event)

@@ -9,7 +9,6 @@ import xfacthd.framedblocks.api.model.FramedBlockModel;
 import xfacthd.framedblocks.api.model.quad.Modifiers;
 import xfacthd.framedblocks.api.model.quad.QuadModifier;
 import xfacthd.framedblocks.api.util.Utils;
-import xfacthd.framedblocks.platform.Platform;
 
 import java.util.List;
 import java.util.Map;
@@ -114,10 +113,6 @@ public class FramedFenceModel extends FramedBlockModel
 
     public static BakedModel createFenceModel(BlockState state, BakedModel baseModel)
     {
-        if (Platform.isModLoaded("diagonalfences"))
-        {
-            return new FramedDiagonalFenceModel(state, baseModel);
-        }
         return new FramedFenceModel(state, baseModel);
     }
 }

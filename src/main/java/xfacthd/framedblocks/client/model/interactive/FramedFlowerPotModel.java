@@ -1,5 +1,6 @@
 package xfacthd.framedblocks.client.model.interactive;
 
+import xfacthd.framedblocks.api.model.util.ModelUtils;
 import xfacthd.framedblocks.platform.model.ModelBridge;
 import com.mojang.datafixers.util.Pair;
 import net.minecraft.client.renderer.RenderType;
@@ -20,11 +21,8 @@ import xfacthd.framedblocks.api.model.data.FramedBlockData;
 import xfacthd.framedblocks.api.util.ClientUtils;
 import xfacthd.framedblocks.api.util.Utils;
 import xfacthd.framedblocks.api.model.util.ModelCache;
-import xfacthd.framedblocks.api.model.util.ModelUtils;
 import xfacthd.framedblocks.common.block.interactive.FramedFlowerPotBlock;
 import xfacthd.framedblocks.common.blockentity.special.FramedFlowerPotBlockEntity;
-import xfacthd.framedblocks.common.compat.supplementaries.SupplementariesCompat;
-import xfacthd.framedblocks.common.data.PropertyHolder;
 
 import java.util.*;
 import java.util.stream.Collectors;
@@ -34,14 +32,9 @@ public class FramedFlowerPotModel extends FramedBlockModel
     private static final ResourceLocation POT_TEXTURE = new ResourceLocation("minecraft:block/flower_pot");
     private static final ResourceLocation DIRT_TEXTURE = new ResourceLocation("minecraft:block/dirt");
 
-    private final boolean hanging;
-    private final BakedModel hangingPotModel;
-
     public FramedFlowerPotModel(BlockState state, BakedModel baseModel, Map<ResourceLocation, BakedModel> registry)
     {
         super(state, baseModel);
-        this.hanging = SupplementariesCompat.isLoaded() && state.getValue(PropertyHolder.HANGING);
-        this.hangingPotModel = hanging ? registry.get(SupplementariesCompat.HANGING_MODEL_LOCATION) : null;
     }
 
     @Override
@@ -95,8 +88,7 @@ public class FramedFlowerPotModel extends FramedBlockModel
         Block flower = getFlowerBlock(data);
         return ChunkRenderTypeSet.union(
                 ModelCache.getRenderTypes(Blocks.DIRT.defaultBlockState(), rand, ModelData.EMPTY),
-                ModelCache.getRenderTypes(flower.defaultBlockState(), rand, ModelData.EMPTY),
-                hanging ? ModelUtils.CUTOUT : ChunkRenderTypeSet.none()
+                ModelCache.getRenderTypes(flower.defaultBlockState(), rand, ModelData.EMPTY)
         );
     }
 
@@ -115,16 +107,6 @@ public class FramedFlowerPotModel extends FramedBlockModel
             addPlantQuads(quadMap, potState, rand, layer);
         }
         addDirtQuads(quadMap, rand, data, layer);
-
-        if (hanging && layer == RenderType.cutout())
-        {
-            quadMap.get(null).addAll(ModelBridge.getQuads(hangingPotModel, null, null, rand, data, null));
-
-            for (Direction side : Direction.values())
-            {
-                quadMap.get(side).addAll(ModelBridge.getQuads(hangingPotModel, null, side, rand, data, null));
-            }
-        }
     }
 
     @Override

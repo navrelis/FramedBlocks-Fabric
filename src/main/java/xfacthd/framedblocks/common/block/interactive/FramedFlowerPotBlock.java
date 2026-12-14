@@ -9,7 +9,6 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.*;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -20,7 +19,6 @@ import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.phys.BlockHitResult;
 import xfacthd.framedblocks.common.block.FramedBlock;
 import xfacthd.framedblocks.common.blockentity.special.FramedFlowerPotBlockEntity;
-import xfacthd.framedblocks.common.compat.supplementaries.SupplementariesCompat;
 import xfacthd.framedblocks.common.data.BlockType;
 import xfacthd.framedblocks.common.data.PropertyHolder;
 
@@ -45,20 +43,6 @@ public class FramedFlowerPotBlock extends FramedBlock
     }
 
     @Override
-    public BlockState getStateForPlacement(BlockPlaceContext context)
-    {
-        BlockState state = super.getStateForPlacement(context);
-        if (state != null && SupplementariesCompat.isLoaded())
-        {
-            state = state.setValue(
-                    PropertyHolder.HANGING,
-                    context.getClickedFace() == Direction.DOWN
-            );
-        }
-        return state;
-    }
-
-    @Override
     public BlockState updateShape(
             BlockState state,
             Direction side,
@@ -79,11 +63,7 @@ public class FramedFlowerPotBlock extends FramedBlock
     @SuppressWarnings("deprecation")
     public boolean canSurvive(BlockState state, LevelReader level, BlockPos pos)
     {
-        if (state.getValue(PropertyHolder.HANGING))
-        {
-            return SupplementariesCompat.canSurviveHanging(level, pos.relative(Direction.UP));
-        }
-        return true;
+        return !state.getValue(PropertyHolder.HANGING);
     }
 
     @Override
