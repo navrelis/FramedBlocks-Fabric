@@ -13,7 +13,7 @@ public final class AmendmentsCompat
 
     public static void init()
     {
-        // Amendments has no build for Minecraft 1.20.5/1.20.6, the integration stays inactive
+        // Amendments has no build for Minecraft 1.20.6, the integration stays inactive
     }
 
     public static boolean isLoaded()
