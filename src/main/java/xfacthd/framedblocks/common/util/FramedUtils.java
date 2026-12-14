@@ -1,5 +1,6 @@
 package xfacthd.framedblocks.common.util;
 
+import net.minecraft.core.HolderSet;
 import net.minecraft.core.Direction;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.TickTask;
@@ -110,7 +111,7 @@ public final class FramedUtils
         }
 
         MinecraftServer server = slevel.getServer();
-        server.tell(new TickTask(server.getTickCount() + delay, task));
+        server.schedule(new TickTask(server.getTickCount() + delay, task));
     }
 
     public static void addPlayerInvSlots(Consumer<Slot> slotConsumer, Inventory playerInv, int x, int y)
@@ -143,10 +144,9 @@ public final class FramedUtils
 
     // The cast is considered invalid due to Ingredient being final
     @SuppressWarnings({ "UnreachableCode", "DataFlowIssue" })
-    public static Ingredient.Value getSingleIngredientValue(Ingredient ing)
+    public static HolderSet<Item> getIngredientValues(Ingredient ing)
     {
-        Ingredient.Value[] values = ((AccessorIngredient)(Object) ing).framedblocks$getValues();
-        return values.length == 1 ? values[0] : null;
+        return ((AccessorIngredient)(Object) ing).framedblocks$getValues();
     }
 
 

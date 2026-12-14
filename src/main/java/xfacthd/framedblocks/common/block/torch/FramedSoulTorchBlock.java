@@ -1,5 +1,6 @@
 package xfacthd.framedblocks.common.block.torch;
 
+import xfacthd.framedblocks.platform.registry.RegistryIds;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.world.item.*;
@@ -13,7 +14,7 @@ public class FramedSoulTorchBlock extends FramedTorchBlock
 {
     public FramedSoulTorchBlock()
     {
-        super(ParticleTypes.SOUL_FIRE_FLAME, Properties.of()
+        super(ParticleTypes.SOUL_FIRE_FLAME, RegistryIds.blockProps()
                 .pushReaction(PushReaction.DESTROY)
                 .noCollission()
                 .strength(0.5F)
@@ -35,8 +36,8 @@ public class FramedSoulTorchBlock extends FramedTorchBlock
         return new StandingAndWallBlockItem(
                 FBContent.BLOCK_FRAMED_SOUL_TORCH.value(),
                 FBContent.BLOCK_FRAMED_SOUL_WALL_TORCH.value(),
-                new Item.Properties(),
-                Direction.DOWN
+                Direction.DOWN,
+                RegistryIds.blockItemProps()
         );
     }
 

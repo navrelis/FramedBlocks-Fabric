@@ -1,5 +1,6 @@
 package xfacthd.framedblocks.common.block.door;
 
+import net.minecraft.world.level.redstone.Orientation;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.sounds.*;
@@ -120,11 +121,11 @@ public class FramedGateBlock extends FramedBlock
         playSound(player, level, pos, open);
         level.gameEvent(player, open ? GameEvent.BLOCK_OPEN : GameEvent.BLOCK_CLOSE, pos);
 
-        return InteractionResult.sidedSuccess(level.isClientSide());
+        return InteractionResult.SUCCESS;
     }
 
     @Override
-    protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, BlockPos fromPos, boolean isMoving)
+    protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, @Nullable Orientation fromPos, boolean isMoving)
     {
         boolean powered = level.hasNeighborSignal(pos);
         if (!defaultBlockState().is(block) && powered != state.getValue(BlockStateProperties.POWERED))

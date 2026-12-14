@@ -61,7 +61,7 @@ public class LightSourceTests implements FabricGameTest
 
     private static BlockState resolveTestState(BlockType type)
     {
-        Block block = BuiltInRegistries.BLOCK.get(Utils.rl(type.getName()));
+        Block block = BuiltInRegistries.BLOCK.getValue(Utils.rl(type.getName()));
         if (block == Blocks.AIR)
         {
             throw new GameTestAssertException("Block for type '" + type.getName() + "' is not registered");

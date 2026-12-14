@@ -1,5 +1,6 @@
 package xfacthd.framedblocks.common.block.torch;
 
+import xfacthd.framedblocks.platform.registry.RegistryIds;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
@@ -12,7 +13,7 @@ public class FramedSoulWallTorchBlock extends FramedWallTorchBlock
 {
     public FramedSoulWallTorchBlock()
     {
-        super(ParticleTypes.SOUL_FIRE_FLAME, Properties.of()
+        super(ParticleTypes.SOUL_FIRE_FLAME, RegistryIds.blockProps()
                 .pushReaction(PushReaction.DESTROY)
                 .noCollission()
                 .strength(0.5F)

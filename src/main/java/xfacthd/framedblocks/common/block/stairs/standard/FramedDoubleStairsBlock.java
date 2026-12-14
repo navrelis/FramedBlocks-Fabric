@@ -1,5 +1,7 @@
 package xfacthd.framedblocks.common.block.stairs.standard;
 
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -63,10 +65,10 @@ public class FramedDoubleStairsBlock extends FramedStairsBlock implements IFrame
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction side, BlockState adjState, LevelAccessor level, BlockPos pos, BlockPos adjPos)
+    protected BlockState updateShape(BlockState state, LevelReader level, ScheduledTickAccess tickAccess, BlockPos pos, Direction side, BlockPos adjPos, BlockState adjState, RandomSource random)
     {
         BlockState newState = updateShapeLockable(
-                state, level, pos,
+                state, level, tickAccess, pos,
                 () -> !Utils.isY(side) ? state.setValue(SHAPE, getStairsShape(state, level, pos)) : state
         );
         if (newState == state)

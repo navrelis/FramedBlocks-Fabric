@@ -1,5 +1,6 @@
 package xfacthd.framedblocks.common.item;
 
+import net.minecraft.world.InteractionResult;
 import com.google.common.base.Preconditions;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -63,7 +64,7 @@ public class FramedBlueprintItem extends FramedToolItem
     }
 
     @Override
-    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand)
+    public InteractionResult use(Level level, Player player, InteractionHand hand)
     {
         ItemStack stack = player.getItemInHand(hand);
         if (player.isShiftKeyDown())
@@ -72,7 +73,7 @@ public class FramedBlueprintItem extends FramedToolItem
             {
                 stack.set(FBContent.DC_TYPE_BLUEPRINT_DATA.value(), BlueprintData.EMPTY);
             }
-            return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
+            return InteractionResult.SUCCESS;
         }
         return super.use(level, player, hand);
     }
@@ -116,7 +117,7 @@ public class FramedBlueprintItem extends FramedToolItem
             data = storeBlockStateProperties(behaviour, data, state);
             stack.set(FBContent.DC_TYPE_BLUEPRINT_DATA.value(), data);
         }
-        return InteractionResult.sidedSuccess(level.isClientSide());
+        return InteractionResult.SUCCESS;
     }
 
     private static BlueprintData storeBlockStateProperties(BlueprintCopyBehaviour behaviour, BlueprintData data, BlockState state)
@@ -173,7 +174,7 @@ public class FramedBlueprintItem extends FramedToolItem
         {
             if (player.level().isClientSide())
             {
-                player.sendSystemMessage(CANT_PLACE_FLUID_CAMO);
+                player.displayClientMessage(CANT_PLACE_FLUID_CAMO, false);
             }
             return true;
         }
@@ -202,7 +203,7 @@ public class FramedBlueprintItem extends FramedToolItem
                         .map(s -> s.getHoverName().getString())
                         .toList();
                 String list = MATERIAL_LIST_PREFIX + String.join(MATERIAL_LIST_PREFIX, names);
-                player.sendSystemMessage(Component.translatable(MISSING_MATERIALS).append(list));
+                player.displayClientMessage(Component.translatable(MISSING_MATERIALS).append(list), false);
             }
             return true;
         }

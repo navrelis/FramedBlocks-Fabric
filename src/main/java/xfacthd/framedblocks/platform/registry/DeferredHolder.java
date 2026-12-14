@@ -144,10 +144,10 @@ public class DeferredHolder<R, T extends R> implements Holder<R>, Supplier<T>
             return;
         }
 
-        Registry<R> registry = (Registry<R>) BuiltInRegistries.REGISTRY.get(key.registry());
+        Registry<R> registry = (Registry<R>) BuiltInRegistries.REGISTRY.getValue(key.registry());
         if (registry != null)
         {
-            Optional<? extends Holder<R>> found = registry.getHolder(key);
+            Optional<? extends Holder<R>> found = registry.get(key);
             if (found.isPresent())
             {
                 holder = found.get();

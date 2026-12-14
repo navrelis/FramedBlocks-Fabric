@@ -1,5 +1,7 @@
 package xfacthd.framedblocks.common.block.interactive.banner;
 
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.LevelAccessor;
@@ -36,18 +38,20 @@ abstract class AbstractFramedBannerBlock extends FramedBlock
     @Override
     protected BlockState updateShape(
             BlockState state,
-            Direction side,
-            BlockState adjState,
-            LevelAccessor level,
+            LevelReader level,
+            ScheduledTickAccess tickAccess,
             BlockPos pos,
-            BlockPos adjPos
+            Direction side,
+            BlockPos adjPos,
+            BlockState adjState,
+            RandomSource random
     )
     {
         if (side == getAttachDir(state) && !state.canSurvive(level, pos))
         {
             return Blocks.AIR.defaultBlockState();
         }
-        return super.updateShape(state, side, adjState, level, pos, adjPos);
+        return super.updateShape(state, level, tickAccess, pos, side, adjPos, adjState, random);
     }
 
     @Override

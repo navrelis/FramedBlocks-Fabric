@@ -1,5 +1,10 @@
 package xfacthd.framedblocks.common.crafting;
 
+import xfacthd.framedblocks.common.net.payload.ClientboundFramingSawRecipesPayload;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.minecraft.server.level.ServerPlayer;
+import java.util.List;
+import java.util.Collection;
 import it.unimi.dsi.fastutil.objects.Reference2IntMap;
 import it.unimi.dsi.fastutil.objects.Reference2IntOpenHashMap;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -26,11 +31,21 @@ public final class FramingSawRecipeCache
     private final Map<Item, RecipeHolder<FramingSawRecipe>> recipesWithAdditives = new IdentityHashMap<>();
     private final Reference2IntMap<Item> materialValues = new Reference2IntOpenHashMap<>();
 
-    public void update(RecipeManager recipeManager)
+    @SuppressWarnings("unchecked")
+    private static List<RecipeHolder<FramingSawRecipe>> getSawRecipes(RecipeManager recipeManager)
+    {
+        return recipeManager.getRecipes()
+                .stream()
+                .filter(holder -> holder.value().getType() == FBContent.RECIPE_TYPE_FRAMING_SAW_RECIPE.value())
+                .map(holder -> (RecipeHolder<FramingSawRecipe>) holder)
+                .toList();
+    }
+
+    public void update(Collection<RecipeHolder<FramingSawRecipe>> recipeList)
     {
         clear();
 
-        recipes.addAll(recipeManager.getAllRecipesFor(FBContent.RECIPE_TYPE_FRAMING_SAW_RECIPE.value()));
+        recipes.addAll(recipeList);
         recipes.sort(FramingSawRecipeCache::sortRecipes);
 
         recipes.forEach(holder ->
@@ -113,15 +128,21 @@ public final class FramingSawRecipeCache
 
     public static void onServerStarting(MinecraftServer server)
     {
-        SERVER_INSTANCE.update(server.getRecipeManager());
+        SERVER_INSTANCE.update(getSawRecipes(server.getRecipeManager()));
     }
 
     public static void onDataPackReloaded(MinecraftServer server, CloseableResourceManager resourceManager, boolean success)
     {
         if (success)
         {
-            SERVER_INSTANCE.update(server.getRecipeManager());
+            SERVER_INSTANCE.update(getSawRecipes(server.getRecipeManager()));
         }
+    }
+
+    public static void onDataPackSync(ServerPlayer player, @SuppressWarnings("unused") boolean joined)
+    {
+        // Read from the recipe manager: on reload this runs before the server cache is updated
+        ServerPlayNetworking.send(player, new ClientboundFramingSawRecipesPayload(getSawRecipes(player.server.getRecipeManager())));
     }
 
     private static int sortRecipes(RecipeHolder<FramingSawRecipe> holder1, RecipeHolder<FramingSawRecipe> holder2)

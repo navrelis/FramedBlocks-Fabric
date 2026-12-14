@@ -1,11 +1,15 @@
 package xfacthd.framedblocks.common.block.pillar;
 
+import net.minecraft.world.level.redstone.Orientation;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.ScheduledTickAccess;
+import net.minecraft.world.level.LevelReader;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -48,11 +52,11 @@ public class FramedFenceBlock extends FenceBlock implements IFramedBlock
     }
 
     @Override
-    protected ItemInteractionResult useItemOn(
+    protected InteractionResult useItemOn(
             ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit
     )
     {
-        ItemInteractionResult result = handleUse(state, level, pos, player, hand, hit);
+        InteractionResult result = handleUse(state, level, pos, player, hand, hit);
         return result.consumesAction() ? result : super.useItemOn(stack, state, level, pos, player, hand, hit);
     }
 
@@ -65,16 +69,18 @@ public class FramedFenceBlock extends FenceBlock implements IFramedBlock
     @Override
     protected BlockState updateShape(
             BlockState state,
-            Direction facing,
-            BlockState facingState,
-            LevelAccessor level,
+            LevelReader level,
+            ScheduledTickAccess tickAccess,
             BlockPos currentPos,
-            BlockPos facingPos
+            Direction facing,
+            BlockPos facingPos,
+            BlockState facingState,
+            RandomSource random
     )
     {
         BlockState newState = updateShapeLockable(
-                state, level, currentPos,
-                () -> super.updateShape(state, facing, facingState, level, currentPos, facingPos)
+                state, level, tickAccess, currentPos,
+                () -> super.updateShape(state, level, tickAccess, currentPos, facing, facingPos, facingState, random)
         );
 
         if (newState == state)
@@ -99,7 +105,7 @@ public class FramedFenceBlock extends FenceBlock implements IFramedBlock
     }
 
     @Override
-    protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, BlockPos fromPos, boolean isMoving)
+    protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, @Nullable Orientation fromPos, boolean isMoving)
     {
         updateCulling(level, pos);
     }
@@ -111,7 +117,7 @@ public class FramedFenceBlock extends FenceBlock implements IFramedBlock
     }
 
     @Override
-    protected boolean propagatesSkylightDown(BlockState state, BlockGetter level, BlockPos pos)
+    protected boolean propagatesSkylightDown(BlockState state)
     {
         return state.getValue(FramedProperties.PROPAGATES_SKYLIGHT);
     }

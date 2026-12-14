@@ -86,7 +86,7 @@ final class FramedBlockElement extends Element
             long seed = state.getSeed(BlockPos.ZERO);
             RANDOM.setSeed(seed);
             MultiBufferSource.BufferSource buffer = Minecraft.getInstance().renderBuffers().bufferSource();
-            VertexConsumer consumer = buffer.getBuffer(RenderType.entityTranslucentCull(TextureAtlas.LOCATION_BLOCKS));
+            VertexConsumer consumer = buffer.getBuffer(RenderType.itemEntityTranslucentCull(TextureAtlas.LOCATION_BLOCKS));
             Minecraft.getInstance().getBlockRenderer().getModelRenderer().tesselateBlock(
                     fakeLevel,
                     model,

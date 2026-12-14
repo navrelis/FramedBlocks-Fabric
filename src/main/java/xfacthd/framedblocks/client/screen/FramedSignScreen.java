@@ -27,7 +27,7 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.FastColor;
+import net.minecraft.util.ARGB;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.entity.SignText;
 import net.minecraft.world.level.block.state.BlockState;
@@ -218,9 +218,9 @@ public class FramedSignScreen extends Screen
         ModelData modelData = sign.getModelData();
 
         int color = minecraft.getBlockColors().getColor(state, minecraft.level, sign.getBlockPos(), 0);
-        float red = FastColor.ARGB32.red(color) / 255F;
-        float green = FastColor.ARGB32.green(color) / 255F;
-        float blue = FastColor.ARGB32.blue(color) / 255F;
+        float red = ARGB.red(color) / 255F;
+        float green = ARGB.green(color) / 255F;
+        float blue = ARGB.blue(color) / 255F;
 
         RandomSource random = RandomSource.create(42);
         for (RenderType renderType : ModelBridge.getRenderTypes(model, state, random, modelData))

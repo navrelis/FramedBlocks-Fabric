@@ -17,7 +17,7 @@ public final class LayeredCubeAdditionalItemCountNumberProvider implements Numbe
     @Override
     public float getFloat(LootContext ctx)
     {
-        BlockState state = ctx.getParam(LootContextParams.BLOCK_STATE);
+        BlockState state = ctx.getParameter(LootContextParams.BLOCK_STATE);
         if (state.hasProperty(BlockStateProperties.LAYERS))
         {
             return state.getValue(BlockStateProperties.LAYERS) - 1;

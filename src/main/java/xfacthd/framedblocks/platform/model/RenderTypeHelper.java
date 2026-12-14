@@ -58,7 +58,7 @@ public final class RenderTypeHelper
         {
             return Sheets.cutoutBlockSheet();
         }
-        return cull || !Minecraft.useShaderTransparency() ? Sheets.translucentCullBlockSheet() : Sheets.translucentItemSheet();
+        return Sheets.translucentItemSheet();
     }
 
     public static RenderType getMovingBlockRenderType(RenderType renderType)
@@ -83,7 +83,7 @@ public final class RenderTypeHelper
             }
             return Sheets.cutoutBlockSheet();
         }
-        return cull ? Sheets.translucentCullBlockSheet() : Sheets.translucentItemSheet();
+        return Sheets.translucentItemSheet();
     }
 
 

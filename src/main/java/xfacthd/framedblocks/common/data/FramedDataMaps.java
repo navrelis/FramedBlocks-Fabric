@@ -125,7 +125,7 @@ public final class FramedDataMaps
             {
                 if (BuiltInRegistries.BLOCK.containsKey(blockId))
                 {
-                    result.put(BuiltInRegistries.BLOCK.get(blockId), prototype);
+                    result.put(BuiltInRegistries.BLOCK.getValue(blockId), prototype);
                 }
                 else
                 {
@@ -145,7 +145,7 @@ public final class FramedDataMaps
             {
                 if (BuiltInRegistries.BLOCK.containsKey(blockId))
                 {
-                    result.remove(BuiltInRegistries.BLOCK.get(blockId));
+                    result.remove(BuiltInRegistries.BLOCK.getValue(blockId));
                 }
             }
         }

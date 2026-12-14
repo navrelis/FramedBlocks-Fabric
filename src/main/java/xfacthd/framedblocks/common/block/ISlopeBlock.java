@@ -33,7 +33,7 @@ public interface ISlopeBlock
          */
         default boolean isValidRailShape(RailShape shape)
         {
-            return shape.isAscending();
+            return shape.isSlope();
         }
     }
 }

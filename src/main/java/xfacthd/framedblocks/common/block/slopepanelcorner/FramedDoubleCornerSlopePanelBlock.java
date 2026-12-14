@@ -1,5 +1,6 @@
 package xfacthd.framedblocks.common.block.slopepanelcorner;
 
+import xfacthd.framedblocks.platform.registry.RegistryIds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.Tuple;
@@ -219,7 +220,7 @@ public class FramedDoubleCornerSlopePanelBlock extends AbstractFramedDoubleBlock
             case FRAMED_LARGE_DOUBLE_CORNER_SLOPE_PANEL -> FBContent.BLOCK_FRAMED_LARGE_DOUBLE_CORNER_SLOPE_PANEL_WALL.value();
             default -> throw new IllegalStateException("Unexpected type: " + getBlockType());
         };
-        return new VerticalAndWallBlockItem(this, other, new Item.Properties());
+        return new VerticalAndWallBlockItem(this, other, RegistryIds.blockItemProps());
     }
 
     @Override

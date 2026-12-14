@@ -1,5 +1,7 @@
 package xfacthd.framedblocks.client.net;
 
+import xfacthd.framedblocks.common.crafting.FramingSawRecipeCache;
+import xfacthd.framedblocks.common.net.payload.ClientboundFramingSawRecipesPayload;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import xfacthd.framedblocks.client.util.ClientAccess;
 import xfacthd.framedblocks.common.data.FramedDataMaps;
@@ -27,6 +29,10 @@ public final class ClientNetworkHandler
         ClientPlayNetworking.registerGlobalReceiver(
                 ClientboundCamoRotatorsPayload.TYPE,
                 (payload, ctx) -> FramedDataMaps.applySyncedCamoRotators(payload.rotators())
+        );
+        ClientPlayNetworking.registerGlobalReceiver(
+                ClientboundFramingSawRecipesPayload.TYPE,
+                (payload, ctx) -> FramingSawRecipeCache.get(true).update(payload.recipes())
         );
     }
 

@@ -18,7 +18,7 @@ public final class ExtendedBakedQuad extends BakedQuad
 
     public ExtendedBakedQuad(int[] vertices, int tintIndex, Direction direction, TextureAtlasSprite sprite, boolean shade, boolean ambientOcclusion)
     {
-        super(vertices, tintIndex, direction, sprite, shade);
+        super(vertices, tintIndex, direction, sprite, shade, 0);
         this.ambientOcclusion = ambientOcclusion;
     }
 
@@ -36,7 +36,7 @@ public final class ExtendedBakedQuad extends BakedQuad
     {
         if (ambientOcclusion)
         {
-            return new BakedQuad(vertices, tintIndex, direction, sprite, shade);
+            return new BakedQuad(vertices, tintIndex, direction, sprite, shade, 0);
         }
         return new ExtendedBakedQuad(vertices, tintIndex, direction, sprite, shade, false);
     }

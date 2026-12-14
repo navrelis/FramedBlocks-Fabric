@@ -1,5 +1,8 @@
 package xfacthd.framedblocks.common.block.sign;
 
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.ScheduledTickAccess;
+import net.minecraft.world.level.LevelReader;
 import com.google.common.base.Preconditions;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.advancements.CriteriaTriggers;
@@ -56,17 +59,17 @@ public abstract class AbstractFramedSignBlock extends FramedBlock
     }
 
     @Override
-    protected ItemInteractionResult useItemOn(
+    protected InteractionResult useItemOn(
             ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit
     )
     {
         //Makes sure the block can have a camo applied, even when the sign can execute a command
-        ItemInteractionResult result = super.useItemOn(stack, state, level, pos, player, hand, hit);
+        InteractionResult result = super.useItemOn(stack, state, level, pos, player, hand, hit);
         if (result.consumesAction() || preventUse(state, level, pos, player, stack, hit))
         {
-            if (level.isClientSide() && result == ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION)
+            if (level.isClientSide() && result == InteractionResult.TRY_WITH_EMPTY_HAND)
             {
-                return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+                return InteractionResult.PASS;
             }
             return result;
         }
@@ -78,12 +81,12 @@ public abstract class AbstractFramedSignBlock extends FramedBlock
         {
             if (level.isClientSide())
             {
-                return canInteract || sign.isWaxed() ? ItemInteractionResult.SUCCESS : ItemInteractionResult.CONSUME;
+                return canInteract || sign.isWaxed() ? InteractionResult.SUCCESS : InteractionResult.CONSUME;
             }
 
             if (!canInteract || sign.isWaxed() || isBlockedByOtherPlayer(player, sign))
             {
-                return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+                return InteractionResult.TRY_WITH_EMPTY_HAND;
             }
 
             boolean front = sign.isFacingFrontText(player);
@@ -96,13 +99,13 @@ public abstract class AbstractFramedSignBlock extends FramedBlock
                     stack.shrink(1);
                 }
 
-                return ItemInteractionResult.SUCCESS;
+                return InteractionResult.SUCCESS;
             }
 
-            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+            return InteractionResult.TRY_WITH_EMPTY_HAND;
         }
 
-        return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+        return InteractionResult.PASS;
     }
 
     @Override
@@ -137,13 +140,13 @@ public abstract class AbstractFramedSignBlock extends FramedBlock
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction dir, BlockState facingState, LevelAccessor level, BlockPos pos, BlockPos facingPos)
+    protected BlockState updateShape(BlockState state, LevelReader level, ScheduledTickAccess tickAccess, BlockPos pos, Direction dir, BlockPos facingPos, BlockState facingState, RandomSource random)
     {
         if (state.getValue(BlockStateProperties.WATERLOGGED))
         {
-            level.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
+            tickAccess.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
         }
-        return super.updateShape(state, dir, facingState, level, pos, facingPos);
+        return super.updateShape(state, level, tickAccess, pos, dir, facingPos, facingState, random);
     }
 
     @Override

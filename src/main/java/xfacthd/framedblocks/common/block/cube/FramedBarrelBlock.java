@@ -62,7 +62,7 @@ public class FramedBarrelBlock extends FramedStorageBlock
             be.open((ServerPlayer) player);
             player.awardStat(Stats.CUSTOM.get(Stats.OPEN_BARREL));
         }
-        return InteractionResult.sidedSuccess(level.isClientSide());
+        return InteractionResult.SUCCESS;
     }
 
     @Override

@@ -1,5 +1,7 @@
 package xfacthd.framedblocks.common.block.rect;
 
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -13,7 +15,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
-import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 import org.jetbrains.annotations.Nullable;
 import xfacthd.framedblocks.api.block.PlacementStateBuilder;
 import xfacthd.framedblocks.common.block.FramedBlock;
@@ -28,7 +30,7 @@ import java.util.function.UnaryOperator;
  */
 public class FramedWindowFrameBlock extends FramedBlock
 {
-    public static final DirectionProperty FACING = BlockStateProperties.FACING;
+    public static final EnumProperty<Direction> FACING = BlockStateProperties.FACING;
     // Connections in the frame's local space when looking at the front of the frame, see WindowFrameShapes
     public static final BooleanProperty UP = BooleanProperty.create("up");
     public static final BooleanProperty DOWN = BooleanProperty.create("down");
@@ -69,11 +71,13 @@ public class FramedWindowFrameBlock extends FramedBlock
     @Override
     protected BlockState updateShape(
             BlockState state,
-            Direction side,
-            BlockState adjState,
-            LevelAccessor level,
+            LevelReader level,
+            ScheduledTickAccess tickAccess,
             BlockPos pos,
-            BlockPos adjPos
+            Direction side,
+            BlockPos adjPos,
+            BlockState adjState,
+            RandomSource random
     )
     {
         BooleanProperty prop = getConnectionProperty(state.getValue(FACING), side);
@@ -81,7 +85,7 @@ public class FramedWindowFrameBlock extends FramedBlock
         {
             state = state.setValue(prop, connectsTo(state, adjState));
         }
-        return super.updateShape(state, side, adjState, level, pos, adjPos);
+        return super.updateShape(state, level, tickAccess, pos, side, adjPos, adjState, random);
     }
 
     @Override

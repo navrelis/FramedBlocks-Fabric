@@ -1,5 +1,7 @@
 package xfacthd.framedblocks.common.block.rect;
 
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.Util;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -74,18 +76,20 @@ public class FramedTableBlock extends FramedBlock
     @Override
     protected BlockState updateShape(
             BlockState state,
-            Direction side,
-            BlockState adjState,
-            LevelAccessor level,
+            LevelReader level,
+            ScheduledTickAccess tickAccess,
             BlockPos pos,
-            BlockPos adjPos
+            Direction side,
+            BlockPos adjPos,
+            BlockState adjState,
+            RandomSource random
     )
     {
         if (!Utils.isY(side))
         {
             state = state.setValue(CONNECTIONS.get(side), adjState.is(this));
         }
-        return super.updateShape(state, side, adjState, level, pos, adjPos);
+        return super.updateShape(state, level, tickAccess, pos, side, adjPos, adjState, random);
     }
 
     private BlockState updateAllConnections(BlockState state, LevelReader level, BlockPos pos)

@@ -1,5 +1,6 @@
 package xfacthd.framedblocks.common.crafting;
 
+import java.util.List;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -18,16 +19,16 @@ import xfacthd.framedblocks.common.FBContent;
 public final class ShapeRotationRecipe extends ShapelessRecipe
 {
     public static final MapCodec<ShapeRotationRecipe> CODEC = RecordCodecBuilder.mapCodec(inst -> inst.group(
-            Codec.STRING.optionalFieldOf("group", "").forGetter(ShapelessRecipe::getGroup),
-            ItemStack.STRICT_CODEC.fieldOf("result").forGetter(recipe -> recipe.result),
+            Codec.STRING.optionalFieldOf("group", "").forGetter(ShapelessRecipe::group),
+            ItemStack.STRICT_CODEC.fieldOf("result").forGetter(recipe -> recipe.output),
             Ingredient.CODEC.fieldOf("tool").forGetter(recipe -> recipe.tool),
             Ingredient.CODEC.fieldOf("block").forGetter(recipe -> recipe.block)
     ).apply(inst, ShapeRotationRecipe::new));
     public static final StreamCodec<RegistryFriendlyByteBuf, ShapeRotationRecipe> STREAM_CODEC = StreamCodec.composite(
             ByteBufCodecs.STRING_UTF8,
-            ShapelessRecipe::getGroup,
+            ShapelessRecipe::group,
             ItemStack.STREAM_CODEC,
-            recipe -> recipe.result,
+            recipe -> recipe.output,
             Ingredient.CONTENTS_STREAM_CODEC,
             recipe -> recipe.tool,
             Ingredient.CONTENTS_STREAM_CODEC,
@@ -37,11 +38,13 @@ public final class ShapeRotationRecipe extends ShapelessRecipe
 
     private final Ingredient tool;
     private final Ingredient block;
+    private final ItemStack output;
 
     public ShapeRotationRecipe(String group, ItemStack result, Ingredient tool, Ingredient block)
     {
         //noinspection ConstantConditions
-        super(group, CraftingBookCategory.BUILDING, result, NonNullList.of(null, tool, block));
+        super(group, CraftingBookCategory.BUILDING, result, List.of(tool, block));
+        this.output = result;
         this.tool = tool;
         this.block = block;
     }

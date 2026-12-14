@@ -1,5 +1,6 @@
 package xfacthd.framedblocks.common.block.slab;
 
+import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
 import net.minecraft.core.Direction;
 import net.minecraft.util.Tuple;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -16,7 +17,7 @@ public class FramedAdjustableDoubleSlabBlock extends FramedAdjustableDoubleBlock
     private FramedAdjustableDoubleSlabBlock(
             BlockType type,
             Function<BlockState, Tuple<BlockState, BlockState>> statePairBuilder,
-            BlockEntityType.BlockEntitySupplier<FramedAdjustableDoubleBlockEntity> beSupplier
+            FabricBlockEntityTypeBuilder.Factory<FramedAdjustableDoubleBlockEntity> beSupplier
     )
     {
         super(type, state -> Direction.UP, statePairBuilder, beSupplier);

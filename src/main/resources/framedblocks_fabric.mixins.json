@@ -45,7 +45,6 @@
         "client.AccessorWeightedBakedModel",
         "client.DevMixinLevelRenderer",
         "client.MixinBlockFaceHiding",
-        "client.MixinClientPacketListener",
         "client.MixinLevelRenderer",
         "client.MixinLevelRendererBreakSound",
         "client.MixinParticleEngine",

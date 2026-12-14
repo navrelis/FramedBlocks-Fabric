@@ -1,5 +1,6 @@
 package xfacthd.framedblocks.common.block.special;
 
+import xfacthd.framedblocks.platform.registry.RegistryIds;
 import net.fabricmc.fabric.api.screenhandler.v1.ExtendedScreenHandlerFactory;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -33,7 +34,7 @@ public class FramingSawBlock extends Block
 
     public FramingSawBlock()
     {
-        super(Properties.of()
+        super(RegistryIds.blockProps()
                 .mapColor(MapColor.STONE)
                 .instrument(NoteBlockInstrument.BASEDRUM)
                 .requiresCorrectToolForDrops()
@@ -79,7 +80,7 @@ public class FramingSawBlock extends Block
                 }
             });
         }
-        return InteractionResult.sidedSuccess(level.isClientSide());
+        return InteractionResult.SUCCESS;
     }
 
     @Override

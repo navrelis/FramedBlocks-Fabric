@@ -1,5 +1,6 @@
 package xfacthd.framedblocks.common.item;
 
+import xfacthd.framedblocks.platform.registry.RegistryIds;
 import net.minecraft.core.*;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -21,7 +22,7 @@ public class FramedSignItem extends StandingAndWallBlockItem
 
     protected FramedSignItem(Holder<Block> standing, Holder<Block> wall, Direction attachFace)
     {
-        super(standing.value(), wall.value(), new Properties(), attachFace);
+        super(standing.value(), wall.value(), attachFace, RegistryIds.blockItemProps());
     }
 
     @Override

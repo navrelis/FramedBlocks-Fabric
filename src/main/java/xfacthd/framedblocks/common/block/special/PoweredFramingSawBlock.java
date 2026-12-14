@@ -42,7 +42,7 @@ public class PoweredFramingSawBlock extends FramingSawBlock implements EntityBlo
     }
 
     @Override
-    protected VoxelShape getOcclusionShape(BlockState state, BlockGetter level, BlockPos pos)
+    protected VoxelShape getOcclusionShape(BlockState state)
     {
         return FramingSawBlock.SHAPE;
     }

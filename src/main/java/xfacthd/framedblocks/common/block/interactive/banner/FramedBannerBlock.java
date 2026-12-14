@@ -1,5 +1,6 @@
 package xfacthd.framedblocks.common.block.interactive.banner;
 
+import xfacthd.framedblocks.platform.registry.RegistryIds;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
@@ -62,8 +63,8 @@ public final class FramedBannerBlock extends AbstractFramedBannerBlock
         return new StandingAndWallBlockItem(
                 FBContent.BLOCK_FRAMED_BANNER.value(),
                 FBContent.BLOCK_FRAMED_WALL_BANNER.value(),
-                new Item.Properties(),
-                Direction.DOWN
+                Direction.DOWN,
+                RegistryIds.blockItemProps()
         );
     }
 

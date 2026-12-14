@@ -1,5 +1,8 @@
 package xfacthd.framedblocks.common.block.slope;
 
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.ScheduledTickAccess;
+import net.minecraft.world.level.LevelReader;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.tags.BlockTags;
@@ -48,14 +51,14 @@ public class FramedConnectingPyramidBlock extends FramedPyramidBlock
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction side, BlockState facingState, LevelAccessor level, BlockPos pos, BlockPos facingPos)
+    protected BlockState updateShape(BlockState state, LevelReader level, ScheduledTickAccess tickAccess, BlockPos pos, Direction side, BlockPos facingPos, BlockState facingState, RandomSource random)
     {
         if (side == state.getValue(BlockStateProperties.FACING))
         {
             PillarConnection connection = computeConnection(level, pos, side);
             state = state.setValue(PropertyHolder.PILLAR_CONNECTION, connection);
         }
-        return super.updateShape(state, side, facingState, level, pos, facingPos);
+        return super.updateShape(state, level, tickAccess, pos, side, facingPos, facingState, random);
     }
 
     public static PillarConnection computeConnection(BlockGetter level, BlockPos pos, Direction side)

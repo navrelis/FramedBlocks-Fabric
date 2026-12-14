@@ -43,7 +43,7 @@ public class FramedStorageBlock extends FramedBlock
                 be.open((ServerPlayer) player);
             }
         }
-        return InteractionResult.sidedSuccess(level.isClientSide());
+        return InteractionResult.SUCCESS;
     }
 
     @Override

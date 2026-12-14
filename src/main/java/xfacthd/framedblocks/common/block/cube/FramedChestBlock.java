@@ -1,5 +1,8 @@
 package xfacthd.framedblocks.common.block.cube;
 
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.ScheduledTickAccess;
+import net.minecraft.world.level.LevelReader;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -201,7 +204,7 @@ public class FramedChestBlock extends FramedStorageBlock
                 player.awardStat(Stats.CUSTOM.get(Stats.OPEN_CHEST));
             }
         }
-        return InteractionResult.sidedSuccess(level.isClientSide());
+        return InteractionResult.SUCCESS;
     }
 
     @Override
@@ -221,9 +224,9 @@ public class FramedChestBlock extends FramedStorageBlock
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction dir, BlockState adjState, LevelAccessor level, BlockPos pos, BlockPos adjPos)
+    protected BlockState updateShape(BlockState state, LevelReader level, ScheduledTickAccess tickAccess, BlockPos pos, Direction dir, BlockPos adjPos, BlockState adjState, RandomSource random)
     {
-        BlockState newState = super.updateShape(state, dir, adjState, level, pos, adjPos);
+        BlockState newState = super.updateShape(state, level, tickAccess, pos, dir, adjPos, adjState, random);
         if (adjState.is(this) && dir.getAxis().isHorizontal())
         {
             ChestType type = state.getValue(BlockStateProperties.CHEST_TYPE);

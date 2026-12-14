@@ -1,5 +1,6 @@
 package xfacthd.framedblocks.common.block.slope;
 
+import xfacthd.framedblocks.platform.registry.RegistryIds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.Tuple;
@@ -107,7 +108,7 @@ public class FramedDoubleHalfSlopeBlock extends AbstractFramedDoubleBlock
         return new VerticalAndWallBlockItem(
                 this,
                 FBContent.BLOCK_FRAMED_VERTICAL_DOUBLE_HALF_SLOPE.value(),
-                new Item.Properties()
+                RegistryIds.blockItemProps()
         );
     }
 

@@ -10,7 +10,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -98,7 +98,7 @@ public class FramedBlockEntity extends BlockEntity
         this.stateCache = ((IFramedBlock) state.getBlock()).getCache(state);
     }
 
-    public final ItemInteractionResult handleInteraction(Player player, InteractionHand hand, BlockHitResult hit)
+    public final InteractionResult handleInteraction(Player player, InteractionHand hand, BlockHitResult hit)
     {
         ItemStack stack = player.getItemInHand(hand);
         boolean secondary = hitSecondary(hit, player);
@@ -145,10 +145,10 @@ public class FramedBlockEntity extends BlockEntity
             {
                 setCamo(newCamo, secondary);
             }
-            return ItemInteractionResult.sidedSuccess(level().isClientSide());
+            return InteractionResult.SUCCESS;
         }
 
-        return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        return InteractionResult.TRY_WITH_EMPTY_HAND;
     }
 
     private boolean canMakeIntangible(ItemStack stack)
@@ -169,7 +169,7 @@ public class FramedBlockEntity extends BlockEntity
         return false;
     }
 
-    private ItemInteractionResult setCamo(Player player, ItemStack stack, CamoContainerFactory<?> factory, boolean secondary)
+    private InteractionResult setCamo(Player player, ItemStack stack, CamoContainerFactory<?> factory, boolean secondary)
     {
         CamoContainer<?, ?> camo = factory.applyCamo(level(), worldPosition, player, stack);
         if (camo != null)
@@ -178,13 +178,13 @@ public class FramedBlockEntity extends BlockEntity
             {
                 setCamo(camo, secondary);
             }
-            return ItemInteractionResult.sidedSuccess(level().isClientSide());
+            return InteractionResult.SUCCESS;
         }
         // Abuse CONSUME_PARTIAL to communicate failed camo application to the caller
-        return ItemInteractionResult.CONSUME_PARTIAL;
+        return InteractionResult.CONSUME;
     }
 
-    private ItemInteractionResult clearCamo(Player player, ItemStack stack, CamoContainer<?, ?> camo, boolean secondary)
+    private InteractionResult clearCamo(Player player, ItemStack stack, CamoContainer<?, ?> camo, boolean secondary)
     {
         if (CamoContainerHelper.removeCamo(camo, level(), worldPosition, player, stack))
         {
@@ -192,13 +192,13 @@ public class FramedBlockEntity extends BlockEntity
             {
                 setCamo(EmptyCamoContainer.EMPTY, secondary);
             }
-            return ItemInteractionResult.sidedSuccess(level().isClientSide());
+            return InteractionResult.SUCCESS;
         }
         // Abuse CONSUME_PARTIAL to communicate failed camo removal to the caller
-        return ItemInteractionResult.CONSUME_PARTIAL;
+        return InteractionResult.CONSUME;
     }
 
-    private ItemInteractionResult applyGlowstone(Player player, ItemStack stack)
+    private InteractionResult applyGlowstone(Player player, ItemStack stack)
     {
         if (!level().isClientSide())
         {
@@ -209,10 +209,10 @@ public class FramedBlockEntity extends BlockEntity
 
             setGlowing(true);
         }
-        return ItemInteractionResult.sidedSuccess(level().isClientSide());
+        return InteractionResult.SUCCESS;
     }
 
-    private ItemInteractionResult rotateCamo(CamoContainer<?, ?> camo, boolean secondary)
+    private InteractionResult rotateCamo(CamoContainer<?, ?> camo, boolean secondary)
     {
         if (camo.canRotateCamo())
         {
@@ -224,12 +224,12 @@ public class FramedBlockEntity extends BlockEntity
                 setChangedWithoutSignalUpdate();
                 level().sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_ALL);
             }
-            return ItemInteractionResult.sidedSuccess(level().isClientSide());
+            return InteractionResult.SUCCESS;
         }
-        return ItemInteractionResult.FAIL;
+        return InteractionResult.FAIL;
     }
 
-    private ItemInteractionResult applyIntangibility(Player player, ItemStack stack)
+    private InteractionResult applyIntangibility(Player player, ItemStack stack)
     {
         if (!level().isClientSide())
         {
@@ -240,10 +240,10 @@ public class FramedBlockEntity extends BlockEntity
 
             setIntangible(true);
         }
-        return ItemInteractionResult.sidedSuccess(level().isClientSide());
+        return InteractionResult.SUCCESS;
     }
 
-    private ItemInteractionResult removeIntangibility(Player player)
+    private InteractionResult removeIntangibility(Player player)
     {
         if (!level().isClientSide())
         {
@@ -251,10 +251,10 @@ public class FramedBlockEntity extends BlockEntity
 
             Utils.giveToPlayer(player, new ItemStack(Utils.PHANTOM_PASTE), true);
         }
-        return ItemInteractionResult.sidedSuccess(level().isClientSide());
+        return InteractionResult.SUCCESS;
     }
 
-    private ItemInteractionResult applyReinforcement(Player player, ItemStack stack)
+    private InteractionResult applyReinforcement(Player player, ItemStack stack)
     {
         if (!level().isClientSide())
         {
@@ -265,10 +265,10 @@ public class FramedBlockEntity extends BlockEntity
 
             setReinforced(true);
         }
-        return ItemInteractionResult.sidedSuccess(level().isClientSide());
+        return InteractionResult.SUCCESS;
     }
 
-    private ItemInteractionResult removeReinforcement(Player player, ItemStack stack, InteractionHand hand)
+    private InteractionResult removeReinforcement(Player player, ItemStack stack, InteractionHand hand)
     {
         if (!level().isClientSide())
         {
@@ -281,7 +281,7 @@ public class FramedBlockEntity extends BlockEntity
 
             Utils.giveToPlayer(player, new ItemStack(Utils.FRAMED_REINFORCEMENT.value()), true);
         }
-        return ItemInteractionResult.sidedSuccess(level().isClientSide());
+        return InteractionResult.SUCCESS;
     }
 
     /**

@@ -69,13 +69,18 @@ public class DeferredRegister<T>
         }
         registered = true;
 
-        Registry<T> registry = (Registry<T>) BuiltInRegistries.REGISTRY.get(registryKey.location());
+        Registry<T> registry = (Registry<T>) BuiltInRegistries.REGISTRY.getValue(registryKey.location());
         if (registry == null)
         {
             throw new IllegalStateException("Registry " + registryKey.location() + " does not exist");
         }
 
-        entries.forEach((holder, supplier) -> holder.bind(Registry.registerForHolder(registry, holder.getKey(), supplier.get())));
+        entries.forEach((holder, supplier) ->
+        {
+            RegistryIds.setCurrent(holder.getKey());
+            holder.bind(Registry.registerForHolder(registry, holder.getKey(), supplier.get()));
+            RegistryIds.setCurrent(null);
+        });
     }
 
     public Collection<DeferredHolder<T, ? extends T>> getEntries()
@@ -183,7 +188,7 @@ public class DeferredRegister<T>
 
         public <I extends Item> DeferredItem<I> registerItem(String name, Function<Item.Properties, ? extends I> factory)
         {
-            return register(name, () -> factory.apply(new Item.Properties()));
+            return register(name, () -> factory.apply(RegistryIds.itemProps()));
         }
     }
 

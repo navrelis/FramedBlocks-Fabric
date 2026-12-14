@@ -3,7 +3,7 @@ package xfacthd.framedblocks.common.blockentity.doubled;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponentMap;
-import net.minecraft.util.FastColor;
+import net.minecraft.util.ARGB;
 import net.minecraft.util.Tuple;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
@@ -176,7 +176,7 @@ public class FramedDoubleBlockEntity extends FramedBlockEntity implements IFrame
         {
             return superMult;
         }
-        return FastColor.ARGB32.multiply(superMult, localMult);
+        return ARGB.multiply(superMult, localMult);
     }
 
     @Override

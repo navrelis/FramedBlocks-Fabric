@@ -1,5 +1,6 @@
 package xfacthd.framedblocks.common.block.slab;
 
+import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.Tuple;
@@ -22,13 +23,13 @@ public abstract class FramedAdjustableDoubleBlock extends AbstractFramedDoubleBl
 {
     private final Function<BlockState, Direction> facingGetter;
     private final Function<BlockState, Tuple<BlockState, BlockState>> statePairBuilder;
-    private final BlockEntityType.BlockEntitySupplier<FramedAdjustableDoubleBlockEntity> beSupplier;
+    private final FabricBlockEntityTypeBuilder.Factory<FramedAdjustableDoubleBlockEntity> beSupplier;
 
     protected FramedAdjustableDoubleBlock(
             BlockType type,
             Function<BlockState, Direction> facingGetter,
             Function<BlockState, Tuple<BlockState, BlockState>> statePairBuilder,
-            BlockEntityType.BlockEntitySupplier<FramedAdjustableDoubleBlockEntity> beSupplier
+            FabricBlockEntityTypeBuilder.Factory<FramedAdjustableDoubleBlockEntity> beSupplier
     )
     {
         super(type);

@@ -1,5 +1,8 @@
 package xfacthd.framedblocks.common;
 
+import net.minecraft.world.item.crafting.RecipeBookCategory;
+import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
+import xfacthd.framedblocks.platform.registry.RegistryIds;
 import com.google.common.base.Preconditions;
 import com.mojang.serialization.MapCodec;
 import net.fabricmc.fabric.api.screenhandler.v1.ExtendedScreenHandlerType;
@@ -103,6 +106,7 @@ public final class FBContent
     private static final DeferredRegister<MenuType<?>> CONTAINER_TYPES = DeferredRegister.create(BuiltInRegistries.MENU, FramedConstants.MOD_ID);
     private static final DeferredRecipeTypeRegister RECIPE_TYPES = DeferredRecipeTypeRegister.create(FramedConstants.MOD_ID);
     private static final DeferredRecipeSerializerRegister RECIPE_SERIALIZERS = DeferredRecipeSerializerRegister.create(FramedConstants.MOD_ID);
+    private static final DeferredRegister<RecipeBookCategory> RECIPE_BOOK_CATEGORIES = DeferredRegister.create(Registries.RECIPE_BOOK_CATEGORY, FramedConstants.MOD_ID);
     private static final DeferredRegister<CreativeModeTab> CREATIVE_TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, FramedConstants.MOD_ID);
     private static final DeferredRegister<ParticleType<?>> PARTICLE_TYPES = DeferredRegister.create(Registries.PARTICLE_TYPE, FramedConstants.MOD_ID);
     private static final DeferredRegister<LootItemConditionType> LOOT_CONDITIONS = DeferredRegister.create(Registries.LOOT_CONDITION_TYPE, FramedConstants.MOD_ID);
@@ -448,7 +452,7 @@ public final class FBContent
     public static final Holder<Item> ITEM_FRAMED_KEY = registerToolItem(FramedToolItem::new, FramedToolType.KEY);
     public static final Holder<Item> ITEM_FRAMED_SCREWDRIVER = registerToolItem(FramedToolItem::new, FramedToolType.SCREWDRIVER);
     public static final Holder<Item> ITEM_FRAMED_REINFORCEMENT = ITEMS.register("framed_reinforcement", () ->
-            new Item(new Item.Properties())
+            new Item(RegistryIds.itemProps())
     );
     public static final Holder<Item> ITEM_PHANTOM_PASTE = ITEMS.registerItem("phantom_paste", PhantomPasteItem::new);
     // endregion
@@ -707,6 +711,12 @@ public final class FBContent
     public static final DeferredHolder<RecipeType<?>, RecipeType<FramingSawRecipe>> RECIPE_TYPE_FRAMING_SAW_RECIPE = registerRecipeType("frame");
     // endregion
 
+    // region RecipeBookCategories
+    public static final Holder<RecipeBookCategory> RECIPE_BOOK_CATEGORY_FRAMING_SAW = RECIPE_BOOK_CATEGORIES.register(
+            "framing_saw", RecipeBookCategory::new
+    );
+    // endregion
+
     // region RecipeSerializers
     public static final Holder<RecipeSerializer<?>> RECIPE_SERIALIZER_FRAMING_SAW_RECIPE = registerRecipeSerializer(
             "frame", FramingSawRecipe.CODEC, FramingSawRecipe.STREAM_CODEC
@@ -799,6 +809,7 @@ public final class FBContent
         CONTAINER_TYPES.registerAll();
         RECIPE_TYPES.registerAll();
         RECIPE_SERIALIZERS.registerAll();
+        RECIPE_BOOK_CATEGORIES.registerAll();
         PARTICLE_TYPES.registerAll();
         LOOT_CONDITIONS.registerAll();
         LOOT_FUNCTIONS.registerAll();
@@ -897,7 +908,7 @@ public final class FBContent
     private static Holder<Block> registerBlock(String name, Supplier<? extends Block> blockFactory)
     {
         Holder<Block> result = BLOCKS.register(name, blockFactory);
-        ITEMS.register(name, () -> new BlockItem(result.value(), new Item.Properties()));
+        ITEMS.register(name, () -> new BlockItem(result.value(), RegistryIds.blockItemProps()));
         return result;
     }
 
@@ -909,7 +920,7 @@ public final class FBContent
     }
 
     private static <T extends BlockEntity> DeferredBlockEntity<T> registerBlockEntity(
-            BlockEntityType.BlockEntitySupplier<T> factory, BlockType... types
+            FabricBlockEntityTypeBuilder.Factory<T> factory, BlockType... types
     )
     {
         Supplier<Block[]> blocks = () -> Arrays.stream(types)
@@ -927,7 +938,7 @@ public final class FBContent
     }
 
     private static <T extends BlockEntity> DeferredBlockEntity<T> registerBlockEntity(
-            BlockEntityType.BlockEntitySupplier<T> factory, String name, Supplier<Block[]> blocks, boolean isFramedBE
+            FabricBlockEntityTypeBuilder.Factory<T> factory, String name, Supplier<Block[]> blocks, boolean isFramedBE
     )
     {
         DeferredBlockEntity<T> result = BE_TYPES.registerBlockEntity(name, factory, blocks);

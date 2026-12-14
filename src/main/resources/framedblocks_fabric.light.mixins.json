@@ -6,7 +6,7 @@
         "InvokerLightEngine",
         "MixinBlockLightEngine",
         "MixinChunkAccess",
-        "MixinChunkSerializer",
+        "MixinSerializableChunkData",
         "MixinImposterProtoChunk",
         "MixinLevelChunk",
         "MixinLightEngine",

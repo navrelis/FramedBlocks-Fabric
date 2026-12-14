@@ -1,5 +1,6 @@
 package xfacthd.framedblocks.common.util.registration;
 
+import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
@@ -30,11 +31,11 @@ public final class DeferredBlockEntityRegister extends DeferredRegister<BlockEnt
     }
 
     public <T extends BlockEntity> DeferredBlockEntity<T> registerBlockEntity(
-            String name, BlockEntityType.BlockEntitySupplier<T> factory, Supplier<Block[]> blocks
+            String name, FabricBlockEntityTypeBuilder.Factory<T> factory, Supplier<Block[]> blocks
     )
     {
         //noinspection ConstantConditions
-        return (DeferredBlockEntity<T>) register(name, () -> BlockEntityType.Builder.of(factory, blocks.get()).build(null));
+        return (DeferredBlockEntity<T>) register(name, () -> FabricBlockEntityTypeBuilder.create(factory, blocks.get()).build(null));
     }
 
 

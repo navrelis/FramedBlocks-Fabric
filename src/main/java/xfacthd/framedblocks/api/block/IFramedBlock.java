@@ -1,5 +1,8 @@
 package xfacthd.framedblocks.api.block;
 
+import net.minecraft.world.level.ScheduledTickAccess;
+import net.minecraft.world.level.EmptyBlockGetter;
+import xfacthd.framedblocks.platform.registry.RegistryIds;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -8,7 +11,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -62,7 +65,7 @@ public interface IFramedBlock extends EntityBlock, FabricBlock
 
     static Block.Properties createProperties(IBlockType type)
     {
-        Block.Properties props = Block.Properties.of()
+        Block.Properties props = RegistryIds.blockProps()
                 .mapColor(MapColor.WOOD)
                 .ignitedByLava()
                 .instrument(NoteBlockInstrument.BASS)
@@ -92,7 +95,7 @@ public interface IFramedBlock extends EntityBlock, FabricBlock
 
     default BlockItem createBlockItem()
     {
-        return new BlockItem((Block) this, new Item.Properties());
+        return new BlockItem((Block) this, RegistryIds.blockItemProps());
     }
 
     @ApiStatus.OverrideOnly
@@ -146,13 +149,13 @@ public interface IFramedBlock extends EntityBlock, FabricBlock
         }
     }
 
-    default ItemInteractionResult handleUse(
+    default InteractionResult handleUse(
             BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit
     )
     {
         if (getBlockType().canLockState() && hand == InteractionHand.MAIN_HAND && lockState(level, pos, player, player.getItemInHand(hand)))
         {
-            return ItemInteractionResult.sidedSuccess(level.isClientSide());
+            return InteractionResult.SUCCESS;
         }
 
         if (Utils.isWrenchRotationTool(player.getItemInHand(hand)))
@@ -165,17 +168,17 @@ public interface IFramedBlock extends EntityBlock, FabricBlock
                 {
                     level.setBlockAndUpdate(pos, newState);
                 }
-                return ItemInteractionResult.sidedSuccess(level.isClientSide());
+                return InteractionResult.SUCCESS;
             }
 
-            return ItemInteractionResult.FAIL;
+            return InteractionResult.FAIL;
         }
 
         if (level.getBlockEntity(pos) instanceof FramedBlockEntity be)
         {
             return be.handleInteraction(player, hand, hit);
         }
-        return ItemInteractionResult.FAIL;
+        return InteractionResult.FAIL;
     }
 
     /**
@@ -442,17 +445,15 @@ public interface IFramedBlock extends EntityBlock, FabricBlock
     @Deprecated(forRemoval = true)
     default VoxelShape getCamoOcclusionShape(BlockState state, BlockGetter level, BlockPos pos)
     {
-        return getCamoOcclusionShape(state, level, pos, null);
+        return getCamoOcclusionShape(state, null);
     }
 
     /**
      * {@return the shape to use for occlusion checks}
      * @param state This block's state
-     * @param level The level this block is in
-     * @param pos The position of this block in the level
      * @param occlusionShapes The {@link ShapeProvider} to get the shape from if this block uses separate main and occlusion shapes
      */
-    default VoxelShape getCamoOcclusionShape(BlockState state, BlockGetter level, BlockPos pos, @Nullable ShapeProvider occlusionShapes)
+    default VoxelShape getCamoOcclusionShape(BlockState state, @Nullable ShapeProvider occlusionShapes)
     {
         if (getBlockType().canOccludeWithSolidCamo() && !state.getValue(FramedProperties.SOLID))
         {
@@ -462,7 +463,7 @@ public interface IFramedBlock extends EntityBlock, FabricBlock
         {
             return occlusionShapes.get(state);
         }
-        return state.getShape(level, pos);
+        return state.getShape(EmptyBlockGetter.INSTANCE, BlockPos.ZERO);
     }
 
     default VoxelShape getCamoVisualShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx)
@@ -555,7 +556,7 @@ public interface IFramedBlock extends EntityBlock, FabricBlock
         return true;
     }
 
-    default BlockState updateShapeLockable(BlockState state, LevelAccessor level, BlockPos pos, Supplier<BlockState> updateShape)
+    default BlockState updateShapeLockable(BlockState state, LevelReader level, ScheduledTickAccess tickAccess, BlockPos pos, Supplier<BlockState> updateShape)
     {
         if (!state.getValue(FramedProperties.STATE_LOCKED))
         {
@@ -564,7 +565,7 @@ public interface IFramedBlock extends EntityBlock, FabricBlock
 
         if (getBlockType().supportsWaterLogging() && state.getValue(BlockStateProperties.WATERLOGGED))
         {
-            level.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
+            tickAccess.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
         }
         return state;
     }

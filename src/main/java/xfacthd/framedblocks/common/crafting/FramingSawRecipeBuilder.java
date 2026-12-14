@@ -1,5 +1,8 @@
 package xfacthd.framedblocks.common.crafting;
 
+import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import com.google.common.base.Preconditions;
 import net.minecraft.advancements.*;
 import net.minecraft.core.Holder;
@@ -94,13 +97,13 @@ public final class FramingSawRecipeBuilder implements RecipeBuilder
     }
 
     @Override
-    public void save(RecipeOutput output, ResourceLocation recipeId)
+    public void save(RecipeOutput output, ResourceKey<Recipe<?>> recipeKey)
     {
         Preconditions.checkState(material > 0, "Material value not set");
         Preconditions.checkState(material / count * count == material, "Material value not divisible by result size");
 
-        recipeId = recipeId.withPrefix("framing_saw/");
+        ResourceKey<Recipe<?>> key = ResourceKey.create(Registries.RECIPE, recipeKey.location().withPrefix("framing_saw/"));
         FramingSawRecipe recipe = new FramingSawRecipe(material, additives, new ItemStack(result, count), disabled);
-        output.accept(recipeId, recipe, null);
+        output.accept(key, recipe, null);
     }
 }

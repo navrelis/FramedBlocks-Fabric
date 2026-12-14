@@ -1,5 +1,7 @@
 package xfacthd.framedblocks.common.block.interactive.pressureplate;
 
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.ItemStack;
@@ -46,17 +48,19 @@ public class FramedWaterloggableWeightedPressurePlateBlock extends FramedWeighte
     @Override
     protected BlockState updateShape(
             BlockState state,
-            Direction facing,
-            BlockState facingState,
-            LevelAccessor level,
+            LevelReader level,
+            ScheduledTickAccess tickAccess,
             BlockPos pos,
-            BlockPos facingPos
+            Direction facing,
+            BlockPos facingPos,
+            BlockState facingState,
+            RandomSource random
     )
     {
-        BlockState newState = super.updateShape(state, facing, facingState, level, pos, facingPos);
+        BlockState newState = super.updateShape(state, level, tickAccess, pos, facing, facingPos, facingState, random);
         if (!newState.isAir() && state.getValue(BlockStateProperties.WATERLOGGED))
         {
-            level.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
+            tickAccess.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
         }
         return newState;
     }

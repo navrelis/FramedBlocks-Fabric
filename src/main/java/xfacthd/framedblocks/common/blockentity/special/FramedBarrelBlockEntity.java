@@ -90,7 +90,7 @@ public class FramedBarrelBlockEntity extends FramedStorageBlockEntity
 
     private void playSound(BlockState state, SoundEvent sound)
     {
-        Vec3i normal = state.getValue(BlockStateProperties.FACING).getNormal();
+        Vec3i normal = state.getValue(BlockStateProperties.FACING).getUnitVec3i();
         double x = (double) worldPosition.getX() + .5D + (double) normal.getX() / 2D;
         double y = (double) worldPosition.getY() + .5D + (double) normal.getY() / 2D;
         double z = (double) worldPosition.getZ() + .5D + (double) normal.getZ() / 2D;

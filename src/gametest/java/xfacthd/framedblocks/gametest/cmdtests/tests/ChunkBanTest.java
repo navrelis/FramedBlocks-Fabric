@@ -116,7 +116,7 @@ public final class ChunkBanTest
         }
 
         ChunkPos chunk = new ChunkPos(new BlockPos((int) player.getX(), (int) player.getY(), (int) player.getZ()));
-        int minY = player.level().getMinBuildHeight();
+        int minY = player.level().getMinY();
         startPos = placePos = SectionPos.of(chunk, SectionPos.blockToSectionCoord(minY)).origin().above();
         dimension = player.level().dimension();
         resultMsgConsumer = msg -> ctx.getSource().sendSuccess(() -> msg, true);

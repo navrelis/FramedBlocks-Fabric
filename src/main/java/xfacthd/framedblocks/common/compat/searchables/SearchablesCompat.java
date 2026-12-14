@@ -64,7 +64,7 @@ public final class SearchablesCompat
         private static final SearchableType<FramingSawMenu.FramedRecipeHolder> SEARCH_TYPE = new SearchableType.Builder<FramingSawMenu.FramedRecipeHolder>()
                 .defaultComponent(SearchableComponent.create(
                         "result",
-                        holder -> Optional.of(holder.getRecipe().getResult().getItem().getDescription().getString())
+                        holder -> Optional.of(holder.getRecipe().getResult().getItem().getName().getString())
                 ))
                 .build();
 

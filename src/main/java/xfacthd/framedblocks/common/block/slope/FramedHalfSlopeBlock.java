@@ -1,5 +1,6 @@
 package xfacthd.framedblocks.common.block.slope;
 
+import xfacthd.framedblocks.platform.registry.RegistryIds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.entity.player.Player;
@@ -105,7 +106,7 @@ public class FramedHalfSlopeBlock extends FramedBlock
         return new VerticalAndWallBlockItem(
                 this,
                 FBContent.BLOCK_FRAMED_VERTICAL_HALF_SLOPE.value(),
-                new Item.Properties()
+                RegistryIds.blockItemProps()
         );
     }
 

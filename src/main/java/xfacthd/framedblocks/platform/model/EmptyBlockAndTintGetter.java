@@ -105,7 +105,7 @@ final class EmptyBlockAndTintGetter implements BlockAndTintGetter
     }
 
     @Override
-    public int getMinBuildHeight()
+    public int getMinY()
     {
         return 0;
     }

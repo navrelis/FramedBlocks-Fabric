@@ -1,5 +1,6 @@
 package xfacthd.framedblocks.common.block.slab;
 
+import xfacthd.framedblocks.platform.registry.RegistryIds;
 import net.minecraft.core.Direction;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.item.*;
@@ -65,7 +66,7 @@ public class FramedSlabBlock extends FramedBlock
     @Override
     public BlockItem createBlockItem()
     {
-        return new FramedSpecialBlockItem(this, true, new Item.Properties())
+        return new FramedSpecialBlockItem(this, true, RegistryIds.blockItemProps())
         {
             @Override
             protected BlockState getReplacementState(BlockPlaceContext ctx, BlockState originalState)

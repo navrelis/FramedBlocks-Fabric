@@ -1,5 +1,7 @@
 package xfacthd.framedblocks.common.crafting;
 
+import net.minecraft.world.item.crafting.RecipeBookCategory;
+import net.minecraft.world.item.crafting.PlacementInfo;
 import com.google.gson.JsonSyntaxException;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
@@ -140,12 +142,6 @@ public final class FramingSawRecipe implements Recipe<RecipeInput>
         return result.copy();
     }
 
-    @Override
-    public boolean canCraftInDimensions(int width, int height)
-    {
-        return true;
-    }
-
     public int getMaterialAmount()
     {
         return materialAmount;
@@ -157,12 +153,6 @@ public final class FramingSawRecipe implements Recipe<RecipeInput>
     }
 
     public ItemStack getResult()
-    {
-        return result;
-    }
-
-    @Override
-    public ItemStack getResultItem(HolderLookup.Provider access)
     {
         return result;
     }
@@ -184,19 +174,25 @@ public final class FramingSawRecipe implements Recipe<RecipeInput>
     }
 
     @Override
-    public ItemStack getToastSymbol()
+    public PlacementInfo placementInfo()
     {
-        return TOAST_ICON.get();
+        return PlacementInfo.NOT_PLACEABLE;
     }
 
     @Override
-    public RecipeSerializer<?> getSerializer()
+    public RecipeBookCategory recipeBookCategory()
     {
-        return FBContent.RECIPE_SERIALIZER_FRAMING_SAW_RECIPE.value();
+        return FBContent.RECIPE_BOOK_CATEGORY_FRAMING_SAW.value();
     }
 
     @Override
-    public RecipeType<?> getType()
+    public RecipeSerializer<FramingSawRecipe> getSerializer()
+    {
+        return (RecipeSerializer<FramingSawRecipe>) FBContent.RECIPE_SERIALIZER_FRAMING_SAW_RECIPE.value();
+    }
+
+    @Override
+    public RecipeType<FramingSawRecipe> getType()
     {
         return FBContent.RECIPE_TYPE_FRAMING_SAW_RECIPE.value();
     }

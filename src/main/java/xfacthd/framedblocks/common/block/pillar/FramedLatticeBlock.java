@@ -1,5 +1,8 @@
 package xfacthd.framedblocks.common.block.pillar;
 
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.ScheduledTickAccess;
+import net.minecraft.world.level.LevelReader;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.tags.BlockTags;
@@ -93,11 +96,13 @@ public class FramedLatticeBlock extends FramedBlock implements IPillarLikeBlock
     @Override
     protected BlockState updateShape(
             BlockState state,
-            Direction facing,
-            BlockState facingState,
-            LevelAccessor level,
+            LevelReader level,
+            ScheduledTickAccess tickAccess,
             BlockPos pos,
-            BlockPos facingPos
+            Direction facing,
+            BlockPos facingPos,
+            BlockState facingState,
+            RandomSource random
     )
     {
         if (!state.getValue(FramedProperties.STATE_LOCKED))
@@ -109,10 +114,10 @@ public class FramedLatticeBlock extends FramedBlock implements IPillarLikeBlock
             );
         }
 
-        return super.updateShape(state, facing, facingState, level, pos, facingPos);
+        return super.updateShape(state, level, tickAccess, pos, facing, facingPos, facingState, random);
     }
 
-    private boolean canConnectTo(LevelAccessor level, BlockPos pos, Direction side)
+    private boolean canConnectTo(LevelReader level, BlockPos pos, Direction side)
     {
         BlockState state = level.getBlockState(pos.relative(side));
         return canConnectTo(state, side);

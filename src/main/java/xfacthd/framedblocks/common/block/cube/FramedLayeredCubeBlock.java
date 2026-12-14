@@ -1,5 +1,6 @@
 package xfacthd.framedblocks.common.block.cube;
 
+import xfacthd.framedblocks.platform.registry.RegistryIds;
 import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.BlockItem;
@@ -82,7 +83,7 @@ public class FramedLayeredCubeBlock extends FramedBlock
     @Override
     public BlockItem createBlockItem()
     {
-        return new FramedSpecialBlockItem.Single(this, new Item.Properties())
+        return new FramedSpecialBlockItem.Single(this, RegistryIds.blockItemProps())
         {
             @Nullable
             @Override

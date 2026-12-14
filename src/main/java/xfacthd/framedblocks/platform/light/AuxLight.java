@@ -103,7 +103,7 @@ public final class AuxLight
         }
 
         // The light check is queued after the store was modified, see AuxLightMap for the threading model
-        chunk.setUnsaved(true);
+        chunk.markUnsaved();
         chunk.getLevel().getLightEngine().checkBlock(pos);
         return true;
     }
@@ -183,7 +183,7 @@ public final class AuxLight
         holder.framedblocks$setAuxLight(newLights);
         if (recheckLight)
         {
-            chunk.setUnsaved(true);
+            chunk.markUnsaved();
             BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
             for (int i = 0; i < changed.size(); i++)
             {
@@ -192,24 +192,59 @@ public final class AuxLight
         }
     }
 
-    public static void save(ChunkAccess chunk, CompoundTag chunkTag)
+    /**
+     * {@return a serialized copy of the chunk's store or null if it is empty} Must be called on the thread owning the chunk
+     */
+    @Nullable
+    public static CompoundTag snapshot(ChunkAccess chunk)
     {
         if ((Object) chunk instanceof AuxLightHolder holder)
         {
             AuxLightMap lights = holder.framedblocks$getAuxLight();
             if (lights != null && !lights.isEmpty())
             {
-                chunkTag.put(CHUNK_DATA_KEY, lights.save());
+                return lights.save();
             }
         }
+        return null;
+    }
+
+    /**
+     * {@return the serialized store contained in the given chunk NBT or null if there is none}
+     */
+    @Nullable
+    public static CompoundTag readSnapshot(CompoundTag chunkTag)
+    {
+        return chunkTag.contains(CHUNK_DATA_KEY, Tag.TAG_COMPOUND) ? chunkTag.getCompound(CHUNK_DATA_KEY) : null;
+    }
+
+    public static void writeSnapshot(CompoundTag chunkTag, @Nullable CompoundTag snapshot)
+    {
+        if (snapshot != null)
+        {
+            chunkTag.put(CHUNK_DATA_KEY, snapshot);
+        }
+    }
+
+    /**
+     * Install the store described by the given snapshot in the given chunk
+     */
+    public static void loadSnapshot(ChunkAccess chunk, @Nullable CompoundTag snapshot)
+    {
+        if (snapshot != null && (Object) chunk instanceof AuxLightHolder holder)
+        {
+            holder.framedblocks$setAuxLight(AuxLightMap.load(snapshot, chunk));
+        }
+    }
+
+    public static void save(ChunkAccess chunk, CompoundTag chunkTag)
+    {
+        writeSnapshot(chunkTag, snapshot(chunk));
     }
 
     public static void load(ChunkAccess chunk, CompoundTag chunkTag)
     {
-        if ((Object) chunk instanceof AuxLightHolder holder && chunkTag.contains(CHUNK_DATA_KEY, Tag.TAG_COMPOUND))
-        {
-            holder.framedblocks$setAuxLight(AuxLightMap.load(chunkTag.getCompound(CHUNK_DATA_KEY), chunk));
-        }
+        loadSnapshot(chunk, readSnapshot(chunkTag));
     }
 
     @Nullable

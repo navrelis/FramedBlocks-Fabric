@@ -83,8 +83,8 @@ public final class GhostBlockAndTintGetter implements BlockAndTintGetter
     }
 
     @Override
-    public int getMinBuildHeight()
+    public int getMinY()
     {
-        return level.getMinBuildHeight();
+        return level.getMinY();
     }
 }

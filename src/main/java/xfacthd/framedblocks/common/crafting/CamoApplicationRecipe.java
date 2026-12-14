@@ -1,5 +1,6 @@
 package xfacthd.framedblocks.common.crafting;
 
+import net.minecraft.world.item.crafting.CraftingRecipe;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.HolderLookup;
@@ -22,7 +23,7 @@ public final class CamoApplicationRecipe extends CustomRecipe
 {
     public static final MapCodec<CamoApplicationRecipe> CODEC = RecordCodecBuilder.mapCodec(inst -> inst.group(
             CraftingBookCategory.CODEC.fieldOf("category").orElse(CraftingBookCategory.MISC).forGetter(CamoApplicationRecipe::category),
-            Ingredient.CODEC_NONEMPTY.fieldOf("copy_tool").forGetter(CamoApplicationRecipe::getCopyTool)
+            Ingredient.CODEC.fieldOf("copy_tool").forGetter(CamoApplicationRecipe::getCopyTool)
     ).apply(inst, CamoApplicationRecipe::new));
     public static final StreamCodec<RegistryFriendlyByteBuf, CamoApplicationRecipe> STREAM_CODEC = StreamCodec.composite(
             CraftingBookCategory.STREAM_CODEC,
@@ -126,7 +127,7 @@ public final class CamoApplicationRecipe extends CustomRecipe
     @Override
     public NonNullList<ItemStack> getRemainingItems(CraftingInput input)
     {
-        NonNullList<ItemStack> remaining = super.getRemainingItems(input);
+        NonNullList<ItemStack> remaining = CraftingRecipe.defaultCraftingReminder(input);
         if (remaining.get(1).isEmpty())
         {
             remaining.set(1, input.getItem(1, 0).copy());
@@ -149,20 +150,14 @@ public final class CamoApplicationRecipe extends CustomRecipe
         return remaining;
     }
 
-    @Override
-    public boolean canCraftInDimensions(int width, int height)
-    {
-        return width >= 2 && height >= 2;
-    }
-
     public Ingredient getCopyTool()
     {
         return copyTool;
     }
 
     @Override
-    public RecipeSerializer<?> getSerializer()
+    public RecipeSerializer<CamoApplicationRecipe> getSerializer()
     {
-        return FBContent.RECIPE_SERIALIZER_APPLY_CAMO.value();
+        return (RecipeSerializer<CamoApplicationRecipe>) FBContent.RECIPE_SERIALIZER_APPLY_CAMO.value();
     }
 }

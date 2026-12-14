@@ -1,5 +1,7 @@
 package xfacthd.framedblocks.common.blockentity.special;
 
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.fabricmc.fabric.api.transfer.v1.item.ItemVariant;
 import net.fabricmc.fabric.api.transfer.v1.storage.Storage;
 import net.minecraft.core.BlockPos;
@@ -228,7 +230,7 @@ public class PoweredFramingSawBlockEntity extends BlockEntity
     {
         ResourceLocation lastId = selectedRecipeId;
         selectedRecipe = recipe;
-        selectedRecipeId = recipe == null ? null : recipe.id();
+        selectedRecipeId = recipe == null ? null : recipe.id().location();
         checkRecipeSatisfied();
         if (!Objects.equals(lastId, selectedRecipeId))
         {
@@ -321,8 +323,8 @@ public class PoweredFramingSawBlockEntity extends BlockEntity
     {
         if (selectedRecipeId != null && !level().isClientSide())
         {
-            RecipeHolder<FramingSawRecipe> recipe = (RecipeHolder<FramingSawRecipe>) level().getRecipeManager()
-                    .byKey(selectedRecipeId)
+            RecipeHolder<FramingSawRecipe> recipe = (RecipeHolder<FramingSawRecipe>) level().getServer().getRecipeManager()
+                    .byKey(ResourceKey.create(Registries.RECIPE, selectedRecipeId))
                     .filter(h -> h.value() instanceof FramingSawRecipe)
                     .orElse(null);
             selectRecipe(recipe);

@@ -8,9 +8,9 @@ import net.minecraft.core.*;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.*;
 import net.minecraft.server.level.ThreadedLevelLightEngine;
-import net.minecraft.util.FastColor;
+import net.minecraft.util.ARGB;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.context.UseOnContext;
@@ -59,7 +59,7 @@ public final class TestUtils
     private static final BlockPos BEACON_TINT_BEACON = new BlockPos(0, 0, 0);
     private static final int BEACON_COLOR_RED = DyeColor.RED.getTextureDiffuseColor();
     // Double blocks multiply the tints of both of their components
-    private static final int BEACON_COLOR_RED_DOUBLE = FastColor.ARGB32.multiply(BEACON_COLOR_RED, BEACON_COLOR_RED);
+    private static final int BEACON_COLOR_RED_DOUBLE = ARGB.multiply(BEACON_COLOR_RED, BEACON_COLOR_RED);
     private static final long LIGHT_TIMEOUT_SECONDS = 10;
     private static final long LIGHT_TIMEOUT_NANOS = TimeUnit.SECONDS.toNanos(LIGHT_TIMEOUT_SECONDS);
     private static final long LIGHT_POLL_INTERVAL_NANOS = TimeUnit.MICROSECONDS.toNanos(100);
@@ -113,7 +113,7 @@ public final class TestUtils
                 aim(player, absPos, side, hitVec);
             }
 
-            ItemInteractionResult result = helper.getBlockState(pos).useItemOn(
+            InteractionResult result = helper.getBlockState(pos).useItemOn(
                     stack,
                     helper.getLevel(),
                     player,
@@ -215,7 +215,7 @@ public final class TestUtils
         player.setItemInHand(InteractionHand.MAIN_HAND, stack);
 
         BlockHitResult hit = new BlockHitResult(Vec3.atCenterOf(absPos), side, absPos, true);
-        ItemInteractionResult result = helper.getBlockState(pos).useItemOn(
+        InteractionResult result = helper.getBlockState(pos).useItemOn(
                 stack,
                 helper.getLevel(),
                 player,
@@ -225,8 +225,8 @@ public final class TestUtils
 
         // Server-side results of a successful interaction are CONSUME, SUCCESS is only returned on the client.
         // If the block passes, the item is used on the block like it would be by ServerPlayerGameMode
-        boolean success = result == ItemInteractionResult.SUCCESS || result == ItemInteractionResult.CONSUME;
-        if (result == ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION)
+        boolean success = result == InteractionResult.SUCCESS || result == InteractionResult.CONSUME;
+        if (result == InteractionResult.TRY_WITH_EMPTY_HAND)
         {
             success = stack.useOn(new UseOnContext(player, InteractionHand.MAIN_HAND, hit)).consumesAction();
         }

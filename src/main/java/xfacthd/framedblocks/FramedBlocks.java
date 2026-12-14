@@ -83,6 +83,7 @@ public final class FramedBlocks implements ModInitializer
         ServerTickEvents.START_WORLD_TICK.register(CullingUpdateTracker::onServerLevelTick);
         ServerLifecycleEvents.SERVER_STARTING.register(FramingSawRecipeCache::onServerStarting);
         ServerLifecycleEvents.END_DATA_PACK_RELOAD.register(FramingSawRecipeCache::onDataPackReloaded);
+        ServerLifecycleEvents.SYNC_DATA_PACK_CONTENTS.register(FramingSawRecipeCache::onDataPackSync);
 
         if (!Platform.isProduction())
         {
@@ -133,7 +134,7 @@ public final class FramedBlocks implements ModInitializer
 
     private static void extendPoiTypes()
     {
-        Holder<PoiType> holder = BuiltInRegistries.POINT_OF_INTEREST_TYPE.getHolderOrThrow(PoiTypes.LIGHTNING_ROD);
+        Holder<PoiType> holder = BuiltInRegistries.POINT_OF_INTEREST_TYPE.getOrThrow(PoiTypes.LIGHTNING_ROD);
         Set<BlockState> addedStates = ImmutableSet.copyOf(
                 FBContent.BLOCK_FRAMED_LIGHTNING_ROD.value().getStateDefinition().getPossibleStates()
         );

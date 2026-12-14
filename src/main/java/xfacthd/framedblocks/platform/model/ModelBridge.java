@@ -139,7 +139,7 @@ public final class ModelBridge
         {
             return extension.getRenderTypes(stack, fabulous);
         }
-        return List.of(ItemBlockRenderTypes.getRenderType(stack, fabulous));
+        return List.of(ItemBlockRenderTypes.getRenderType(stack));
     }
 
     public static List<BakedModel> getRenderPasses(BakedModel model, ItemStack stack, boolean fabulous)

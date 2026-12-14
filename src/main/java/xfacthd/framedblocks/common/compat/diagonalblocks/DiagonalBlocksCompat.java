@@ -100,11 +100,11 @@ public final class DiagonalBlocksCompat
             // FBContent must not be touched here, its static initializer registers the blocks
             DiagonalBlockTypes.FENCE.registerBlockFactory(
                     Utils.rl(BlockType.FRAMED_FENCE.getName()),
-                    FramedDiagonalFenceBlock::new
+                    block -> FramedDiagonalFenceBlock::new
             );
             DiagonalBlockTypes.WINDOW.registerBlockFactory(
                     Utils.rl(BlockType.FRAMED_PANE.getName()),
-                    FramedDiagonalGlassPaneBlock::new
+                    block -> FramedDiagonalGlassPaneBlock::new
             );
             DiagonalBlockTypes.WINDOW.disableBlockFactory(Utils.rl(BlockType.FRAMED_BARS.getName()));
             DiagonalBlockTypes.WALL.disableBlockFactory(Utils.rl(BlockType.FRAMED_WALL.getName()));
@@ -150,7 +150,7 @@ public final class DiagonalBlocksCompat
 
         private static Optional<Holder.Reference<Block>> getBlock(DiagonalBlockType type, Holder<Block> srcBlock)
         {
-            return BuiltInRegistries.BLOCK.getHolder(ResourceKey.create(Registries.BLOCK, getBlockName(type, srcBlock)));
+            return BuiltInRegistries.BLOCK.get(ResourceKey.create(Registries.BLOCK, getBlockName(type, srcBlock)));
         }
 
 

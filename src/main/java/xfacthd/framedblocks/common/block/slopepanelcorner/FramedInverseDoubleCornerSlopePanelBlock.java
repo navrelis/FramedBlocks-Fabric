@@ -1,5 +1,6 @@
 package xfacthd.framedblocks.common.block.slopepanelcorner;
 
+import xfacthd.framedblocks.platform.registry.RegistryIds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.Tuple;
@@ -164,7 +165,7 @@ public class FramedInverseDoubleCornerSlopePanelBlock extends AbstractFramedDoub
         return new VerticalAndWallBlockItem(
                 this,
                 FBContent.BLOCK_FRAMED_INVERSE_DOUBLE_CORNER_SLOPE_PANEL_WALL.value(),
-                new Item.Properties()
+                RegistryIds.blockItemProps()
         );
     }
 

@@ -58,7 +58,7 @@ public interface IBakedModelExtension
 
     default List<RenderType> getRenderTypes(ItemStack stack, boolean fabulous)
     {
-        return List.of(ItemBlockRenderTypes.getRenderType(stack, fabulous));
+        return List.of(ItemBlockRenderTypes.getRenderType(stack));
     }
 
     default List<BakedModel> getRenderPasses(ItemStack stack, boolean fabulous)

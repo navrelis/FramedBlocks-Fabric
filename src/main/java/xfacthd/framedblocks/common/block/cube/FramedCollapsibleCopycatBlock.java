@@ -105,7 +105,7 @@ public class FramedCollapsibleCopycatBlock extends FramedBlock
     }
 
     @Override
-    protected VoxelShape getOcclusionShape(BlockState state, BlockGetter level, BlockPos pos)
+    protected VoxelShape getOcclusionShape(BlockState state)
     {
         return Shapes.empty();
     }

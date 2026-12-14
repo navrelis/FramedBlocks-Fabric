@@ -100,7 +100,7 @@ public class AuxLightStoreTests implements FabricGameTest
         List<BlockPos> positions = new ArrayList<>(POSITION_COUNT);
         for (int i = 0; i < POSITION_COUNT; i++)
         {
-            int y = chunk.getMinBuildHeight() + (i >> 8) * LAYER_SPACING;
+            int y = chunk.getMinY() + (i >> 8) * LAYER_SPACING;
             positions.add(new BlockPos(chunkPos.getBlockX(i & 15), y, chunkPos.getBlockZ((i >> 4) & 15)));
         }
         return positions;
