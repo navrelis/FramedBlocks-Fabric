@@ -18,6 +18,32 @@ public final class ClientTestConfig
         return Boolean.getBoolean(PROPERTY);
     }
 
+    /**
+     * @return whether to also run the meshing and frame time benchmarks, which check nothing about correctness
+     */
+    public static boolean isPerf()
+    {
+        return Boolean.getBoolean("framedblocks.clienttest.perf");
+    }
+
+    public static boolean saveShowcaseVariants()
+    {
+        return Boolean.getBoolean(SHOWCASE_VARIANTS_PROPERTY);
+    }
+
+    /**
+     * @return the names of the showcase shots to take, empty to take all of them
+     */
+    public static List<String> showcaseOnly()
+    {
+        String value = System.getProperty(SHOWCASE_ONLY_PROPERTY, "").trim();
+        if (value.isEmpty())
+        {
+            return List.of();
+        }
+        return Arrays.stream(value.split(",")).map(String::trim).filter(name -> !name.isEmpty()).toList();
+    }
+
     public static long watchdogMillis()
     {
         return Long.getLong(WATCHDOG_PROPERTY, 10 * 60 * 1000L);
