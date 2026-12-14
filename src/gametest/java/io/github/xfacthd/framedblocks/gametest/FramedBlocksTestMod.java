@@ -32,6 +32,6 @@ public final class FramedBlocksTestMod implements ModInitializer
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> SelfTest.onFirstPlayerJoin(server));
 
         CommandRegistrationCallback.EVENT.register(SpecialTestCommand::registerCommands);
-        ServerTickEvents.START_WORLD_TICK.register(ChunkBanTest::onLevelTick);
+        ServerTickEvents.START_LEVEL_TICK.register(ChunkBanTest::onLevelTick);
     }
 }
