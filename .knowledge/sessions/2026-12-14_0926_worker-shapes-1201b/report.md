@@ -24,3 +24,6 @@
 ## Update
 - Boards compile had 14 errors (generic double BE missing on 1.20.1); added two BE classes and double models (03265c347).
 - NOT verified: recompile bcb7n2l7f still running.
+
+## Update
+- FBClient double board models committed (4e582adf9). NOT verified: compile bj8aawuna still running.
