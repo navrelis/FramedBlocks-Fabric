@@ -8,7 +8,6 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.ProtoChunk;
 import net.minecraft.world.level.chunk.storage.ChunkSerializer;
-import net.minecraft.world.level.chunk.storage.RegionStorageInfo;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import xfacthd.framedblocks.platform.light.AuxLight;
@@ -22,7 +21,7 @@ public class MixinChunkSerializer
 {
     @ModifyReturnValue(method = "read", at = @At("RETURN"))
     private static ProtoChunk framedblocks$readAuxLight(
-            ProtoChunk chunk, ServerLevel level, PoiManager poiManager, RegionStorageInfo storageInfo, ChunkPos pos, CompoundTag tag
+            ProtoChunk chunk, ServerLevel level, PoiManager poiManager, ChunkPos pos, CompoundTag tag
     )
     {
         AuxLight.load(chunk, tag);
