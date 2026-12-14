@@ -1,5 +1,6 @@
 package xfacthd.framedblocks.gametest.cmdtests.tests;
 
+import net.minecraft.world.item.crafting.RecipeHolder;
 import com.google.common.base.Stopwatch;
 import com.google.common.collect.Sets;
 import com.mojang.brigadier.Command;
@@ -49,6 +50,7 @@ public final class RecipePresent
                 .map(recipeManager::byKey)
                 .filter(Optional::isPresent)
                 .map(Optional::get)
+                .<Recipe<?>>map(RecipeHolder::value)
                 .toList();
 
         Set<ItemLike> craftResults = fbRecipes.stream()

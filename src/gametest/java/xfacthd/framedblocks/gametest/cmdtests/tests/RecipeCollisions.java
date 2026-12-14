@@ -1,5 +1,8 @@
 package xfacthd.framedblocks.gametest.cmdtests.tests;
 
+import java.util.Map;
+import java.util.IdentityHashMap;
+import net.minecraft.world.item.crafting.RecipeHolder;
 import com.google.common.base.Stopwatch;
 import com.google.common.collect.ArrayListMultimap;
 import com.google.common.collect.Multimap;
@@ -38,11 +41,14 @@ public final class RecipeCollisions
         Stopwatch watch = Stopwatch.createStarted();
 
         RecipeManager recipeManager = level.getRecipeManager();
+        Map<Recipe<?>, ResourceLocation> ids = new IdentityHashMap<>();
         List<? extends Recipe<CraftingContainer>> recipes = recipeManager.getRecipeIds()
                 .filter(id -> id.getNamespace().equals(FramedConstants.MOD_ID))
                 .map(recipeManager::byKey)
                 .filter(Optional::isPresent)
                 .map(Optional::get)
+                .peek(holder -> ids.put(holder.value(), holder.id()))
+                .<Recipe<?>>map(RecipeHolder::value)
                 .filter(CraftingRecipe.class::isInstance)
                 .map(CraftingRecipe.class::cast)
                 .toList();
@@ -89,7 +95,7 @@ public final class RecipeCollisions
                     {
                         if (other.matches(container, level))
                         {
-                            collisions.put(recipe.getId(), other.getId());
+                            collisions.put(ids.get(recipe), ids.get(other));
                         }
 
                         int value = combinations.incrementAndGet();

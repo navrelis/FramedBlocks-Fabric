@@ -1,5 +1,6 @@
 package xfacthd.framedblocks.gametest.selftest.tests;
 
+import net.minecraft.world.item.crafting.RecipeHolder;
 import com.google.common.collect.Sets;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.RegistryAccess;
@@ -39,7 +40,7 @@ public final class RecipePresence
                 .map(recipeManager::byKey)
                 .filter(Optional::isPresent)
                 .map(Optional::get)
-                .<Recipe<?>>map(recipe -> recipe)
+                .<Recipe<?>>map(RecipeHolder::value)
                 .toList();
 
         Set<ItemLike> craftResults = fbRecipes.stream()

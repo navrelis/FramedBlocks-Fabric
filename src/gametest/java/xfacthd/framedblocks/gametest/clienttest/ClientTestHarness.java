@@ -566,7 +566,7 @@ public final class ClientTestHarness
         {
             return;
         }
-        if (stable(mc.levelRenderer.hasRenderedAllChunks(), STABLE_TIME))
+        if (stable(mc.levelRenderer.hasRenderedAllSections(), STABLE_TIME))
         {
             enter(Phase.BASELINE_PLACE);
         }
@@ -629,7 +629,7 @@ public final class ClientTestHarness
             return;
         }
         waitDetail = meshLabel + ": " + describeView(viewpoints.get(0));
-        if (stable(mc.levelRenderer.hasRenderedAllChunks(), STABLE_TIME))
+        if (stable(mc.levelRenderer.hasRenderedAllSections(), STABLE_TIME))
         {
             double ms = (stableSinceNs - meshStartNs) / 1_000_000.0;
             double syncMs = (meshSeenNs - meshStartNs) / 1_000_000.0;
@@ -754,7 +754,7 @@ public final class ClientTestHarness
         {
             return;
         }
-        if (stable(mc.levelRenderer.hasRenderedAllChunks(), STABLE_TIME))
+        if (stable(mc.levelRenderer.hasRenderedAllSections(), STABLE_TIME))
         {
             enter(Phase.FRAMED_PLACE);
         }
@@ -914,7 +914,7 @@ public final class ClientTestHarness
                 {
                     return;
                 }
-                if (stable(mc.levelRenderer.hasRenderedAllChunks(), STABLE_TIME / 2) || timedOut)
+                if (stable(mc.levelRenderer.hasRenderedAllSections(), STABLE_TIME / 2) || timedOut)
                 {
                     if (timedOut)
                     {
@@ -951,7 +951,7 @@ public final class ClientTestHarness
         return String.format(
                 "target %s yaw %s pitch %s, player %s, frames %d, all sections rendered: %s (%s)",
                 view.pos, view.yaw, view.pitch, player, frameCount - phaseStartFrame,
-                mc.levelRenderer.hasRenderedAllChunks(), mc.levelRenderer.getChunkStatistics()
+                mc.levelRenderer.hasRenderedAllSections(), mc.levelRenderer.getSectionStatistics()
         );
     }
 
