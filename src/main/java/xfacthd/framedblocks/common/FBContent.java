@@ -326,6 +326,8 @@ public final class FBContent
     public static final RegistryObject<Block> BLOCK_FRAMED_INNER_ARCH = registerBlock(FramedCurvedBlock::new, BlockType.FRAMED_INNER_ARCH);
     public static final RegistryObject<Block> BLOCK_FRAMED_BANNER = registerBlock(FramedBannerBlock::new, BlockType.FRAMED_BANNER);
     public static final RegistryObject<Block> BLOCK_FRAMED_WALL_BANNER = registerBlock(FramedWallBannerBlock::new, BlockType.FRAMED_WALL_BANNER);
+    public static final RegistryObject<Block> BLOCK_FRAMED_OCTAGONAL_PILLAR = registerBlock(FramedOctagonalPillarBlock::new, BlockType.FRAMED_OCTAGONAL_PILLAR);
+    public static final RegistryObject<Block> BLOCK_FRAMED_DIAGONAL_BRACE = registerBlock(FramedDiagonalBraceBlock::new, BlockType.FRAMED_DIAGONAL_BRACE);
     // endregion
 
     // region Items

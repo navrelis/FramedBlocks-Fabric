@@ -500,6 +500,8 @@ public final class FBClient implements ClientModInitializer
         wrapGeometry(FBContent.BLOCK_FRAMED_OUTER_CROWN_MOLDING_CORNER, registry, FramedCrownMoldingCornerGeometry::outer, ClientUtils.IGNORE_WATERLOGGED);
         wrapGeometry(FBContent.BLOCK_FRAMED_ARCH, registry, FramedArchGeometry::arch, ClientUtils.IGNORE_WATERLOGGED);
         wrapGeometry(FBContent.BLOCK_FRAMED_INNER_ARCH, registry, FramedArchGeometry::innerArch, ClientUtils.IGNORE_WATERLOGGED);
+        wrapGeometry(FBContent.BLOCK_FRAMED_OCTAGONAL_PILLAR, registry, FramedOctagonalPillarGeometry::new, ClientUtils.IGNORE_WATERLOGGED);
+        wrapGeometry(FBContent.BLOCK_FRAMED_DIAGONAL_BRACE, registry, FramedDiagonalBraceGeometry::new, ClientUtils.IGNORE_WATERLOGGED);
         ClientUtils.replaceModelsSpecial(FBContent.BLOCK_FRAMED_BANNER, registry, (state, model) -> new GeometryModel(state, model, FramedBannerGeometry::new), ClientUtils.IGNORE_ALL);
         ClientUtils.replaceModelsSpecial(FBContent.BLOCK_FRAMED_WALL_BANNER, registry, (state, model) -> new GeometryModel(state, model, FramedBannerGeometry::new), ClientUtils.IGNORE_ALL);
         ClientUtils.replaceModels(FBContent.BLOCK_FRAMED_CRAFTING_TABLE, registry, FramedCubeModel::new, ClientUtils.IGNORE_SOLID);

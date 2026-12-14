@@ -159,6 +159,8 @@ public enum BlockType implements IBlockType
     FRAMED_PILLAR                                   (false, false, false,  true,  true,  true, false, false, ConTexMode.DETAILED, PillarShapes.PILLAR),
     FRAMED_HALF_PILLAR                              (false, false, false,  true,  true,  true, false, false, ConTexMode.DETAILED, HalfPillarShapes::generate),
     FRAMED_POST                                     (false, false, false,  true,  true,  true, false, false, ConTexMode.DETAILED, PillarShapes.POST),
+    FRAMED_OCTAGONAL_PILLAR                         (false,  true, false,  true,  true,  true, false, false, null, OctagonalPillarShapes::generate),
+    FRAMED_DIAGONAL_BRACE                           (false,  true, false,  true,  true,  true, false, false, null, DiagonalBraceShapes::generate),
     FRAMED_CORBEL                                   (false, false, false,  true,  true,  true, false, false, null, CorbelShapes::generate),
     FRAMED_COLLAPSIBLE_BLOCK                        (false,  true,  true,  true,  true,  true, false, false, ConTexMode.FULL_FACE),
     FRAMED_COLLAPSIBLE_COPYCAT_BLOCK                (false, false,  true,  true,  true,  true, false, false, ConTexMode.FULL_FACE),

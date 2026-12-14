@@ -146,6 +146,8 @@ public final class ConnectionPredicates extends BlockTypeMap<ConnectionPredicate
         put(BlockType.FRAMED_PILLAR, PillarConnectionPredicate.INSTANCE);
         put(BlockType.FRAMED_HALF_PILLAR, new HalfPillarConnectionPredicate());
         put(BlockType.FRAMED_POST, PillarConnectionPredicate.INSTANCE);
+        put(BlockType.FRAMED_OCTAGONAL_PILLAR, ConnectionPredicate.FALSE);
+        put(BlockType.FRAMED_DIAGONAL_BRACE, ConnectionPredicate.FALSE);
         put(BlockType.FRAMED_CORBEL, ConnectionPredicate.FALSE);
         put(BlockType.FRAMED_COLLAPSIBLE_BLOCK, new CollapsibleBlockConnectionPredicate());
         put(BlockType.FRAMED_COLLAPSIBLE_COPYCAT_BLOCK, new CollapsibleCopycatConnectionPredicate());

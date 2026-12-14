@@ -3,6 +3,7 @@ package xfacthd.framedblocks.client.data;
 import xfacthd.framedblocks.api.render.OutlineRenderer;
 import xfacthd.framedblocks.client.data.outline.*;
 import xfacthd.framedblocks.client.model.curved.*;
+import xfacthd.framedblocks.client.model.pillar.*;
 import xfacthd.framedblocks.client.model.slopepanelcorner.*;
 import xfacthd.framedblocks.client.render.special.BlockOutlineRenderer;
 import xfacthd.framedblocks.common.data.BlockType;
@@ -100,6 +101,8 @@ public final class BlockOutlineRenderers
         register(BlockType.FRAMED_OUTER_CROWN_MOLDING_CORNER, new GeometryOutlineRenderer(FramedCrownMoldingCornerGeometry::outer));
         register(BlockType.FRAMED_ARCH, new GeometryOutlineRenderer(FramedArchGeometry::arch));
         register(BlockType.FRAMED_INNER_ARCH, new GeometryOutlineRenderer(FramedArchGeometry::innerArch));
+        register(BlockType.FRAMED_OCTAGONAL_PILLAR, new GeometryOutlineRenderer(FramedOctagonalPillarGeometry::new));
+        register(BlockType.FRAMED_DIAGONAL_BRACE, new GeometryOutlineRenderer(FramedDiagonalBraceGeometry::new));
     }
 
     private static void register(BlockType type, OutlineRenderer renderer)
