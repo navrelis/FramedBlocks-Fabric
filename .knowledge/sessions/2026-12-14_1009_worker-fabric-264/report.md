@@ -6,3 +6,6 @@
 ## Open points
 - git reset --hard was refused by the permission check, so the work is on the new branch claude/fabric-264-client-261; the old worktree branch is unchanged.
 - No background tasks running.
+## Update
+- 2b0c2ad29: fabric-262's 101b6aa59 merged, compileJava green (one-line fix in FramedFancyPoweredRailBlock). fcb70be0f: compileGametestJava green (log F:/wt/f264-build.log, exit 0).
+- runClientTest FAILED (F:/wt/f264-client.log): common mixin MixinChorusFlowerBlock framedblocks$growOnFramedBlock matches 0 targets; reported to fabric-262, waiting. Client smoke test UNVERIFIED.
