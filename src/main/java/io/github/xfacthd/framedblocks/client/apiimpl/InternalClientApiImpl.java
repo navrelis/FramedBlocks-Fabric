@@ -113,25 +113,13 @@ public final class InternalClientApiImpl implements InternalClientAPI
     }
 
     @Override
-<<<<<<< src/main/java/io/github/xfacthd/framedblocks/client/apiimpl/InternalClientApiImpl.java
-    public ExtendedBlockModelPart makeBlockModelPart(QuadMapBuilder quadMap, TriState partAO, TextureAtlasSprite particleSprite, ChunkSectionLayer chunkLayer, @Nullable BlockState shaderState)
-||||||| C:/Users/nikol/AppData/Local/Temp/claude/s/689429679047/scratchpad/b
-    public ExtendedBlockModelPart makeBlockModelPart(QuadMap quadMap, TriState partAO, TextureAtlasSprite particleSprite, ChunkSectionLayer chunkLayer, @Nullable BlockState shaderState)
-=======
-    public ExtendedBlockModelPart makeBlockModelPart(QuadMap quadMap, TriState partAO, TextureAtlasSprite particleSprite, RenderType renderType, @Nullable BlockState shaderState)
->>>>>>> C:/Users/nikol/AppData/Local/Temp/claude/s/689429679047/scratchpad/t
+    public ExtendedBlockModelPart makeBlockModelPart(QuadMapBuilder quadMap, TriState partAO, TextureAtlasSprite particleSprite, RenderType renderType, @Nullable BlockState shaderState)
     {
         if (shaderState == AIR)
         {
             shaderState = null;
         }
-<<<<<<< src/main/java/io/github/xfacthd/framedblocks/client/apiimpl/InternalClientApiImpl.java
-        return new FramedBlockModelPart(((QuadMapImpl) quadMap).build(), partAO, particleSprite, chunkLayer, shaderState);
-||||||| C:/Users/nikol/AppData/Local/Temp/claude/s/689429679047/scratchpad/b
-        return new FramedBlockModelPart(quadMap.build(), partAO, particleSprite, chunkLayer, shaderState);
-=======
-        return new FramedBlockModelPart(quadMap.build(), partAO, particleSprite, renderType, shaderState);
->>>>>>> C:/Users/nikol/AppData/Local/Temp/claude/s/689429679047/scratchpad/t
+        return new FramedBlockModelPart(((QuadMapImpl) quadMap).build(), partAO, particleSprite, renderType, shaderState);
     }
 
     @Override

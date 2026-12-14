@@ -43,26 +43,8 @@ public final class TankItemRenderer implements SpecialModelRenderer<SimpleFluidC
         return stack.getOrDefault(FBContent.DC_TYPE_TANK_CONTENTS.value(), SimpleFluidContent.EMPTY);
     }
 
-<<<<<<< src/main/java/io/github/xfacthd/framedblocks/client/render/item/TankItemRenderer.java
-    @Override
-    public void getExtents(Set<Vector3f> extents)
-    {
-        // NO-OP: this is always combined with another model which already provides correct extents
-    }
-
-||||||| C:/Users/nikol/AppData/Local/Temp/claude/s/689429679047/scratchpad/b
-    @Override
-    public void getExtents(Set<Vector3f> extents)
-    {
-        // NO-OP: this is always combined with another model which already provides correct extents
-    }
 
 
-
-=======
-
-
->>>>>>> C:/Users/nikol/AppData/Local/Temp/claude/s/689429679047/scratchpad/t
     public static final class Unbaked implements SpecialModelRenderer.Unbaked
     {
         public static final ResourceLocation ID = Utils.id("tank");

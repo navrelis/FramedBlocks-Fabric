@@ -61,28 +61,4 @@ public final class ReinforcementModel
         }
         return part;
     }
-<<<<<<< src/main/java/io/github/xfacthd/framedblocks/client/model/ReinforcementModel.java
-||||||| C:/Users/nikol/AppData/Local/Temp/claude/s/689429679047/scratchpad/b
-
-    public static void reload(StandaloneModelLoader.BakedModels models)
-    {
-        QuadCollection quads = Objects.requireNonNull(models.get(MODEL_KEY));
-        baseModel = new SimpleModelWrapper(quads, true, quads.getAll().getFirst().sprite(), ChunkSectionLayer.CUTOUT);
-    }
-
-
-
-    private ReinforcementModel() { }
-=======
-
-    public static void reload(StandaloneModelLoader.BakedModels models)
-    {
-        QuadCollection quads = Objects.requireNonNull(models.get(MODEL_KEY));
-        baseModel = new SimpleModelWrapper(quads, true, quads.getAll().getFirst().sprite(), RenderType.cutout());
-    }
-
-
-
-    private ReinforcementModel() { }
->>>>>>> C:/Users/nikol/AppData/Local/Temp/claude/s/689429679047/scratchpad/t
 }

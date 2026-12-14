@@ -240,13 +240,7 @@ public class PoweredFramingSawScreen extends AbstractContainerScreen<PoweredFram
 
         if (statusTooltipArea.contains(mouseX, mouseY))
         {
-<<<<<<< src/main/java/io/github/xfacthd/framedblocks/client/screen/PoweredFramingSawScreen.java
-            graphics.setTooltipForNextFrame(font, statusTooltip, Optional.empty(), mouseX, mouseY);
-||||||| C:/Users/nikol/AppData/Local/Temp/claude/s/689429679047/scratchpad/b
-            graphics.setTooltipForNextFrame(font, statusTooltip, Optional.empty(), ItemStack.EMPTY, mouseX, mouseY);
-=======
             graphics.renderTooltip(font, statusTooltip, Optional.empty(), ItemStack.EMPTY, mouseX, mouseY);
->>>>>>> C:/Users/nikol/AppData/Local/Temp/claude/s/689429679047/scratchpad/t
             statusTooltipArea = EMPTY;
             statusTooltip = List.of();
         }
@@ -264,13 +258,7 @@ public class PoweredFramingSawScreen extends AbstractContainerScreen<PoweredFram
             components.add(Component.translatable(FramingSawScreen.TOOLTIP_MATERIAL, material));
         }
 
-<<<<<<< src/main/java/io/github/xfacthd/framedblocks/client/screen/PoweredFramingSawScreen.java
-        graphics.setTooltipForNextFrame(font, components, tooltip, mouseX, mouseY);
-||||||| C:/Users/nikol/AppData/Local/Temp/claude/s/689429679047/scratchpad/b
-        graphics.setTooltipForNextFrame(font, components, tooltip, stack, mouseX, mouseY);
-=======
         graphics.renderTooltip(font, components, tooltip, stack, mouseX, mouseY);
->>>>>>> C:/Users/nikol/AppData/Local/Temp/claude/s/689429679047/scratchpad/t
     }
 
     @Override

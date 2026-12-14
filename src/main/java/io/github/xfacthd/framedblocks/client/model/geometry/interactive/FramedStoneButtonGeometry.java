@@ -45,27 +45,13 @@ public class FramedStoneButtonGeometry extends FramedButtonGeometry
     @Override
     public boolean hasGeneratedOverlay(FramedBlockData blockData, @Nullable Object cacheKeyUserData)
     {
-<<<<<<< src/main/java/io/github/xfacthd/framedblocks/client/model/geometry/interactive/FramedStoneButtonGeometry.java
         return !blockData.getCamoContent().isEmpty();
     }
 
     @Override
     public void generateOverlayParts(OverlayPartGenerator generator, RandomSource rand, @Nullable Object cacheKeyUserData)
     {
-        generator.generate(overlayCullFaces, overlaySpriteGetter, frameSpriteFront, ChunkSectionLayer.CUTOUT, Blocks.STONE.defaultBlockState());
-||||||| C:/Users/nikol/AppData/Local/Temp/claude/s/689429679047/scratchpad/b
-        AbstractFramedBlockData fbData = data.get(AbstractFramedBlockData.PROPERTY);
-        if (fbData != null && !fbData.unwrap(state).getCamoContent().isEmpty())
-        {
-            generator.generate(overlayCullFaces, overlaySpriteGetter, frameSpriteFront, ChunkSectionLayer.CUTOUT, Blocks.STONE.defaultBlockState());
-        }
-=======
-        AbstractFramedBlockData fbData = data.get(AbstractFramedBlockData.PROPERTY);
-        if (fbData != null && !fbData.unwrap(state).getCamoContent().isEmpty())
-        {
-            generator.generate(overlayCullFaces, overlaySpriteGetter, frameSpriteFront, RenderType.cutout(), Blocks.STONE.defaultBlockState());
-        }
->>>>>>> C:/Users/nikol/AppData/Local/Temp/claude/s/689429679047/scratchpad/t
+        generator.generate(overlayCullFaces, overlaySpriteGetter, frameSpriteFront, RenderType.cutout(), Blocks.STONE.defaultBlockState());
     }
 
     @Override

@@ -59,13 +59,7 @@ public class FramedTankRenderer implements BlockEntityRenderer<FramedTankBlockEn
         float height = Mth.clamp(fluidAmount / (float) TankFluidResourceHandler.CAPACITY, OFFSET, 1F - OFFSET);
         boolean sameTex = stillTex.equals(flowTex);
 
-<<<<<<< src/main/java/io/github/xfacthd/framedblocks/client/render/block/FramedTankRenderer.java
-        RenderType bufferType = RenderUtils.getEntityRenderType(chunkLayer);
-||||||| C:/Users/nikol/AppData/Local/Temp/claude/s/689429679047/scratchpad/b
-        RenderType bufferType = RenderTypeHelper.getEntityRenderType(chunkLayer);
-=======
         RenderType bufferType = RenderTypeHelper.getEntityRenderType(renderType);
->>>>>>> C:/Users/nikol/AppData/Local/Temp/claude/s/689429679047/scratchpad/t
         VertexConsumer consumer = buffer.getBuffer(bufferType);
         PoseStack.Pose pose = poseStack.last();
 

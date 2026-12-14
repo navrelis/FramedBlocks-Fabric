@@ -64,22 +64,11 @@ public class FramingSawScreen extends AbstractContainerScreen<FramingSawMenu> im
     public static final String TOOLTIP_OUTPUT_COUNT = Utils.translationKey("tooltip", "framing_saw.output_count");
     public static final Component TOOLTIP_HAVE_ITEM_NONE = Utils.translate("tooltip", "framing_saw.have_item_none").withStyle(ChatFormatting.GOLD);
     public static final String TOOLTIP_PRESS_TO_SHOW = Utils.translationKey("tooltip", "framing_saw.press_to_show");
-<<<<<<< src/main/java/io/github/xfacthd/framedblocks/client/screen/FramingSawScreen.java
     public static final String TOOLTIP_USE_INTERMEDIATE = Utils.translationKey("tooltip", "framing_saw.use_intermediate");
     public static final Component MSG_HINT_SEARCH = Utils.translate("msg", "framing_saw.search")
             .withStyle(style -> style.withShadowColor(ARGB.scaleRGB(0xFFFFFFFF, .25F)));
     private static final ResourceLocation BACKGROUND = Utils.id("textures/gui/framing_saw.png");
     public static final ResourceLocation WARNING_ICON = Utils.id("neoforge", "textures/gui/experimental_warning.png");
-||||||| C:/Users/nikol/AppData/Local/Temp/claude/s/689429679047/scratchpad/b
-    public static final Component MSG_HINT_SEARCH = Utils.translate("msg", "framing_saw.search");
-    private static final ResourceLocation BACKGROUND = Utils.rl("textures/gui/framing_saw.png");
-    public static final ResourceLocation WARNING_ICON = Utils.rl("neoforge", "textures/gui/experimental_warning.png");
-=======
-    public static final Component MSG_HINT_SEARCH = Utils.translate("msg", "framing_saw.search");
-    private static final ResourceLocation BACKGROUND = Utils.rl("textures/gui/framing_saw.png");
-    public static final ResourceLocation WARNING_ICON = Utils.rl("neoforge", "textures/gui/experimental_warning.png");
-    private static final ItemStackRenderState SCRATCH_RENDER_STATE = new ItemStackRenderState();
->>>>>>> C:/Users/nikol/AppData/Local/Temp/claude/s/689429679047/scratchpad/t
     private static final int IMAGE_WIDTH = 256;
     private static final int IMAGE_HEIGHT = 233;
     private static final int RECIPES_X = 48;
@@ -321,28 +310,16 @@ public class FramingSawScreen extends AbstractContainerScreen<FramingSawMenu> im
             minecraft.getItemModelResolver().updateForTopItem(SCRATCH_RENDER_STATE, stack, ItemDisplayContext.FIXED, null, null, 0);
             if (SCRATCH_RENDER_STATE.usesBlockLight())
             {
-<<<<<<< src/main/java/io/github/xfacthd/framedblocks/client/screen/FramingSawScreen.java
-                tooltip = Optional.of(new BlockPreviewTooltipComponent(renderState));
-||||||| C:/Users/nikol/AppData/Local/Temp/claude/s/689429679047/scratchpad/b
-                tooltip = Optional.of(new BlockPreviewTooltipComponent.Component(renderState));
-=======
                 tooltip = Optional.of(new BlockPreviewTooltipComponent.Component(SCRATCH_RENDER_STATE));
->>>>>>> C:/Users/nikol/AppData/Local/Temp/claude/s/689429679047/scratchpad/t
             }
         }
 
-<<<<<<< src/main/java/io/github/xfacthd/framedblocks/client/screen/FramingSawScreen.java
-        graphics.setTooltipForNextFrame(font, components, tooltip, mouseX, mouseY);
-||||||| C:/Users/nikol/AppData/Local/Temp/claude/s/689429679047/scratchpad/b
-        graphics.setTooltipForNextFrame(font, components, tooltip, stack, mouseX, mouseY);
-=======
         graphics.renderTooltip(font, components, tooltip, stack, mouseX, mouseY);
 
         if (recipeHolder != null)
         {
             SCRATCH_RENDER_STATE.clear();
         }
->>>>>>> C:/Users/nikol/AppData/Local/Temp/claude/s/689429679047/scratchpad/t
     }
 
     private void appendRecipeFailure(List<Component> components, FramingSawMenu.FramedRecipeHolder recipeHolder)

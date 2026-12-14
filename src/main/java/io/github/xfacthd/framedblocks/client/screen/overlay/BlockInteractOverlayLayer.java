@@ -28,13 +28,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 
-<<<<<<< src/main/java/io/github/xfacthd/framedblocks/client/screen/overlay/BlockInteractOverlayLayer.java
-public final class BlockInteractOverlayLayer implements HudElement
-||||||| C:/Users/nikol/AppData/Local/Temp/claude/s/689429679047/scratchpad/b
-public final class BlockInteractOverlayLayer implements GuiLayer
-=======
 public final class BlockInteractOverlayLayer implements LayeredDraw.Layer
->>>>>>> C:/Users/nikol/AppData/Local/Temp/claude/s/689429679047/scratchpad/t
 {
     public static final ResourceLocation LISTENER_ID = Utils.id("block_interact_overlay");
     private static final List<BlockInteractOverlayWrapper> OVERLAYS = new ArrayList<>();

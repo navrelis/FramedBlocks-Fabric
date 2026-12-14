@@ -58,16 +58,7 @@ public final class OverlayModelPartGenerator implements OverlayPartGenerator
                 hasQuads |= !outQuads.isEmpty();
             }
         }
-<<<<<<< src/main/java/io/github/xfacthd/framedblocks/client/model/overlaygen/OverlayModelPartGenerator.java
-        if (hasQuads)
-        {
-            generatedParts.add(ModelUtils.makeModelPart(quadMap, ambientOcclusion, primarySprite, chunkLayer, shaderState));
-        }
-||||||| C:/Users/nikol/AppData/Local/Temp/claude/s/689429679047/scratchpad/b
-        generatedParts.add(ModelUtils.makeModelPart(quadMap, ambientOcclusion, primarySprite, chunkLayer, shaderState));
-=======
         generatedParts.add(ModelUtils.makeModelPart(quadMap, ambientOcclusion, primarySprite, renderType, shaderState));
->>>>>>> C:/Users/nikol/AppData/Local/Temp/claude/s/689429679047/scratchpad/t
     }
 
     public void flush()

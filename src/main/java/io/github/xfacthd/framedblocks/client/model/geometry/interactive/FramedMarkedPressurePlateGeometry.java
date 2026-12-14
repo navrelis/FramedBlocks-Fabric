@@ -38,27 +38,13 @@ public class FramedMarkedPressurePlateGeometry extends FramedPressurePlateGeomet
     @Override
     public boolean hasGeneratedOverlay(FramedBlockData blockData, @Nullable Object cacheKeyUserData)
     {
-<<<<<<< src/main/java/io/github/xfacthd/framedblocks/client/model/geometry/interactive/FramedMarkedPressurePlateGeometry.java
         return !blockData.getCamoContent().isEmpty();
     }
 
     @Override
     public void generateOverlayParts(OverlayPartGenerator generator, RandomSource rand, @Nullable Object cacheKeyUserData)
     {
-        generator.generate(OVERLAY_CULL_FACES, frameSprite, DirUtils::isY, ChunkSectionLayer.CUTOUT, frameShaderState);
-||||||| C:/Users/nikol/AppData/Local/Temp/claude/s/689429679047/scratchpad/b
-        AbstractFramedBlockData fbData = data.get(AbstractFramedBlockData.PROPERTY);
-        if (fbData != null && !fbData.unwrap(state).getCamoContent().isEmpty())
-        {
-            generator.generate(OVERLAY_CULL_FACES, frameSprite, Utils::isY, ChunkSectionLayer.CUTOUT, frameShaderState);
-        }
-=======
-        AbstractFramedBlockData fbData = data.get(AbstractFramedBlockData.PROPERTY);
-        if (fbData != null && !fbData.unwrap(state).getCamoContent().isEmpty())
-        {
-            generator.generate(OVERLAY_CULL_FACES, frameSprite, Utils::isY, RenderType.cutout(), frameShaderState);
-        }
->>>>>>> C:/Users/nikol/AppData/Local/Temp/claude/s/689429679047/scratchpad/t
+        generator.generate(OVERLAY_CULL_FACES, frameSprite, DirUtils::isY, RenderType.cutout(), frameShaderState);
     }
 
 
