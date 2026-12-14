@@ -3,7 +3,6 @@ package io.github.xfacthd.framedblocks.client.data.ghost;
 import io.github.xfacthd.framedblocks.api.ghost.GhostRenderBehaviour;
 import io.github.xfacthd.framedblocks.common.FBContent;
 import io.github.xfacthd.framedblocks.common.blockentity.special.FramedTargetBlockEntity;
-import io.github.xfacthd.framedblocks.common.data.component.TargetColor;
 import io.github.xfacthd.framedblocks.platform.model.ModelData;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;

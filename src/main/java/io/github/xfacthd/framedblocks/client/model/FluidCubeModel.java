@@ -103,7 +103,6 @@ public final class FluidCubeModel
     public static void clearCaches()
     {
         FLUID_MODEL_CACHE.clear();
-        INTERNER.invalidate();
     }
 
     private FluidCubeModel() { }
