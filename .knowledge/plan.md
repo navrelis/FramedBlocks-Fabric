@@ -263,11 +263,11 @@ Done for a port = `assemble` green, gametests green, dedicated server "Done", cl
 | V12110 | 1.21.10 (1.21.9 to 1.21.10) | port gate | V12111 for fixes | Sonnet | long | branch mc/1.21.10 | 1 | steps 1-4 done, waits for V12111 |
 | V1214 | 1.21.4 | port gate | V1213 | Sonnet | long | branch mc/1.21.4 | 2 | in progress |
 | V1204 | 1.20.4 (1.20.3 to 1.20.4) | port gate | V1202 | Sonnet | long | branch mc/1.20.4 | 2 | in progress |
-| V1193 | 1.19.3 | port gate | V1194 | Sonnet | long | branch mc/1.19.3 | 2 | in progress |
+| V1193 | 1.19.3 | port gate | V1194 | Sonnet | long | branch mc/1.19.3 | 2 | compiles (c8f651b56), runs next |
 | V1218 | 1.21.8 (1.21.6 to 1.21.8) | port gate | V12110 | Sonnet | long | branch mc/1.21.8 | 2 | in progress |
 | V264 | 26.4 (guide 20ec9e6b1) | port gate | V263 | Sonnet | long | branch mc/26.4 | 4 | worker started, waits for its base version |
 | V262 | 26.2 (guide 46200d175) | port gate | V261 | Sonnet | long | branch mc/26.2 | 2 | worker started, waits for its base version |
-| V1192 | 1.19.2 (1.19 to 1.19.2) | port gate | V1193 | Sonnet | long | branch mc/1.19.2 | 3 | worker started, waits for its base version |
+| V1192 | 1.19.2 (1.19 to 1.19.2) | port gate | V1193 | Sonnet | long | branch mc/1.19.2 | 3 | in progress from c8f651b56 |
 | V1215 | 1.21.5 | port gate | V1218 | Sonnet | long | branch mc/1.21.5 | 3 | worker started, waits for its base version |
 | V263 | 26.3 (guide 1f18a0e39) | port gate | V262 | Sonnet | long | branch mc/26.3 | 3 | worker started, waits for its base version |
 | REL | Listing text, README, versions table, final report | all ports merged | all | Haiku + lead | short | `docs`, `README.md` | 4 | open |
