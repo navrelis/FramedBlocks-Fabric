@@ -257,7 +257,7 @@ Done for a port = `assemble` green, gametests green, dedicated server "Done", cl
 | V12111 | Finish 1.21.11: shapes, gametests, client | port gate | - | Opus | long | branch mc/1.21.11 | 1 | tests green with Indigo and Sodium (5445a389d, pushed), 14 shapes in progress |
 | V261 | 26.1 (26.1 to 26.1.2), adapted from our 1.21.11 code | port gate | V12111 for fixes | Opus | long | branch mc/26.1 | 1 | client half compiles (1f5414807, fabric-264); 318 common errors left, split between fabric-262 and fabric-264 |
 | V1213 | 1.21.3 (1.21.2 to 1.21.3) | port gate | - | Sonnet | long | branch mc/1.21.3 | 1 | in progress, second worker |
-| V1206 | 1.20.6 (1.20.5 to 1.20.6) | port gate | - | Sonnet | long | branch mc/1.20.6 | 1 | green, range fix and quickTest merge running |
+| V1206 | 1.20.6 (1.20.5 to 1.20.6) | port gate | - | Sonnet | long | branch mc/1.20.6 | 1 | done, pushed (0395a2403) |
 | V1202 | 1.20.2 | port gate | V1201S for shapes | Sonnet | long | branch mc/1.20.2 | 1 | green and pushed, 1.1.0 shapes follow from V1201S |
 | V1194 | 1.19.4 | port gate | V1201S for shapes | Sonnet | long | branch mc/1.19.4 | 1 | green and pushed, quickTest and 1.1.0 shapes follow from V1201S |
 | V12110 | 1.21.10 (1.21.9 to 1.21.10) | port gate | V12111 for fixes | Sonnet | long | branch mc/1.21.10 | 1 | steps 1-4 done, waits for V12111 |
