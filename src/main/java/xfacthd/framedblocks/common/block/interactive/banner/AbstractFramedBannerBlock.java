@@ -71,10 +71,4 @@ abstract class AbstractFramedBannerBlock extends FramedBlock
     {
         return null;
     }
-
-    @Override
-    public boolean shouldRenderAsBlockInJadeTooltip()
-    {
-        return false;
-    }
 }
