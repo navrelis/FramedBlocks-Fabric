@@ -35,3 +35,6 @@
 - Boards compile verified: exit 0, 0 errors (b8fzjnn7l).
 - Arches/crown moldings ported (33774944c). NOT verified: compile bbxdlsnyx still running.
 - Open: banners, pillar/brace, quickTest, 1.1.1-1.1.6 fixes, tests/lang/version.
+
+## Update
+- Arches compile had 11 errors (QuadData, Java 21 list methods); adapted (a953897ba). NOT verified: compile bpwlvv5y2 still running.
