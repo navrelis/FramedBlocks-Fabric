@@ -4,8 +4,6 @@ import io.github.xfacthd.framedblocks.api.block.IBlockType;
 import io.github.xfacthd.framedblocks.api.block.IFramedBlock;
 import io.github.xfacthd.framedblocks.api.internal.InternalClientAPI;
 import net.minecraft.world.level.block.Block;
-import net.neoforged.bus.api.Event;
-import net.neoforged.fml.event.IModBusEvent;
 import org.jetbrains.annotations.ApiStatus;
 
 import java.util.function.BiConsumer;

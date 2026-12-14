@@ -15,7 +15,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.lighting.LightEngine;
-import net.neoforged.neoforge.client.model.quad.MutableQuad;
+import io.github.xfacthd.framedblocks.platform.model.MutableQuad;
 import org.joml.Vector3fc;
 import org.jspecify.annotations.Nullable;
 

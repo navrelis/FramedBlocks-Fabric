@@ -17,7 +17,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.client.extensions.BlockStateModelPartExtension;
 import org.jspecify.annotations.Nullable;
 
 @SuppressWarnings("MethodMayBeStatic")
@@ -166,7 +165,7 @@ public abstract class Geometry
 
     /**
      * Compute the default AO behavior which is used unless the source {@link BlockStateModelPart} specifies something else
-     * @see BlockStateModelPartExtension#ambientOcclusion()
+     * @see io.github.xfacthd.framedblocks.api.model.ExtendedBlockStateModelPart#ambientOcclusion()
      */
     public DefaultAO computeDefaultAmbientOcclusion(FramedBlockData blockData, ModelData data)
     {

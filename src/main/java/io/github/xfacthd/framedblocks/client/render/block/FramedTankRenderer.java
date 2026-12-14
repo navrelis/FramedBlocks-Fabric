@@ -1,5 +1,8 @@
 package io.github.xfacthd.framedblocks.client.render.block;
 
+import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
+import net.fabricmc.fabric.api.transfer.v1.client.fluid.FluidVariantRendering;
+import net.minecraft.client.color.block.BlockTintSource;
 import com.mojang.blaze3d.vertex.PoseStack;
 import io.github.xfacthd.framedblocks.api.block.FramedProperties;
 import io.github.xfacthd.framedblocks.api.util.ClientUtils;
@@ -23,7 +26,6 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.client.fluid.FluidTintSource;
 import org.jspecify.annotations.Nullable;
 
 public class FramedTankRenderer implements BlockEntityRenderer<FramedTankBlockEntity, FramedTankRenderState>
@@ -71,8 +73,8 @@ public class FramedTankRenderer implements BlockEntityRenderer<FramedTankBlockEn
         FluidModel fluidModel = fluidModels.get(fluid.getFluid().defaultFluidState());
         renderState.fluidModel = fluidModel;
         renderState.fluidAmount = fluid.getAmount();
-        FluidTintSource tintSource = fluidModel.fluidTintSource();
-        renderState.tint = tintSource != null ? tintSource.colorAsStack(fluid) : -1;
+        BlockTintSource tintSource = fluidModel.tintSource();
+        renderState.tint = tintSource != null ? FluidVariantRendering.getColor(FluidVariant.of(fluid.getFluid())) : -1;
     }
 
     public static void submitContents(PoseStack poseStack, SubmitNodeCollector collector, FluidModel fluidModel, int fluidAmount, int tint, int light)

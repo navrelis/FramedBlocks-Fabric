@@ -11,7 +11,7 @@ import net.minecraft.client.renderer.block.model.BlockModel;
 import net.minecraft.client.resources.model.geometry.BakedQuad;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.client.extensions.common.IClientBlockExtensions;
+import io.github.xfacthd.framedblocks.platform.client.ClientBlockEffects;
 import org.joml.Matrix4fc;
 
 import java.util.List;
@@ -50,7 +50,7 @@ public final class FramedBlockModel implements BlockModel
         {
             advOut.setAnimated((materialFlags & BakedQuad.FLAG_ANIMATED) != 0);
         }
-        IClientBlockExtensions.of(state).collectDynamicTintValues(state, level, pos, output.tintLayers());
+        ClientBlockEffects.of(state).collectDynamicTintValues(state, level, pos, output.tintLayers());
     }
 
     public BlockStateModel getModel()

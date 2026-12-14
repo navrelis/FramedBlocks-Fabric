@@ -52,12 +52,9 @@ public sealed interface BlockRenderFakeLevel extends BlockAndTintGetter permits 
     }
 
     @Override
-    default ModelData getModelData(BlockPos pos)
+    @Nullable
+    default Object getBlockEntityRenderData(BlockPos pos)
     {
-        if (pos.equals(pos()))
-        {
-            return modelData();
-        }
-        return ModelData.EMPTY;
+        return pos.equals(pos()) ? modelData() : null;
     }
 }

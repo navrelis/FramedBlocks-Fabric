@@ -9,7 +9,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.BlockAndLightGetter;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.FluidState;
-import net.neoforged.neoforge.client.fluid.FluidTintSource;
 
 import java.util.List;
 import java.util.function.Function;
@@ -26,8 +25,8 @@ public final class TintUtils
 
     public static int getFluidColor(BlockAndLightGetter level, BlockPos pos, FluidState fluid)
     {
-        FluidTintSource tintSource = ModelUtils.getFluidModel(fluid).fluidTintSource();
-        return tintSource != null ? tintSource.colorInWorld(fluid, fluid.createLegacyBlock(), ClientUtils.asTintGetter(level), pos) : -1;
+        BlockTintSource tintSource = ModelUtils.getFluidModel(fluid).tintSource();
+        return tintSource != null ? tintSource.colorInWorld(fluid.createLegacyBlock(), ClientUtils.asTintGetter(level), pos) : -1;
     }
 
     public static BlockTintSource getOverlayTintSource(TintSource tintSource)

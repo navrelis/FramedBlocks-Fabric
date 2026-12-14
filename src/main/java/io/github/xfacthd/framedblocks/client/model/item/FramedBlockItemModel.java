@@ -1,5 +1,6 @@
 package io.github.xfacthd.framedblocks.client.model.item;
 
+import net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadEmitter;
 import com.google.common.base.Preconditions;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.MapCodec;
@@ -30,8 +31,6 @@ import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
 import net.fabricmc.fabric.api.client.renderer.v1.Renderer;
 import net.fabricmc.fabric.api.client.renderer.v1.mesh.Mesh;
 import net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableMesh;
-import net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadEmitter;
-import net.fabricmc.fabric.api.renderer.v1.render.ItemRenderTypeGetter;
 import net.fabricmc.fabric.api.util.TriState;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.Sheets;
@@ -83,7 +82,6 @@ public final class FramedBlockItemModel extends AbstractFramedBlockItemModel
     private static final RandomSource RANDOM = RandomSource.create();
     private static final Direction[] DIRECTIONS = Arrays.copyOf(Direction.values(), 7);
     private static final Identifier ERROR_MODEL_LOCATION = Utils.id("item/error");
-    private static final ItemRenderTypeGetter RENDER_TYPE_GETTER = (atlas, layer) -> layer != null ? RenderUtils.getEntityRenderType(layer) : null;
 
     private final Map<Object, ModelEntry> itemModelCache = new Object2ObjectOpenHashMap<>();
     private final BlockState state;
@@ -174,13 +172,23 @@ public final class FramedBlockItemModel extends AbstractFramedBlockItemModel
 
         ItemStackRenderState.LayerRenderState layer = renderState.newLayer();
         layer.setExtents(extents);
-        layer.prepareQuadList().addAll(modelEntry.quads);
+        // The quads are emitted into the FRAPI emitter of the layer which keeps their explicit colors and normals, the
+        // vanilla quad list would drop them
+        QuadEmitter emitter = layer.emitter();
+        for (BakedQuad quad : modelEntry.quads)
+        {
+            // Culling does not apply to items
+            ModelHelper.emitQuad(emitter, quad, null, TriState.DEFAULT);
+        }
+        if (stack.hasFoil())
+        {
+            layer.setFoilType(ItemStackRenderState.FoilType.STANDARD);
+        }
         modelEntry.properties.applyToLayer(layer, ctx);
         if (!modelEntry.tints.isEmpty())
         {
             layer.tintLayers().addAll(modelEntry.tints);
         }
-        modelSet.properties.applyToLayer(layer, ctx);
     }
 
     private ModelEntry getOrCreateModelEntry(ItemStack stack, CamoList camos, @Nullable Holder<BlockOverlay> overlay, ItemModelInfo itemModelInfo)

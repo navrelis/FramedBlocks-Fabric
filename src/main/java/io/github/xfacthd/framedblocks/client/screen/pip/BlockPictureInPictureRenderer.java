@@ -1,7 +1,6 @@
 package io.github.xfacthd.framedblocks.client.screen.pip;
 
 import com.mojang.blaze3d.platform.Lighting;
-import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import io.github.xfacthd.framedblocks.api.render.RenderUtils;
@@ -13,7 +12,6 @@ import io.github.xfacthd.framedblocks.api.model.data.AbstractFramedBlockData;
 import io.github.xfacthd.framedblocks.api.model.data.FramedBlockData;
 import io.github.xfacthd.framedblocks.api.util.ClientUtils;
 import io.github.xfacthd.framedblocks.client.model.block.AdvancedBlockModelRenderState;
-import io.github.xfacthd.framedblocks.client.render.util.FramedPipelineModifiers;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.render.pip.PictureInPictureRenderer;
@@ -59,10 +57,8 @@ public final class BlockPictureInPictureRenderer extends PictureInPictureRendere
 
         Minecraft.getInstance().gameRenderer.getLighting().setupFor(config.lighting);
         renderState.modelRenderState.submitMultiLayer(poseStack, collector, LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, 0);
-        RenderSystem.pushPipelineModifier(FramedPipelineModifiers.FORCE_ENTITY_SOLID);
         featureRenderDispatcher.renderAllFeatures();
         bufferSource.endBatch();
-        RenderSystem.popPipelineModifier();
 
         lastConfig = config;
         lastSignState = renderState.state;

@@ -1,5 +1,6 @@
 package io.github.xfacthd.framedblocks.api.block.render;
 
+import io.github.xfacthd.framedblocks.platform.model.ModelDataHelper;
 import io.github.xfacthd.framedblocks.api.block.IFramedBlock;
 import io.github.xfacthd.framedblocks.api.block.blockentity.IFramedBlockEntity;
 import io.github.xfacthd.framedblocks.api.block.overlay.BlockOverlay;
@@ -105,7 +106,7 @@ public class FramedClientBlockExtensions implements IClientBlockEffects
     @Override
     public final void collectDynamicTintValues(BlockState state, BlockAndTintGetter level, BlockPos pos, IntList tintValues)
     {
-        ModelData modelData = level.getModelData(pos);
+        ModelData modelData = ModelDataHelper.get(level, pos);
         AbstractFramedBlockData data = modelData.get(AbstractFramedBlockData.PROPERTY);
         if (data != null)
         {

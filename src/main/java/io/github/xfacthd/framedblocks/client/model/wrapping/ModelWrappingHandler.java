@@ -9,7 +9,6 @@ import net.minecraft.client.renderer.block.dispatch.SingleVariant;
 import net.minecraft.core.Holder;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.client.event.RegisterBlockModelsEvent;
 
 import java.util.IdentityHashMap;
 import java.util.Map;
@@ -44,14 +43,14 @@ public sealed class ModelWrappingHandler permits StandaloneModelWrappingHandler
         );
     }
 
-    final void registerBlockModelFactory(RegisterBlockModelsEvent event)
+    final void registerBlockModelFactory(BuiltInBlockModels.Builder builder)
     {
         Map<BlockState, FramedBlockModel.Unbaked> handled = new IdentityHashMap<>();
         BuiltInBlockModels.ModelFactory factory = (_, state) -> handled.computeIfAbsent(
                 stateMerger.apply(state),
                 key -> new FramedBlockModel.Unbaked(key, Optional.empty())
         );
-        event.register(factory, block.value());
+        builder.put(factory, block.value());
     }
 
     public final Block getBlock()
