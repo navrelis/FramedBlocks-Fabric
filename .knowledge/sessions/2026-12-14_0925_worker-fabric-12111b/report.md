@@ -20,3 +20,6 @@
 
 ## Task: seven missing block types
 - Step 1 (boards) done: compileJava EXIT 0, runGameTest 750 cases 0 failed (27 optional).
+- Paused on the lead's request. Boards (c62660f65): quickTest Indigo GAMETEST PASS 723/750 (27 optional), CLIENT PASS. Sodium client run stopped, UNVERIFIED. New boards not checked visually. Lang/tags hand-added; upstream NullCullPredicates/datagen not taken.
+- Step 2 (banner) not started. Context ~250k, so better done by a fresh worker. Notes: upstream 0da24dec6 is 26.1 rendering (BlockModel, block model factories), 1.21.11 lacks those; needs forceCt standalone wrapper, an empty block state model, CamoList.get, and a 1.21.11 BER/item renderer (155e555ca shows our Fabric wiring).
+- Background task b152ctj3d stopped; none left.
