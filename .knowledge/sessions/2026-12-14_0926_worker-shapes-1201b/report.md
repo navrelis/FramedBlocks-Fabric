@@ -27,3 +27,6 @@
 
 ## Update
 - FBClient double board models committed (4e582adf9). NOT verified: compile bj8aawuna still running.
+
+## Update
+- Compile had 100 errors from missing PaneDirs board tables; added (e7c84d0ab). NOT verified: compile b8fzjnn7l still running.
