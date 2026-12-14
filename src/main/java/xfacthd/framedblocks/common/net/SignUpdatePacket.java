@@ -67,7 +67,7 @@ public record SignUpdatePacket(BlockPos pos, boolean front, String[] lines) impl
         List<String> strippedLines = Stream.of(lines).map(ChatFormatting::stripFormatting).toList();
         player.connection.filterTextPacket(strippedLines).thenAcceptAsync(filteredText ->
         {
-            Level level = player.level();
+            Level level = player.getLevel();
 
             //noinspection deprecation
             if (level.hasChunkAt(pos) && level.getBlockEntity(pos) instanceof FramedSignBlockEntity sign)

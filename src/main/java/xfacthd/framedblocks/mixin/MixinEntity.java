@@ -34,7 +34,7 @@ public class MixinEntity
         if (state.getBlock() instanceof IFramedBlock block)
         {
             Entity self = (Entity) (Object) this;
-            return block.getSoundType(state, self.level(), pos, self);
+            return block.getSoundType(state, self.getLevel(), pos, self);
         }
         return original.call(state);
     }
@@ -53,7 +53,7 @@ public class MixinEntity
         if (state.getBlock() instanceof IFramedBlock block)
         {
             Entity self = (Entity) (Object) this;
-            if (block.addRunningEffects(state, self.level(), pos, self))
+            if (block.addRunningEffects(state, self.getLevel(), pos, self))
             {
                 return RenderShape.INVISIBLE;
             }

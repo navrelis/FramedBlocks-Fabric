@@ -1,5 +1,6 @@
 package xfacthd.framedblocks.common.block.interactive;
 
+import net.minecraft.world.level.material.Material;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -20,9 +21,8 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.AttachFace;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.material.FluidState;
-import net.minecraft.world.level.material.MapColor;
-import net.minecraft.world.level.material.PushReaction;
-import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.material.MaterialColor;
+import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.phys.BlockHitResult;
 import xfacthd.framedblocks.api.block.FramedProperties;
 import xfacthd.framedblocks.api.block.IFramedBlock;
@@ -38,8 +38,7 @@ public class FramedButtonBlock extends ButtonBlock implements IFramedBlock
 
     protected FramedButtonBlock(BlockType type, int pressTime, boolean arrowsCanPress, BlockSetType blockSet)
     {
-        super(Properties.of()
-                .pushReaction(PushReaction.DESTROY)
+        super(Properties.of(Material.DECORATION)
                 .noCollission()
                 .strength(0.5F)
                 .sound(SoundType.WOOD)
@@ -90,7 +89,7 @@ public class FramedButtonBlock extends ButtonBlock implements IFramedBlock
     }
 
     @Override
-    public List<ItemStack> getDrops(BlockState state, LootParams.Builder builder)
+    public List<ItemStack> getDrops(BlockState state, LootContext.Builder builder)
     {
         return getCamoDrops(super.getDrops(state, builder), builder);
     }
@@ -218,7 +217,7 @@ public class FramedButtonBlock extends ButtonBlock implements IFramedBlock
     }
 
     @Override
-    public MapColor getMapColor(BlockState state, BlockGetter level, BlockPos pos, MapColor defaultColor)
+    public MaterialColor getMapColor(BlockState state, BlockGetter level, BlockPos pos, MaterialColor defaultColor)
     {
         return IFramedBlock.super.getMapColor(state, level, pos, defaultColor);
     }

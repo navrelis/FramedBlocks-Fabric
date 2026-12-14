@@ -65,7 +65,6 @@ public final class FBContent
     private static final DeferredRegister<MenuType<?>> CONTAINER_TYPES = DeferredRegister.create(ForgeRegistries.MENU_TYPES, FramedConstants.MOD_ID);
     private static final DeferredRegister<RecipeType<?>> RECIPE_TYPES = DeferredRegister.create(ForgeRegistries.RECIPE_TYPES, FramedConstants.MOD_ID);
     private static final DeferredRegister<RecipeSerializer<?>> RECIPE_SERIALIZERS = DeferredRegister.create(ForgeRegistries.RECIPE_SERIALIZERS, FramedConstants.MOD_ID);
-    private static final DeferredRegister<CreativeModeTab> CREATIVE_TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, FramedConstants.MOD_ID);
 
     private static final DeferredRegister<CamoContainer.Factory> CAMO_CONTAINER_FACTORIES = DeferredRegister.create(
             FramedConstants.CAMO_CONTAINER_FACTORY_REGISTRY_NAME,
@@ -629,9 +628,7 @@ public final class FBContent
     // endregion
 
     // region CreativeModeTabs
-    public static final RegistryObject<CreativeModeTab> MAIN_TAB = CREATIVE_TABS.register(
-            "framed_blocks", FramedCreativeTab::makeTab
-    );
+    public static final CreativeModeTab MAIN_TAB = FramedCreativeTab.makeTab();
     // endregion
 
     // region CamoContainer.Factories
@@ -664,7 +661,6 @@ public final class FBContent
         CONTAINER_TYPES.registerAll();
         RECIPE_TYPES.registerAll();
         RECIPE_SERIALIZERS.registerAll();
-        CREATIVE_TABS.registerAll();
     }
 
     public static Collection<RegistryObject<Block>> getRegisteredBlocks()

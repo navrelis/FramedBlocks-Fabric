@@ -44,7 +44,7 @@ public class MixinWitherBoss
         if (state.getBlock() instanceof IFramedBlock block)
         {
             WitherBoss self = (WitherBoss) (Object) this;
-            return block.canEntityDestroy(state, self.level(), posRef.get(), self);
+            return block.canEntityDestroy(state, self.getLevel(), posRef.get(), self);
         }
         return original.call(state);
     }

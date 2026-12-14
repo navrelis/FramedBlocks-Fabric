@@ -163,7 +163,7 @@ public class FramedBlueprintItem extends FramedToolItem
         //Copying fluid camos is currently not possible
         if (ServerConfig.consumeCamoItem && camos.stream().anyMatch(camo -> camo.getType().isFluid()))
         {
-            if (player.level().isClientSide())
+            if (player.getLevel().isClientSide())
             {
                 player.sendSystemMessage(CANT_PLACE_FLUID_CAMO);
             }
@@ -211,7 +211,7 @@ public class FramedBlueprintItem extends FramedToolItem
 
         if (!missingMaterials.isEmpty())
         {
-            if (player.level().isClientSide())
+            if (player.getLevel().isClientSide())
             {
                 List<String> names = missingMaterials.stream()
                         .map(s -> s.getHoverName().getString())
@@ -347,7 +347,7 @@ public class FramedBlueprintItem extends FramedToolItem
 
             for (ItemStack existing : camoStacks)
             {
-                if (ItemStack.isSameItem(existing, stack))
+                if (ItemStack.isSame(existing, stack))
                 {
                     int size = existing.getCount();
                     existing.grow(Math.min(existing.getMaxStackSize() - size, stack.getCount()));

@@ -1,5 +1,8 @@
 package xfacthd.framedblocks.platform.model;
 
+import org.jetbrains.annotations.Nullable;
+import net.fabricmc.fabric.api.rendering.data.v1.RenderAttachmentBlockEntity;
+import net.fabricmc.fabric.api.rendering.data.v1.RenderAttachedBlockView;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.BlockGetter;
 
@@ -11,11 +14,21 @@ public final class ModelDataHelper
      */
     public static ModelData get(BlockGetter level, BlockPos pos)
     {
-        if (level.getBlockEntityRenderData(pos) instanceof ModelData data)
+        if (getRenderAttachment(level, pos) instanceof ModelData data)
         {
             return data;
         }
         return ModelData.EMPTY;
+    }
+
+    @Nullable
+    private static Object getRenderAttachment(BlockGetter level, BlockPos pos)
+    {
+        if (level instanceof RenderAttachedBlockView view)
+        {
+            return view.getBlockEntityRenderAttachment(pos);
+        }
+        return level.getBlockEntity(pos) instanceof RenderAttachmentBlockEntity be ? be.getRenderAttachmentData() : null;
     }
 
 

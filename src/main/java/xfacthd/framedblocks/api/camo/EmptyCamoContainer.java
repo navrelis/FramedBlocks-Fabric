@@ -6,7 +6,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.*;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SoundType;
-import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.material.MaterialColor;
 import xfacthd.framedblocks.api.FramedBlocksAPI;
 
 public final class EmptyCamoContainer extends CamoContainer
@@ -25,7 +25,7 @@ public final class EmptyCamoContainer extends CamoContainer
     }
 
     @Override
-    public MapColor getMapColor(BlockGetter level, BlockPos pos)
+    public MaterialColor getMapColor(BlockGetter level, BlockPos pos)
     {
         return null;
     }
@@ -57,7 +57,7 @@ public final class EmptyCamoContainer extends CamoContainer
     @Override
     public SoundType getSoundType()
     {
-        return SoundType.EMPTY;
+        return SoundType.WOOD;
     }
 
     @Override

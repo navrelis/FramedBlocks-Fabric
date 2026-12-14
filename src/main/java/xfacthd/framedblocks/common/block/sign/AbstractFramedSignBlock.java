@@ -1,5 +1,6 @@
 package xfacthd.framedblocks.common.block.sign;
 
+import xfacthd.framedblocks.common.data.SignText;
 import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -130,7 +131,7 @@ public abstract class AbstractFramedSignBlock extends FramedBlock
     }
 
     @Override
-    public boolean isPossibleToRespawnInThis(BlockState state)
+    public boolean isPossibleToRespawnInThis()
     {
         return true;
     }

@@ -57,7 +57,7 @@ public abstract class MixinMapItemSavedData implements FramedItemFrameBlockEntit
             {
                 int rot = tag.getByte("y_rot") * 90;
                 FramedItemFrameBlockEntity.FramedMap framedMap = new FramedItemFrameBlockEntity.FramedMap(pos, rot);
-                framedblocks$addMapMarker(player.level(), frameId, framedMap);
+                framedblocks$addMapMarker(player.getLevel(), frameId, framedMap);
             }
         }
     }

@@ -46,7 +46,7 @@ public class MixinFireBlock
             @Local(argsOnly = true) BlockPos firePos
     )
     {
-        Direction face = Direction.fromDelta(
+        Direction face = Direction.fromNormal(
                 targetPos.getX() - firePos.getX(), targetPos.getY() - firePos.getY(), targetPos.getZ() - firePos.getZ()
         );
         framedblocks$burnFace = face != null ? face.getOpposite() : Direction.UP;

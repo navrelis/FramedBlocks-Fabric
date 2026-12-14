@@ -25,7 +25,7 @@ public class MixinBoat
         if (block instanceof IFramedBlock framedBlock)
         {
             Boat self = (Boat) (Object) this;
-            return framedBlock.getFriction(state, self.level(), pos, self);
+            return framedBlock.getFriction(state, self.getLevel(), pos, self);
         }
         return original.call(block);
     }

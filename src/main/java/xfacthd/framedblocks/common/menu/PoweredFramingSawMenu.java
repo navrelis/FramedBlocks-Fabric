@@ -34,7 +34,7 @@ public class PoweredFramingSawMenu extends AbstractContainerMenu implements IFra
 
     public PoweredFramingSawMenu(int windowId, Inventory inv, FriendlyByteBuf buf)
     {
-        this(windowId, inv, inv.player.level(), buf.readBlockPos());
+        this(windowId, inv, inv.player.getLevel(), buf.readBlockPos());
     }
 
     public PoweredFramingSawMenu(int windowId, Inventory inv, Level level, BlockPos pos)
@@ -178,7 +178,7 @@ public class PoweredFramingSawMenu extends AbstractContainerMenu implements IFra
 
             if (index == FramingSawMenu.SLOT_RESULT)
             {
-                stack.getItem().onCraftedBy(stack, player.level(), player);
+                stack.getItem().onCraftedBy(stack, player.getLevel(), player);
                 if (!moveItemStackTo(stack, FramingSawMenu.SLOT_INV_FIRST, slots.size(), true))
                 {
                     return ItemStack.EMPTY;
@@ -242,12 +242,6 @@ public class PoweredFramingSawMenu extends AbstractContainerMenu implements IFra
 
         @Override
         public boolean isActive()
-        {
-            return active || hasItem();
-        }
-
-        @Override
-        public boolean isHighlightable()
         {
             return active || hasItem();
         }

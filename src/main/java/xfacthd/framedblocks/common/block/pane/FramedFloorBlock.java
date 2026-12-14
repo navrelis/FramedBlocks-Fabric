@@ -13,7 +13,7 @@ public class FramedFloorBlock extends FramedBlock
 {
     public FramedFloorBlock()
     {
-        super(BlockType.FRAMED_FLOOR_BOARD, IFramedBlock.createProperties(BlockType.FRAMED_FLOOR_BOARD).forceSolidOn());
+        super(BlockType.FRAMED_FLOOR_BOARD);
         registerDefaultState(defaultBlockState().setValue(FramedProperties.TOP, false));
     }
 

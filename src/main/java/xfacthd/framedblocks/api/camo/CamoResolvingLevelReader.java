@@ -103,7 +103,7 @@ public final class CamoResolvingLevelReader implements LevelReader
         if (state.getBlock() instanceof IFramedBlock)
         {
             // Other framed blocks around the plant are replaced by the camo visible from the plant's side, if any
-            Direction side = Direction.fromDelta(origin.getX() - pos.getX(), origin.getY() - pos.getY(), origin.getZ() - pos.getZ());
+            Direction side = Direction.fromNormal(origin.getX() - pos.getX(), origin.getY() - pos.getY(), origin.getZ() - pos.getZ());
             if (side == null || !state.isFaceSturdy(wrapped, pos, side, SupportType.FULL))
             {
                 return Blocks.AIR.defaultBlockState();

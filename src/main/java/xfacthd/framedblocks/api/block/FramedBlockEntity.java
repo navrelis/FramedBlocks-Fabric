@@ -17,7 +17,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.FluidState;
-import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.material.MaterialColor;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.EntityCollisionContext;
@@ -47,6 +47,7 @@ import java.util.Objects;
 
 @SuppressWarnings("deprecation")
 public class FramedBlockEntity extends BlockEntity
+        implements net.fabricmc.fabric.api.rendering.data.v1.RenderAttachmentBlockEntity
 {
     private static final Logger LOGGER = LogUtils.getLogger();
     public static final String CAMO_NBT_KEY = "camo";
@@ -417,7 +418,7 @@ public class FramedBlockEntity extends BlockEntity
 
     private static boolean canShowDisallowedCamoMessage(Player player, CamoMessageVerbosity verbosity)
     {
-        if (player != null && player.level().isClientSide())
+        if (player != null && player.getLevel().isClientSide())
         {
             return FramedBlocksAPI.getInstance().getCamoMessageVerbosity().isAtLeast(verbosity);
         }
@@ -809,7 +810,7 @@ public class FramedBlockEntity extends BlockEntity
         }
     }
 
-    public MapColor getMapColor()
+    public MaterialColor getMapColor()
     {
         return camoContainer.getMapColor(level, worldPosition);
     }
@@ -1108,12 +1109,12 @@ public class FramedBlockEntity extends BlockEntity
      */
 
     /**
-     * Fabric render data hook ({@code RenderDataBlockEntity}), captured by the chunk builder when a section is
+     * Fabric render data hook ({@code RenderAttachmentBlockEntity}), captured by the chunk builder when a section is
      * (re)built. The model data is not cached: it is derived from mutable fields and a rebuild is always triggered
      * by {@code Level#sendBlockUpdated()}
      */
     @Override
-    public Object getRenderData()
+    public Object getRenderAttachmentData()
     {
         return getModelData();
     }

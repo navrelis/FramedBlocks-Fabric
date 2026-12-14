@@ -12,7 +12,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.material.FluidState;
-import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.material.MaterialColor;
 import net.minecraft.world.phys.BlockHitResult;
 import xfacthd.framedblocks.platform.Platform;
 import xfacthd.framedblocks.platform.model.ModelData;
@@ -142,7 +142,7 @@ public abstract class FramedDoubleBlockEntity extends FramedBlockEntity implemen
     }
 
     @Override
-    public MapColor getMapColor()
+    public MaterialColor getMapColor()
     {
         return switch (getStateCache().getTopInteractionMode())
         {
@@ -150,7 +150,7 @@ public abstract class FramedDoubleBlockEntity extends FramedBlockEntity implemen
             case SECOND -> camoContainer.getMapColor(level, worldPosition);
             case EITHER ->
             {
-                MapColor color = super.getMapColor();
+                MaterialColor color = super.getMapColor();
                 if (color != null)
                 {
                     yield color;

@@ -6,7 +6,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.material.MaterialColor;
 import org.spongepowered.asm.mixin.*;
 import org.spongepowered.asm.mixin.injection.At;
 import xfacthd.framedblocks.api.block.IFramedBlock;
@@ -28,7 +28,7 @@ public abstract class MixinBlockStateBase implements IStateCacheAccessor
      * Replaces Forge's patch of {@code BlockStateBase#getMapColor()} which forwards to {@code IForgeBlock#getMapColor()}
      */
     @ModifyReturnValue(method = "getMapColor", at = @At("RETURN"))
-    private MapColor framedblocks$getPositionalMapColor(MapColor original, BlockGetter level, BlockPos pos)
+    private MaterialColor framedblocks$getPositionalMapColor(MaterialColor original, BlockGetter level, BlockPos pos)
     {
         BlockState state = asState();
         if (state.getBlock() instanceof IFramedBlock block)

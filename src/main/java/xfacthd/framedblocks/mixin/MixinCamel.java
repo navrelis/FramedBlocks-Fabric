@@ -32,7 +32,7 @@ public class MixinCamel
         if (state.getBlock() instanceof IFramedBlock block)
         {
             Camel self = (Camel) (Object) this;
-            return block.getSoundType(state, self.level(), pos, self);
+            return block.getSoundType(state, self.getLevel(), pos, self);
         }
         return original.call(state);
     }

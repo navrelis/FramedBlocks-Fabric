@@ -1,18 +1,17 @@
 package xfacthd.framedblocks.mixin.light;
 
-import com.llamalad7.mixinextras.injector.ModifyReturnValue;
-import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import org.jetbrains.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
-import org.spongepowered.asm.mixin.injection.At;
 import xfacthd.framedblocks.platform.light.AuxLight;
 import xfacthd.framedblocks.platform.light.AuxLightHolder;
 import xfacthd.framedblocks.platform.light.AuxLightMap;
 
 @Mixin(ChunkAccess.class)
-public class MixinChunkAccess implements AuxLightHolder
+public abstract class MixinChunkAccess implements AuxLightHolder, BlockGetter
 {
     // Written by the thread owning the chunk, read by the light engine thread
     @Unique
@@ -33,11 +32,12 @@ public class MixinChunkAccess implements AuxLightHolder
     }
 
     /**
-     * Predicate used by {@code findBlockLightSources()} to find light sources when a chunk is lit from scratch
+     * The light engine reads the emission of a position through its chunk, both when a position is re-checked and
+     * when a chunk is lit from scratch
      */
-    @ModifyReturnValue(method = "method_51523", at = @At("RETURN"))
-    private static boolean framedblocks$includeGlowingFramedBlocks(boolean original, BlockState state)
+    @Override
+    public int getLightEmission(BlockPos pos)
     {
-        return original || AuxLight.isGlowingFramedBlock(state);
+        return AuxLight.getEmission(getBlockState(pos), this, pos);
     }
 }

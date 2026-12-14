@@ -29,7 +29,7 @@ public class MixinAbstractHorse
         if (state.getBlock() instanceof IFramedBlock block)
         {
             AbstractHorse self = (AbstractHorse) (Object) this;
-            return block.getSoundType(state, self.level(), pos, self);
+            return block.getSoundType(state, self.getLevel(), pos, self);
         }
         return original.call(state);
     }
@@ -49,7 +49,7 @@ public class MixinAbstractHorse
         if (state.getBlock() instanceof IFramedBlock block)
         {
             AbstractHorse self = (AbstractHorse) (Object) this;
-            return block.getSoundType(state, self.level(), pos.above(), self);
+            return block.getSoundType(state, self.getLevel(), pos.above(), self);
         }
         return original.call(state);
     }

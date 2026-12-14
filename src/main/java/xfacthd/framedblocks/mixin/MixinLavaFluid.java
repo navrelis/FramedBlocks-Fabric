@@ -1,5 +1,6 @@
 package xfacthd.framedblocks.mixin;
 
+import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
@@ -16,7 +17,7 @@ import xfacthd.framedblocks.api.block.IFramedBlock;
 /**
  * Replaces Forge's patch of {@code LavaFluid#isFlammable()} which additionally queries
  * {@code IForgeBlockState#isFlammable(BlockGetter, BlockPos, Direction)} (in addition to
- * {@link BlockState#ignitedByLava()}) and passes the face of the block that is exposed to the lava
+ * the material being flammable) and passes the face of the block that is exposed to the lava
  */
 @Mixin(LavaFluid.class)
 public class MixinLavaFluid
@@ -47,21 +48,18 @@ public class MixinLavaFluid
         }
     }
 
-    @WrapOperation(
-            method = "isFlammable",
-            at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/state/BlockState;ignitedByLava()Z")
-    )
+    @ModifyReturnValue(method = "isFlammable", at = @At("RETURN"))
     private boolean framedblocks$isPositionalFlammable(
-            BlockState state,
-            Operation<Boolean> original,
+            boolean original,
             @Local(argsOnly = true) LevelReader level,
             @Local(argsOnly = true) BlockPos pos
     )
     {
-        if (state.getBlock() instanceof IFramedBlock block)
+        BlockState state = level.getBlockState(pos);
+        if (original && state.getBlock() instanceof IFramedBlock block)
         {
-            return original.call(state) && block.isFlammable(state, level, pos, framedblocks$exposedFace);
+            return block.isFlammable(state, level, pos, framedblocks$exposedFace);
         }
-        return original.call(state);
+        return original;
     }
 }

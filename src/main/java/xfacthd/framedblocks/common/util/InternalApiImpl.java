@@ -9,7 +9,6 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.chunk.ChunkSource;
 import net.minecraft.world.level.chunk.ImposterProtoChunk;
 import net.minecraft.world.level.chunk.LevelChunk;
-import net.minecraft.world.level.chunk.LightChunk;
 import org.jetbrains.annotations.Nullable;
 import xfacthd.framedblocks.api.internal.InternalAPI;
 import xfacthd.framedblocks.common.FBContent;
@@ -62,7 +61,7 @@ public final class InternalApiImpl implements InternalAPI
                 // Some mods' fake levels think they are funny for throwing in getChunkSource()
                 return null;
             }
-            LightChunk chunk = chunkSource.getChunkForLighting(chunkX, chunkZ);
+            BlockGetter chunk = chunkSource.getChunkForLighting(chunkX, chunkZ);
             return chunk != null ? getExistingBlockEntity0(chunk, pos) : null;
         }
         else if (blockGetter instanceof LevelChunk chunk)

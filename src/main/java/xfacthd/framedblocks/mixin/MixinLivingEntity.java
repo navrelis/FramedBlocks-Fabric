@@ -44,7 +44,7 @@ public class MixinLivingEntity
         {
             LivingEntity self = (LivingEntity) (Object) this;
             BlockPos pos = BlockPos.containing(self.getX(), self.getY() - 0.2, self.getZ());
-            return block.getSoundType(state, self.level(), pos, self);
+            return block.getSoundType(state, self.getLevel(), pos, self);
         }
         return original.call(state);
     }
@@ -97,7 +97,7 @@ public class MixinLivingEntity
         if (state.getBlock() instanceof IFramedBlock block)
         {
             LivingEntity self = (LivingEntity) (Object) this;
-            return block.isLadder(state, self.level(), pos, self);
+            return block.isLadder(state, self.getLevel(), pos, self);
         }
         return false;
     }
@@ -109,7 +109,7 @@ public class MixinLivingEntity
     {
         if (!usable && trapdoorState.getValue(TrapDoorBlock.OPEN))
         {
-            Level level = ((LivingEntity) (Object) this).level();
+            Level level = ((LivingEntity) (Object) this).getLevel();
             BlockPos belowPos = pos.below();
             BlockState belowState = level.getBlockState(belowPos);
             if (belowState.getBlock() instanceof IFramedBlock block)

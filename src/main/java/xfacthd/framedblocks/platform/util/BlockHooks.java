@@ -53,7 +53,7 @@ public final class BlockHooks
         if (block instanceof IFramedBlock framedBlock)
         {
             BlockPos pos = entity.getBlockPosBelowThatAffectsMyMovement();
-            Level level = entity.level();
+            Level level = entity.getLevel();
             return framedBlock.getFriction(level.getBlockState(pos), level, pos, entity);
         }
         return vanillaFriction;

@@ -13,7 +13,7 @@ public class FramedHorizontalPaneBlock extends FramedBlock
 {
     public FramedHorizontalPaneBlock()
     {
-        super(BlockType.FRAMED_HORIZONTAL_PANE, IFramedBlock.createProperties(BlockType.FRAMED_HORIZONTAL_PANE).forceSolidOn());
+        super(BlockType.FRAMED_HORIZONTAL_PANE);
     }
 
     @Override

@@ -1,11 +1,10 @@
 package xfacthd.framedblocks.platform.model;
 
+import net.fabricmc.fabric.api.rendering.data.v1.RenderAttachedBlockView;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.Holder;
 import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.ColorResolver;
-import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.lighting.LevelLightEngine;
@@ -19,7 +18,7 @@ import org.jetbrains.annotations.Nullable;
  * {@link ModelDataHelper#get(net.minecraft.world.level.BlockGetter, BlockPos)}. Replacement for passing
  * {@code ModelData} to Forge's {@code BlockRenderDispatcher#renderBatched()} overload
  */
-public final class RenderDataOverrideLevel implements BlockAndTintGetter
+public final class RenderDataOverrideLevel implements RenderAttachedBlockView
 {
     private final BlockAndTintGetter level;
     private final BlockPos renderPos;
@@ -34,25 +33,13 @@ public final class RenderDataOverrideLevel implements BlockAndTintGetter
 
     @Nullable
     @Override
-    public Object getBlockEntityRenderData(BlockPos pos)
+    public Object getBlockEntityRenderAttachment(BlockPos pos)
     {
         if (pos.equals(renderPos))
         {
             return modelData;
         }
-        return level.getBlockEntityRenderData(pos);
-    }
-
-    @Override
-    public boolean hasBiomes()
-    {
-        return level.hasBiomes();
-    }
-
-    @Override
-    public Holder<Biome> getBiomeFabric(BlockPos pos)
-    {
-        return level.getBiomeFabric(pos);
+        return level instanceof RenderAttachedBlockView view ? view.getBlockEntityRenderAttachment(pos) : null;
     }
 
     @Override

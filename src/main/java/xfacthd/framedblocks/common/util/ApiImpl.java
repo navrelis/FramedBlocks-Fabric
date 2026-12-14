@@ -35,7 +35,7 @@ public final class ApiImpl implements FramedBlocksAPI
     @Override
     public CreativeModeTab defaultCreativeTab()
     {
-        return FBContent.MAIN_TAB.get();
+        return FBContent.MAIN_TAB;
     }
 
     @Override

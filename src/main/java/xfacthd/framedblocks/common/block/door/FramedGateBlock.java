@@ -1,5 +1,6 @@
 package xfacthd.framedblocks.common.block.door;
 
+import net.minecraft.world.level.material.Material;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.sounds.*;
@@ -14,7 +15,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.*;
 import net.minecraft.world.level.gameevent.GameEvent;
-import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
@@ -34,7 +34,7 @@ public class FramedGateBlock extends FramedBlock
 
     private FramedGateBlock(BlockType blockType, Properties props, SoundEvent closeSound, SoundEvent openSound)
     {
-        super(blockType, props.pushReaction(PushReaction.DESTROY));
+        super(blockType, props);
         this.closeSound = closeSound;
         this.openSound = openSound;
         registerDefaultState(defaultBlockState()
@@ -185,7 +185,7 @@ public class FramedGateBlock extends FramedBlock
     {
         return new FramedGateBlock(
                 BlockType.FRAMED_GATE,
-                IFramedBlock.createProperties(BlockType.FRAMED_GATE),
+                IFramedBlock.createProperties(BlockType.FRAMED_GATE, Material.BAMBOO),
                 SoundEvents.WOODEN_DOOR_CLOSE,
                 SoundEvents.WOODEN_DOOR_OPEN
         );
@@ -195,7 +195,7 @@ public class FramedGateBlock extends FramedBlock
     {
         return new FramedGateBlock(
                 BlockType.FRAMED_IRON_GATE,
-                IFramedBlock.createProperties(BlockType.FRAMED_IRON_GATE)
+                IFramedBlock.createProperties(BlockType.FRAMED_IRON_GATE, Material.BAMBOO)
                         .requiresCorrectToolForDrops(),
                 SoundEvents.IRON_DOOR_CLOSE,
                 SoundEvents.IRON_DOOR_OPEN

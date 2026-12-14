@@ -1,5 +1,6 @@
 package xfacthd.framedblocks.api.block;
 
+import net.minecraft.world.level.material.Material;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -20,9 +21,8 @@ import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.*;
-import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
@@ -60,10 +60,12 @@ public interface IFramedBlock extends EntityBlock, FabricBlock
 
     static Block.Properties createProperties(IBlockType type)
     {
-        Block.Properties props = Block.Properties.of()
-                .mapColor(MapColor.WOOD)
-                .ignitedByLava()
-                .instrument(NoteBlockInstrument.BASS)
+        return createProperties(type, Material.WOOD);
+    }
+
+    static Block.Properties createProperties(IBlockType type, Material material)
+    {
+        Block.Properties props = Block.Properties.of(material)
                 .strength(2F)
                 .sound(SoundType.WOOD)
                 .isViewBlocking(IFramedBlock::isBlockSuffocating)
@@ -219,7 +221,7 @@ public interface IFramedBlock extends EntityBlock, FabricBlock
         return ((Block) this).getSoundType(state);
     }
 
-    default List<ItemStack> getCamoDrops(List<ItemStack> drops, LootParams.Builder builder)
+    default List<ItemStack> getCamoDrops(List<ItemStack> drops, LootContext.Builder builder)
     {
         if (builder.getOptionalParameter(LootContextParams.BLOCK_ENTITY) instanceof FramedBlockEntity be)
         {
@@ -417,7 +419,7 @@ public interface IFramedBlock extends EntityBlock, FabricBlock
         }
 
         // Copy of the default suffocation check
-        return state.blocksMotion() && state.isCollisionShapeFullBlock(level, pos);
+        return state.getMaterial().blocksMotion() && state.isCollisionShapeFullBlock(level, pos);
     }
 
     default boolean useCamoOcclusionShapeForLightOcclusion(BlockState state)
@@ -602,11 +604,11 @@ public interface IFramedBlock extends EntityBlock, FabricBlock
         return state.rotate(rot);
     }
 
-    default MapColor getMapColor(BlockState state, BlockGetter level, BlockPos pos, MapColor defaultColor)
+    default MaterialColor getMapColor(BlockState state, BlockGetter level, BlockPos pos, MaterialColor defaultColor)
     {
         if (level.getBlockEntity(pos) instanceof FramedBlockEntity be)
         {
-            MapColor color = be.getMapColor();
+            MaterialColor color = be.getMapColor();
             if (color != null)
             {
                 return color;

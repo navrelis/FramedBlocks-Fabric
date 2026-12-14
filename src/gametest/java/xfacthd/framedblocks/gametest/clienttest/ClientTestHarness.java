@@ -1110,7 +1110,7 @@ public final class ClientTestHarness
         {
             Method selectTab = CreativeModeInventoryScreen.class.getDeclaredMethod("selectTab", CreativeModeTab.class);
             selectTab.setAccessible(true);
-            selectTab.invoke(screen, FBContent.MAIN_TAB.get());
+            selectTab.invoke(screen, FBContent.MAIN_TAB);
         }
         catch (ReflectiveOperationException | RuntimeException e)
         {
