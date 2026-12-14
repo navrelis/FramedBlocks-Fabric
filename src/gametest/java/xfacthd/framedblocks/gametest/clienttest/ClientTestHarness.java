@@ -479,7 +479,6 @@ public final class ClientTestHarness
         mc.options.enableVsync().set(false);
         mc.options.framerateLimit().set(260);
         mc.options.guiScale().set(2);
-        org.spongepowered.asm.mixin.MixinEnvironment.getCurrentEnvironment().audit();
         mc.options.getSoundSourceOptionInstance(SoundSource.MASTER).set(0.0);
     }
 
