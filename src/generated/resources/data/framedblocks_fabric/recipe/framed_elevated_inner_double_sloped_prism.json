@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "key": {
-    "I": {
-      "item": "framedblocks_fabric:framed_elevated_inner_sloped_prism"
-    },
-    "P": {
-      "item": "framedblocks_fabric:framed_sloped_prism"
-    }
+    "I": "framedblocks_fabric:framed_elevated_inner_sloped_prism",
+    "P": "framedblocks_fabric:framed_sloped_prism"
   },
   "pattern": [
     "P",

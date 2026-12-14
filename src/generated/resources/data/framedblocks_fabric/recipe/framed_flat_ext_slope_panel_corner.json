@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "key": {
-    "C": {
-      "item": "framedblocks_fabric:framed_flat_slope_panel_corner"
-    },
-    "P": {
-      "item": "framedblocks_fabric:framed_panel"
-    }
+    "C": "framedblocks_fabric:framed_flat_slope_panel_corner",
+    "P": "framedblocks_fabric:framed_panel"
   },
   "pattern": [
     "PC"

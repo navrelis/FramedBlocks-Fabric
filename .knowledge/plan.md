@@ -247,3 +247,27 @@ Lead gate mc/1.20.1: build 822 req / 26 opt PASS; runClientTest Indigo PASS, sod
 1.20.1 released: mc/1.20.1 pushed (ebfc9e8be); CurseForge file 9629169 (FramedBlocksFabric-1.0.1+mc1.20.1.jar, sha256 d7ac912c...); #2 and #3 commented fixed + closed as navrelis. Remaining: U1b merge, 1.21.1 gate, push mc/1.21.1, CurseForge 1.1.3+mc1.21.1, report, cleanup U1/U1b.
 U1b merged into mc/1.21.1 (72f9a979e); U1, U1b, old lead archived, branches deleted. Lead gate mc/1.21.1 running.
 Session 23 DONE: both releases on CurseForge, branches pushed, all workers cleaned. Report: sessions/2026-11-15_1320_lead-s23-release/report.md.
+
+## Session 24: all Fabric versions 1.19 to 26.4 (2026-12-14)
+Done for a port = `assemble` green, gametests green, dedicated server "Done", client smoke test PASS, full 1.21.1 shape set, jar range covers the group, version 1.1.6+mc<ver>, merged and pushed.
+| # | Task | Definition of done | Depends | Model | Size | Files | Wave | Status |
+|---|---|---|---|---|---|---|---|---|
+| T1 | Fast test setup (1.21.1, then 1.20.1) | gametest < 60 s, client smoke < 90 s warm, `build` runs no game | - | Sonnet | long | `build.gradle`, `src/gametest` | 1 | done |
+| V1201S | Shapes of 1.1.0 and later fixes into 1.20.1 | port gate | - | Sonnet | long | branch mc/1.20.1 | 1 | in progress, second worker |
+| V12111 | Finish 1.21.11: shapes, gametests, client | port gate | - | Opus | long | branch mc/1.21.11 | 1 | in progress, second worker |
+| V261 | 26.1 (26.1 to 26.1.2), adapted from our 1.21.11 code | port gate | V12111 for fixes | Opus | long | branch mc/26.1 | 1 | in progress |
+| V1213 | 1.21.3 (1.21.2 to 1.21.3) | port gate | - | Sonnet | long | branch mc/1.21.3 | 1 | in progress, second worker |
+| V1206 | 1.20.6 (1.20.5 to 1.20.6) | port gate | - | Sonnet | long | branch mc/1.20.6 | 1 | in progress |
+| V1202 | 1.20.2 | port gate | V1201S for shapes | Sonnet | long | branch mc/1.20.2 | 1 | green and pushed, 1.1.0 shapes follow from V1201S |
+| V1194 | 1.19.4 | port gate | V1201S for shapes | Sonnet | long | branch mc/1.19.4 | 1 | green and pushed, quickTest and 1.1.0 shapes follow from V1201S |
+| V12110 | 1.21.10 (1.21.9 to 1.21.10) | port gate | V12111 for fixes | Sonnet | long | branch mc/1.21.10 | 1 | steps 1-4 done, waits for V12111 |
+| V1214 | 1.21.4 | port gate | V1213 | Sonnet | long | branch mc/1.21.4 | 2 | in progress |
+| V1204 | 1.20.4 (1.20.3 to 1.20.4) | port gate | V1202 | Sonnet | long | branch mc/1.20.4 | 2 | in progress |
+| V1193 | 1.19.3 | port gate | V1194 | Sonnet | long | branch mc/1.19.3 | 2 | in progress |
+| V1218 | 1.21.8 (1.21.6 to 1.21.8) | port gate | V12110 | Sonnet | long | branch mc/1.21.8 | 2 | in progress |
+| V264 | 26.4 (guide 20ec9e6b1) | port gate | V263 | Sonnet | long | branch mc/26.4 | 4 | worker started, waits for its base version |
+| V262 | 26.2 (guide 46200d175) | port gate | V261 | Sonnet | long | branch mc/26.2 | 2 | worker started, waits for its base version |
+| V1192 | 1.19.2 (1.19 to 1.19.2) | port gate | V1193 | Sonnet | long | branch mc/1.19.2 | 3 | worker started, waits for its base version |
+| V1215 | 1.21.5 | port gate | V1218 | Sonnet | long | branch mc/1.21.5 | 3 | worker started, waits for its base version |
+| V263 | 26.3 (guide 1f18a0e39) | port gate | V262 | Sonnet | long | branch mc/26.3 | 3 | worker started, waits for its base version |
+| REL | Listing text, README, versions table, final report | all ports merged | all | Haiku + lead | short | `docs`, `README.md` | 4 | open |

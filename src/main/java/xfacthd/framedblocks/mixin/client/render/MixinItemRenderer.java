@@ -19,7 +19,7 @@ public class MixinItemRenderer
      * Let models apply additional transforms directly after their display transform was applied
      */
     @Inject(
-            method = "render",
+            method = "renderItemModelRaw",
             at = @At(
                     value = "INVOKE",
                     target = "Lnet/minecraft/client/renderer/block/model/ItemTransform;apply(ZLcom/mojang/blaze3d/vertex/PoseStack;)V",
@@ -35,6 +35,8 @@ public class MixinItemRenderer
             int light,
             int overlay,
             BakedModel model,
+            boolean flag,
+            float z,
             CallbackInfo ci
     )
     {

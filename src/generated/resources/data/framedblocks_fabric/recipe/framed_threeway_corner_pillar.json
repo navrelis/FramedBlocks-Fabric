@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "key": {
-    "E": {
-      "item": "framedblocks_fabric:framed_slab_edge"
-    },
-    "P": {
-      "item": "framedblocks_fabric:framed_corner_pillar"
-    }
+    "E": "framedblocks_fabric:framed_slab_edge",
+    "P": "framedblocks_fabric:framed_corner_pillar"
   },
   "pattern": [
     "P",

@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "key": {
-    "E": {
-      "item": "framedblocks_fabric:framed_corner_pillar"
-    },
-    "S": {
-      "item": "framedblocks_fabric:framed_vertical_stairs"
-    }
+    "E": "framedblocks_fabric:framed_corner_pillar",
+    "S": "framedblocks_fabric:framed_vertical_stairs"
   },
   "pattern": [
     "SE"

@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "key": {
-    "E": {
-      "item": "framedblocks_fabric:framed_slope_edge"
-    },
-    "H": {
-      "item": "framedblocks_fabric:framed_hammer"
-    },
-    "S": {
-      "item": "framedblocks_fabric:framed_stairs"
-    }
+    "E": "framedblocks_fabric:framed_slope_edge",
+    "H": "framedblocks_fabric:framed_hammer",
+    "S": "framedblocks_fabric:framed_stairs"
   },
   "pattern": [
     "H",

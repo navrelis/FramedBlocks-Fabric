@@ -3,9 +3,7 @@
   "additives": [
     {
       "count": 1,
-      "ingredient": {
-        "item": "minecraft:crafting_table"
-      }
+      "ingredient": "minecraft:crafting_table"
     }
   ],
   "material": 6144,

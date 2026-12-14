@@ -23,7 +23,7 @@ import xfacthd.framedblocks.platform.util.BlockHooks;
 public class MixinLivingEntity
 {
     @WrapOperation(
-            method = "travel",
+            method = "travelInAir",
             at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/Block;getFriction()F")
     )
     private float framedblocks$getPositionalFriction(Block block, Operation<Float> original)

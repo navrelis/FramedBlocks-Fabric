@@ -17,8 +17,9 @@ Other port branches (1.21.11, 26.3, 1.19.2, 1.18.2, 1.16.5) and their bases: pla
 - `docs/listing`, `docs/curseforge`: store listing texts with "Fixed in" notes per version.
 
 ## Commands (run in the branch's checkout)
-- Build + gametests: `./gradlew --no-daemon build` (1.21.1: 1002 required pass, 27 known optional occlusion failures; 1.20.1: 823 / 26). Add `--no-build-cache` if the shared build cache lock times out.
-- Client smoke test: `./gradlew --no-daemon runClientTest` (Indigo) and `-Pcompat_runtime=sodium,continuity` (1.20.1 also `portinglib`); result line "Client smoke test finished with result PASS".
+- All Gradle runs go through `bash F:/wt/fb-gradle.sh <args>` (shared slots, see decisions S24).
+- Build: `assemble` (no game). `quickTest` = gametests + client smoke test, about 1.5 min, two summary lines; add `-Pcompat_runtime=sodium` for Sodium. Single: `runGameTest`, `runClientTest`.
+- `-Pperf=true` adds the render benchmarks, `-Pall_tests=true` the known failing occlusion tests.
 - Release jar: `build/libs/FramedBlocksFabric-<version>.jar` (`assemble`).
 - CurseForge: the `curseforge-upload` skill (F:/Coding/CurseForgeUpload), one MC version tag per file, display name = file name.
 

@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "key": {
-    "H": {
-      "item": "framedblocks_fabric:framed_half_slope"
-    },
-    "S": {
-      "item": "framedblocks_fabric:framed_slab"
-    }
+    "H": "framedblocks_fabric:framed_half_slope",
+    "S": "framedblocks_fabric:framed_slab"
   },
   "pattern": [
     "H",

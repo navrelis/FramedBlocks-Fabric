@@ -76,7 +76,7 @@ public final class ClientTestHarness
     private static final String CONTINUITY_ID = "continuity";
     private static final String CONTINUITY_PACK_ID = "continuity:default";
     private static final long SECOND = 1_000_000_000L;
-    private static final long STABLE_TIME = SECOND;
+    private static final long STABLE_TIME = ClientTestConfig.isPerf() ? SECOND : SECOND / 4;
     private static final long DEFAULT_PHASE_TIMEOUT = 120 * SECOND;
     private static final long VIEW_TIMEOUT = 40 * SECOND;
     private static final long MODEL_COMMAND_TIMEOUT = 300 * SECOND;
@@ -189,7 +189,10 @@ public final class ClientTestHarness
                 .filter(id -> id.startsWith("framedblocks"))
                 .collect(Collectors.joining(", ")));
 
-        report.note("Mesh and frame times vary by several times from run to run on a grid this small, use them for order-of-magnitude comparison only");
+        if (ClientTestConfig.isPerf())
+        {
+            report.note("Mesh and frame times vary by several times from run to run on a grid this small, use them for order-of-magnitude comparison only");
+        }
 
         ClientTickEvents.END_CLIENT_TICK.register(client ->
         {
@@ -375,7 +378,7 @@ public final class ClientTestHarness
             case BASELINE_WARM_MESH -> meshWait(Phase.CLEAR_BASELINE, Phase.BASELINE_WARM);
             case CLEAR_BASELINE -> clearBaseline();
             case FRAMED_PLACE -> place(true);
-            case FRAMED_MESH -> meshWait(Phase.FRAMED_FRAMES, null);
+            case FRAMED_MESH -> meshWait(ClientTestConfig.isPerf() ? Phase.FRAMED_FRAMES : Phase.VIEWPOINTS, null);
             case FRAMED_FRAMES -> frames(Phase.FRAMED_WARM);
             case FRAMED_WARM -> remesh(Phase.FRAMED_WARM_MESH);
             case FRAMED_WARM_MESH -> meshWait(Phase.FRAMED_COLD_CACHE, Phase.FRAMED_WARM);
@@ -570,7 +573,7 @@ public final class ClientTestHarness
         if (System.nanoTime() - phaseStartNs > SETTLE_SOFT_TIMEOUT)
         {
             report.note("The world did not settle within " + (SETTLE_SOFT_TIMEOUT / SECOND) + " s after joining, continuing anyway: " + waitDetail);
-            enter(Phase.BASELINE_PLACE);
+            enter(firstPlacePhase());
             return;
         }
         if (frameCount - phaseStartFrame < 30 || !atViewpoint(view))
@@ -579,8 +582,13 @@ public final class ClientTestHarness
         }
         if (stable(mc.levelRenderer.hasRenderedAllSections(), STABLE_TIME))
         {
-            enter(Phase.BASELINE_PLACE);
+            enter(firstPlacePhase());
         }
+    }
+
+    private static Phase firstPlacePhase()
+    {
+        return ClientTestConfig.isPerf() ? Phase.BASELINE_PLACE : Phase.FRAMED_PLACE;
     }
 
     private void place(boolean framed)
@@ -654,12 +662,15 @@ public final class ClientTestHarness
             }
 
             report.timing("Mesh time, " + meshLabel, describeRuns(runs) + String.format(
-                    " (from block placement until all sections stayed compiled for 1 s; of the last run, %.0f ms were spent until the client had received all blocks)", syncMs
+                    " (from block placement until all sections stayed compiled; of the last run, %.0f ms were spent until the client had received all blocks)", syncMs
             ));
             enter(next);
             if (next == Phase.VIEWPOINTS)
             {
-                reportMeshRatios();
+                if (ClientTestConfig.isPerf())
+                {
+                    reportMeshRatios();
+                }
                 checkExternalFaceHiding();
             }
             if (next == Phase.BASELINE_FRAMES || next == Phase.FRAMED_FRAMES)
@@ -996,6 +1007,12 @@ public final class ClientTestHarness
 
         points.add(lookAt("overview", new Vec3(centerX, baseY + 40, centerZ + 46), new Vec3(centerX, baseY, centerZ), 6000));
 
+        if (!ClientTestConfig.isPerf())
+        {
+            points.add(closeUp("tile_r0_c0", testGrid, 0, 0, baseY, 6000));
+            points.add(lookAt("night_overview", new Vec3(centerX, baseY + 40, centerZ + 46), new Vec3(centerX, baseY, centerZ), 18000));
+            return points;
+        }
         int bands = (testGrid.rowCount() + GRID_BAND_ROWS - 1) / GRID_BAND_ROWS;
         for (int band = 0; band < bands; band++)
         {
@@ -1179,7 +1196,10 @@ public final class ClientTestHarness
                 var commands = server.getCommands();
                 var source = server.createCommandSourceStack();
                 commands.performPrefixedCommand(source, "fbtest stateinfo");
-                commands.performPrefixedCommand(source, "fbtest modelperf");
+                if (ClientTestConfig.isPerf())
+                {
+                    commands.performPrefixedCommand(source, "fbtest modelperf");
+                }
             });
             modelCommandsSent = true;
             phaseStartNs = System.nanoTime();
@@ -1189,7 +1209,7 @@ public final class ClientTestHarness
         Set<String> now = new HashSet<>(listModelOutputs());
         now.removeAll(modelFilesBefore);
         boolean stateInfo = now.stream().anyMatch(name -> name.startsWith("blockstate_info"));
-        boolean modelPerf = now.stream().anyMatch(name -> name.startsWith("modelperf"));
+        boolean modelPerf = !ClientTestConfig.isPerf() || now.stream().anyMatch(name -> name.startsWith("modelperf"));
         boolean timedOut = System.nanoTime() - phaseStartNs > MODEL_COMMAND_TIMEOUT - SECOND;
         if (!(stateInfo && modelPerf) && !timedOut)
         {

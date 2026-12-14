@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "key": {
-    "F": {
-      "item": "framedblocks_fabric:framed_cube"
-    },
-    "G": {
-      "tag": "c:ingots/gold"
-    },
-    "R": {
-      "tag": "c:dusts/redstone"
-    }
+    "F": "framedblocks_fabric:framed_cube",
+    "G": "#c:ingots/gold",
+    "R": "#c:dusts/redstone"
   },
   "pattern": [
     "G G",

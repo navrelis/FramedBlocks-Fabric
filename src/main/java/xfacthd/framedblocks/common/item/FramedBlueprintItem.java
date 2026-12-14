@@ -1,5 +1,6 @@
 package xfacthd.framedblocks.common.item;
 
+import xfacthd.framedblocks.platform.registry.RegistryIds;
 import net.minecraft.world.InteractionResult;
 import com.google.common.base.Preconditions;
 import net.minecraft.ChatFormatting;
@@ -54,7 +55,7 @@ public class FramedBlueprintItem extends FramedToolItem
 
     public FramedBlueprintItem(FramedToolType type)
     {
-        super(type, new Properties().component(FBContent.DC_TYPE_BLUEPRINT_DATA.value(), BlueprintData.EMPTY));
+        super(type, RegistryIds.itemProps().component(FBContent.DC_TYPE_BLUEPRINT_DATA.value(), BlueprintData.EMPTY));
     }
 
     @Override

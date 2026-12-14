@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "key": {
-    "C": {
-      "item": "framedblocks_fabric:framed_flat_slope_slab_corner"
-    },
-    "I": {
-      "item": "framedblocks_fabric:framed_flat_inner_slope_slab_corner"
-    }
+    "C": "framedblocks_fabric:framed_flat_slope_slab_corner",
+    "I": "framedblocks_fabric:framed_flat_inner_slope_slab_corner"
   },
   "pattern": [
     "C",

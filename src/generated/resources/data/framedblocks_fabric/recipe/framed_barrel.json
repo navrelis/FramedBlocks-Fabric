@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shapeless",
   "category": "building",
   "ingredients": [
-    {
-      "item": "framedblocks_fabric:framed_cube"
-    },
-    {
-      "item": "minecraft:barrel"
-    }
+    "framedblocks_fabric:framed_cube",
+    "minecraft:barrel"
   ],
   "result": {
     "count": 1,

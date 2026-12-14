@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "key": {
-    "C": {
-      "item": "framedblocks_fabric:framed_prism_corner"
-    },
-    "I": {
-      "item": "framedblocks_fabric:framed_inner_prism_corner"
-    }
+    "C": "framedblocks_fabric:framed_prism_corner",
+    "I": "framedblocks_fabric:framed_inner_prism_corner"
   },
   "pattern": [
     "IC"

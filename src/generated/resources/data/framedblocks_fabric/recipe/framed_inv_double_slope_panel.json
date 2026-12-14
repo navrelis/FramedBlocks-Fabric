@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "building",
   "ingredients": [
-    {
-      "item": "framedblocks_fabric:framed_double_slope_panel"
-    }
+    "framedblocks_fabric:framed_double_slope_panel"
   ],
   "result": {
     "count": 1,
