@@ -211,6 +211,15 @@ public class MutableQuad
         return this;
     }
 
+    /**
+     * Drops the explicit normals, they are derived from the vertex positions on read
+     */
+    public MutableQuad resetNormals()
+    {
+        Arrays.fill(normals, BakedNormals.UNSPECIFIED);
+        return this;
+    }
+
     public int color(int vertexIndex)
     {
         return colors[vertexIndex];

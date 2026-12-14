@@ -1,5 +1,6 @@
 package io.github.xfacthd.framedblocks.client.model.block;
 
+import io.github.xfacthd.framedblocks.platform.model.ModelHelper;
 import com.mojang.math.Transformation;
 import io.github.xfacthd.framedblocks.api.model.block.FramedBlockDisplayContext;
 import net.minecraft.client.renderer.block.BlockAndTintGetter;
@@ -43,9 +44,9 @@ public final class FramedBlockModel implements BlockModel
             level = BlockAndTintGetter.EMPTY;
             pos = BlockPos.ZERO;
         }
-        int materialFlags = model.materialFlags(level, pos, state);
+        int materialFlags = ModelHelper.materialFlags(model, level, pos, state);
         List<BlockStateModelPart> partList = output.setupModel(transformation, (materialFlags & BakedQuad.FLAG_TRANSLUCENT) != 0);
-        model.collectParts(level, pos, state, output.scratchRandomSource(seed), partList);
+        ModelHelper.collectParts(model, level, pos, state, output.scratchRandomSource(seed), partList);
         if (output instanceof AdvancedBlockModelRenderState advOut)
         {
             advOut.setAnimated((materialFlags & BakedQuad.FLAG_ANIMATED) != 0);

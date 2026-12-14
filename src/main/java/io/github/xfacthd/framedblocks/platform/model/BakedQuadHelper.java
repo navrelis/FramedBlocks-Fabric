@@ -1,17 +1,10 @@
 package io.github.xfacthd.framedblocks.platform.model;
 
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableQuadView;
 import net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadView;
-import net.minecraft.client.model.geom.builders.UVPair;
-import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.client.resources.model.geometry.BakedQuad;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.Direction;
-import net.minecraft.util.ARGB;
-import org.joml.Matrix4f;
-import org.joml.Vector3f;
 import org.joml.Vector3fc;
 import org.jspecify.annotations.Nullable;
 
@@ -24,8 +17,6 @@ import org.jspecify.annotations.Nullable;
  * Consumers of the data:
  * <ul>
  *     <li>FRAPI emission: {@link #applyExtras(MutableQuadView, BakedQuad)} (used by {@link ModelHelper#emitQuad})</li>
- *     <li>Vanilla buffer paths: {@link #putBulkData(VertexConsumer, PoseStack.Pose, BakedQuad, float, float, float, float, int, int)}
- *     instead of {@link VertexConsumer#putBulkData(PoseStack.Pose, BakedQuad, float, float, float, float, int, int)}</li>
  * </ul>
  * <p>
  * Owner: N-B1
@@ -170,67 +161,6 @@ public final class BakedQuadHelper
 
         setExtras(quad, normals, colors, ambientOcclusion);
         return quad;
-    }
-
-    /**
-     * Replacement for {@link VertexConsumer#putBulkData(PoseStack.Pose, BakedQuad, float, float, float, float, int, int)}
-     * which also applies the per-vertex colors and explicit normals carried by the quad. Falls through to the vanilla
-     * method for quads without such data
-     */
-    public static void putBulkData(
-            VertexConsumer consumer,
-            PoseStack.Pose pose,
-            BakedQuad quad,
-            float red,
-            float green,
-            float blue,
-            float alpha,
-            int packedLight,
-            int packedOverlay
-    )
-    {
-        if (!hasVertexData(quad))
-        {
-            consumer.putBulkData(pose, quad, red, green, blue, alpha, packedLight, packedOverlay);
-            return;
-        }
-
-        BakedColors colors = colors(quad);
-        BakedNormals normals = explicitNormals(quad);
-        Matrix4f matrix = pose.pose();
-        Vector3f faceNormal = pose.transformNormal(quad.direction().getUnitVec3f(), new Vector3f());
-        Vector3f vertNormal = new Vector3f();
-        Vector3f pos = new Vector3f();
-        int light = LightCoordsUtil.lightCoordsWithEmission(packedLight, quad.materialInfo().lightEmission());
-
-        for (int i = 0; i < 4; i++)
-        {
-            int vertColor = colors.color(i);
-            int color = ARGB.colorFromFloat(
-                    alpha * ARGB.alphaFloat(vertColor),
-                    red * ARGB.redFloat(vertColor),
-                    green * ARGB.greenFloat(vertColor),
-                    blue * ARGB.blueFloat(vertColor)
-            );
-
-            Vector3f normal = faceNormal;
-            if (normals != null && !BakedNormals.isUnspecified(normals.normal(i)))
-            {
-                BakedNormals.unpack(normals.normal(i), vertNormal);
-                normal = pose.transformNormal(vertNormal, vertNormal);
-            }
-
-            matrix.transformPosition(quad.position(i), pos);
-            long uv = quad.packedUV(i);
-            consumer.addVertex(
-                    pos.x(), pos.y(), pos.z(),
-                    color,
-                    UVPair.unpackU(uv), UVPair.unpackV(uv),
-                    packedOverlay,
-                    light,
-                    normal.x(), normal.y(), normal.z()
-            );
-        }
     }
 
     private static int packNormal(QuadView view, int vertex)

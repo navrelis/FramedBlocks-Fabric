@@ -75,8 +75,8 @@ public final class FramedSignScreen extends AbstractSignEditScreen
         int x1 = centerX + 48;
         float yRot = Mth.positiveModulo(signBlock.getYRotationDegrees(sign.getBlockState()), 360F);
         BlockPictureInPictureRenderer.RenderConfig transform = TRANSFORMS[(int) (yRot * 16 / 360)];
-        graphics.submitPictureInPictureRenderState(BlockPictureInPictureRenderer.RenderState.create(
-                (FramedSignBlockEntity) sign, transform, x0, signTopY, x1, signBottomY, signScale, graphics.peekScissorStack()
+        graphics.guiRenderState.addPicturesInPictureState(BlockPictureInPictureRenderer.RenderState.create(
+                (FramedSignBlockEntity) sign, transform, x0, signTopY, x1, signBottomY, signScale, graphics.scissorStack.peek()
         ));
     }
 

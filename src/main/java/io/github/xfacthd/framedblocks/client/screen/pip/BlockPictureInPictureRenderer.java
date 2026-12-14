@@ -1,5 +1,6 @@
 package io.github.xfacthd.framedblocks.client.screen.pip;
 
+import net.minecraft.client.renderer.block.BlockModelResolver;
 import com.mojang.blaze3d.platform.Lighting;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
@@ -54,7 +55,7 @@ public final class BlockPictureInPictureRenderer extends PictureInPictureRendere
         config.poseTransform.accept(poseStack);
 
         Minecraft.getInstance().gameRenderer.getLighting().setupFor(config.lighting);
-        renderState.modelRenderState.submitMultiLayer(poseStack, collector, LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, 0);
+        renderState.modelRenderState.submit(poseStack, collector, LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, 0);
         featureRenderDispatcher.renderAllFeatures();
         bufferSource.endBatch();
 
@@ -137,7 +138,7 @@ public final class BlockPictureInPictureRenderer extends PictureInPictureRendere
             ModelData modelData = config.useModelData ? be.getModelData(false, state) : ModelData.EMPTY;
             BlockAndTintGetter level = ClientUtils.asTintGetter(be.getLevel());
             BlockDisplayContext context = new FramedBlockDisplayContext(level, be.getBlockPos(), state, modelData);
-            Minecraft.getInstance().getBlockModelResolver().update(modelRenderState, state, context);
+            new BlockModelResolver(Minecraft.getInstance().getModelManager()).update(modelRenderState, state, context);
             return new RenderState(
                     modelRenderState,
                     state,

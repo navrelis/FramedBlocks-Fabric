@@ -1,5 +1,6 @@
 package io.github.xfacthd.framedblocks.client.render.debug.impl;
 
+import io.github.xfacthd.framedblocks.platform.model.BakedQuadHelper;
 import io.github.xfacthd.framedblocks.platform.model.ModelDataHelper;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
@@ -80,7 +81,7 @@ public class QuadWindingDebugRenderer implements BlockDebugRenderer<IFramedBlock
             {
                 for (BakedQuad quad : part.getQuads(side))
                 {
-                    BakedNormals.unpack(quad.bakedNormals().normal(0), vertNorm);
+                    BakedNormals.unpack(BakedQuadHelper.normals(quad).normal(0), vertNorm);
                     float dot = vertNorm.dot((float) viewVector.x, (float) viewVector.y, (float) viewVector.z);
                     if (dot > -.75F) continue;
 

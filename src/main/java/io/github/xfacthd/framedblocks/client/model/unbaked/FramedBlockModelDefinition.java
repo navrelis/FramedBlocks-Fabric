@@ -34,7 +34,7 @@ public record FramedBlockModelDefinition(
 {
     public static final MapCodec<FramedBlockModelDefinition> CODEC = RecordCodecBuilder.mapCodec(inst -> inst.group(
             // Fabric: VANILLA_MAP_CODEC replaces NeoForge's BlockStateModelDispatcher.VANILLA_CODEC (variants/multipart inline)
-            Codec.mapEither(CustomBlockModelDefinitions.VANILLA_MAP_CODEC, SingleVariant.Unbaked.MAP_CODEC.fieldOf("base_model"))
+            Codec.mapEither(CustomBlockModelDefinitions.VANILLA_MAP_CODEC, SingleVariant.Unbaked.CODEC.fieldOf("base_model"))
                     .forGetter(FramedBlockModelDefinition::baseModel),
             Codec.unboundedMap(Codec.STRING, SingleVariant.Unbaked.CODEC)
                     .optionalFieldOf("aux_models", Map.of())

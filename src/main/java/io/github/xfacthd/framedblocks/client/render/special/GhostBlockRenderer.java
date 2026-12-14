@@ -1,5 +1,6 @@
 package io.github.xfacthd.framedblocks.client.render.special;
 
+import net.minecraft.util.RandomSource;
 import io.github.xfacthd.framedblocks.platform.model.ModelHelper;
 import io.github.xfacthd.framedblocks.platform.model.DelegateBlockStateModel;
 import com.google.common.base.Preconditions;
@@ -30,7 +31,6 @@ import io.github.xfacthd.framedblocks.platform.client.event.ExtractLevelRenderSt
 import io.github.xfacthd.framedblocks.platform.client.event.RenderLevelStageEvent;
 import io.github.xfacthd.framedblocks.platform.event.ModEvents;
 import io.github.xfacthd.framedblocks.platform.model.ModelData;
-import net.fabricmc.fabric.api.renderer.v1.render.BlockVertexConsumerProvider;
 import net.minecraft.CrashReport;
 import net.minecraft.CrashReportCategory;
 import net.minecraft.ReportedException;

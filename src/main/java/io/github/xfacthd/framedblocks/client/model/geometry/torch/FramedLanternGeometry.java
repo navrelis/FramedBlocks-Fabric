@@ -1,5 +1,6 @@
 package io.github.xfacthd.framedblocks.client.model.geometry.torch;
 
+import io.github.xfacthd.framedblocks.platform.model.ModelHelper;
 import io.github.xfacthd.framedblocks.api.model.data.FramedBlockData;
 import io.github.xfacthd.framedblocks.api.model.data.QuadMapBuilder;
 import io.github.xfacthd.framedblocks.api.model.geometry.Geometry;
@@ -182,7 +183,7 @@ public class FramedLanternGeometry extends Geometry
     @Override
     public int getMaterialFlags(BlockAndTintGetter level, BlockPos pos, ModelData modelData, FramedBlockData blockData)
     {
-        return baseModel.materialFlags(level, pos, state);
+        return ModelHelper.materialFlags(baseModel, level, pos, state);
     }
 
     public static FramedLanternGeometry normal(GeometryFactory.Context ctx)

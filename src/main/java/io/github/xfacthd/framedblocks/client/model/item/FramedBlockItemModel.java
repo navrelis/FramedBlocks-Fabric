@@ -1,5 +1,8 @@
 package io.github.xfacthd.framedblocks.client.model.item;
 
+import java.util.ArrayList;
+import com.google.common.base.Suppliers;
+import net.minecraft.client.renderer.item.CuboidItemModelWrapper;
 import net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadEmitter;
 import com.google.common.base.Preconditions;
 import com.mojang.serialization.DataResult;
@@ -40,14 +43,12 @@ import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
 import net.minecraft.client.resources.model.cuboid.ItemTransforms;
 import net.minecraft.client.resources.model.sprite.TextureSlots;
 import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
-import net.minecraft.client.renderer.item.BlockModelWrapper;
 import it.unimi.dsi.fastutil.ints.IntArrayList;
 import it.unimi.dsi.fastutil.ints.IntList;
 import it.unimi.dsi.fastutil.ints.IntLists;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.client.renderer.block.dispatch.BlockModelRotation;
-import net.minecraft.client.renderer.item.CuboidItemModelWrapper;
 import net.minecraft.client.renderer.item.ItemModel;
 import net.minecraft.client.renderer.item.ItemModelResolver;
 import net.minecraft.client.renderer.item.ItemStackRenderState;
@@ -206,7 +207,7 @@ public final class FramedBlockItemModel extends AbstractFramedBlockItemModel
             boolean animated = false;
 
             RANDOM.setSeed(42);
-            model.collectParts(level, BlockPos.ZERO, state, RANDOM, partScratchList);
+            ModelHelper.collectParts(model, level, BlockPos.ZERO, state, RANDOM, partScratchList);
             for (BlockStateModelPart modelPart : partScratchList)
             {
                 animated |= (modelPart.materialFlags() & BakedQuad.FLAG_ANIMATED) != 0;

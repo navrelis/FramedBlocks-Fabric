@@ -22,7 +22,7 @@ public final class BlockPreviewTooltipComponent implements TooltipComponent, Cli
     @Override
     public void extractImage(Font font, int x, int y, int width, int height, GuiGraphicsExtractor graphics)
     {
-        graphics.guiRenderState.submitPicturesInPictureState(new SpinningItemPictureInPictureRenderer.RenderState(
+        graphics.guiRenderState.addPicturesInPictureState(new SpinningItemPictureInPictureRenderer.RenderState(
                 renderState,
                 (int) (System.currentTimeMillis() / 20 % 360),
                 x, y, x + SIZE, y + SIZE, STACK_SCALE, graphics.scissorStack.peek()

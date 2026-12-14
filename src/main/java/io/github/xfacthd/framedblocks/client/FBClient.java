@@ -1,5 +1,6 @@
 package io.github.xfacthd.framedblocks.client;
 
+import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import fuzs.forgeconfigapiport.fabric.api.v5.client.ConfigScreenFactoryRegistry;
 import io.github.xfacthd.framedblocks.api.block.IBlockType;
 import com.mojang.datafixers.util.Pair;
@@ -256,7 +257,6 @@ public final class FBClient implements ClientModInitializer
         event.register(Utils.id("fence"), FenceBlockItemModelProvider.INSTANCE);
     }
 
-    }
 
     private static void onRegisterBlockInteractOverlays(RegisterBlockInteractOverlaysEvent event)
     {

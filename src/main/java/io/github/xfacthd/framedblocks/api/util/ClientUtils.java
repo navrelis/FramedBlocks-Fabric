@@ -1,5 +1,6 @@
 package io.github.xfacthd.framedblocks.api.util;
 
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import io.github.xfacthd.framedblocks.api.internal.InternalClientAPI;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -17,7 +18,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.BlockAndLightGetter;
-import net.neoforged.neoforge.client.NeoForgeRenderTypes;
 import org.jspecify.annotations.Nullable;
 
 public final class ClientUtils
@@ -68,7 +68,7 @@ public final class ClientUtils
     {
         return switch (chunkLayer)
         {
-            case SOLID -> NeoForgeRenderTypes.SOLID_BLOCK_SHEET;
+            case SOLID -> RenderTypes.entitySolid(TextureAtlas.LOCATION_BLOCKS);
             case CUTOUT -> Sheets.cutoutBlockSheet();
             case TRANSLUCENT -> Sheets.translucentBlockSheet();
         };
