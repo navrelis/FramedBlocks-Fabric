@@ -1,12 +1,9 @@
 package xfacthd.framedblocks.common.compat.amendments;
 
-import net.mehvahdjukaar.amendments.Amendments;
 import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.LevelReader;
-import xfacthd.framedblocks.FramedBlocks;
 import xfacthd.framedblocks.api.util.Utils;
-import xfacthd.framedblocks.platform.Platform;
 import xfacthd.framedblocks.platform.model.ModelBridge;
 
 public final class AmendmentsCompat
@@ -16,7 +13,7 @@ public final class AmendmentsCompat
 
     public static void init()
     {
-        loaded = Platform.isModLoaded(MOD_ID);
+        // Amendments has no build for Minecraft 1.20.5/1.20.6, the integration stays inactive
     }
 
     public static boolean isLoaded()
@@ -26,40 +23,7 @@ public final class AmendmentsCompat
 
     public static boolean canSurviveHanging(LevelReader level, BlockPos pos)
     {
-        if (loaded)
-        {
-            return GuardedAccess.canSurviveHanging(level, pos);
-        }
         return false;
-    }
-
-
-
-    private static final class GuardedAccess
-    {
-        private static boolean failedPreviously = false;
-
-        public static boolean canSurviveHanging(LevelReader level, BlockPos pos)
-        {
-            if (failedPreviously)
-            {
-                return true;
-            }
-
-            try
-            {
-                return Amendments.isSupportingCeiling(pos, level);
-            }
-            catch (Throwable e)
-            {
-                if (!failedPreviously)
-                {
-                    failedPreviously = true;
-                    FramedBlocks.LOGGER.error("[AmendmentsCompat] Encountered an error while checking hanging pot surviving", e);
-                }
-                return true;
-            }
-        }
     }
 
     public static final class Client
