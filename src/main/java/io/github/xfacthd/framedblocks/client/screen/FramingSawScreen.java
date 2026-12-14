@@ -112,7 +112,7 @@ public class FramingSawScreen extends AbstractContainerScreen<FramingSawMenu> im
         this.imageWidth = IMAGE_WIDTH;
         this.imageHeight = IMAGE_HEIGHT;
         this.filteredRecipes.addAll(menu.getRecipes());
-        Level level = Objects.requireNonNull(minecraft.level);
+        Level level = Objects.requireNonNull(Minecraft.getInstance().level);
         this.additiveResolver = new CachingIngredientResolver.Multi(level, FramingSawRecipe.MAX_ADDITIVE_COUNT);
     }
 

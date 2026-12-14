@@ -202,6 +202,11 @@ public final class ClientTestReport
         {
             return true;
         }
+        // Performance hint only: the ghost block preview goes through Sodium's slower vertex path
+        if (message.contains("GhostVertexConsumer does not support optimized vertex writing"))
+        {
+            return true;
+        }
         return message.startsWith("Error loading class:") && (
                 message.contains("ca/spottedleaf/starlight")
                         || message.contains("com/electronwill/nightconfig/core/io/IoUtils")
