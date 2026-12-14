@@ -18,6 +18,7 @@ import io.github.xfacthd.framedblocks.api.datagen.loot.objects.SplitCamoLootFunc
 import io.github.xfacthd.framedblocks.api.util.FramedConstants;
 import io.github.xfacthd.framedblocks.api.util.registration.*;
 import io.github.xfacthd.framedblocks.common.block.cube.*;
+import io.github.xfacthd.framedblocks.common.block.curved.*;
 import io.github.xfacthd.framedblocks.common.block.door.*;
 import io.github.xfacthd.framedblocks.common.block.interactive.*;
 import io.github.xfacthd.framedblocks.common.block.interactive.button.*;
@@ -149,6 +150,9 @@ public final class FBContent
     public static final Holder<Block> BLOCK_FRAMED_INNER_THREEWAY_CORNER = registerBlock(FramedInnerThreewayCornerBlock::new, BlockType.FRAMED_INNER_THREEWAY_CORNER);
     public static final Holder<Block> BLOCK_FRAMED_DOUBLE_THREEWAY_CORNER = registerBlock(FramedDoubleThreewayCornerBlock::new, BlockType.FRAMED_DOUBLE_THREEWAY_CORNER);
     public static final Holder<Block> BLOCK_FRAMED_SLOPE_EDGE = registerBlock(FramedSlopeEdgeBlock::new, BlockType.FRAMED_SLOPE_EDGE);
+    public static final Holder<Block> BLOCK_FRAMED_CROWN_MOLDING = registerBlock(FramedCurvedBlock::new, BlockType.FRAMED_CROWN_MOLDING);
+    public static final Holder<Block> BLOCK_FRAMED_INNER_CROWN_MOLDING_CORNER = registerBlock(FramedCrownMoldingCornerBlock::new, BlockType.FRAMED_INNER_CROWN_MOLDING_CORNER);
+    public static final Holder<Block> BLOCK_FRAMED_OUTER_CROWN_MOLDING_CORNER = registerBlock(FramedCrownMoldingCornerBlock::new, BlockType.FRAMED_OUTER_CROWN_MOLDING_CORNER);
     public static final Holder<Block> BLOCK_FRAMED_ELEVATED_SLOPE_EDGE = registerBlock(FramedElevatedSlopeEdgeBlock::new, BlockType.FRAMED_ELEVATED_SLOPE_EDGE);
     public static final Holder<Block> BLOCK_FRAMED_ELEVATED_DOUBLE_SLOPE_EDGE = registerBlock(FramedElevatedDoubleSlopeEdgeBlock::new, BlockType.FRAMED_ELEVATED_DOUBLE_SLOPE_EDGE);
     public static final Holder<Block> BLOCK_FRAMED_STACKED_SLOPE_EDGE = registerBlock(FramedStackedSlopeEdgeBlock::new, BlockType.FRAMED_STACKED_SLOPE_EDGE);
@@ -164,6 +168,8 @@ public final class FBContent
     public static final Holder<Block> BLOCK_FRAMED_INNER_THREEWAY_CORNER_SLOPE_EDGE = registerBlock(FramedThreewayCornerSlopeEdgeBlock::new, BlockType.FRAMED_INNER_THREEWAY_CORNER_SLOPE_EDGE);
     public static final Holder<Block> BLOCK_FRAMED_SLOPE_EDGE_SLAB = registerBlock(FramedSlopeEdgeSlabBlock::new, BlockType.FRAMED_SLOPE_EDGE_SLAB);
     public static final Holder<Block> BLOCK_FRAMED_SLOPE_EDGE_PANEL = registerBlock(FramedSlopeEdgePanelBlock::new, BlockType.FRAMED_SLOPE_EDGE_PANEL);
+    public static final Holder<Block> BLOCK_FRAMED_ARCH = registerBlock(FramedCurvedBlock::new, BlockType.FRAMED_ARCH);
+    public static final Holder<Block> BLOCK_FRAMED_INNER_ARCH = registerBlock(FramedCurvedBlock::new, BlockType.FRAMED_INNER_ARCH);
     public static final Holder<Block> BLOCK_FRAMED_SLAB = registerBlock(FramedSlabBlock::new, BlockType.FRAMED_SLAB);
     public static final Holder<Block> BLOCK_FRAMED_DOUBLE_SLAB = registerBlock(FramedDoubleSlabBlock::new, BlockType.FRAMED_DOUBLE_SLAB);
     public static final Holder<Block> BLOCK_FRAMED_ADJ_DOUBLE_SLAB = registerBlock(FramedAdjustableDoubleSlabBlock::standard, BlockType.FRAMED_ADJ_DOUBLE_SLAB);
@@ -271,6 +277,8 @@ public final class FBContent
     public static final Holder<Block> BLOCK_FRAMED_PILLAR_SOCKET = registerBlock(FramedPillarSocketBlock::new, BlockType.FRAMED_PILLAR_SOCKET);
     public static final Holder<Block> BLOCK_FRAMED_SPLIT_PILLAR_SOCKET = registerBlock(FramedSplitPillarSocketBlock::new, BlockType.FRAMED_SPLIT_PILLAR_SOCKET);
     public static final Holder<Block> BLOCK_FRAMED_POST = registerBlock(FramedPillarBlock::new, BlockType.FRAMED_POST);
+    public static final Holder<Block> BLOCK_FRAMED_OCTAGONAL_PILLAR = registerBlock(FramedOctagonalPillarBlock::new, BlockType.FRAMED_OCTAGONAL_PILLAR);
+    public static final Holder<Block> BLOCK_FRAMED_DIAGONAL_BRACE = registerBlock(FramedDiagonalBraceBlock::new, BlockType.FRAMED_DIAGONAL_BRACE);
     public static final Holder<Block> BLOCK_FRAMED_CORBEL = registerBlock(FramedWallMountedBlock::new, BlockType.FRAMED_CORBEL);
     public static final Holder<Block> BLOCK_FRAMED_COLLAPSIBLE_BLOCK = registerBlock(FramedCollapsibleBlock::new, BlockType.FRAMED_COLLAPSIBLE_BLOCK);
     public static final Holder<Block> BLOCK_FRAMED_COLLAPSIBLE_COPYCAT_BLOCK = registerBlock(FramedCollapsibleCopycatBlock::new, BlockType.FRAMED_COLLAPSIBLE_COPYCAT_BLOCK);

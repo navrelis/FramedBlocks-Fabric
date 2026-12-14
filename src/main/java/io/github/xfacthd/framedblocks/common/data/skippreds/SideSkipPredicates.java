@@ -2,6 +2,7 @@ package io.github.xfacthd.framedblocks.common.data.skippreds;
 
 import io.github.xfacthd.framedblocks.api.predicate.cull.SideSkipPredicate;
 import io.github.xfacthd.framedblocks.common.data.BlockType;
+import io.github.xfacthd.framedblocks.common.data.skippreds.curved.*;
 import io.github.xfacthd.framedblocks.common.data.skippreds.door.*;
 import io.github.xfacthd.framedblocks.common.data.skippreds.misc.*;
 import io.github.xfacthd.framedblocks.common.data.skippreds.pane.*;
@@ -40,6 +41,9 @@ public final class SideSkipPredicates extends BlockTypeMap<SideSkipPredicate>
         put(BlockType.FRAMED_THREEWAY_CORNER, ThreewayCornerSkipPredicate.INSTANCE);
         put(BlockType.FRAMED_INNER_THREEWAY_CORNER, InnerThreewayCornerSkipPredicate.INSTANCE);
         put(BlockType.FRAMED_SLOPE_EDGE, new SlopeEdgeSkipPredicate());
+        put(BlockType.FRAMED_CROWN_MOLDING, CrownMoldingSkipPredicate.INSTANCE);
+        put(BlockType.FRAMED_INNER_CROWN_MOLDING_CORNER, CrownMoldingSkipPredicate.INSTANCE);
+        put(BlockType.FRAMED_OUTER_CROWN_MOLDING_CORNER, CrownMoldingSkipPredicate.INSTANCE);
         put(BlockType.FRAMED_ELEVATED_SLOPE_EDGE, new ElevatedSlopeEdgeSkipPredicate());
         put(BlockType.FRAMED_CORNER_SLOPE_EDGE, new CornerSlopeEdgeSkipPredicate());
         put(BlockType.FRAMED_INNER_CORNER_SLOPE_EDGE, new InnerCornerSlopeEdgeSkipPredicate());
@@ -49,6 +53,8 @@ public final class SideSkipPredicates extends BlockTypeMap<SideSkipPredicate>
         put(BlockType.FRAMED_INNER_THREEWAY_CORNER_SLOPE_EDGE, new InnerThreewayCornerSlopeEdgeSkipPredicate());
         put(BlockType.FRAMED_SLOPE_EDGE_SLAB, new SlopeEdgeSlabSkipPredicate());
         put(BlockType.FRAMED_SLOPE_EDGE_PANEL, new SlopeEdgePanelSkipPredicate());
+        put(BlockType.FRAMED_ARCH, ArchSkipPredicate.INSTANCE);
+        put(BlockType.FRAMED_INNER_ARCH, InnerArchSkipPredicate.INSTANCE);
         put(BlockType.FRAMED_SLAB, new SlabSkipPredicate());
         put(BlockType.FRAMED_SLAB_EDGE, new SlabEdgeSkipPredicate());
         put(BlockType.FRAMED_SLAB_CORNER, new SlabCornerSkipPredicate());
@@ -126,6 +132,8 @@ public final class SideSkipPredicates extends BlockTypeMap<SideSkipPredicate>
         put(BlockType.FRAMED_HALF_PILLAR, new HalfPillarSkipPredicate());
         put(BlockType.FRAMED_PILLAR_SOCKET, new PillarSocketSkipPredicate());
         put(BlockType.FRAMED_POST, new PostSkipPredicate());
+        put(BlockType.FRAMED_OCTAGONAL_PILLAR, OctagonalPillarSkipPredicate.INSTANCE);
+        put(BlockType.FRAMED_DIAGONAL_BRACE, SideSkipPredicate.FALSE);
         put(BlockType.FRAMED_CORBEL, SideSkipPredicate.FALSE);
         put(BlockType.FRAMED_COLLAPSIBLE_BLOCK, new CollapsibleBlockSkipPredicate());
         put(BlockType.FRAMED_COLLAPSIBLE_COPYCAT_BLOCK, new CollapsibleCopycatBlockSkipPredicate());

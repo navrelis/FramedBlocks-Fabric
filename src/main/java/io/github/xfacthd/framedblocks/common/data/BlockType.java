@@ -14,6 +14,7 @@ import io.github.xfacthd.framedblocks.common.data.facepreds.FullFacePredicates;
 import io.github.xfacthd.framedblocks.common.data.overlaypreds.BlockOverlayPredicates;
 import io.github.xfacthd.framedblocks.common.data.shapes.MoreCommonShapes;
 import io.github.xfacthd.framedblocks.common.data.shapes.cube.*;
+import io.github.xfacthd.framedblocks.common.data.shapes.curved.*;
 import io.github.xfacthd.framedblocks.common.data.shapes.door.*;
 import io.github.xfacthd.framedblocks.common.data.shapes.interactive.*;
 import io.github.xfacthd.framedblocks.common.data.shapes.pane.*;
@@ -60,6 +61,9 @@ public enum BlockType implements IBlockType
     FRAMED_INNER_THREEWAY_CORNER                    ( true, false,  true,  true,  true, false, false, ConTexMode.FULL_FACE, Outline.MODEL, ThreewayCornerShapes.INNER),
     FRAMED_DOUBLE_THREEWAY_CORNER                   ( true,  true, false,  true,  true,  true,  true, ConTexMode.FULL_FACE, Outline.SIMPLE, Shapes.block()),
     FRAMED_SLOPE_EDGE                               (false, false,  true,  true,  true, false,  true, ConTexMode.FULL_EDGE, Outline.MODEL, new SlopeEdgeShapes()),
+    FRAMED_CROWN_MOLDING                            (false, false,  true,  true,  true, false, false, null,                 Outline.MODEL,  CurvedShapes.CROWN_MOLDING),
+    FRAMED_INNER_CROWN_MOLDING_CORNER               (false, false,  true,  true,  true, false, false, null,                 Outline.MODEL,  CrownMoldingCornerShapes.INNER),
+    FRAMED_OUTER_CROWN_MOLDING_CORNER               (false, false,  true,  true,  true, false, false, null,                 Outline.MODEL,  CrownMoldingCornerShapes.OUTER),
     FRAMED_ELEVATED_SLOPE_EDGE                      ( true, false,  true,  true,  true, false,  true, ConTexMode.FULL_FACE, Outline.MODEL, ElevatedSlopeEdgeShapes.INSTANCE),
     FRAMED_ELEVATED_DOUBLE_SLOPE_EDGE               ( true,  true, false,  true,  true,  true,  true, ConTexMode.FULL_FACE, Outline.SIMPLE, Shapes.block()),
     FRAMED_STACKED_SLOPE_EDGE                       ( true, false,  true,  true,  true,  true,  true, ConTexMode.FULL_FACE, Outline.MODEL, ElevatedSlopeEdgeShapes.INSTANCE),
@@ -75,6 +79,8 @@ public enum BlockType implements IBlockType
     FRAMED_INNER_THREEWAY_CORNER_SLOPE_EDGE         (false, false,  true,  true,  true, false, false, ConTexMode.FULL_EDGE, Outline.MODEL, ThreewayCornerSlopeEdgeShapes.INNER),
     FRAMED_SLOPE_EDGE_SLAB                          ( true, false,  true,  true,  true, false,  true, ConTexMode.FULL_FACE, Outline.MODEL, new SlopeEdgeSlabShapes()),
     FRAMED_SLOPE_EDGE_PANEL                         ( true, false,  true,  true,  true, false,  true, ConTexMode.FULL_FACE, Outline.MODEL, new SlopeEdgePanelShapes()),
+    FRAMED_ARCH                                     (false, false,  true,  true,  true, false, false, ConTexMode.FULL_FACE, Outline.MODEL,  CurvedShapes.ARCH),
+    FRAMED_INNER_ARCH                               (false, false,  true,  true,  true, false, false, ConTexMode.FULL_FACE, Outline.MODEL,  CurvedShapes.INNER_ARCH),
     FRAMED_SLAB                                     ( true, false,  true,  true,  true, false,  true, ConTexMode.FULL_FACE, Outline.SIMPLE, CommonShapes.SLAB_GENERATOR),
     FRAMED_DOUBLE_SLAB                              ( true, false, false,  true,  true,  true,  true, ConTexMode.FULL_FACE, Outline.SIMPLE, Shapes.block()),
     FRAMED_ADJ_DOUBLE_SLAB                          ( true,  true, false,  true,  true,  true,  true, ConTexMode.FULL_FACE, Outline.SIMPLE, Shapes.block()),
@@ -182,6 +188,8 @@ public enum BlockType implements IBlockType
     FRAMED_PILLAR_SOCKET                            ( true, false,  true,  true,  true, false,  true, ConTexMode.FULL_FACE, Outline.SIMPLE, PillarSocketShapes::generate),
     FRAMED_SPLIT_PILLAR_SOCKET                      ( true, false,  true,  true,  true,  true,  true, ConTexMode.FULL_FACE, Outline.SIMPLE, PillarSocketShapes::generate),
     FRAMED_POST                                     (false, false,  true,  true,  true, false,  true, ConTexMode.DETAILED,  Outline.SIMPLE, PillarShapes.POST),
+    FRAMED_OCTAGONAL_PILLAR                         (false, false,  true,  true,  true, false, false, null,                 Outline.MODEL,  OctagonalPillarShapes::generate),
+    FRAMED_DIAGONAL_BRACE                           (false, false,  true,  true,  true, false, false, null,                 Outline.MODEL,  DiagonalBraceShapes::generate),
     FRAMED_CORBEL                                   (false, false,  true,  true,  true, false, false, null,                 Outline.SIMPLE, CorbelShapes::generate),
     FRAMED_COLLAPSIBLE_BLOCK                        (false,  true,  true,  true,  true, false,  true, ConTexMode.FULL_FACE, Outline.CUSTOM),
     FRAMED_COLLAPSIBLE_COPYCAT_BLOCK                (false,  true,  true,  true,  true, false,  true, ConTexMode.FULL_FACE, Outline.SIMPLE),
