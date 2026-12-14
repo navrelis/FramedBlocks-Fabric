@@ -1,6 +1,7 @@
 package io.github.xfacthd.framedblocks.common.data.facepreds;
 
 import io.github.xfacthd.framedblocks.api.predicate.fullface.FullFacePredicate;
+import net.minecraft.core.Direction;
 import io.github.xfacthd.framedblocks.common.data.BlockType;
 import io.github.xfacthd.framedblocks.common.data.facepreds.door.*;
 import io.github.xfacthd.framedblocks.common.data.facepreds.misc.*;
@@ -131,15 +132,19 @@ public final class FullFacePredicates extends BlockTypeMap<FullFacePredicate>
         put(BlockType.FRAMED_REDSTONE_TORCH, FullFacePredicate.FALSE);
         put(BlockType.FRAMED_REDSTONE_WALL_TORCH, FullFacePredicate.FALSE);
         put(BlockType.FRAMED_BOARD, new BoardFullFacePredicate());
+        put(BlockType.FRAMED_WALL_SHELF, FullFacePredicate.FALSE);
         put(BlockType.FRAMED_CORNER_STRIP, FullFacePredicate.FALSE);
         put(BlockType.FRAMED_LATTICE_BLOCK, FullFacePredicate.FALSE);
         put(BlockType.FRAMED_THICK_LATTICE, FullFacePredicate.FALSE);
         put(BlockType.FRAMED_CHEST, FullFacePredicate.FALSE);
         put(BlockType.FRAMED_SECRET_STORAGE, FullFacePredicate.TRUE);
+        put(BlockType.FRAMED_BARREL, FullFacePredicate.NOT_DIR);
+        put(BlockType.FRAMED_CRAFTING_TABLE, FullFacePredicate.TRUE);
         put(BlockType.FRAMED_TANK, FullFacePredicate.TRUE);
         put(BlockType.FRAMED_BARS, FullFacePredicate.FALSE);
         put(BlockType.FRAMED_PANE, FullFacePredicate.FALSE);
         put(BlockType.FRAMED_HORIZONTAL_PANE, FullFacePredicate.FALSE);
+        put(BlockType.FRAMED_WINDOW_FRAME, FullFacePredicate.FALSE);
         put(BlockType.FRAMED_RAIL_SLOPE, SlopeFullFacePredicate.INSTANCE);
         put(BlockType.FRAMED_POWERED_RAIL_SLOPE, SlopeFullFacePredicate.INSTANCE);
         put(BlockType.FRAMED_DETECTOR_RAIL_SLOPE, SlopeFullFacePredicate.INSTANCE);
@@ -153,15 +158,20 @@ public final class FullFacePredicates extends BlockTypeMap<FullFacePredicate>
         put(BlockType.FRAMED_FANCY_DETECTOR_RAIL_SLOPE, SlopeFullFacePredicate.INSTANCE);
         put(BlockType.FRAMED_FANCY_ACTIVATOR_RAIL_SLOPE, SlopeFullFacePredicate.INSTANCE);
         put(BlockType.FRAMED_FLOWER_POT, FullFacePredicate.FALSE);
+        put(BlockType.FRAMED_TABLE, (state, side) -> side == Direction.UP);
+        put(BlockType.FRAMED_CHAIR, FullFacePredicate.FALSE);
+        put(BlockType.FRAMED_STOOL, FullFacePredicate.FALSE);
         put(BlockType.FRAMED_PILLAR, FullFacePredicate.FALSE);
         put(BlockType.FRAMED_HALF_PILLAR, FullFacePredicate.FALSE);
         put(BlockType.FRAMED_PILLAR_SOCKET, FullFacePredicate.DIR);
         put(BlockType.FRAMED_SPLIT_PILLAR_SOCKET, FullFacePredicate.DIR);
         put(BlockType.FRAMED_POST, FullFacePredicate.FALSE);
+        put(BlockType.FRAMED_CORBEL, FullFacePredicate.FALSE);
         put(BlockType.FRAMED_COLLAPSIBLE_BLOCK, new CollapsibleBlockFullFacePredicate());
         put(BlockType.FRAMED_COLLAPSIBLE_COPYCAT_BLOCK, new CollapsibleCopycatBlockFullFacePredicate());
         put(BlockType.FRAMED_BOUNCY_CUBE, FullFacePredicate.TRUE);
         put(BlockType.FRAMED_REDSTONE_BLOCK, FullFacePredicate.TRUE);
+        put(BlockType.FRAMED_REDSTONE_LAMP, FullFacePredicate.TRUE);
         put(BlockType.FRAMED_PRISM, new PrismFullFacePredicate());
         put(BlockType.FRAMED_ELEVATED_INNER_PRISM, new ElevatedInnerPrismFullFacePredicate());
         put(BlockType.FRAMED_ELEVATED_INNER_DOUBLE_PRISM, new ElevatedInnerDoublePrismFullFacePredicate());
