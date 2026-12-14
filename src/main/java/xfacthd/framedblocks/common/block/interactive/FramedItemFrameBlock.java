@@ -160,7 +160,7 @@ public class FramedItemFrameBlock extends FramedBlock
     }
 
     @Override
-    public ItemStack getCloneItemStack(BlockGetter level, BlockPos pos, BlockState state)
+    public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state)
     {
         if (level.getBlockEntity(pos) instanceof FramedItemFrameBlockEntity be && be.hasItem())
         {

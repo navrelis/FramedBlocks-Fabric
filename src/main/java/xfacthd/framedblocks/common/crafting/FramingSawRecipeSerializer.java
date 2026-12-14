@@ -6,7 +6,6 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.CraftingRecipeCodecs;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 
@@ -25,7 +24,7 @@ public final class FramingSawRecipeSerializer implements RecipeSerializer<Framin
                     "additives",
                     List.of()
             ).forGetter(FramingSawRecipe::getAdditives),
-            CraftingRecipeCodecs.ITEMSTACK_OBJECT_CODEC.fieldOf("result").forGetter(FramingSawRecipe::getResult),
+            ItemStack.ITEM_WITH_COUNT_CODEC.fieldOf("result").forGetter(FramingSawRecipe::getResult),
             ExtraCodecs.strictOptionalField(Codec.BOOL, "disabled", false).forGetter(FramingSawRecipe::isDisabled)
     ).apply(inst, FramingSawRecipe::new));
 

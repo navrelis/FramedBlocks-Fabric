@@ -1,9 +1,8 @@
 package xfacthd.framedblocks.common.crafting;
 
 import net.minecraft.world.item.crafting.RecipeHolder;
-import it.unimi.dsi.fastutil.objects.Object2IntMap;
-import it.unimi.dsi.fastutil.objects.Object2IntOpenCustomHashMap;
-import net.minecraft.Util;
+import it.unimi.dsi.fastutil.objects.Reference2IntMap;
+import it.unimi.dsi.fastutil.objects.Reference2IntOpenHashMap;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.packs.resources.CloseableResourceManager;
 import net.minecraft.world.item.*;
@@ -24,7 +23,7 @@ public final class FramingSawRecipeCache
     private final List<RecipeHolder<FramingSawRecipe>> recipes = new ArrayList<>();
     private final Map<Item, RecipeHolder<FramingSawRecipe>> recipesByResult = new IdentityHashMap<>();
     private final Map<Item, RecipeHolder<FramingSawRecipe>> recipesWithAdditives = new IdentityHashMap<>();
-    private final Object2IntMap<Item> materialValues = new Object2IntOpenCustomHashMap<>(Util.identityStrategy());
+    private final Reference2IntMap<Item> materialValues = new Reference2IntOpenHashMap<>();
 
     public void update(RecipeManager recipeManager)
     {

@@ -428,7 +428,8 @@ public final class ClientTestHarness
                 access -> access.registryOrThrow(Registries.WORLD_PRESET)
                         .getHolderOrThrow(WorldPresets.FLAT)
                         .value()
-                        .createWorldDimensions()
+                        .createWorldDimensions(),
+                mc.screen
         );
         enter(Phase.WAIT_JOIN);
     }

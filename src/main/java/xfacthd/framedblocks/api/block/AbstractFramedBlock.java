@@ -1,9 +1,8 @@
 package xfacthd.framedblocks.api.block;
 
 import com.google.common.base.Preconditions;
-import it.unimi.dsi.fastutil.objects.Object2BooleanMap;
-import it.unimi.dsi.fastutil.objects.Object2BooleanOpenCustomHashMap;
-import net.minecraft.Util;
+import it.unimi.dsi.fastutil.objects.Reference2BooleanMap;
+import it.unimi.dsi.fastutil.objects.Reference2BooleanOpenHashMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -39,7 +38,7 @@ public abstract class AbstractFramedBlock extends Block implements IFramedBlock,
     private final IBlockType blockType;
     private final ShapeProvider shapes;
     private final ShapeProvider occlusionShapes;
-    private final Object2BooleanMap<BlockState> beaconBeamOcclusion;
+    private final Reference2BooleanMap<BlockState> beaconBeamOcclusion;
 
     public AbstractFramedBlock(IBlockType blockType, Properties props)
     {
@@ -283,14 +282,14 @@ public abstract class AbstractFramedBlock extends Block implements IFramedBlock,
         return state.setValue(BlockStateProperties.WATERLOGGED, fluidState.getType() == Fluids.WATER);
     }
 
-    private static Object2BooleanMap<BlockState> computeBeaconBeamOcclusion(ShapeProvider shapes)
+    private static Reference2BooleanMap<BlockState> computeBeaconBeamOcclusion(ShapeProvider shapes)
     {
         if (shapes.isEmpty())
         {
             return null;
         }
 
-        Object2BooleanMap<BlockState> beamColorMasking = new Object2BooleanOpenCustomHashMap<>(Util.identityStrategy());
+        Reference2BooleanMap<BlockState> beamColorMasking = new Reference2BooleanOpenHashMap<>();
 
         shapes.forEach((state, shape) ->
         {

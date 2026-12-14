@@ -160,9 +160,9 @@ public class FramedFlowerPotBlock extends FramedBlock
             pots = new IdentityHashMap<>();
             for (Block block : BuiltInRegistries.BLOCK)
             {
-                if (block instanceof FlowerPotBlock pot && pot.getContent() != Blocks.AIR)
+                if (block instanceof FlowerPotBlock pot && pot.getPotted() != Blocks.AIR)
                 {
-                    pots.put(pot.getContent(), pot);
+                    pots.put(pot.getPotted(), pot);
                 }
             }
             fullPots = pots;
