@@ -392,7 +392,7 @@ public final class FBContent
             FramedChestBlockEntity::new,
             BlockType.FRAMED_CHEST
     );
-    public static final DeferredBlockEntity<FramedBarrelBlockEntity> BE_TYPE_FRAMED_BARREL = registerBlockEntity(
+    public static final RegisteredBE<FramedBarrelBlockEntity> BE_TYPE_FRAMED_BARREL = createBlockEntityType(
             FramedBarrelBlockEntity::new,
             BlockType.FRAMED_BARREL
     );

@@ -3,6 +3,7 @@ package xfacthd.framedblocks.common.block.cube;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.stats.Stats;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.SimpleMenuProvider;
@@ -35,8 +36,16 @@ public class FramedCraftingTableBlock extends FramedBlock
     }
 
     @Override
-    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit)
+    public InteractionResult use(
+            BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit
+    )
     {
+        InteractionResult result = super.use(state, level, pos, player, hand, hit);
+        if (result != InteractionResult.PASS)
+        {
+            return result;
+        }
+
         if (!level.isClientSide())
         {
             player.openMenu(state.getMenuProvider(level, pos));
@@ -46,7 +55,7 @@ public class FramedCraftingTableBlock extends FramedBlock
     }
 
     @Override
-    protected MenuProvider getMenuProvider(BlockState state, Level level, BlockPos pos)
+    public MenuProvider getMenuProvider(BlockState state, Level level, BlockPos pos)
     {
         return new SimpleMenuProvider(
                 (windowId, inv, player) -> new FramedCraftingMenu(windowId, inv, ContainerLevelAccess.create(level, pos)),

@@ -3,6 +3,8 @@ package xfacthd.framedblocks.common.blockentity.special;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Vec3i;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.stats.Stats;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -54,12 +56,19 @@ public class FramedBarrelBlockEntity extends FramedStorageBlockEntity
     }
 
     @Override
+    public void open(ServerPlayer player)
+    {
+        super.open(player);
+        player.awardStat(Stats.CUSTOM.get(Stats.OPEN_BARREL));
+    }
+
+    @Override
     public AbstractContainerMenu createMenu(int windowId, Inventory inv, Player player)
     {
         AbstractContainerMenu menu = super.createMenu(windowId, inv, player);
         if (!isRemoved() && !player.isSpectator())
         {
-            openersCounter.incrementOpeners(player, level(), worldPosition, getBlockState());
+            openersCounter.incrementOpeners(player, level, worldPosition, getBlockState());
         }
         return menu;
     }
@@ -71,7 +80,7 @@ public class FramedBarrelBlockEntity extends FramedStorageBlockEntity
     {
         if (!isRemoved() && !player.isSpectator())
         {
-            openersCounter.decrementOpeners(player, level(), worldPosition, getBlockState());
+            openersCounter.decrementOpeners(player, level, worldPosition, getBlockState());
         }
     }
 
@@ -79,13 +88,13 @@ public class FramedBarrelBlockEntity extends FramedStorageBlockEntity
     {
         if (!isRemoved())
         {
-            openersCounter.recheckOpeners(level(), worldPosition, getBlockState());
+            openersCounter.recheckOpeners(level, worldPosition, getBlockState());
         }
     }
 
     private void updateBlockState(BlockState state, boolean open)
     {
-        level().setBlock(worldPosition, state.setValue(BlockStateProperties.OPEN, open), Block.UPDATE_ALL);
+        level.setBlock(worldPosition, state.setValue(BlockStateProperties.OPEN, open), Block.UPDATE_ALL);
     }
 
     private void playSound(BlockState state, SoundEvent sound)
@@ -94,7 +103,7 @@ public class FramedBarrelBlockEntity extends FramedStorageBlockEntity
         double x = (double) worldPosition.getX() + .5D + (double) normal.getX() / 2D;
         double y = (double) worldPosition.getY() + .5D + (double) normal.getY() / 2D;
         double z = (double) worldPosition.getZ() + .5D + (double) normal.getZ() / 2D;
-        level().playSound(null, x, y, z, sound, SoundSource.BLOCKS, .5F, level().random.nextFloat() * .1F + .9F);
+        level.playSound(null, x, y, z, sound, SoundSource.BLOCKS, .5F, level.random.nextFloat() * .1F + .9F);
     }
 
     @Override

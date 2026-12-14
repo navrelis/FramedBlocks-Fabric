@@ -3,11 +3,7 @@ package xfacthd.framedblocks.common.block.cube;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.stats.Stats;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -17,7 +13,6 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.phys.BlockHitResult;
 import xfacthd.framedblocks.api.block.FramedProperties;
 import xfacthd.framedblocks.api.block.PlacementStateBuilder;
 import xfacthd.framedblocks.api.util.Utils;
@@ -52,17 +47,6 @@ public class FramedBarrelBlock extends FramedStorageBlock
                         BlockStateProperties.FACING, modCtx.getNearestLookingDirection().getOpposite()
                 ))
                 .build();
-    }
-
-    @Override
-    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit)
-    {
-        if (!level.isClientSide() && level.getBlockEntity(pos) instanceof FramedBarrelBlockEntity be)
-        {
-            be.open((ServerPlayer) player);
-            player.awardStat(Stats.CUSTOM.get(Stats.OPEN_BARREL));
-        }
-        return InteractionResult.sidedSuccess(level.isClientSide());
     }
 
     @Override

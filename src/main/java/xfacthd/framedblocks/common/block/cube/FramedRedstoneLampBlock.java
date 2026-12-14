@@ -11,6 +11,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import xfacthd.framedblocks.api.block.FramedProperties;
+import xfacthd.framedblocks.api.block.IFramedBlock;
 import xfacthd.framedblocks.api.block.PlacementStateBuilder;
 import xfacthd.framedblocks.common.block.FramedBlock;
 import xfacthd.framedblocks.common.data.BlockType;
@@ -24,7 +25,9 @@ public class FramedRedstoneLampBlock extends FramedBlock
 {
     public FramedRedstoneLampBlock()
     {
-        super(BlockType.FRAMED_REDSTONE_LAMP, props -> props.lightLevel(state -> state.getValue(BlockStateProperties.LIT) ? 15 : 0));
+        super(BlockType.FRAMED_REDSTONE_LAMP, IFramedBlock.createProperties(BlockType.FRAMED_REDSTONE_LAMP)
+                .lightLevel(state -> state.getValue(BlockStateProperties.LIT) ? 15 : 0)
+        );
         registerDefaultState(defaultBlockState().setValue(BlockStateProperties.LIT, false));
     }
 
