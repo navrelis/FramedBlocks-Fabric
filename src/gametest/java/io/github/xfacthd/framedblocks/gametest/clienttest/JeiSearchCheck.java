@@ -427,7 +427,7 @@ public final class JeiSearchCheck
         double scale = mc.getWindow().getGuiScale();
         Method onMove = MouseHandler.class.getDeclaredMethod("onMove", long.class, double.class, double.class);
         onMove.setAccessible(true);
-        onMove.invoke(mc.mouseHandler, mc.getWindow().handle(), guiX * scale, guiY * scale);
+        onMove.invoke(mc.mouseHandler, mc.getWindow().getWindow(), guiX * scale, guiY * scale);
     }
 
     private void shot(String name)

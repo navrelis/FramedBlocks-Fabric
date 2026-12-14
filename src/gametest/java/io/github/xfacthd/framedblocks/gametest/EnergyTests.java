@@ -253,7 +253,7 @@ public class EnergyTests
         EnergyStorage storage = EnergyStorage.SIDED.find(helper.getLevel(), saw.getBlockPos(), Direction.NORTH);
         if (storage == null)
         {
-            helper.fail("Energy storage lookup returned null");
+            helper.fail(Component.literal("Energy storage lookup returned null"));
             throw new IllegalStateException();
         }
         return storage;
@@ -263,7 +263,7 @@ public class EnergyTests
     {
         if (!Objects.equals(actual, expected))
         {
-            helper.fail("Expected " + name + " to be " + expected + " but was " + actual);
+            helper.fail(Component.literal("Expected " + name + " to be " + expected + " but was " + actual));
         }
     }
 }

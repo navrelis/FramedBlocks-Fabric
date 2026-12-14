@@ -129,7 +129,7 @@ public final class ShowcaseDirector
             pending = onServer(() ->
             {
                 ServerLevel level = mc.getSingleplayerServer().overworld();
-                BlockPos spawn = level.getRespawnData().pos();
+                BlockPos spawn = level.getSharedSpawnPos();
                 int surface = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, spawn.getX(), spawn.getZ());
                 return new BlockPos(spawn.getX(), surface, spawn.getZ());
             });

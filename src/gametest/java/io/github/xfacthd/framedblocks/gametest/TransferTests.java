@@ -926,7 +926,7 @@ public class TransferTests
             int diamond = countItems(top.getItemHandler(), Items.DIAMOND) + countItems(bottom.getItemHandler(), Items.DIAMOND) + countItems(hopper, Items.DIAMOND);
             if (stone != expectedStone || diamond != expectedDiamond)
             {
-                helper.fail("Items were lost or duplicated: " + stone + " stone, " + diamond + " diamonds");
+                helper.fail(Component.literal("Items were lost or duplicated: " + stone + " stone, " + diamond + " diamonds"));
             }
             if (countItems(bottom.getItemHandler(), Items.STONE) == expectedStone && countItems(bottom.getItemHandler(), Items.DIAMOND) == expectedDiamond)
             {
@@ -972,7 +972,7 @@ public class TransferTests
         Storage<ItemVariant> storage = ItemStorage.SIDED.find(helper.getLevel(), helper.absolutePos(pos), side);
         if (!(storage instanceof SlottedStorage<ItemVariant> slotted))
         {
-            helper.fail("Item storage at " + pos + " is missing or not slotted: " + storage);
+            helper.fail(Component.literal("Item storage at " + pos + " is missing or not slotted: " + storage));
             throw new IllegalStateException();
         }
         return slotted;
@@ -1039,7 +1039,7 @@ public class TransferTests
     {
         if (!Objects.equals(actual, expected))
         {
-            helper.fail("Expected " + name + " to be " + expected + " but was " + actual);
+            helper.fail(Component.literal("Expected " + name + " to be " + expected + " but was " + actual));
         }
     }
 

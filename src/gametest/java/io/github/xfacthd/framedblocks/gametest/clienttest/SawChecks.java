@@ -166,7 +166,7 @@ public final class SawChecks
     private BlockPos prepareOnServer()
     {
         ServerLevel level = mc.getSingleplayerServer().overworld();
-        BlockPos spawn = level.getRespawnData().pos();
+        BlockPos spawn = level.getSharedSpawnPos();
         int surface = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, spawn.getX() + ORIGIN_OFFSET_X, spawn.getZ());
         BlockPos base = new BlockPos(spawn.getX() + ORIGIN_OFFSET_X, surface, spawn.getZ());
         for (int dx = -2; dx <= 4; dx++)

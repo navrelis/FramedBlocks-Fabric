@@ -4,7 +4,7 @@ import com.mojang.blaze3d.platform.NativeImage;
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents;
+import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents;
 import net.fabricmc.fabric.api.renderer.v1.Renderer;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.SharedConstants;
@@ -206,7 +206,7 @@ public final class ClientTestHarness
             }
             step(true);
         });
-        WorldRenderEvents.END_MAIN.register(ctx -> onFrame());
+        WorldRenderEvents.LAST.register(ctx -> onFrame());
 
         Thread watchdog = new Thread(this::watchdog, "FBClientTest-Watchdog");
         watchdog.setDaemon(true);
@@ -508,7 +508,7 @@ public final class ClientTestHarness
                 level.setDayTime(6000);
                 level.setWeatherParameters(6000, 0, false, false);
 
-                BlockPos spawn = level.getRespawnData().pos();
+                BlockPos spawn = level.getSharedSpawnPos();
                 int surface = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, spawn.getX(), spawn.getZ());
                 int floor = surface - 1;
                 TestGrid probe = new TestGrid(BlockPos.ZERO);

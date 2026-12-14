@@ -76,9 +76,9 @@ public class LightSourceTests
                 }
                 else
                 {
-                    helper.fail(String.format(
+                    helper.fail(Component.literal(String.format(
                             "%d of %d block types failed:\n%s", failures.size(), states.size(), String.join("\n", failures)
-                    ));
+                    )));
                 }
                 return;
             }
@@ -108,10 +108,7 @@ public class LightSourceTests
         // Some block types deliberately keep the block entity of the block they replace (e.g. bars and panes, which
         // can be swapped for each other without losing their data), the flags of the previous type would leak into
         // the next one
-        if (state.shouldChangedStateKeepBlockEntity(helper.getBlockState(EMISSION_BLOCK)))
-        {
-            helper.setBlock(EMISSION_BLOCK, Blocks.AIR);
-        }
+        helper.setBlock(EMISSION_BLOCK, Blocks.AIR);
         helper.setBlock(EMISSION_BLOCK, state);
         awaitLight(helper);
         // Base emission, also covers replacing the glowing block of the previous type

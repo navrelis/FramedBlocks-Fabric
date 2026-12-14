@@ -71,7 +71,7 @@ public final class TestUtils
     {
         if (!(block instanceof IFramedBlock))
         {
-            helper.fail(String.format("Expected instance of IFramedBlock, got %s", BuiltInRegistries.BLOCK.getKey(block)));
+            helper.fail(Component.literal(String.format("Expected instance of IFramedBlock, got %s", BuiltInRegistries.BLOCK.getKey(block))));
             return false;
         }
         return true;
@@ -350,7 +350,7 @@ public final class TestUtils
 
         if (!((IFramedBlock) block).getBlockType().canOccludeWithSolidCamo())
         {
-            helper.fail(String.format("Block %s can not occlude with a solid camo", BuiltInRegistries.BLOCK.getKey(block)));
+            helper.fail(Component.literal(String.format("Block %s can not occlude with a solid camo", BuiltInRegistries.BLOCK.getKey(block))));
             return false;
         }
         return true;
@@ -526,7 +526,7 @@ public final class TestUtils
     {
         if (!ConfigView.Server.INSTANCE.enableIntangibility())
         {
-            helper.fail("Intangibility is not enabled in the ServerConfig");
+            helper.fail(Component.literal("Intangibility is not enabled in the ServerConfig"));
         }
 
         chainTasks(helper, List.of(
@@ -661,7 +661,7 @@ public final class TestUtils
             }
             catch (Throwable e)
             {
-                helper.fail(String.format("Error while testing particle overrides, likely caused by a misconfigured particle override:\n%s", e));
+                helper.fail(Component.literal(String.format("Error while testing particle overrides, likely caused by a misconfigured particle override:\n%s", e)));
             }
 
             assertTrue(helper, INTANGIBILITY_BLOCK, hit, () -> String.format("Block '%s' doesn't handle hit particles", state.getBlock()));

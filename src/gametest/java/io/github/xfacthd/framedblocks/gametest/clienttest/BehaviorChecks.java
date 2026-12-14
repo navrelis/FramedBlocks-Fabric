@@ -123,7 +123,7 @@ public final class BehaviorChecks
             pending = onServer(() ->
             {
                 ServerLevel level = mc.getSingleplayerServer().overworld();
-                BlockPos spawn = level.getRespawnData().pos();
+                BlockPos spawn = level.getSharedSpawnPos();
                 int surface = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, spawn.getX(), spawn.getZ());
                 return new BlockPos(spawn.getX(), surface, spawn.getZ() + ORIGIN_OFFSET_Z);
             });
@@ -459,7 +459,7 @@ public final class BehaviorChecks
             {
                 for (Direction side : new Direction[] { Direction.UP, Direction.NORTH, Direction.EAST })
                 {
-                    mc.level.addBreakingBlockEffect(pos, side);
+                    mc.particleEngine.crack(pos, side);
                 }
             }
             LOGGER.info("Behaviour check destroy_and_hit_particles: crack() on {} positions, particles {} -> {}", targets.size(), particlesBefore, particleCount());
