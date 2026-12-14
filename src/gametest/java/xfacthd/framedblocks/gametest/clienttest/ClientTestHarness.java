@@ -1110,6 +1110,8 @@ public final class ClientTestHarness
         {
             Method selectTab = CreativeModeInventoryScreen.class.getDeclaredMethod("selectTab", CreativeModeTab.class);
             selectTab.setAccessible(true);
+            // Mod tabs are on the second page of the Fabric tab bar
+            ((net.fabricmc.fabric.impl.client.itemgroup.CreativeGuiExtensions) screen).fabric_nextPage();
             selectTab.invoke(screen, FBContent.MAIN_TAB);
         }
         catch (ReflectiveOperationException | RuntimeException e)
