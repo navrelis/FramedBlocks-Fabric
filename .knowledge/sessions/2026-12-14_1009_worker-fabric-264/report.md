@@ -9,3 +9,11 @@
 ## Update
 - 2b0c2ad29: fabric-262's 101b6aa59 merged, compileJava green (one-line fix in FramedFancyPoweredRailBlock). fcb70be0f: compileGametestJava green (log F:/wt/f264-build.log, exit 0).
 - runClientTest FAILED (F:/wt/f264-client.log): common mixin MixinChorusFlowerBlock framedblocks$growOnFramedBlock matches 0 targets; reported to fabric-262, waiting. Client smoke test UNVERIFIED.
+## Done (final)
+- 37358d884: fabric-262's fe0c1ade4 merged, stale client mixins updated (ClientPacketListener lambda, particle pass, getLightCoords, RenderSectionRegion level type), BlockPictureInPictureRenderer fetches the feature dispatcher lazily.
+- runClientTest Indigo: "Client smoke test finished with result PASS" (F:/wt/f264-client.log, exit 0).
+- runClientTest -Pcompat_runtime=sodium (sodium 0.9.4+mc26.1.2): PASS (F:/wt/f264-sodium.log, exit 0).
+## Open points
+- Screenshots not looked at; ghost preview after particles and block preview transparency (dropped force_solid) not checked visually.
+- AccessorWrapperBlockStateModel was listed as stale by fabric-262 but unchanged: the client starts and passes with it.
+- Server and server gametests: fabric-262's part, not run here. No background tasks running.
