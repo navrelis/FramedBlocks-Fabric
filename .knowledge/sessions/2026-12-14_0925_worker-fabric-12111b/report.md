@@ -11,3 +11,4 @@
 - Step 3 in progress: shapes ported from the NeoForge fork (a28f8f7b2 furniture+functional, next commit arcs/moldings/pillar/brace), two commits instead of four (shared files). compileJava EXIT 0. PredicateMapTests ported; quickTest running in the background, UNVERIFIED.
 - BlockType set equals NeoForge 1.21.11; vs mc/1.21.1 it lacks banners/boards variants/glowing cube and has board/copper lantern/torches (upstream version differences).
 - Lead is now local_1752dd60-174c-4d39-9c78-d95edc874895.
+- quickTest after shapes: CLIENT PASS, GAMETEST 712/744 with 5 beacon tint failures (missing NON_TINTING entries); fixed, runGameTest rerunning, UNVERIFIED.
