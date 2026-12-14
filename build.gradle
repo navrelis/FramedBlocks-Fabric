@@ -16,8 +16,8 @@ java {
     withSourcesJar()
 }
 
-// Dev runtime only: Sodium 0.5.x refuses to start when the LWJGL jar of the dev environment reports 3.3.2-snapshot instead
-// of 3.3.1 (Sodium issue 2561), although the jar is the 3.3.1 one Minecraft 1.20.1 ships. Only used when Sodium is requested
+// Dev runtime only: Sodium 0.4.x refuses to start when the LWJGL jar of the dev environment reports 3.3.2-snapshot instead
+// of 3.3.1 (Sodium issue 2561), although the jar is the 3.3.1 one Minecraft 1.19.4 ships. Only used when Sodium is requested
 var sodiumRequested = (findProperty('compat_runtime')?.toString()?.toLowerCase() ?: 'false').split(',').collect { it.trim() }.contains('sodium')
 
 loom {
@@ -91,7 +91,6 @@ repositories {
         url = 'https://maven.blamejared.com/'
         content {
             includeGroup('mezz.jei')
-            includeGroup('net.mezzdev.config')
         }
     }
     maven {
@@ -141,7 +140,7 @@ dependencies {
     modApi "fuzs.forgeconfigapiport:forgeconfigapiport-fabric:${forgeconfigapiport_version}"
     include "fuzs.forgeconfigapiport:forgeconfigapiport-fabric:${forgeconfigapiport_version}"
 
-    // Upstream uses javax.annotation.Nullable in 35 files, Forge provided jsr305 transitively, Minecraft 1.20.1 does not. Compile time only
+    // Upstream uses javax.annotation.Nullable in 35 files, Forge provided jsr305 transitively, Minecraft 1.19.4 does not. Compile time only
     compileOnly "com.google.code.findbugs:jsr305:3.0.2"
 
     // Optional integrations, none of these are required at runtime
@@ -158,7 +157,6 @@ dependencies {
     modCompileOnly("maven.modrinth:moonlight:${moonlight_version}") { transitive = false }
 
     modCompileOnly("maven.modrinth:diagonal-fences:${diagonal_fences_version}") { transitive = false }
-    modCompileOnly("maven.modrinth:diagonal-windows:${diagonal_windows_version}") { transitive = false }
 
     modCompileOnly "teamreborn:energy:${team_reborn_energy_version}"
 
@@ -167,15 +165,13 @@ dependencies {
 
     // Set compat_runtime=true to run JEI, EMI, REI and Jade in the dev client, or a comma-separated subset (e.g. jei,jade).
     // Sodium and Continuity are not part of "true" and have to be requested explicitly (e.g. sodium or jei,sodium,continuity).
-    // Sodium 0.5.x on 1.20.1 does not implement the Fabric Rendering API, so requesting sodium also adds Indium
+    // Sodium 0.4.x on 1.19.4 does not implement the Fabric Rendering API, so requesting sodium also adds Indium
     var compatRuntime = findProperty('compat_runtime')?.toString()?.toLowerCase() ?: 'false'
     var compatRuntimeAll = compatRuntime == 'true'
     var compatRuntimeSet = compatRuntime.split(',').collect { it.trim() }
     if (compatRuntimeAll || compatRuntimeSet.contains('jei'))
     {
         modLocalRuntime "mezz.jei:jei-${jei_mc_version}-fabric:${jei_version}"
-        // JEI needs mezz_config at runtime, it is a separate artifact on the same maven
-        modLocalRuntime "net.mezzdev.config:mezz_config-${jei_mc_version}-fabric:${mezz_config_version}"
     }
     if (compatRuntimeAll || compatRuntimeSet.contains('emi'))
     {
@@ -199,40 +195,6 @@ dependencies {
     if (compatRuntimeSet.contains('continuity'))
     {
         modLocalRuntime "maven.modrinth:continuity:${continuity_version}"
-    }
-    // Porting Lib (bundled by Create and other ports) injects BlockExtensions with default methods such as
-    // hidesNeighborFace into Block. Only its extensions module is loaded: Create itself doesn't start in the dev
-    // client. The module is taken from Create's jar-in-jar libraries, Porting Lib's own maven no longer has it.
-    // The jar is downloaded directly, resolving a configuration here would break Loom's remapped mod repository
-    if (compatRuntimeSet.contains('portinglib'))
-    {
-        var createJijDir = layout.buildDirectory.dir('compat-runtime/portinglib').get().asFile
-        var createJar = layout.buildDirectory.file("compat-runtime/create-fabric-${create_version}.jar").get().asFile
-        if (!createJar.exists())
-        {
-            createJar.parentFile.mkdirs()
-            var encodedVersion = URLEncoder.encode(create_version.toString(), 'UTF-8')
-            new URL("https://api.modrinth.com/maven/maven/modrinth/create-fabric/${encodedVersion}/create-fabric-${encodedVersion}.jar")
-                    .withInputStream { input -> createJar.withOutputStream { it << input } }
-        }
-        copy {
-            from(zipTree(createJar)) {
-                include 'META-INF/jars/base-*.jar'
-                eachFile { path = name }
-            }
-            into createJijDir
-            includeEmptyDirs = false
-        }
-        // Porting Lib Base bundles the modules it needs (extensions included), they are extracted as well
-        copy {
-            from(zipTree(fileTree(createJijDir) { include 'base-*.jar' }.singleFile)) {
-                include 'META-INF/jars/porting_lib_*.jar', 'META-INF/jars/reach-entity-attributes-*.jar'
-                eachFile { path = name }
-            }
-            into createJijDir
-            includeEmptyDirs = false
-        }
-        modLocalRuntime fileTree(createJijDir) { include '*.jar' }
     }
 }
 
