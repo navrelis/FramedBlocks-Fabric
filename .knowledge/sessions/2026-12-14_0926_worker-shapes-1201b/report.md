@@ -77,3 +77,6 @@
 - Note: quickTest can fail randomly: the known-failing-test skip sometimes skips 0 (mod init order in dev).
 - Tooling: session scratchpad s/step.sh (EXCL= for files absent on 1.20.1, check that nothing is silently skipped), adv.js fixes advancement item predicates.
 - No background tasks of this worker are running.
+
+## Last compile
+- After the pillar/brace adaptation (8bf6ab264): exit 0 0 . exit 0 = compiles.
