@@ -21,7 +21,7 @@ import net.minecraft.client.renderer.block.model.BlockStateModel;
 import net.minecraft.client.renderer.block.model.SimpleModelWrapper;
 import net.minecraft.client.renderer.block.model.SingleVariant;
 import net.minecraft.client.renderer.block.model.multipart.MultiPartModel;
-import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.ModelManager;
 import net.minecraft.client.resources.model.WeightedVariants;
@@ -175,7 +175,7 @@ public final class ModelHelper
     /**
      * Replacement for NeoForge's {@code BlockModelPart#getRenderType(BlockState)}
      */
-    public static ChunkSectionLayer getRenderType(BlockModelPart part, BlockState state)
+    public static RenderType getRenderType(BlockModelPart part, BlockState state)
     {
         if (part instanceof ExtendedBlockModelPart extended)
         {
@@ -258,7 +258,7 @@ public final class ModelHelper
     {
         if (part instanceof ExtendedBlockModelPart extended)
         {
-            ChunkSectionLayer layer = state != null ? extended.getRenderType(state) : fixedRenderLayer(extended);
+            RenderType layer = state != null ? extended.getRenderType(state) : fixedRenderLayer(extended);
             emitQuads(extended, layer, toFabricTriState(extended.ambientOcclusion()), emitter, cullTest);
         }
         else
@@ -277,7 +277,7 @@ public final class ModelHelper
     @SuppressWarnings("ForLoopReplaceableByForEach")
     public static void emitQuads(
             BlockModelPart part,
-            @Nullable ChunkSectionLayer layer,
+            @Nullable RenderType layer,
             net.fabricmc.fabric.api.util.TriState ao,
             QuadEmitter emitter,
             Predicate<@Nullable Direction> cullTest
@@ -297,13 +297,13 @@ public final class ModelHelper
     }
 
     /**
-     * Emits a single quad, see {@link #emitQuads(BlockModelPart, ChunkSectionLayer, net.fabricmc.fabric.api.util.TriState, QuadEmitter, Predicate)}
+     * Emits a single quad, see {@link #emitQuads(BlockModelPart, RenderType, net.fabricmc.fabric.api.util.TriState, QuadEmitter, Predicate)}
      */
     public static void emitQuad(
             QuadEmitter emitter,
             BakedQuad quad,
             @Nullable Direction cullFace,
-            @Nullable ChunkSectionLayer layer,
+            @Nullable RenderType layer,
             net.fabricmc.fabric.api.util.TriState ao
     )
     {
@@ -321,7 +321,7 @@ public final class ModelHelper
     }
 
     @Nullable
-    private static ChunkSectionLayer fixedRenderLayer(ExtendedBlockModelPart part)
+    private static RenderType fixedRenderLayer(ExtendedBlockModelPart part)
     {
         if (part instanceof FixedLayerModelPart fixed)
         {
@@ -491,7 +491,7 @@ public final class ModelHelper
         }
     }
 
-    private record CaptureGroup(@Nullable ChunkSectionLayer layer, net.fabricmc.fabric.api.util.TriState ao, boolean emissive) { }
+    private record CaptureGroup(@Nullable RenderType layer, net.fabricmc.fabric.api.util.TriState ao, boolean emissive) { }
 
     private ModelHelper() { }
 }

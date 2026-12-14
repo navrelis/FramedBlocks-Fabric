@@ -1,5 +1,6 @@
 package io.github.xfacthd.framedblocks.common.capability.fluid;
 
+import net.minecraft.nbt.NbtOps;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.core.HolderLookup;
 import io.github.xfacthd.framedblocks.common.blockentity.special.FramedTankBlockEntity;

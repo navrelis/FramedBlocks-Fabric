@@ -10,7 +10,7 @@ import it.unimi.dsi.fastutil.objects.Object2ObjectMap;
 import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.block.model.BlockModelPart;
-import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.core.Direction;
 import net.minecraft.util.TriState;
 import net.minecraft.world.level.block.state.BlockState;
@@ -29,7 +29,7 @@ record BlockOverlayCacheKey(
         @Nullable BlockState partState,
         boolean secondPart,
         BlockOverlay overlay,
-        ChunkSectionLayer chunkLayer,
+        RenderType chunkLayer,
         TriState ambientOcclusion,
         boolean emissive,
         List<Bounds> bounds
@@ -58,25 +58,25 @@ record BlockOverlayCacheKey(
             outerState = ModelWrappingManager.tryGetStateMerger(outerState.getBlock()).apply(outerState);
         }
         BlockState keyPartState = metadata.stateDependent() ? partState : null;
-        ChunkSectionLayer chunkLayer = computeChunkLayer(partState, overlay, sourceParts);
+        RenderType chunkLayer = computeChunkLayer(partState, overlay, sourceParts);
         TriState ambientOcclusion = computeAmbientOcclusion(sourceParts);
         return new BlockOverlayCacheKey(outerState, keyPartState, secondPart, overlay, chunkLayer, ambientOcclusion, emissive, bounds);
     }
 
-    private static ChunkSectionLayer computeChunkLayer(BlockState state, BlockOverlay overlay, List<BlockModelPart> parts)
+    private static RenderType computeChunkLayer(BlockState state, BlockOverlay overlay, List<BlockModelPart> parts)
     {
         if (overlay.translucent())
         {
-            return ChunkSectionLayer.TRANSLUCENT;
+            return RenderType.translucent();
         }
         for (BlockModelPart part : parts)
         {
-            if (ModelHelper.getRenderType(part, state) == ChunkSectionLayer.TRANSLUCENT)
+            if (ModelHelper.getRenderType(part, state) == RenderType.translucent())
             {
-                return ChunkSectionLayer.TRANSLUCENT;
+                return RenderType.translucent();
             }
         }
-        return ChunkSectionLayer.CUTOUT;
+        return RenderType.cutout();
     }
 
     private static TriState computeAmbientOcclusion(List<BlockModelPart> parts)

@@ -1,6 +1,6 @@
 package io.github.xfacthd.framedblocks.platform.model;
 
-import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
+import net.minecraft.client.renderer.RenderType;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -16,5 +16,5 @@ public interface FixedLayerModelPart
      * {@return the render layer of this part or {@code null} to use the layer of the block being rendered}
      */
     @Nullable
-    ChunkSectionLayer fixedRenderLayer();
+    RenderType fixedRenderLayer();
 }

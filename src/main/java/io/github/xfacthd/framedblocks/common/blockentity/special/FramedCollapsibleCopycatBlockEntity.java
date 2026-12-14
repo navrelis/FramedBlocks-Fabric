@@ -1,7 +1,6 @@
 package io.github.xfacthd.framedblocks.common.blockentity.special;
 
 import io.github.xfacthd.framedblocks.api.block.blockentity.FramedBlockEntity;
-import io.github.xfacthd.framedblocks.api.block.blockentity.NetworkValueInput;
 import io.github.xfacthd.framedblocks.api.blueprint.BlueprintData;
 import io.github.xfacthd.framedblocks.common.FBContent;
 import io.github.xfacthd.framedblocks.common.blockentity.PackedCollapsibleBlockOffsets;
@@ -173,8 +172,8 @@ public class FramedCollapsibleCopycatBlockEntity extends FramedBlockEntity imple
         {
             packedOffsets = packed;
 
-            input.requestRenderUpdate();
-            input.requestCullingUpdate();
+            needUpdate = true;
+            updateCulling(true, false);
         }
 
         occludesBeacon = nbt.getBooleanOr("occludesBeacon", true);

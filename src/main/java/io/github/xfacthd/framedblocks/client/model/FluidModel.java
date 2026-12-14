@@ -102,7 +102,7 @@ public final class FluidModel
             quads[i] = List.copyOf(quads[i]);
         }
 
-        ChunkSectionLayer chunkLayer = ItemBlockRenderTypes.getRenderLayer(fluid.defaultFluidState());
+        RenderType chunkLayer = ItemBlockRenderTypes.getRenderLayer(fluid.defaultFluidState());
         return new SingleVariant(new CapturedBlockModelPart(quads, TriState.FALSE, stillSprite, chunkLayer));
     }
 

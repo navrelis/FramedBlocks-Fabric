@@ -1,7 +1,6 @@
 package io.github.xfacthd.framedblocks.common.blockentity.special;
 
 import io.github.xfacthd.framedblocks.api.block.blockentity.FramedBlockEntity;
-import io.github.xfacthd.framedblocks.api.block.blockentity.NetworkValueInput;
 import io.github.xfacthd.framedblocks.api.blueprint.BlueprintData;
 import io.github.xfacthd.framedblocks.common.FBContent;
 import io.github.xfacthd.framedblocks.common.data.component.TargetColor;
@@ -85,7 +84,7 @@ public class FramedTargetBlockEntity extends FramedBlockEntity
             if (overlayColor != color)
             {
                 overlayColor = color;
-                input.requestRenderUpdate();
+                colored = true;
             }
         }
         return super.readFromDataPacket(nbt, lookupProvider) || colored;

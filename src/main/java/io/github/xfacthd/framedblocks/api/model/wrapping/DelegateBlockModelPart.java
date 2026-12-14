@@ -57,7 +57,7 @@ public interface DelegateBlockModelPart extends ExtendedBlockModelPart, FixedLay
     // Fabric: render layer of the wrapped part for emission without block state context
     @Nullable
     @Override
-    default ChunkSectionLayer fixedRenderLayer()
+    default RenderType fixedRenderLayer()
     {
         return wrapped() instanceof FixedLayerModelPart fixed ? fixed.fixedRenderLayer() : null;
     }

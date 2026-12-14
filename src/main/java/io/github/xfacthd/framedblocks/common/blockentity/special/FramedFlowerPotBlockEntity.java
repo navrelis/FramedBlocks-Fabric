@@ -1,7 +1,6 @@
 package io.github.xfacthd.framedblocks.common.blockentity.special;
 
 import io.github.xfacthd.framedblocks.api.block.blockentity.FramedBlockEntity;
-import io.github.xfacthd.framedblocks.api.block.blockentity.NetworkValueInput;
 import io.github.xfacthd.framedblocks.api.blueprint.BlueprintData;
 import io.github.xfacthd.framedblocks.common.FBContent;
 import io.github.xfacthd.framedblocks.common.data.component.PottedFlower;
@@ -110,7 +109,6 @@ public class FramedFlowerPotBlockEntity extends FramedBlockEntity
         if (flower != flowerBlock)
         {
             flowerBlock = flower;
-            input.requestRenderUpdate();
         }
     }
 

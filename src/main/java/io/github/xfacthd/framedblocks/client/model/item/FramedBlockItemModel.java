@@ -185,7 +185,7 @@ public final class FramedBlockItemModel extends AbstractFramedBlockItemModel
             RANDOM.setSeed(42);
             for (BlockModelPart modelPart : ModelHelper.collectParts(model, level, BlockPos.ZERO, state, RANDOM))
             {
-                ChunkSectionLayer chunkLayer = ModelHelper.getRenderType(modelPart, state);
+                RenderType chunkLayer = ModelHelper.getRenderType(modelPart, state);
                 TriState ao = ModelHelper.toFabricTriState(ModelHelper.ambientOcclusion(modelPart));
                 for (Direction face : DIRECTIONS)
                 {

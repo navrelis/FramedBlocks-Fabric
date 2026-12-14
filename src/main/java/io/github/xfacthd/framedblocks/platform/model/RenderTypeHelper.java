@@ -1,7 +1,6 @@
 package io.github.xfacthd.framedblocks.platform.model;
 
 import net.minecraft.client.renderer.Sheets;
-import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 import net.minecraft.client.renderer.RenderType;
 
 /**
@@ -16,13 +15,10 @@ public final class RenderTypeHelper
      * Same mapping as vanilla's {@code ItemBlockRenderTypes#getRenderType(BlockState)} and NeoForge's helper:
      * translucent layers use the translucent block-item sheet, everything else the cutout block sheet
      */
-    public static RenderType getEntityRenderType(ChunkSectionLayer layer)
+    public static RenderType getEntityRenderType(RenderType layer)
     {
-        return switch (layer)
-        {
-            case SOLID, CUTOUT, CUTOUT_MIPPED -> Sheets.cutoutBlockSheet();
-            case TRANSLUCENT, TRIPWIRE -> Sheets.translucentItemSheet();
-        };
+        boolean translucent = layer == RenderType.translucent() || layer == RenderType.tripwire();
+        return translucent ? Sheets.translucentItemSheet() : Sheets.cutoutBlockSheet();
     }
 
     private RenderTypeHelper() { }

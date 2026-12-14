@@ -369,6 +369,7 @@ public class FramedDoubleBlockEntity extends FramedBlockEntity
         super.writeToDataPacket(nbt, lookupProvider);
 
         nbt.put(CAMO_TWO_NBT_KEY, CamoContainerHelper.writeToNetwork(camoContainer));
+        nbt.storeNullable(CAMO_DIR_TWO_NBT_KEY, FramedCodecs.DIRECTION_BY_INT, camoOrientation);
     }
 
     @Override
@@ -389,6 +390,13 @@ public class FramedDoubleBlockEntity extends FramedBlockEntity
             updateCulling(true, false);
         }
 
+        Direction newOrientation = nbt.read(CAMO_DIR_TWO_NBT_KEY, FramedCodecs.DIRECTION_BY_INT).orElse(null);
+        if (newOrientation != camoOrientation)
+        {
+            camoOrientation = newOrientation;
+            needUpdate = true;
+        }
+
         return super.readFromDataPacket(nbt, lookupProvider) || needUpdate;
     }
 
@@ -398,6 +406,7 @@ public class FramedDoubleBlockEntity extends FramedBlockEntity
         CompoundTag nbt = super.getUpdateTag(provider);
 
         nbt.put(CAMO_TWO_NBT_KEY, CamoContainerHelper.writeToNetwork(camoContainer));
+        nbt.storeNullable(CAMO_DIR_TWO_NBT_KEY, FramedCodecs.DIRECTION_BY_INT, camoOrientation);
 
         return nbt;
     }
@@ -409,9 +418,11 @@ public class FramedDoubleBlockEntity extends FramedBlockEntity
         CamoContainer<?, ?> newCamo = CamoContainerHelper.readFromNetwork(nbt.getCompoundOrEmpty(CAMO_TWO_NBT_KEY));
         if (!newCamo.equals(camoContainer))
         {
-            camoOrientation = newOrientation;
-            input.requestRenderUpdate();
+            camoContainer = newCamo;
+            changed = true;
         }
+        camoOrientation = nbt.read(CAMO_DIR_TWO_NBT_KEY, FramedCodecs.DIRECTION_BY_INT).orElse(null);
+        return changed;
     }
 
     /*
@@ -453,6 +464,7 @@ public class FramedDoubleBlockEntity extends FramedBlockEntity
     {
         super.removeComponentsFromTag(tag);
         tag.remove(CAMO_TWO_NBT_KEY);
+        tag.remove(CAMO_DIR_TWO_NBT_KEY);
     }
 
     @Override
@@ -476,6 +488,7 @@ public class FramedDoubleBlockEntity extends FramedBlockEntity
     public void saveAdditional(CompoundTag nbt, HolderLookup.Provider provider)
     {
         nbt.put(CAMO_TWO_NBT_KEY, CamoContainerHelper.writeToDisk(camoContainer));
+        nbt.storeNullable(CAMO_DIR_TWO_NBT_KEY, Direction.CODEC, camoOrientation);
 
         super.saveAdditional(nbt, provider);
     }
@@ -485,5 +498,6 @@ public class FramedDoubleBlockEntity extends FramedBlockEntity
     {
         super.loadAdditional(nbt, provider);
         camoContainer = loadAndValidateCamo(nbt, CAMO_TWO_NBT_KEY);
+        camoOrientation = nbt.read(CAMO_DIR_TWO_NBT_KEY, Direction.CODEC).orElse(null);
     }
 }

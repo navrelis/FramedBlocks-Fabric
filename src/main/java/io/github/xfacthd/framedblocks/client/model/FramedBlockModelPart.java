@@ -57,7 +57,7 @@ public record FramedBlockModelPart(
     }
 
     @Override
-    public ChunkSectionLayer fixedRenderLayer()
+    public RenderType fixedRenderLayer()
     {
         return chunkLayer;
     }

@@ -218,8 +218,6 @@ public final class FBClient implements ClientModInitializer
         TooltipComponentCallback.EVENT.register(data -> data instanceof BlockPreviewTooltipComponent.Component component ? new BlockPreviewTooltipComponent(component) : null);
     }
 
-    {
-    }
 
     private static void registerClientEffects()
     {

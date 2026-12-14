@@ -1,5 +1,6 @@
 package io.github.xfacthd.framedblocks.api.block.blockentity;
 
+import net.minecraft.nbt.CompoundTag;
 import io.github.xfacthd.framedblocks.api.block.IBlockType;
 import io.github.xfacthd.framedblocks.api.block.IFramedBlock;
 import io.github.xfacthd.framedblocks.api.block.overlay.BlockOverlay;
@@ -28,8 +29,6 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.MapColor;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -51,19 +50,19 @@ import java.util.function.Function;
  *     <li>{@link BlockEntity#setLevel(Level)}</li>
  *     <li>{@link BlockEntity#setBlockState(BlockState)}</li>
  *     <li>{@link BlockEntity#getUpdateTag(HolderLookup.Provider)} via {@link WrappedFramedBlockEntity#getUpdateTag(HolderLookup.Provider, Function)}</li>
- *     <li>{@code BlockEntity#handleUpdateTag(ValueInput)} via {@link WrappedFramedBlockEntity#handleUpdateTag(ValueInput, Consumer)}</li>
- *     <li>{@code BlockEntity#onDataPacket(Connection, ValueInput)} via {@link WrappedFramedBlockEntity#onDataPacket(Connection, ValueInput, BiConsumer)}</li>
+ *     <li>{@code BlockEntity#handleUpdateTag(CompoundTag, HolderLookup.Provider)} via {@link WrappedFramedBlockEntity#handleUpdateTag(CompoundTag, HolderLookup.Provider, BiConsumer)}</li>
+ *     <li>{@code BlockEntity#onDataPacket(Connection, CompoundTag, HolderLookup.Provider)} via {@link WrappedFramedBlockEntity#onDataPacket(Connection, CompoundTag, HolderLookup.Provider, BiConsumer)}</li>
  *     <li>{@link FramedBlockEntity#getModelData()}</li>
  *     <li>{@code BlockEntity#onLoad()} via {@link WrappedFramedBlockEntity#onLoadInternal()} before calling the super method</li>
  *     <li>{@link BlockEntity#collectImplicitComponents(DataComponentMap.Builder)} via {@link WrappedFramedBlockEntity#collectImplicitComponentsForDelegate(DataComponentMap.Builder)}</li>
  *     <li>{@link BlockEntity#applyImplicitComponents(DataComponentGetter)} via {@link WrappedFramedBlockEntity#applyImplicitComponentsForDelegate(DataComponentGetter)}</li>
- *     <li>{@link BlockEntity#removeComponentsFromTag(ValueOutput)}</li>
- *     <li>{@link BlockEntity#loadAdditional(ValueInput)} via {@link WrappedFramedBlockEntity#loadAdditionalInternal(ValueInput)}</li>
- *     <li>{@link BlockEntity#saveAdditional(ValueOutput)} via {@link WrappedFramedBlockEntity#saveAdditionalInternal(ValueOutput)}</li>
+ *     <li>{@link BlockEntity#removeComponentsFromTag(CompoundTag)}</li>
+ *     <li>{@link BlockEntity#loadAdditional(CompoundTag, HolderLookup.Provider)} via {@link WrappedFramedBlockEntity#loadAdditionalInternal(CompoundTag, HolderLookup.Provider)}</li>
+ *     <li>{@link BlockEntity#saveAdditional(CompoundTag, HolderLookup.Provider)} via {@link WrappedFramedBlockEntity#saveAdditionalInternal(CompoundTag, HolderLookup.Provider)}</li>
  * </ul>
  * If the BE being extended to implement this interface does not already override {@link BlockEntity#getUpdatePacket()} to return a non-null value,
- * then it has to be overridden to return {@link WrappedFramedBlockEntity#getUpdatePacket()} and {@code BlockEntity#onDataPacket(Connection, ValueInput)}
- * has to be overridden to only delegate to {@link WrappedFramedBlockEntity#onDataPacket(Connection, ValueInput)} without a super call.
+ * then it has to be overridden to return {@link WrappedFramedBlockEntity#getUpdatePacket()} and {@code BlockEntity#onDataPacket(Connection, CompoundTag, HolderLookup.Provider)}
+ * has to be overridden to only delegate to {@link WrappedFramedBlockEntity#onDataPacket(Connection, CompoundTag, HolderLookup.Provider)} without a super call.
  */
 @SuppressWarnings("deprecation")
 public non-sealed interface DelegatingFramedBlockEntity extends IFramedBlockEntity

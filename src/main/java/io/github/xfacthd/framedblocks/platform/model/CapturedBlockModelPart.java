@@ -3,7 +3,7 @@ package io.github.xfacthd.framedblocks.platform.model;
 import io.github.xfacthd.framedblocks.api.model.ExtendedBlockModelPart;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.block.model.BakedQuad;
-import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.Direction;
 import net.minecraft.util.TriState;
@@ -29,7 +29,7 @@ public record CapturedBlockModelPart(
         List<BakedQuad>[] quads,
         TriState ambientOcclusion,
         TextureAtlasSprite particleIcon,
-        @Nullable ChunkSectionLayer layer
+        @Nullable RenderType layer
 ) implements ExtendedBlockModelPart, FixedLayerModelPart
 {
     @Override
@@ -45,14 +45,14 @@ public record CapturedBlockModelPart(
     }
 
     @Override
-    public ChunkSectionLayer getRenderType(BlockState state)
+    public RenderType getRenderType(BlockState state)
     {
         return layer != null ? layer : ItemBlockRenderTypes.getChunkRenderType(state);
     }
 
     @Override
     @Nullable
-    public ChunkSectionLayer fixedRenderLayer()
+    public RenderType fixedRenderLayer()
     {
         return layer;
     }

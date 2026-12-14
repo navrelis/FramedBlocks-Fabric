@@ -1,7 +1,6 @@
 package io.github.xfacthd.framedblocks.common.blockentity.special;
 
 import io.github.xfacthd.framedblocks.api.block.blockentity.FramedBlockEntity;
-import io.github.xfacthd.framedblocks.api.block.blockentity.NetworkValueInput;
 import io.github.xfacthd.framedblocks.api.blueprint.BlueprintData;
 import io.github.xfacthd.framedblocks.api.util.DirUtils;
 import io.github.xfacthd.framedblocks.common.FBContent;
@@ -251,8 +250,8 @@ public class FramedCollapsibleBlockEntity extends FramedBlockEntity implements I
         {
             packedOffsets = packed;
 
-            input.requestRenderUpdate();
-            input.requestCullingUpdate();
+            needUpdate = true;
+            updateCulling(true, false);
         }
 
         int faceIdx = nbt.getByteOr("face", (byte) -1);

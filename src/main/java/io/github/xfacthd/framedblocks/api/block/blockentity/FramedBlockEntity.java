@@ -1,6 +1,7 @@
 package io.github.xfacthd.framedblocks.api.block.blockentity;
 
 import com.mojang.logging.LogUtils;
+import io.github.xfacthd.framedblocks.api.util.FramedCodecs;
 import io.github.xfacthd.framedblocks.api.FramedBlocksAPI;
 import io.github.xfacthd.framedblocks.api.block.FramedProperties;
 import io.github.xfacthd.framedblocks.api.block.IBlockType;
@@ -1073,7 +1074,7 @@ public non-sealed class FramedBlockEntity extends BlockEntity implements IFramed
     public CompoundTag getUpdateTag(HolderLookup.Provider provider)
     {
         CompoundTag nbt = super.getUpdateTag(provider);
-        writeToDataPacket(nbt, provider);
+        writeSyncData(nbt, provider);
         return nbt;
     }
 
@@ -1094,8 +1095,17 @@ public non-sealed class FramedBlockEntity extends BlockEntity implements IFramed
     @Override
     public void handleUpdateTag(CompoundTag nbt, HolderLookup.Provider provider)
     {
-        readFromDataPacket(nbt, provider);
-        cullStateDirty = true;
+        if (readCamoFromUpdateTag(nbt, provider))
+        {
+            cullStateDirty = true;
+        }
+        camoOrientation = nbt.read(CAMO_DIR_NBT_KEY, FramedCodecs.DIRECTION_BY_INT).orElse(null);
+        overlay = nbt.read(OVERLAY_NBT_KEY, BlockOverlay.CODEC, provider.createSerializationContext(NbtOps.INSTANCE)).orElse(null);
+        byte flags = nbt.getByteOr("flags", (byte) 0);
+        glowing = readFlag(flags, FLAG_GLOWING);
+        intangible = readFlag(flags, FLAG_INTANGIBLE);
+        reinforced = readFlag(flags, FLAG_REINFORCED);
+        emissive = readFlag(flags, FLAG_EMISSIVE);
         requestModelDataUpdate();
     }
 
@@ -1113,6 +1123,22 @@ public non-sealed class FramedBlockEntity extends BlockEntity implements IFramed
     }
 
     protected void writeToDataPacket(CompoundTag nbt, HolderLookup.Provider provider)
+    {
+        writeSyncData(nbt, provider);
+    }
+
+    protected boolean readCamoFromUpdateTag(CompoundTag nbt, HolderLookup.Provider provider)
+    {
+        CamoContainer<?, ?> newCamo = CamoContainerHelper.readFromNetwork(nbt.getCompoundOrEmpty(CAMO_NBT_KEY));
+        if (!newCamo.equals(camoContainer))
+        {
+            camoContainer = newCamo;
+            return true;
+        }
+        return false;
+    }
+
+    private void writeSyncData(CompoundTag nbt, HolderLookup.Provider provider)
     {
         nbt.put(CAMO_NBT_KEY, CamoContainerHelper.writeToNetwork(camoContainer));
         nbt.storeNullable(CAMO_DIR_NBT_KEY, FramedCodecs.DIRECTION_BY_INT, camoOrientation);

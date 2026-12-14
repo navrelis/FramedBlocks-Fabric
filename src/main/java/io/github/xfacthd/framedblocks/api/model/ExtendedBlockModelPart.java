@@ -3,7 +3,7 @@ package io.github.xfacthd.framedblocks.api.model;
 import io.github.xfacthd.framedblocks.platform.model.ModelHelper;
 import net.fabricmc.fabric.api.renderer.v1.mesh.QuadEmitter;
 import net.minecraft.client.renderer.block.model.BlockModelPart;
-import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.core.Direction;
 import net.minecraft.util.TriState;
 import net.minecraft.world.level.block.state.BlockState;
@@ -16,7 +16,7 @@ public interface ExtendedBlockModelPart extends BlockModelPart
     /**
      * Replacement for NeoForge's {@code BlockModelPart#getRenderType(BlockState)}, which is not part of the vanilla interface
      */
-    ChunkSectionLayer getRenderType(BlockState state);
+    RenderType getRenderType(BlockState state);
 
     /**
      * Replacement for NeoForge's {@code BlockModelPart#ambientOcclusion()}, which is not part of the vanilla interface

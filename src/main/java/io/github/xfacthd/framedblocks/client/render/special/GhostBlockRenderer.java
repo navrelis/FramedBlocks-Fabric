@@ -32,7 +32,6 @@ import net.minecraft.CrashReportCategory;
 import net.minecraft.ReportedException;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.block.model.BlockStateModel;
-import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
@@ -391,7 +390,7 @@ public final class GhostBlockRenderer
         }
 
         @Override
-        public VertexConsumer getBuffer(ChunkSectionLayer layer)
+        public VertexConsumer getBuffer(RenderType layer)
         {
             int slot = switch (layer)
             {
