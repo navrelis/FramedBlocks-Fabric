@@ -158,8 +158,8 @@ public final class FBClient implements ClientModInitializer
     }
 
     private static void registerBlockEntityRenderers()
-        BlockEntityRenderers.register(FBContent.BE_TYPE_FRAMED_BANNER.get(), FramedBannerRenderer::new);
     {
+        BlockEntityRenderers.register(FBContent.BE_TYPE_FRAMED_BANNER.get(), FramedBannerRenderer::new);
         BlockEntityRenderers.register(FBContent.BE_TYPE_FRAMED_SIGN.get(), FramedSignRenderer::new);
         BlockEntityRenderers.register(FBContent.BE_TYPE_FRAMED_HANGING_SIGN.get(), FramedHangingSignRenderer::new);
         BlockEntityRenderers.register(FBContent.blockEntityTypeFramedChest.get(), FramedChestRenderer::new);

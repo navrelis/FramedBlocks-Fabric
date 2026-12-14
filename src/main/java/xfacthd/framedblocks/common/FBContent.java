@@ -624,10 +624,10 @@ public final class FBContent
     public static final RegisteredBE<FramedChiseledBookshelfBlockEntity> BE_TYPE_FRAMED_CHISELED_BOOKSHELF = createBlockEntityType(
             FramedChiseledBookshelfBlockEntity::new,
             BlockType.FRAMED_CHISELED_BOOKSHELF
-    public static final DeferredBlockEntity<FramedBannerBlockEntity> BE_TYPE_FRAMED_BANNER = registerBlockEntity(
+    );
+    public static final RegisteredBE<FramedBannerBlockEntity> BE_TYPE_FRAMED_BANNER = createBlockEntityType(
             FramedBannerBlockEntity::new,
             BlockType.FRAMED_BANNER, BlockType.FRAMED_WALL_BANNER
-    );
     );
     public static final RegisteredBE<FramedCheckeredCubeBlockEntity> BE_TYPE_FRAMED_CHECKERED_CUBE = createBlockEntityType(
             FramedCheckeredCubeBlockEntity::new,
