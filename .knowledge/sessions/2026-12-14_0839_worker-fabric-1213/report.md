@@ -32,6 +32,8 @@ no changes
 
 ### Left
 
+- Guide (from the lead): use `git show ba56c148e -- <path>` first, the author's pure 1.21.1 → 1.21.3 step on upstream/1.21.3; the full branch diff also holds unrelated features. Steps 1-3 were ported against the full diff.
+
 - Step 4 resources: not looked at. Recipe JSON format (ingredients as strings / `#tag`, no `{"item":..}`), datagen output in `src/generated`, tags, models. Any `jei_camo` data would now fail (none found in `src`).
 - Step 5: merge `mc/1.21.1` if test-speed landed, `assemble`, server "Done", gametests. Step 6: client smoke test (Indigo, `-Pcompat_runtime=sodium`). Step 7: 1.21.2 server start with the same jar (version and range already set).
 - Unverified runtime risks: all mixins (none checked for targets); new ones `MixinBlockFaceHiding` (ModelBlockRenderer), `MixinIndigoFaceHiding`, `AccessorModelBakerImpl` (`field_40571`), `MixinSerializableChunkData`; `AccessorModelBakery` now `topModels`; Sodium mixins untouched; `MixinClientPacketListener` removed, saw recipes now sync via `ClientboundFramingSawRecipesPayload`.
