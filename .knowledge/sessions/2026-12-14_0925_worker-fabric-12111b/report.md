@@ -14,3 +14,6 @@
 - quickTest after shapes: CLIENT PASS, GAMETEST 712/744 with 5 beacon tint failures (missing NON_TINTING entries); fixed, runGameTest rerunning, UNVERIFIED.
 - Step 3 done: runGameTest 739 cases, 0 failed, 27 optional skipped; CLIENT PASS (Indigo). New shapes not looked at in screenshots, Sodium not rerun since (step 5).
 - Not ported from the fork: src/test smoke tests, datagen providers (generated JSON copied), docs.
+- Step 4 done (35f17cfaa): from 1.1.3 taken eedf3a07a, 077097c6d, 6815b4782, ee6df3287, 82d6d93d9+9fe97c9f9, a783d9ad4, iron door texture (87e79ea8c already in, saw fixes already in); mod_version 1.1.6+mc1.21.11, Fabric API 0.141.7, icon.
+- Step 5 done: assemble EXIT 0; runServer "Done (2.072s)" (eula=true in run/); quickTest Indigo and Sodium both GAMETEST PASS 712/739 (27 optional), CLIENT PASS. No net.neoforged import added. No background tasks left.
+- Open: not applied: 5ac1c605b (no model bridge here), f2761e61e and d5a27d52b (NeoForge-default-method overrides for Sporran-like layers; assumed none exists for 1.21.11, UNVERIFIED), 962c9b29f (error message context only). Layered cube gametests still not ported. New shapes and fixes not checked visually.
