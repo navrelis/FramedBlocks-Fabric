@@ -1,1 +1,67 @@
 accessWidener	v2	official
+# Converted 1:1 from the NeoForge META-INF/accesstransformer.cfg of upstream FramedBlocks (Mojang names, descriptors verified against the 26.1.2 jar)
+# NeoForge "public"/"protected" entries are mapped to "accessible"; entries on methods that are overridden by a framed block also get "extendable"
+# (AW "accessible" makes a formerly private method final, "extendable" makes it overridable again), "protected" methods that are overridden only get "extendable".
+# Nothing was dropped. NbtUtils#setValueHelper and ServerGamePacketListenerImpl#filterTextPacket are not referenced by any upstream source anymore, kept to stay close to upstream.
+
+# --- Item model type registries (private static final ExtraCodecs.LateBoundIdMapper), written to at client init, there is no Fabric API for them
+accessible	field	net/minecraft/client/renderer/item/ItemModels	ID_MAPPER	Lnet/minecraft/util/ExtraCodecs$LateBoundIdMapper;
+accessible	field	net/minecraft/client/renderer/item/properties/conditional/ConditionalItemModelProperties	ID_MAPPER	Lnet/minecraft/util/ExtraCodecs$LateBoundIdMapper;
+accessible	field	net/minecraft/client/renderer/special/SpecialModelRenderers	ID_MAPPER	Lnet/minecraft/util/ExtraCodecs$LateBoundIdMapper;
+accessible	field	net/minecraft/client/color/item/ItemTintSources	ID_MAPPER	Lnet/minecraft/util/ExtraCodecs$LateBoundIdMapper;
+accessible	field	net/minecraft/client/renderer/item/properties/select/SelectItemModelProperties	ID_MAPPER	Lnet/minecraft/util/ExtraCodecs$LateBoundIdMapper;
+
+# --- Converted from accesstransformer.cfg
+accessible	class	net/minecraft/client/resources/model/ModelBakery$ModelBakerImpl
+accessible	method	net/minecraft/client/resources/model/ModelBakery$ModelBakerImpl	<init>	(Lnet/minecraft/client/resources/model/ModelBakery;Lnet/minecraft/client/resources/model/sprite/MaterialBaker;Lnet/minecraft/client/resources/model/ModelBaker$Interner;Lnet/minecraft/client/resources/model/ModelBakery$MissingModels;)V
+accessible	class	net/minecraft/client/resources/model/ModelBakery$InternerImpl
+accessible	method	net/minecraft/client/resources/model/ModelBakery$InternerImpl	<init>	()V
+accessible	method	net/minecraft/client/resources/model/sprite/TextureSlots	<init>	(Ljava/util/Map;)V
+accessible	field	net/minecraft/client/renderer/block/BlockModelRenderState	modelParts	Ljava/util/List;
+accessible	field	net/minecraft/client/renderer/block/BlockModelRenderState	transformation	Lorg/joml/Matrix4fc;
+accessible	field	net/minecraft/client/renderer/block/BlockModelRenderState	tintLayers	Lit/unimi/dsi/fastutil/ints/IntList;
+accessible	method	net/minecraft/client/renderer/block/model/BlockDisplayContext	<init>	()V
+accessible	field	net/minecraft/client/renderer/blockentity/state/BlockEntityRenderState	blockState	Lnet/minecraft/world/level/block/state/BlockState;
+accessible	field	net/minecraft/data/loot/BlockLootSubProvider	map	Ljava/util/Map;
+accessible	method	net/minecraft/data/recipes/ShapelessRecipeBuilder	<init>	(Lnet/minecraft/core/HolderGetter;Lnet/minecraft/data/recipes/RecipeCategory;Lnet/minecraft/world/item/ItemStackTemplate;)V
+accessible	field	net/minecraft/data/recipes/ShapelessRecipeBuilder	result	Lnet/minecraft/world/item/ItemStackTemplate;
+accessible	field	net/minecraft/data/recipes/ShapelessRecipeBuilder	advancementBuilder	Lnet/minecraft/data/recipes/RecipeUnlockAdvancementBuilder;
+accessible	method	net/minecraft/nbt/NbtUtils	setValueHelper	(Lnet/minecraft/world/level/block/state/StateHolder;Lnet/minecraft/world/level/block/state/properties/Property;Ljava/lang/String;Lnet/minecraft/nbt/CompoundTag;Lnet/minecraft/nbt/CompoundTag;)Lnet/minecraft/world/level/block/state/StateHolder;
+accessible	method	net/minecraft/data/recipes/ShapedRecipeBuilder	<init>	(Lnet/minecraft/core/HolderGetter;Lnet/minecraft/data/recipes/RecipeCategory;Lnet/minecraft/world/level/ItemLike;I)V
+accessible	field	net/minecraft/client/particle/ParticleEngine	random	Lnet/minecraft/util/RandomSource;
+accessible	method	net/minecraft/server/network/ServerGamePacketListenerImpl	filterTextPacket	(Ljava/util/List;)Ljava/util/concurrent/CompletableFuture;
+extendable	method	net/minecraft/world/level/block/WallBlock	makeShapes	(FF)Ljava/util/function/Function;
+accessible	method	net/minecraft/data/recipes/RecipeProvider	has	(Lnet/minecraft/world/level/ItemLike;)Lnet/minecraft/advancements/Criterion;
+accessible	method	net/minecraft/data/recipes/RecipeProvider	has	(Lnet/minecraft/tags/TagKey;)Lnet/minecraft/advancements/Criterion;
+accessible	method	net/minecraft/world/level/block/WallBlock	connectsTo	(Lnet/minecraft/world/level/block/state/BlockState;ZLnet/minecraft/core/Direction;)Z
+extendable	method	net/minecraft/world/level/block/WallBlock	connectsTo	(Lnet/minecraft/world/level/block/state/BlockState;ZLnet/minecraft/core/Direction;)Z
+accessible	method	net/minecraft/world/level/block/IronBarsBlock	attachsTo	(Lnet/minecraft/world/level/block/state/BlockState;Z)Z
+extendable	method	net/minecraft/world/level/block/IronBarsBlock	attachsTo	(Lnet/minecraft/world/level/block/state/BlockState;Z)Z
+accessible	method	net/minecraft/world/level/block/Block	copyProperty	(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/properties/Property;)Lnet/minecraft/world/level/block/state/BlockState;
+accessible	method	net/minecraft/world/level/block/StairBlock	getStairsShape	(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/properties/StairsShape;
+accessible	method	net/minecraft/client/renderer/blockentity/AbstractSignRenderer	isOutlineVisible	(Lnet/minecraft/core/BlockPos;)Z
+accessible	field	net/minecraft/world/item/crafting/ShapedRecipe	result	Lnet/minecraft/world/item/ItemStackTemplate;
+accessible	field	net/minecraft/world/item/crafting/ShapelessRecipe	result	Lnet/minecraft/world/item/ItemStackTemplate;
+accessible	field	net/minecraft/data/recipes/ShapelessRecipeBuilder	category	Lnet/minecraft/data/recipes/RecipeCategory;
+accessible	field	net/minecraft/data/recipes/ShapelessRecipeBuilder	group	Ljava/lang/String;
+accessible	method	net/minecraft/world/level/storage/TagValueOutput	<init>	(Lnet/minecraft/util/ProblemReporter;Lcom/mojang/serialization/DynamicOps;Lnet/minecraft/nbt/CompoundTag;)V
+accessible	field	net/minecraft/world/level/block/entity/HangingSignBlockEntity	MAX_TEXT_LINE_WIDTH	I
+accessible	field	net/minecraft/world/level/block/entity/HangingSignBlockEntity	TEXT_LINE_HEIGHT	I
+accessible	field	net/minecraft/client/gui/screens/inventory/SignEditScreen	TEXT_SCALE	Lorg/joml/Vector3f;
+accessible	field	net/minecraft/client/gui/screens/inventory/HangingSignEditScreen	TEXT_SCALE	Lorg/joml/Vector3f;
+
+# --- Access that NeoForge's own access transformers provide and the upstream sources rely on (found by the first compile; append further entries here)
+accessible	class	net/minecraft/world/level/block/entity/BlockEntityType$BlockEntitySupplier
+accessible	method	net/minecraft/world/level/block/state/properties/BlockSetType	register	(Lnet/minecraft/world/level/block/state/properties/BlockSetType;)Lnet/minecraft/world/level/block/state/properties/BlockSetType;
+accessible	field	net/minecraft/world/level/block/FlowerPotBlock	POTTED_BY_CONTENT	Ljava/util/Map;
+accessible	field	net/minecraft/world/entity/ai/village/poi/PoiType	matchingStates	Ljava/util/Set;
+mutable	field	net/minecraft/world/entity/ai/village/poi/PoiType	matchingStates	Ljava/util/Set;
+accessible	method	net/minecraft/world/entity/ai/village/poi/PoiTypes	registerBlockStates	(Lnet/minecraft/core/Holder;Ljava/util/Set;)V
+accessible	method	net/minecraft/world/level/block/entity/BlockEntityType	<init>	(Lnet/minecraft/world/level/block/entity/BlockEntityType$BlockEntitySupplier;Ljava/util/Set;)V
+accessible	field	net/minecraft/world/level/block/entity/BlockEntityType	OP_ONLY_CUSTOM_DATA	Ljava/util/Set;
+mutable	field	net/minecraft/world/level/block/entity/BlockEntityType	OP_ONLY_CUSTOM_DATA	Ljava/util/Set;
+accessible	field	net/minecraft/world/item/crafting/Ingredient	values	Lnet/minecraft/core/HolderSet;
+
+# --- N-C4b: MixinRailState reads the position of the other RailState in connectTo() (NeoForge patch: connections.remove(state.pos))
+accessible	field	net/minecraft/world/level/block/RailState	pos	Lnet/minecraft/core/BlockPos;
+accessible	method	net/minecraft/client/renderer/item/CuboidItemModelWrapper	<init>	(Ljava/util/List;Lnet/minecraft/client/resources/model/geometry/QuadCollection;Lnet/minecraft/client/renderer/item/ModelRenderProperties;Lorg/joml/Matrix4fc;)V

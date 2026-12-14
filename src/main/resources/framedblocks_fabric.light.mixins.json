@@ -1,7 +1,7 @@
 {
     "required": false,
     "package": "io.github.xfacthd.framedblocks.mixin.light",
-    "compatibilityLevel": "JAVA_21",
+    "compatibilityLevel": "JAVA_25",
     "mixins": [
         "InvokerLightEngine",
         "MixinBlockLightEngine",
