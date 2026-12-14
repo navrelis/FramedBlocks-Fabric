@@ -1,0 +1,8 @@
+# shapes-1201b: 1.21.1 shapes on 1.20.1 (interim, task still running)
+## Done
+- Step 0: merged mc/1.20.1 (merge commit on this branch).
+## In progress
+- Step 1: compile of the unfinished barrel/crafting table/redstone lamp runs in the background (task byf1xncv5). No result yet.
+## Open
+- Steps 1-7 of the brief. Nothing compiled or tested yet in this session.
+- Tooling: copies of the step scripts in the session scratchpad (s/), originals in %TEMP%\s\.
