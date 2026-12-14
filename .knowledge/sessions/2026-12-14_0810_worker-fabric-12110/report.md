@@ -9,3 +9,10 @@
 - compat_runtime integrations only compiled against, not run.
 - Comments in gradle.properties may still name 1.21.11-era details.
 - run/server.properties (untracked) uses port 25610.
+
+# fabric-12110: 1.21.10 after merging mc/1.21.11
+- Changed: merge 28d03d20f; 9e0e46695 (gametest sources to 1.21.10); 4deb87355 (saw screen NPE: Screen.minecraft is null in constructor, FramingSawScreen/PoweredFramingSawScreen; Sodium ghost-vertex perf hint marked benign in ClientTestReport.java); range set to "1.21.10".
+- Evidence: runClientTest Indigo PASS, -Pcompat_runtime=sodium PASS; runGameTest "All 712 required tests passed", 27 optional failed (26 occlusion light, 1 interaction_tests_test_sign_dying "Sign should not be waxed"); assemble exit 0; production 1.21.10 server with the built jar "Done", 0 ERROR.
+- OPEN, needs lead decision: 1.21.9 NOT supported. Fabric API 1.21.9 (max 0.134.1) has no recipe sync (server crashes NoClassDefFoundError RecipeSynchronization, FramingSawRecipeCache.java:137) and no client.rendering.v1.world events (WorldRenderBridge); compileJava against it: 23 errors. Also forgeconfigapiport is per version (21.10.1 is >=1.21.10 only): needs 21.9.8 nested too via remapJar nestedJars.from(<extra configuration>) (worked).
+- Unverified: shared-code saw screen fix is 1.21.10 only concern (1.21.11 worker had its own saw fix 115d5a6aa); block set compared by blockstate files against mc/1.21.1, see commit message.
+- All background processes and servers stopped.
