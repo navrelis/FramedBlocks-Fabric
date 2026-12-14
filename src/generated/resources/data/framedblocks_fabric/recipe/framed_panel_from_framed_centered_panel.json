@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shapeless",
   "category": "building",
   "ingredients": [
-    {
-      "item": "framedblocks_fabric:framed_centered_panel"
-    },
-    {
-      "item": "framedblocks_fabric:framed_hammer"
-    }
+    "framedblocks_fabric:framed_centered_panel",
+    "framedblocks_fabric:framed_hammer"
   ],
   "result": {
     "count": 1,

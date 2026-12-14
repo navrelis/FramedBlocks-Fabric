@@ -2,18 +2,10 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "key": {
-    "F": {
-      "item": "framedblocks_fabric:framed_cube"
-    },
-    "I": {
-      "tag": "c:ingots/iron"
-    },
-    "P": {
-      "item": "minecraft:stone_pressure_plate"
-    },
-    "R": {
-      "tag": "c:dusts/redstone"
-    }
+    "F": "framedblocks_fabric:framed_cube",
+    "I": "#c:ingots/iron",
+    "P": "minecraft:stone_pressure_plate",
+    "R": "#c:dusts/redstone"
   },
   "pattern": [
     "IPI",

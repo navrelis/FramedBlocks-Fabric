@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "key": {
-    "F": {
-      "item": "framedblocks_fabric:framed_corner_slope"
-    }
+    "F": "framedblocks_fabric:framed_corner_slope"
   },
   "pattern": [
     "FF"

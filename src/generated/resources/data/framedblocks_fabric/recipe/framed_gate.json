@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "key": {
-    "D": {
-      "item": "framedblocks_fabric:framed_door"
-    }
+    "D": "framedblocks_fabric:framed_door"
   },
   "pattern": [
     "DD",

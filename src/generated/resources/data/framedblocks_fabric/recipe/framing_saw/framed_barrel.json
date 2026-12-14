@@ -3,9 +3,7 @@
   "additives": [
     {
       "count": 1,
-      "ingredient": {
-        "item": "minecraft:barrel"
-      }
+      "ingredient": "minecraft:barrel"
     }
   ],
   "material": 6144,

@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "key": {
-    "R": {
-      "item": "framedblocks_fabric:framed_fancy_powered_rail"
-    },
-    "S": {
-      "item": "framedblocks_fabric:framed_slope"
-    }
+    "R": "framedblocks_fabric:framed_fancy_powered_rail",
+    "S": "framedblocks_fabric:framed_slope"
   },
   "pattern": [
     "R",

@@ -3,9 +3,7 @@
   "additives": [
     {
       "count": 1,
-      "ingredient": {
-        "item": "minecraft:redstone_lamp"
-      }
+      "ingredient": "minecraft:redstone_lamp"
     }
   ],
   "material": 6144,

@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "key": {
-    "H": {
-      "item": "framedblocks_fabric:framed_half_slope"
-    },
-    "P": {
-      "item": "framedblocks_fabric:framed_panel"
-    }
+    "H": "framedblocks_fabric:framed_half_slope",
+    "P": "framedblocks_fabric:framed_panel"
   },
   "pattern": [
     "PH"

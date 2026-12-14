@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shapeless",
   "category": "building",
   "ingredients": [
-    {
-      "item": "framedblocks_fabric:framed_trapdoor"
-    },
-    {
-      "item": "minecraft:iron_ingot"
-    }
+    "framedblocks_fabric:framed_trapdoor",
+    "minecraft:iron_ingot"
   ],
   "result": {
     "count": 1,

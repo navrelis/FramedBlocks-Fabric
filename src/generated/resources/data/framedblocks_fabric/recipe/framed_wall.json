@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "key": {
-    "F": {
-      "item": "framedblocks_fabric:framed_cube"
-    }
+    "F": "framedblocks_fabric:framed_cube"
   },
   "pattern": [
     "FFF",

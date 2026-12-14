@@ -3,9 +3,7 @@
   "additives": [
     {
       "count": 1,
-      "ingredient": {
-        "item": "minecraft:torch"
-      }
+      "ingredient": "minecraft:torch"
     }
   ],
   "material": 6144,

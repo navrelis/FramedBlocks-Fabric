@@ -3,9 +3,7 @@
   "additives": [
     {
       "count": 1,
-      "ingredient": {
-        "tag": "c:chests"
-      }
+      "ingredient": "#c:chests"
     }
   ],
   "material": 6144,

@@ -1,13 +1,9 @@
 {
   "type": "framedblocks_fabric:rotate_shape",
-  "block": {
-    "item": "framedblocks_fabric:framed_flat_double_slope_panel_corner"
-  },
+  "block": "framedblocks_fabric:framed_flat_double_slope_panel_corner",
   "result": {
     "count": 1,
     "id": "framedblocks_fabric:framed_flat_double_slope_slab_corner"
   },
-  "tool": {
-    "tag": "c:tools/wrench"
-  }
+  "tool": "#c:tools/wrench"
 }

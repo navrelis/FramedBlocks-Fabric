@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "key": {
-    "T": {
-      "item": "framedblocks_fabric:framed_tube"
-    }
+    "T": "framedblocks_fabric:framed_tube"
   },
   "pattern": [
     "TT",

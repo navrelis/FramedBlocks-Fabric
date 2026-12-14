@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "key": {
-    "E": {
-      "item": "framedblocks_fabric:framed_extended_slope_panel"
-    },
-    "S": {
-      "item": "framedblocks_fabric:framed_slope_panel"
-    }
+    "E": "framedblocks_fabric:framed_extended_slope_panel",
+    "S": "framedblocks_fabric:framed_slope_panel"
   },
   "pattern": [
     "ES"
