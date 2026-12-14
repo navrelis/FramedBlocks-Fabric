@@ -116,3 +116,4 @@ S23: CurseForge 1.1.3 tags restricted to 1.21.1 (jar range ~1.21.1 expands to 1.
 - S24: the merge of upstream/26.3 (worker fabric-263, e8a4efe19) is dropped: 115 rejected hunks, half NeoForge code, no compile. 26.x now goes 1.21.11 -> 26.1 -> 26.2 -> 26.3 -> 26.4 with only the author's "Initial ... update" commits as the guide; Opus again for 26.1 (new rendering API, unobfuscated).
 - S24: 1.21.11 client verified with Indigo (115d5a6aa); mc/1.21.11 and mc/26.1 moved there.
 - S24: worker limit raised to 24, because sessions can only be started right after a user message: the later versions got waiting sessions that cost nothing until they are messaged. Opus for fabric-261 (unobfuscated code and a new rendering API generation).
+- S24: the 1.20.6 jar is for 1.20.6 only: Forge Config API Port has no 1.20.5 build and its bundled 1.20.6 one refuses 1.20.5; a patched copy of someone else's mod is not worth it.
