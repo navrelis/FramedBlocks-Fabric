@@ -6,3 +6,8 @@
 ## Open
 - Steps 1-7 of the brief. Nothing compiled or tested yet in this session.
 - Tooling: copies of the step scripts in the session scratchpad (s/), originals in %TEMP%\s\.
+
+## Update
+- Step 1 fixes committed (6858e1510): use(), public getMenuProvider, lamp ctor, barrel BE (level, stat in open()), RegisteredBE.
+- NOT verified: the recompile (task bxce6jvsg) is still running.
+- Open: steps 2-7.
