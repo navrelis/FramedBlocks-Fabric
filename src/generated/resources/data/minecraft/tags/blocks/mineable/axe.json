@@ -229,6 +229,8 @@
     "framedblocks_fabric:framed_arch",
     "framedblocks_fabric:framed_inner_arch",
     "framedblocks_fabric:framed_banner",
-    "framedblocks_fabric:framed_wall_banner"
+    "framedblocks_fabric:framed_wall_banner",
+    "framedblocks_fabric:framed_octagonal_pillar",
+    "framedblocks_fabric:framed_diagonal_brace"
   ]
 }
