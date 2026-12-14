@@ -3,9 +3,9 @@ package io.github.xfacthd.framedblocks.client.model;
 import io.github.xfacthd.framedblocks.api.model.data.QuadMapBuilder;
 import io.github.xfacthd.framedblocks.api.model.util.ModelUtils;
 import io.github.xfacthd.framedblocks.api.util.Utils;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.model.BlockModelPart;
 import net.minecraft.client.renderer.block.model.SimpleModelWrapper;
-import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 import net.minecraft.client.resources.model.BlockModelRotation;
 import net.minecraft.client.resources.model.ModelBaker;
 import net.minecraft.core.Direction;
@@ -55,10 +55,34 @@ public final class ReinforcementModel
                     quadMap,
                     ambientOcclusion,
                     baseModel.particleIcon(),
-                    ChunkSectionLayer.CUTOUT,
+                    RenderType.cutout(),
                     SHADER_STATE
             );
         }
         return part;
     }
+<<<<<<< src/main/java/io/github/xfacthd/framedblocks/client/model/ReinforcementModel.java
+||||||| C:/Users/nikol/AppData/Local/Temp/claude/s/689429679047/scratchpad/b
+
+    public static void reload(StandaloneModelLoader.BakedModels models)
+    {
+        QuadCollection quads = Objects.requireNonNull(models.get(MODEL_KEY));
+        baseModel = new SimpleModelWrapper(quads, true, quads.getAll().getFirst().sprite(), ChunkSectionLayer.CUTOUT);
+    }
+
+
+
+    private ReinforcementModel() { }
+=======
+
+    public static void reload(StandaloneModelLoader.BakedModels models)
+    {
+        QuadCollection quads = Objects.requireNonNull(models.get(MODEL_KEY));
+        baseModel = new SimpleModelWrapper(quads, true, quads.getAll().getFirst().sprite(), RenderType.cutout());
+    }
+
+
+
+    private ReinforcementModel() { }
+>>>>>>> C:/Users/nikol/AppData/Local/Temp/claude/s/689429679047/scratchpad/t
 }

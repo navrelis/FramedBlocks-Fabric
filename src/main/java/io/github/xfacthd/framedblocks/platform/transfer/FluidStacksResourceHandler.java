@@ -1,9 +1,10 @@
 package io.github.xfacthd.framedblocks.platform.transfer;
 
+import net.minecraft.nbt.NbtOps;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.core.HolderLookup;
 import io.github.xfacthd.framedblocks.platform.util.ValueIOSerializable;
 import net.minecraft.core.NonNullList;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 
 import java.util.Objects;
 
@@ -139,20 +140,22 @@ public class FluidStacksResourceHandler implements ResourceHandler<FluidResource
     protected void onContentsChanged(int index, FluidStack previousContents) { }
 
     @Override
-    public void serialize(ValueOutput output)
+    public CompoundTag serializeNBT(HolderLookup.Provider provider)
     {
+        CompoundTag tag = new CompoundTag();
         for (int i = 0; i < stacks.size(); i++)
         {
-            output.store("tank_" + i, FluidStack.OPTIONAL_CODEC, stacks.get(i));
+            tag.store("tank_" + i, FluidStack.OPTIONAL_CODEC, provider.createSerializationContext(NbtOps.INSTANCE), stacks.get(i));
         }
+        return tag;
     }
 
     @Override
-    public void deserialize(ValueInput input)
+    public void deserializeNBT(HolderLookup.Provider provider, CompoundTag tag)
     {
         for (int i = 0; i < stacks.size(); i++)
         {
-            stacks.set(i, input.read("tank_" + i, FluidStack.OPTIONAL_CODEC).orElse(FluidStack.EMPTY));
+            stacks.set(i, tag.read("tank_" + i, FluidStack.OPTIONAL_CODEC, provider.createSerializationContext(NbtOps.INSTANCE)).orElse(FluidStack.EMPTY));
         }
     }
 

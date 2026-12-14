@@ -15,15 +15,15 @@ import io.github.xfacthd.framedblocks.common.data.component.AdjustableDoubleBloc
 import io.github.xfacthd.framedblocks.platform.model.ModelData;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.TypedDataComponent;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
@@ -151,18 +151,18 @@ public class FramedAdjustableDoubleBlockEntity extends FramedDoubleBlockEntity i
     }
 
     @Override
-    protected void writeToDataPacket(ValueOutput valueOutput)
+    protected void writeToDataPacket(CompoundTag nbt, HolderLookup.Provider lookupProvider)
     {
-        super.writeToDataPacket(valueOutput);
-        valueOutput.putInt("first_height", firstHeight);
+        super.writeToDataPacket(nbt, lookupProvider);
+        nbt.putInt("first_height", firstHeight);
     }
 
     @Override
-    protected void readFromDataPacket(NetworkValueInput input)
+    protected boolean readFromDataPacket(CompoundTag nbt, HolderLookup.Provider lookupProvider)
     {
-        super.readFromDataPacket(input);
+        boolean needUpdate = super.readFromDataPacket(nbt, lookupProvider);
 
-        int height = input.getIntOr("first_height", CENTER_PART_HEIGHT);
+        int height = nbt.getIntOr("first_height", CENTER_PART_HEIGHT);
         if (height != firstHeight)
         {
             firstHeight = height;
@@ -170,6 +170,23 @@ public class FramedAdjustableDoubleBlockEntity extends FramedDoubleBlockEntity i
             input.requestRenderUpdate();
             input.requestCullingUpdate();
         }
+
+        return needUpdate;
+    }
+
+    @Override
+    public CompoundTag getUpdateTag(HolderLookup.Provider provider)
+    {
+        CompoundTag nbt = super.getUpdateTag(provider);
+        nbt.putInt("first_height", firstHeight);
+        return nbt;
+    }
+
+    @Override
+    public void handleUpdateTag(CompoundTag nbt, HolderLookup.Provider provider)
+    {
+        super.handleUpdateTag(nbt, provider);
+        firstHeight = nbt.getIntOr("first_height", CENTER_PART_HEIGHT);
     }
 
     @Override
@@ -188,10 +205,10 @@ public class FramedAdjustableDoubleBlockEntity extends FramedDoubleBlockEntity i
     }
 
     @Override
-    public void removeComponentsFromTag(ValueOutput valueOutput)
+    public void removeComponentsFromTag(CompoundTag tag)
     {
-        super.removeComponentsFromTag(valueOutput);
-        valueOutput.discard("first_height");
+        super.removeComponentsFromTag(tag);
+        tag.remove("first_height");
     }
 
     @Override
@@ -211,17 +228,17 @@ public class FramedAdjustableDoubleBlockEntity extends FramedDoubleBlockEntity i
     }
 
     @Override
-    public void saveAdditional(ValueOutput valueOutput)
+    public void saveAdditional(CompoundTag nbt, HolderLookup.Provider provider)
     {
-        super.saveAdditional(valueOutput);
-        valueOutput.putInt("first_height", firstHeight);
+        super.saveAdditional(nbt, provider);
+        nbt.putInt("first_height", firstHeight);
     }
 
     @Override
-    public void loadAdditional(ValueInput valueInput)
+    public void loadAdditional(CompoundTag nbt, HolderLookup.Provider provider)
     {
-        super.loadAdditional(valueInput);
-        firstHeight = valueInput.getIntOr("first_height", CENTER_PART_HEIGHT);
+        super.loadAdditional(nbt, provider);
+        firstHeight = nbt.getIntOr("first_height", CENTER_PART_HEIGHT);
     }
 
 

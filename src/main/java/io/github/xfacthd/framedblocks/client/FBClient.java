@@ -130,6 +130,7 @@ public final class FBClient implements ClientModInitializer
     @Override
     public void onInitializeClient()
     {
+<<<<<<< src/main/java/io/github/xfacthd/framedblocks/client/FBClient.java
         // Own add-on events, dispatched through ModEvents
         ModEvents.addListener(AttachDebugRenderersEvent.class, FBClient::onAttachDebugRenderers);
         ModEvents.addListener(RegisterBlockItemModelProvidersEvent.class, FBClient::onRegisterBlockItemModelProviders);
@@ -170,6 +171,80 @@ public final class FBClient implements ClientModInitializer
         RenderingSetup.init();
         ClientEffectsSetup.init();
         onInitClientRegistries();
+||||||| C:/Users/nikol/AppData/Local/Temp/claude/s/689429679047/scratchpad/b
+        modBus.addListener(FBClient::onRegisterConditionalItemModelProperties);
+        modBus.addListener(FBClient::onRegisterItemModels);
+        modBus.addListener(FBClient::onRegisterSpecialModelRenderers);
+        modBus.addListener(FBClient::onRegisterMenuScreens);
+        modBus.addListener(FBClient::onRegisterKeyMappings);
+        modBus.addListener(FBClient::onAttachDebugRenderers);
+        modBus.addListener(FBClient::onRegisterRenderers);
+        modBus.addListener(FBClient::onRegisterBlockColors);
+        modBus.addListener(FBClient::onRegisterBlockItemModelProviders);
+        modBus.addListener(FBClient::onRegisterItemTintProviders);
+        modBus.addListener(FBClient::onOverlayRegister);
+        modBus.addListener(FBClient::onGeometryLoaderRegister);
+        modBus.addListener(FBClient::onRegisterModelWrappers);
+        modBus.addListener(FBClient::onBlockStateModelRegister);
+        modBus.addListener(FBClient::onModelRegister);
+        modBus.addListener(FBClient::onModelsLoaded);
+        modBus.addListener(FBClient::onRegisterReloadListener);
+        modBus.addListener(FBClient::onInitClientRegistries);
+        modBus.addListener(FBClient::onRegisterSpriteSources);
+        modBus.addListener(FBClient::onTexturesStitched);
+        modBus.addListener(FBClient::onRegisterParticleProviders);
+        modBus.addListener(FBClient::onRegisterClientExtensions);
+        modBus.addListener(FBClient::onRegisterClientTooltipComponentFactories);
+        modBus.addListener(FBClient::onRegisterPictureInPictureRenderers);
+        modBus.addListener(BlockOutlineRenderers::onRegisterOutlineRenderers);
+        modBus.addListener(GhostRenderBehaviours::onRegisterGhostRenderBehaviours);
+        modBus.addListener(FramedRenderPipelines::onRegisterRenderPipelines);
+
+        NeoForge.EVENT_BUS.addListener(ClientTaskQueue::onClientTick);
+        NeoForge.EVENT_BUS.addListener(BlockOutlineRenderer::onRenderBlockHighlight);
+        NeoForge.EVENT_BUS.addListener(KeyMappings::onClientTick);
+        NeoForge.EVENT_BUS.addListener(GhostBlockRenderer::onRenderLevelStage);
+        NeoForge.EVENT_BUS.addListener(ClientEventHandler::onClientDisconnect);
+        NeoForge.EVENT_BUS.addListener(EventPriority.LOW, true, CollapsibleBlockIndicatorRenderer::onRenderBlockHighlight);
+
+        container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
+=======
+        modBus.addListener(FBClient::onRegisterConditionalItemModelProperties);
+        modBus.addListener(FBClient::onRegisterItemModels);
+        modBus.addListener(FBClient::onRegisterSpecialModelRenderers);
+        modBus.addListener(FBClient::onRegisterMenuScreens);
+        modBus.addListener(FBClient::onRegisterKeyMappings);
+        modBus.addListener(FBClient::onAttachDebugRenderers);
+        modBus.addListener(FBClient::onRegisterRenderers);
+        modBus.addListener(FBClient::onRegisterBlockColors);
+        modBus.addListener(FBClient::onRegisterBlockItemModelProviders);
+        modBus.addListener(FBClient::onRegisterItemTintProviders);
+        modBus.addListener(FBClient::onOverlayRegister);
+        modBus.addListener(FBClient::onGeometryLoaderRegister);
+        modBus.addListener(FBClient::onRegisterModelWrappers);
+        modBus.addListener(FBClient::onBlockStateModelRegister);
+        modBus.addListener(FBClient::onModelRegister);
+        modBus.addListener(FBClient::onModelsLoaded);
+        modBus.addListener(FBClient::onRegisterReloadListener);
+        modBus.addListener(FBClient::onInitClientRegistries);
+        modBus.addListener(FBClient::onRegisterSpriteSources);
+        modBus.addListener(FBClient::onTexturesStitched);
+        modBus.addListener(FBClient::onRegisterParticleProviders);
+        modBus.addListener(FBClient::onRegisterClientExtensions);
+        modBus.addListener(FBClient::onRegisterClientTooltipComponentFactories);
+        modBus.addListener(BlockOutlineRenderers::onRegisterOutlineRenderers);
+        modBus.addListener(GhostRenderBehaviours::onRegisterGhostRenderBehaviours);
+        modBus.addListener(FramedRenderPipelines::onRegisterRenderPipelines);
+
+        NeoForge.EVENT_BUS.addListener(ClientTaskQueue::onClientTick);
+        NeoForge.EVENT_BUS.addListener(BlockOutlineRenderer::onRenderBlockHighlight);
+        NeoForge.EVENT_BUS.addListener(KeyMappings::onClientTick);
+        NeoForge.EVENT_BUS.addListener(GhostBlockRenderer::onRenderLevelStage);
+        NeoForge.EVENT_BUS.addListener(ClientEventHandler::onClientDisconnect);
+        NeoForge.EVENT_BUS.addListener(EventPriority.LOW, true, CollapsibleBlockIndicatorRenderer::onRenderBlockHighlight);
+
+        container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
+>>>>>>> C:/Users/nikol/AppData/Local/Temp/claude/s/689429679047/scratchpad/t
     }
 
     private static void registerMenuScreens()
@@ -567,6 +642,94 @@ public final class FBClient implements ClientModInitializer
         DynamicItemTintProviders.init();
     }
 
+<<<<<<< src/main/java/io/github/xfacthd/framedblocks/client/FBClient.java
+||||||| C:/Users/nikol/AppData/Local/Temp/claude/s/689429679047/scratchpad/b
+    private static void onRegisterSpriteSources(final RegisterSpriteSourcesEvent event)
+    {
+        event.register(Utils.rl("anim_splitter"), AnimationSplitterSource.CODEC);
+    }
+
+    private static void onTexturesStitched(final TextureAtlasStitchedEvent event)
+    {
+        if (event.getAtlas().location().equals(ClientUtils.BLOCK_ATLAS))
+        {
+            ConnectionPredicateDebugRenderer.captureDummySprite(event.getAtlas());
+        }
+    }
+
+    private static void onRegisterParticleProviders(final RegisterParticleProvidersEvent event)
+    {
+        event.registerSpecial(FBContent.FLUID_PARTICLE.get(), new FluidSpriteParticle.Provider());
+    }
+
+    private static void onRegisterClientExtensions(final RegisterClientExtensionsEvent event)
+    {
+        FBContent.getRegisteredBlocks()
+                .stream()
+                .map(Holder::value)
+                .filter(IFramedBlock.class::isInstance)
+                .map(block -> Pair.of(block, switch (block)
+                {
+                    case FramedItemFrameBlock ignored -> NoEffectsClientBlockExtensions.INSTANCE;
+                    case FramedOneWayWindowBlock ignored -> new OneWayWindowClientBlockExtensions();
+                    case IFramedDoubleBlock ignored -> FramedClientDoubleBlockExtensions.INSTANCE;
+                    default -> FramedClientBlockExtensions.INSTANCE;
+                }))
+                .forEach(pair -> event.registerBlock(pair.getSecond(), pair.getFirst()));
+    }
+
+    private static void onRegisterClientTooltipComponentFactories(RegisterClientTooltipComponentFactoriesEvent event)
+    {
+        event.register(BlockPreviewTooltipComponent.Component.class, BlockPreviewTooltipComponent::new);
+    }
+
+    private static void onRegisterPictureInPictureRenderers(RegisterPictureInPictureRenderersEvent event)
+    {
+        event.register(FramedSignScreen.SignBlockPictureInPictureRenderer::new);
+        event.register(BlockPreviewTooltipComponent.BlockPreviewPictureInPictureRenderer::new);
+    }
+
+=======
+    private static void onRegisterSpriteSources(final RegisterSpriteSourcesEvent event)
+    {
+        event.register(Utils.rl("anim_splitter"), AnimationSplitterSource.CODEC);
+    }
+
+    private static void onTexturesStitched(final TextureAtlasStitchedEvent event)
+    {
+        if (event.getAtlas().location().equals(ClientUtils.BLOCK_ATLAS))
+        {
+            ConnectionPredicateDebugRenderer.captureDummySprite(event.getAtlas());
+        }
+    }
+
+    private static void onRegisterParticleProviders(final RegisterParticleProvidersEvent event)
+    {
+        event.registerSpecial(FBContent.FLUID_PARTICLE.get(), new FluidSpriteParticle.Provider());
+    }
+
+    private static void onRegisterClientExtensions(final RegisterClientExtensionsEvent event)
+    {
+        FBContent.getRegisteredBlocks()
+                .stream()
+                .map(Holder::value)
+                .filter(IFramedBlock.class::isInstance)
+                .map(block -> Pair.of(block, switch (block)
+                {
+                    case FramedItemFrameBlock ignored -> NoEffectsClientBlockExtensions.INSTANCE;
+                    case FramedOneWayWindowBlock ignored -> new OneWayWindowClientBlockExtensions();
+                    case IFramedDoubleBlock ignored -> FramedClientDoubleBlockExtensions.INSTANCE;
+                    default -> FramedClientBlockExtensions.INSTANCE;
+                }))
+                .forEach(pair -> event.registerBlock(pair.getSecond(), pair.getFirst()));
+    }
+
+    private static void onRegisterClientTooltipComponentFactories(RegisterClientTooltipComponentFactoriesEvent event)
+    {
+        event.register(BlockPreviewTooltipComponent.Component.class, BlockPreviewTooltipComponent::new);
+    }
+
+>>>>>>> C:/Users/nikol/AppData/Local/Temp/claude/s/689429679047/scratchpad/t
 
 
     private static void wrapDoubleModel(Holder<Block> block, NullCullPredicate nullCullPredicate, Set<Property<?>> ignoredProps)

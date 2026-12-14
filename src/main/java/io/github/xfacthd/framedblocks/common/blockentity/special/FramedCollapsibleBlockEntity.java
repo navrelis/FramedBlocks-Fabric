@@ -16,17 +16,17 @@ import io.github.xfacthd.framedblocks.common.data.property.NullableDirection;
 import io.github.xfacthd.framedblocks.platform.model.ModelData;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.component.TypedDataComponent;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.component.BlockItemStateProperties;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
@@ -234,18 +234,19 @@ public class FramedCollapsibleBlockEntity extends FramedBlockEntity implements I
     }
 
     @Override
-    protected void writeToDataPacket(ValueOutput valueOutput)
+    protected void writeToDataPacket(CompoundTag nbt, HolderLookup.Provider lookupProvider)
     {
-        super.writeToDataPacket(valueOutput);
-        valueOutput.putInt("offsets", packedOffsets);
+        super.writeToDataPacket(nbt, lookupProvider);
+        nbt.putInt("offsets", packedOffsets);
+        nbt.putByte("face", (byte) (collapsedFace == null ? -1 : collapsedFace.get3DDataValue()));
     }
 
     @Override
-    protected void readFromDataPacket(NetworkValueInput input)
+    protected boolean readFromDataPacket(CompoundTag nbt, HolderLookup.Provider lookupProvider)
     {
-        super.readFromDataPacket(input);
+        boolean needUpdate = super.readFromDataPacket(nbt, lookupProvider);
 
-        int packed = input.getIntOr("offsets", 0);
+        int packed = nbt.getIntOr("offsets", 0);
         if (packed != packedOffsets)
         {
             packedOffsets = packed;
@@ -253,29 +254,60 @@ public class FramedCollapsibleBlockEntity extends FramedBlockEntity implements I
             input.requestRenderUpdate();
             input.requestCullingUpdate();
         }
+
+        int faceIdx = nbt.getByteOr("face", (byte) -1);
+        Direction face = faceIdx == -1 ? null : Direction.from3DDataValue(faceIdx);
+        if (collapsedFace != face)
+        {
+            collapsedFace = face;
+
+            needUpdate = true;
+        }
+
+        return needUpdate;
     }
 
     @Override
-    protected BlueprintData appendCustomBlueprintData(BlueprintData blueprintData)
+    public CompoundTag getUpdateTag(HolderLookup.Provider provider)
     {
-        return blueprintData.withCustomData(FBContent.DC_TYPE_COLLAPSIBLE_BLOCK_DATA, new CollapsibleBlockData(packedOffsets));
+        CompoundTag nbt = super.getUpdateTag(provider);
+        nbt.putInt("offsets", packedOffsets);
+        nbt.putByte("face", (byte) (collapsedFace == null ? -1 : collapsedFace.get3DDataValue()));
+        return nbt;
     }
 
     @Override
-    protected void applyCustomDataFromBlueprint(TypedDataComponent<?> auxData)
+    public void handleUpdateTag(CompoundTag nbt, HolderLookup.Provider provider)
     {
-        if (auxData.value() instanceof CollapsibleBlockData(int offsets))
+        packedOffsets = nbt.getIntOr("offsets", 0);
+
+        int face = nbt.getByteOr("face", (byte) -1);
+        collapsedFace = face == -1 ? null : Direction.from3DDataValue(face);
+
+        super.handleUpdateTag(nbt, provider);
+    }
+
+    @Override
+    protected Optional<AuxBlueprintData<?>> collectAuxBlueprintData()
+    {
+        return Optional.of(new CollapsibleBlockData(collapsedFace, packedOffsets));
+    }
+
+    @Override
+    protected void applyAuxDataFromBlueprint(AuxBlueprintData<?> auxData)
+    {
+        if (auxData instanceof CollapsibleBlockData(NullableDirection face, int offsets))
         {
             packedOffsets = offsets;
         }
     }
 
     @Override
-    public void removeComponentsFromTag(ValueOutput valueOutput)
+    public void removeComponentsFromTag(CompoundTag tag)
     {
-        super.removeComponentsFromTag(valueOutput);
-        valueOutput.discard("offsets");
-        valueOutput.discard("face");
+        super.removeComponentsFromTag(tag);
+        tag.remove("offsets");
+        tag.remove("face");
     }
 
     @Override
@@ -301,17 +333,20 @@ public class FramedCollapsibleBlockEntity extends FramedBlockEntity implements I
     }
 
     @Override
-    public void saveAdditional(ValueOutput valueOutput)
+    public void saveAdditional(CompoundTag nbt, HolderLookup.Provider provider)
     {
-        super.saveAdditional(valueOutput);
-        valueOutput.putInt("offsets", packedOffsets);
+        super.saveAdditional(nbt, provider);
+        nbt.putInt("offsets", packedOffsets);
+        nbt.putInt("face", collapsedFace == null ? -1 : collapsedFace.get3DDataValue());
     }
 
     @Override
-    public void loadAdditional(ValueInput valueInput)
+    public void loadAdditional(CompoundTag nbt, HolderLookup.Provider provider)
     {
-        super.loadAdditional(valueInput);
-        packedOffsets = valueInput.getIntOr("offsets", 0);
+        super.loadAdditional(nbt, provider);
+        packedOffsets = nbt.getIntOr("offsets", 0);
+        int face = nbt.getIntOr("face", -1);
+        collapsedFace = face == -1 ? null : Direction.from3DDataValue(face);
     }
 
     public static byte[] unpackOffsets(int packed)

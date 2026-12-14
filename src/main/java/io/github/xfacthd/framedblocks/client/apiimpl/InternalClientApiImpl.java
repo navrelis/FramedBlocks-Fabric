@@ -5,6 +5,7 @@ import com.mojang.datafixers.util.Either;
 import io.github.xfacthd.framedblocks.api.block.IFramedBlock;
 import io.github.xfacthd.framedblocks.api.block.IFramedDoubleBlock;
 import io.github.xfacthd.framedblocks.api.block.render.NullCullPredicate;
+import net.minecraft.client.renderer.RenderType;
 import io.github.xfacthd.framedblocks.api.internal.InternalClientAPI;
 import io.github.xfacthd.framedblocks.api.model.AbstractFramedBlockModel;
 import io.github.xfacthd.framedblocks.api.model.ExtendedBlockModelPart;
@@ -112,13 +113,25 @@ public final class InternalClientApiImpl implements InternalClientAPI
     }
 
     @Override
+<<<<<<< src/main/java/io/github/xfacthd/framedblocks/client/apiimpl/InternalClientApiImpl.java
     public ExtendedBlockModelPart makeBlockModelPart(QuadMapBuilder quadMap, TriState partAO, TextureAtlasSprite particleSprite, ChunkSectionLayer chunkLayer, @Nullable BlockState shaderState)
+||||||| C:/Users/nikol/AppData/Local/Temp/claude/s/689429679047/scratchpad/b
+    public ExtendedBlockModelPart makeBlockModelPart(QuadMap quadMap, TriState partAO, TextureAtlasSprite particleSprite, ChunkSectionLayer chunkLayer, @Nullable BlockState shaderState)
+=======
+    public ExtendedBlockModelPart makeBlockModelPart(QuadMap quadMap, TriState partAO, TextureAtlasSprite particleSprite, RenderType renderType, @Nullable BlockState shaderState)
+>>>>>>> C:/Users/nikol/AppData/Local/Temp/claude/s/689429679047/scratchpad/t
     {
         if (shaderState == AIR)
         {
             shaderState = null;
         }
+<<<<<<< src/main/java/io/github/xfacthd/framedblocks/client/apiimpl/InternalClientApiImpl.java
         return new FramedBlockModelPart(((QuadMapImpl) quadMap).build(), partAO, particleSprite, chunkLayer, shaderState);
+||||||| C:/Users/nikol/AppData/Local/Temp/claude/s/689429679047/scratchpad/b
+        return new FramedBlockModelPart(quadMap.build(), partAO, particleSprite, chunkLayer, shaderState);
+=======
+        return new FramedBlockModelPart(quadMap.build(), partAO, particleSprite, renderType, shaderState);
+>>>>>>> C:/Users/nikol/AppData/Local/Temp/claude/s/689429679047/scratchpad/t
     }
 
     @Override

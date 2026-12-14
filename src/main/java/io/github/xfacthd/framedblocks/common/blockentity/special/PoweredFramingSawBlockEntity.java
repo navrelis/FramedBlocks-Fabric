@@ -18,7 +18,9 @@ import io.github.xfacthd.framedblocks.platform.transfer.ItemResource;
 import io.github.xfacthd.framedblocks.platform.transfer.ResourceHandler;
 import io.github.xfacthd.framedblocks.platform.transfer.Transaction;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
@@ -29,14 +31,11 @@ import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 import org.jetbrains.annotations.UnknownNullability;
 import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 import java.util.Objects;
-import java.util.Optional;
 
 public class PoweredFramingSawBlockEntity extends BlockEntity
 {
@@ -366,28 +365,27 @@ public class PoweredFramingSawBlockEntity extends BlockEntity
     }
 
     @Override
-    protected void saveAdditional(ValueOutput valueOutput)
+    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider provider)
     {
-        super.saveAdditional(valueOutput);
+        super.saveAdditional(tag, provider);
         if (selectedRecipe != null)
         {
-            valueOutput.putString("recipe", selectedRecipe.id().toString());
+            tag.putString("recipe", selectedRecipe.id().toString());
         }
-        itemHandler.serialize(valueOutput.child("inventory"));
-        energyStorage.serialize(valueOutput.child("energy"));
+        tag.put("inventory", itemHandler.serializeNBT(provider));
+        tag.put("energy", energyStorage.serializeNBT(provider));
     }
 
     @Override
-    public void loadAdditional(ValueInput valueInput)
+    public void loadAdditional(CompoundTag tag, HolderLookup.Provider provider)
     {
-        super.loadAdditional(valueInput);
-        Optional<String> optRecipe = valueInput.getString("recipe");
-        if (optRecipe.isPresent())
+        super.loadAdditional(tag, provider);
+        if (tag.contains("recipe"))
         {
-            ResourceLocation recipe = ResourceLocation.tryParse(optRecipe.get());
+            ResourceLocation recipe = ResourceLocation.tryParse(tag.getStringOr("recipe", ""));
             selectedRecipeId = recipe != null ? ResourceKey.create(Registries.RECIPE, recipe) : null;
         }
-        itemHandler.deserialize(valueInput.childOrEmpty("inventory"));
-        energyStorage.deserialize(valueInput.childOrEmpty("energy"));
+        itemHandler.deserializeNBT(provider, tag.getCompoundOrEmpty("inventory"));
+        energyStorage.deserializeNBT(provider, tag.getCompoundOrEmpty("energy"));
     }
 }

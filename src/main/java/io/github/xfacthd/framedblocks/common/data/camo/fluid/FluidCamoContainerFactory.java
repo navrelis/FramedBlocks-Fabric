@@ -18,6 +18,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
@@ -26,8 +27,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 import org.jspecify.annotations.Nullable;
 
 public final class FluidCamoContainerFactory extends CamoContainerFactory<FluidCamoContainer>
@@ -45,18 +44,18 @@ public final class FluidCamoContainerFactory extends CamoContainerFactory<FluidC
     );
 
     @Override
-    protected void writeToNetwork(ValueOutput valueOutput, FluidCamoContainer container)
+    protected void writeToNetwork(CompoundTag tag, FluidCamoContainer container)
     {
         Fluid fluid = container.getFluid();
-        valueOutput.putInt("fluid", BuiltInRegistries.FLUID.getId(fluid));
-        valueOutput.store("flow_dir", Direction.CODEC, container.getFlowDirection());
+        tag.putInt("fluid", BuiltInRegistries.FLUID.getId(fluid));
+        tag.store("flow_dir", Direction.CODEC, container.getFlowDirection());
     }
 
     @Override
-    protected FluidCamoContainer readFromNetwork(ValueInput valueInput)
+    protected FluidCamoContainer readFromNetwork(CompoundTag tag)
     {
-        Fluid fluid = BuiltInRegistries.FLUID.byId(valueInput.getIntOr("fluid", -1));
-        Direction facing = valueInput.read("flow_dir", Direction.CODEC).orElse(Direction.DOWN);
+        Fluid fluid = BuiltInRegistries.FLUID.byId(tag.getIntOr("fluid", -1));
+        Direction facing = tag.read("flow_dir", Direction.CODEC).orElse(Direction.DOWN);
         return new FluidCamoContainer(fluid, facing);
     }
 

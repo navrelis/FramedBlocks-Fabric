@@ -8,14 +8,14 @@ import io.github.xfacthd.framedblocks.common.data.component.TargetColor;
 import io.github.xfacthd.framedblocks.platform.model.ModelData;
 import io.github.xfacthd.framedblocks.platform.model.ModelProperty;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.TypedDataComponent;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 
 import java.util.Optional;
 
@@ -54,33 +54,41 @@ public class FramedTargetBlockEntity extends FramedBlockEntity
     }
 
     @Override
-    protected void attachAdditionalModelData(ModelData.Builder builder)
+    public CompoundTag getUpdateTag(HolderLookup.Provider provider)
     {
-        builder.with(COLOR_PROPERTY, overlayColor);
+        CompoundTag tag = super.getUpdateTag(provider);
+        tag.putInt("overlay_color", overlayColor.getId());
+        return tag;
     }
 
     @Override
-    protected void writeToDataPacket(ValueOutput tag)
+    public void handleUpdateTag(CompoundTag nbt, HolderLookup.Provider provider)
     {
-        super.writeToDataPacket(tag);
+        super.handleUpdateTag(nbt, provider);
+        overlayColor = DyeColor.byId(nbt.getIntOr("overlay_color", DEFAULT_COLOR.getId()));
+    }
+
+    @Override
+    protected void writeToDataPacket(CompoundTag tag, HolderLookup.Provider lookupProvider)
+    {
+        super.writeToDataPacket(tag, lookupProvider);
         tag.putInt("overlay_color", overlayColor.getId());
     }
 
     @Override
-    protected void readFromDataPacket(NetworkValueInput input)
+    protected boolean readFromDataPacket(CompoundTag nbt, HolderLookup.Provider lookupProvider)
     {
-        super.readFromDataPacket(input);
-
-        Optional<Integer> optOverlayColor = input.getInt("overlay_color");
-        if (optOverlayColor.isPresent())
+        boolean colored = false;
+        if (nbt.contains("overlay_color"))
         {
-            DyeColor color = DyeColor.byId(optOverlayColor.get());
+            DyeColor color = DyeColor.byId(nbt.getIntOr("overlay_color", DEFAULT_COLOR.getId()));
             if (overlayColor != color)
             {
                 overlayColor = color;
                 input.requestRenderUpdate();
             }
         }
+        return super.readFromDataPacket(nbt, lookupProvider) || colored;
     }
 
     @Override
@@ -99,10 +107,10 @@ public class FramedTargetBlockEntity extends FramedBlockEntity
     }
 
     @Override
-    public void removeComponentsFromTag(ValueOutput valueOutput)
+    public void removeComponentsFromTag(CompoundTag tag)
     {
-        super.removeComponentsFromTag(valueOutput);
-        valueOutput.discard("overlay_color");
+        super.removeComponentsFromTag(tag);
+        tag.remove("overlay_color");
     }
 
     @Override
@@ -119,16 +127,16 @@ public class FramedTargetBlockEntity extends FramedBlockEntity
     }
 
     @Override
-    public void saveAdditional(ValueOutput tag)
+    public void saveAdditional(CompoundTag tag, HolderLookup.Provider provider)
     {
-        super.saveAdditional(tag);
+        super.saveAdditional(tag, provider);
         tag.putInt("overlay_color", overlayColor.getId());
     }
 
     @Override
-    public void loadAdditional(ValueInput tag)
+    public void loadAdditional(CompoundTag tag, HolderLookup.Provider provider)
     {
-        super.loadAdditional(tag);
+        super.loadAdditional(tag, provider);
         overlayColor = DyeColor.byId(tag.getIntOr("overlay_color", DEFAULT_COLOR.getId()));
     }
 }

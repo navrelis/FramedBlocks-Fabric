@@ -8,8 +8,9 @@ import io.github.xfacthd.framedblocks.common.capability.item.StorageBlockItemRes
 import io.github.xfacthd.framedblocks.common.menu.FramedStorageMenu;
 import io.github.xfacthd.framedblocks.platform.transfer.ResourceHandlerUtil;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.ComponentSerialization;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Clearable;
 import net.minecraft.world.MenuProvider;
@@ -19,8 +20,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 import org.jspecify.annotations.Nullable;
 
 public class FramedStorageBlockEntity extends FramedBlockEntity implements MenuProvider, Nameable, Clearable
@@ -104,19 +103,22 @@ public class FramedStorageBlockEntity extends FramedBlockEntity implements MenuP
     }
 
     @Override
-    public void saveAdditional(ValueOutput valueOutput)
+    public void saveAdditional(CompoundTag nbt, HolderLookup.Provider provider)
     {
-        itemHandler.serialize(valueOutput.child(INVENTORY_NBT_KEY));
-        valueOutput.storeNullable("custom_name", ComponentSerialization.CODEC, customName);
-        super.saveAdditional(valueOutput);
+        nbt.put(INVENTORY_NBT_KEY, itemHandler.serializeNBT(provider));
+        if (customName != null)
+        {
+            nbt.putString("custom_name", Component.Serializer.toJson(customName, provider));
+        }
+        super.saveAdditional(nbt, provider);
     }
 
     @Override
-    public void loadAdditional(ValueInput valueInput)
+    public void loadAdditional(CompoundTag nbt, HolderLookup.Provider registries)
     {
-        super.loadAdditional(valueInput);
-        itemHandler.deserialize(valueInput.childOrEmpty(INVENTORY_NBT_KEY));
-        customName = parseCustomNameSafe(valueInput, "custom_name");
+        super.loadAdditional(nbt, registries);
+        itemHandler.deserializeNBT(registries, nbt.getCompoundOrEmpty(INVENTORY_NBT_KEY));
+        customName = parseCustomNameSafe(nbt.get("custom_name"), registries);
     }
 
     protected Component getDefaultName()

@@ -39,7 +39,6 @@ import net.minecraft.client.renderer.block.model.BlockModelPart;
 import net.minecraft.client.renderer.block.model.BlockStateModel;
 import net.minecraft.client.renderer.block.model.ItemTransforms;
 import net.minecraft.client.renderer.block.model.TextureSlots;
-import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 import net.minecraft.client.renderer.item.BlockModelWrapper;
 import net.minecraft.client.renderer.item.ItemModel;
 import net.minecraft.client.renderer.item.ItemModelResolver;
@@ -133,6 +132,7 @@ public final class FramedBlockItemModel extends AbstractFramedBlockItemModel
             errorModel.update(renderState, stack, resolver, ctx, level, owner, seed);
             return;
         }
+<<<<<<< src/main/java/io/github/xfacthd/framedblocks/client/model/item/FramedBlockItemModel.java
 
         renderState.appendModelIdentityElement(this);
         if (!modelSet.camos.isEmpty())
@@ -160,6 +160,21 @@ public final class FramedBlockItemModel extends AbstractFramedBlockItemModel
         modelSet.mesh.outputTo(layer.emitter());
         layer.setRenderType(Sheets.cutoutBlockSheet());
         if (stack.hasFoil())
+||||||| C:/Users/nikol/AppData/Local/Temp/claude/s/689429679047/scratchpad/b
+
+        renderState.appendModelIdentityElement(this);
+        if (!modelSet.camos.isEmpty())
+        {
+            renderState.appendModelIdentityElement(modelSet.camos);
+        }
+        if (modelSet.animated)
+        {
+            renderState.setAnimated();
+        }
+        for (ModelEntry layerModel : modelSet.models)
+=======
+        for (ModelEntry layerModel : modelSet.models)
+>>>>>>> C:/Users/nikol/AppData/Local/Temp/claude/s/689429679047/scratchpad/t
         {
             layer.setFoilType(ItemStackRenderState.FoilType.STANDARD);
         }
@@ -177,11 +192,20 @@ public final class FramedBlockItemModel extends AbstractFramedBlockItemModel
             ModelData data = itemModelInfo.isDataRequired() || !camos.isEmpty() ? itemModelInfo.buildItemModelData(state, camos, overlay) : ModelData.EMPTY;
             BlockAndTintGetter level = SingleBlockFakeLevel.withoutRealLevel(state, data);
 
+<<<<<<< src/main/java/io/github/xfacthd/framedblocks/client/model/item/FramedBlockItemModel.java
             MutableMesh mesh = Renderer.get().mutableMesh();
             QuadEmitter emitter = mesh.emitter();
             Int2IntMap tintValues = new Int2IntOpenHashMap();
             tintValues.defaultReturnValue(-1);
             boolean animated = false;
+||||||| C:/Users/nikol/AppData/Local/Temp/claude/s/689429679047/scratchpad/b
+            List<ModelEntry> models = new ArrayList<>();
+            IntSet tintIndices = new IntOpenHashSet();
+            boolean animated = false;
+=======
+            List<ModelEntry> models = new ArrayList<>();
+            IntSet tintIndices = new IntOpenHashSet();
+>>>>>>> C:/Users/nikol/AppData/Local/Temp/claude/s/689429679047/scratchpad/t
 
             RANDOM.setSeed(42);
             for (BlockModelPart modelPart : ModelHelper.collectParts(model, level, BlockPos.ZERO, state, RANDOM))
@@ -191,6 +215,7 @@ public final class FramedBlockItemModel extends AbstractFramedBlockItemModel
                 for (Direction face : DIRECTIONS)
                 {
                     RANDOM.setSeed(42);
+<<<<<<< src/main/java/io/github/xfacthd/framedblocks/client/model/item/FramedBlockItemModel.java
                     List<BakedQuad> quads = modelPart.getQuads(face);
                     for (int i = 0; i < quads.size(); i++)
                     {
@@ -208,12 +233,55 @@ public final class FramedBlockItemModel extends AbstractFramedBlockItemModel
                         // Culling does not apply to items
                         ModelHelper.emitQuad(emitter, quad, null, chunkLayer, ao);
                     }
+||||||| C:/Users/nikol/AppData/Local/Temp/claude/s/689429679047/scratchpad/b
+                    Utils.copyAll(modelPart.getQuads(face), allQuads);
                 }
+                for (BakedQuad quad : allQuads)
+                {
+                    int tintIndex = quad.tintIndex();
+                    if (tintIndex != -1)
+                    {
+                        tintIndices.add(tintIndex);
+                    }
+                    if (quad.sprite().isAnimated())
+                    {
+                        animated = true;
+                    }
+=======
+                    Utils.copyAll(modelPart.getQuads(face), allQuads);
+                }
+                for (BakedQuad quad : allQuads)
+                {
+                    int tintIndex = quad.tintIndex();
+                    if (tintIndex != -1)
+                    {
+                        tintIndices.add(tintIndex);
+                    }
+>>>>>>> C:/Users/nikol/AppData/Local/Temp/claude/s/689429679047/scratchpad/t
+                }
+<<<<<<< src/main/java/io/github/xfacthd/framedblocks/client/model/item/FramedBlockItemModel.java
+||||||| C:/Users/nikol/AppData/Local/Temp/claude/s/689429679047/scratchpad/b
+                ChunkSectionLayer chunkLayer = modelPart.getRenderType(state);
+                models.add(new ModelEntry(allQuads, RenderTypeHelper.getEntityRenderType(chunkLayer)));
+=======
+                RenderType renderType = modelPart.getRenderType(state);
+                models.add(new ModelEntry(allQuads, RenderTypeHelper.getEntityRenderType(renderType)));
+>>>>>>> C:/Users/nikol/AppData/Local/Temp/claude/s/689429679047/scratchpad/t
             }
 
+<<<<<<< src/main/java/io/github/xfacthd/framedblocks/client/model/item/FramedBlockItemModel.java
             ModelRenderProperties renderProps = new ModelRenderProperties(true, ModelHelper.particleIcon(model, EmptyBlockAndTintGetter.INSTANCE, BlockPos.ZERO, state), itemTransforms);
             modelSet = new ModelSet(mesh.immutableCopy(), renderProps, camos, overlay, userData, animated);
             itemModelCache.put(cacheKey, modelSet);
+||||||| C:/Users/nikol/AppData/Local/Temp/claude/s/689429679047/scratchpad/b
+            ModelRenderProperties renderProps = new ModelRenderProperties(true, model.particleIcon(EmptyBlockAndTintGetter.INSTANCE, BlockPos.ZERO, state), itemTransforms);
+            modelSet = new ModelSet(models, collectTintValues(tintIndices, tintProvider, stack, camos), renderProps, camos, animated);
+            itemModelCache.put(camos, modelSet);
+=======
+            ModelRenderProperties renderProps = new ModelRenderProperties(true, model.particleIcon(EmptyBlockAndTintGetter.INSTANCE, BlockPos.ZERO, state), itemTransforms);
+            modelSet = new ModelSet(models, collectTintValues(tintIndices, tintProvider, stack, camos), renderProps);
+            itemModelCache.put(camos, modelSet);
+>>>>>>> C:/Users/nikol/AppData/Local/Temp/claude/s/689429679047/scratchpad/t
         }
         return modelSet;
     }
@@ -249,6 +317,7 @@ public final class FramedBlockItemModel extends AbstractFramedBlockItemModel
 
     private record CompoundCacheKey(CamoList camos, @Nullable Holder<BlockOverlay> overlay, @Nullable Object userData) { }
 
+<<<<<<< src/main/java/io/github/xfacthd/framedblocks/client/model/item/FramedBlockItemModel.java
     private record ModelSet(
             Mesh mesh,
             ModelRenderProperties properties,
@@ -257,6 +326,21 @@ public final class FramedBlockItemModel extends AbstractFramedBlockItemModel
             @Nullable Object userData,
             boolean animated
     ) { }
+||||||| C:/Users/nikol/AppData/Local/Temp/claude/s/689429679047/scratchpad/b
+
+    private record ModelSet(List<ModelEntry> models, @Nullable Int2IntMap tintValues, ModelRenderProperties properties, CamoList camos, boolean animated) { }
+
+    private record ModelEntry(List<BakedQuad> quads, RenderType renderType) { }
+
+
+=======
+
+    private record ModelSet(List<ModelEntry> models, @Nullable Int2IntMap tintValues, ModelRenderProperties properties) { }
+
+    private record ModelEntry(List<BakedQuad> quads, RenderType renderType) { }
+
+
+>>>>>>> C:/Users/nikol/AppData/Local/Temp/claude/s/689429679047/scratchpad/t
 
     public record Unbaked(Block block, BlockItemModelProvider modelProvider, DynamicItemTintProvider tintProvider, ResourceLocation baseModel) implements ItemModel.Unbaked
     {

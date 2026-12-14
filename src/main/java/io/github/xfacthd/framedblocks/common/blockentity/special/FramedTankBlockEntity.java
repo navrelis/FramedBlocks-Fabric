@@ -2,7 +2,6 @@ package io.github.xfacthd.framedblocks.common.blockentity.special;
 
 import io.github.xfacthd.framedblocks.api.block.FramedProperties;
 import io.github.xfacthd.framedblocks.api.block.blockentity.FramedBlockEntity;
-import io.github.xfacthd.framedblocks.api.block.blockentity.NetworkValueInput;
 import io.github.xfacthd.framedblocks.common.FBContent;
 import io.github.xfacthd.framedblocks.common.capability.fluid.TankFluidResourceHandler;
 import io.github.xfacthd.framedblocks.platform.transfer.FluidResource;
@@ -12,15 +11,15 @@ import io.github.xfacthd.framedblocks.platform.transfer.ResourceHandler;
 import io.github.xfacthd.framedblocks.platform.transfer.ResourceHandlerUtil;
 import io.github.xfacthd.framedblocks.platform.transfer.SimpleFluidContent;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.component.DataComponentMap;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 
 public class FramedTankBlockEntity extends FramedBlockEntity
 {
@@ -67,24 +66,39 @@ public class FramedTankBlockEntity extends FramedBlockEntity
     }
 
     @Override
-    protected void writeToDataPacket(ValueOutput valueOutput)
+    public CompoundTag getUpdateTag(HolderLookup.Provider provider)
     {
-        super.writeToDataPacket(valueOutput);
-        fluidHandler.serialize(valueOutput);
+        CompoundTag tag = super.getUpdateTag(provider);
+        fluidHandler.save(tag, provider);
+        return tag;
     }
 
     @Override
-    protected void readFromDataPacket(NetworkValueInput input)
+    public void handleUpdateTag(CompoundTag nbt, HolderLookup.Provider provider)
     {
-        super.readFromDataPacket(input);
-        fluidHandler.deserialize(input);
+        super.handleUpdateTag(nbt, provider);
+        fluidHandler.load(nbt, provider);
     }
 
     @Override
-    public void removeComponentsFromTag(ValueOutput valueOutput)
+    protected void writeToDataPacket(CompoundTag nbt, HolderLookup.Provider provider)
     {
-        super.removeComponentsFromTag(valueOutput);
-        valueOutput.discard(TankFluidResourceHandler.FLUID_NBT_KEY);
+        super.writeToDataPacket(nbt, provider);
+        fluidHandler.save(nbt, provider);
+    }
+
+    @Override
+    protected boolean readFromDataPacket(CompoundTag nbt, HolderLookup.Provider provider)
+    {
+        fluidHandler.load(nbt, provider);
+        return super.readFromDataPacket(nbt, provider);
+    }
+
+    @Override
+    public void removeComponentsFromTag(CompoundTag tag)
+    {
+        super.removeComponentsFromTag(tag);
+        tag.remove(TankFluidResourceHandler.FLUID_NBT_KEY);
     }
 
     @Override
@@ -109,16 +123,16 @@ public class FramedTankBlockEntity extends FramedBlockEntity
     }
 
     @Override
-    public void loadAdditional(ValueInput valueInput)
+    public void loadAdditional(CompoundTag nbt, HolderLookup.Provider provider)
     {
-        super.loadAdditional(valueInput);
-        fluidHandler.deserialize(valueInput);
+        super.loadAdditional(nbt, provider);
+        fluidHandler.load(nbt, provider);
     }
 
     @Override
-    public void saveAdditional(ValueOutput valueOutput)
+    public void saveAdditional(CompoundTag nbt, HolderLookup.Provider provider)
     {
-        super.saveAdditional(valueOutput);
-        fluidHandler.serialize(valueOutput);
+        super.saveAdditional(nbt, provider);
+        fluidHandler.save(nbt, provider);
     }
 }

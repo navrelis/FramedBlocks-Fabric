@@ -1,13 +1,13 @@
 package io.github.xfacthd.framedblocks.common.capability.fluid;
 
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.core.HolderLookup;
 import io.github.xfacthd.framedblocks.common.blockentity.special.FramedTankBlockEntity;
 import io.github.xfacthd.framedblocks.platform.transfer.FluidResource;
 import io.github.xfacthd.framedblocks.platform.transfer.FluidStack;
 import io.github.xfacthd.framedblocks.platform.transfer.FluidStacksResourceHandler;
 import io.github.xfacthd.framedblocks.platform.transfer.FluidType;
 import io.github.xfacthd.framedblocks.platform.transfer.SimpleFluidContent;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 
 public final class TankFluidResourceHandler extends FluidStacksResourceHandler
 {
@@ -28,15 +28,27 @@ public final class TankFluidResourceHandler extends FluidStacksResourceHandler
     }
 
     @Override
-    public void serialize(ValueOutput output)
+    public CompoundTag serializeNBT(HolderLookup.Provider provider)
     {
-        output.store(FLUID_NBT_KEY, FluidStack.OPTIONAL_CODEC, stacks.getFirst());
+        CompoundTag tag = new CompoundTag();
+        save(tag, provider);
+        return tag;
     }
 
     @Override
-    public void deserialize(ValueInput input)
+    public void deserializeNBT(HolderLookup.Provider provider, CompoundTag tag)
     {
-        input.read(FLUID_NBT_KEY, FluidStack.OPTIONAL_CODEC).ifPresent(stack -> stacks.set(0, stack));
+        load(tag, provider);
+    }
+
+    public void save(CompoundTag tag, HolderLookup.Provider provider)
+    {
+        tag.store(FLUID_NBT_KEY, FluidStack.OPTIONAL_CODEC, provider.createSerializationContext(NbtOps.INSTANCE), stacks.getFirst());
+    }
+
+    public void load(CompoundTag tag, HolderLookup.Provider provider)
+    {
+        tag.read(FLUID_NBT_KEY, FluidStack.OPTIONAL_CODEC, provider.createSerializationContext(NbtOps.INSTANCE)).ifPresent(stack -> stacks.set(0, stack));
     }
 
     @Override

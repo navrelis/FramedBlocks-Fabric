@@ -5,7 +5,7 @@ import io.github.xfacthd.framedblocks.api.model.geometry.OverlayPartGenerator;
 import io.github.xfacthd.framedblocks.api.model.wrapping.GeometryFactory;
 import io.github.xfacthd.framedblocks.api.util.Utils;
 import io.github.xfacthd.framedblocks.common.config.ClientConfig;
-import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
@@ -35,7 +35,21 @@ public class FramedLargeStoneButtonGeometry extends FramedLargeButtonGeometry
     @Override
     public boolean hasGeneratedOverlay(FramedBlockData blockData, @Nullable Object cacheKeyUserData)
     {
+<<<<<<< src/main/java/io/github/xfacthd/framedblocks/client/model/geometry/interactive/FramedLargeStoneButtonGeometry.java
         return !blockData.getCamoContent().isEmpty();
+||||||| C:/Users/nikol/AppData/Local/Temp/claude/s/689429679047/scratchpad/b
+        AbstractFramedBlockData fbData = data.get(AbstractFramedBlockData.PROPERTY);
+        if (fbData != null && !fbData.unwrap(state).getCamoContent().isEmpty())
+        {
+            generator.generate(overlayCullFaces, overlaySpriteGetter, frameSpriteFront, ChunkSectionLayer.CUTOUT, Blocks.STONE.defaultBlockState());
+        }
+=======
+        AbstractFramedBlockData fbData = data.get(AbstractFramedBlockData.PROPERTY);
+        if (fbData != null && !fbData.unwrap(state).getCamoContent().isEmpty())
+        {
+            generator.generate(overlayCullFaces, overlaySpriteGetter, frameSpriteFront, RenderType.cutout(), Blocks.STONE.defaultBlockState());
+        }
+>>>>>>> C:/Users/nikol/AppData/Local/Temp/claude/s/689429679047/scratchpad/t
     }
 
     @Override

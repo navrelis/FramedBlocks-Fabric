@@ -2,7 +2,7 @@ package io.github.xfacthd.framedblocks.api.screen.overlay;
 
 import io.github.xfacthd.framedblocks.api.util.Utils;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -77,7 +77,7 @@ public abstract class BlockInteractOverlay
     {
         public void draw(GuiGraphics graphics, int x, int y)
         {
-            graphics.blit(RenderPipelines.GUI_TEXTURED, location, x, y, xOff, yOff, width, height, texWidth, texHeight);
+            graphics.blit(RenderType::guiTextured, location, x, y, xOff, yOff, width, height, texWidth, texHeight);
         }
     }
 }

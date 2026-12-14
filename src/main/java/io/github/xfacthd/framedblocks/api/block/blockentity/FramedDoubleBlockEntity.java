@@ -17,6 +17,7 @@ import io.github.xfacthd.framedblocks.api.util.ValueMerger;
 import io.github.xfacthd.framedblocks.api.util.serdes.FramedCodecs;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.util.ARGB;
@@ -29,12 +30,11 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.EmptyBlockGetter;
 import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.LevelReader;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.MapColor;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -364,22 +364,50 @@ public class FramedDoubleBlockEntity extends FramedBlockEntity
      */
 
     @Override
-    protected void writeToDataPacket(ValueOutput valueOutput)
+    protected void writeToDataPacket(CompoundTag nbt, HolderLookup.Provider lookupProvider)
     {
-        super.writeToDataPacket(valueOutput);
-        CamoContainerHelper.writeToNetwork(valueOutput.child(CAMO_TWO_NBT_KEY), camoContainer);
-        valueOutput.storeNullable(CAMO_DIR_TWO_NBT_KEY, FramedCodecs.DIRECTION_BY_INT, camoOrientation);
+        super.writeToDataPacket(nbt, lookupProvider);
+
+        nbt.put(CAMO_TWO_NBT_KEY, CamoContainerHelper.writeToNetwork(camoContainer));
     }
 
     @Override
-    protected void readFromDataPacket(NetworkValueInput input)
+    protected boolean readFromDataPacket(CompoundTag nbt, HolderLookup.Provider lookupProvider)
     {
-        super.readFromDataPacket(input);
+        boolean needUpdate = false;
+        CamoContainer<?, ?> newCamo = CamoContainerHelper.readFromNetwork(nbt.getCompoundOrEmpty(CAMO_TWO_NBT_KEY));
+        if (!newCamo.equals(camoContainer))
+        {
+            int oldLight = getLightValue();
+            camoContainer = newCamo;
+            if (oldLight != getLightValue())
+            {
+                doLightUpdate();
+            }
 
-        camoContainer = input.readCamo(CAMO_TWO_NBT_KEY, true);
+            needUpdate = true;
+            updateCulling(true, false);
+        }
 
-        Direction newOrientation = input.read(CAMO_DIR_TWO_NBT_KEY, FramedCodecs.DIRECTION_BY_INT).orElse(null);
-        if (newOrientation != camoOrientation)
+        return super.readFromDataPacket(nbt, lookupProvider) || needUpdate;
+    }
+
+    @Override
+    public CompoundTag getUpdateTag(HolderLookup.Provider provider)
+    {
+        CompoundTag nbt = super.getUpdateTag(provider);
+
+        nbt.put(CAMO_TWO_NBT_KEY, CamoContainerHelper.writeToNetwork(camoContainer));
+
+        return nbt;
+    }
+
+    @Override
+    protected boolean readCamoFromUpdateTag(CompoundTag nbt, HolderLookup.Provider provider)
+    {
+        boolean changed = super.readCamoFromUpdateTag(nbt, provider);
+        CamoContainer<?, ?> newCamo = CamoContainerHelper.readFromNetwork(nbt.getCompoundOrEmpty(CAMO_TWO_NBT_KEY));
+        if (!newCamo.equals(camoContainer))
         {
             camoOrientation = newOrientation;
             input.requestRenderUpdate();
@@ -421,11 +449,10 @@ public class FramedDoubleBlockEntity extends FramedBlockEntity
      */
 
     @Override
-    public void removeComponentsFromTag(ValueOutput valueOutput)
+    public void removeComponentsFromTag(CompoundTag tag)
     {
-        super.removeComponentsFromTag(valueOutput);
-        valueOutput.discard(CAMO_TWO_NBT_KEY);
-        valueOutput.discard(CAMO_DIR_TWO_NBT_KEY);
+        super.removeComponentsFromTag(tag);
+        tag.remove(CAMO_TWO_NBT_KEY);
     }
 
     @Override
@@ -446,19 +473,17 @@ public class FramedDoubleBlockEntity extends FramedBlockEntity
      */
 
     @Override
-    public void saveAdditional(ValueOutput valueOutput)
+    public void saveAdditional(CompoundTag nbt, HolderLookup.Provider provider)
     {
-        valueOutput.store(CAMO_TWO_NBT_KEY, CamoContainerHelper.CODEC, camoContainer);
-        valueOutput.storeNullable(CAMO_DIR_TWO_NBT_KEY, Direction.CODEC, camoOrientation);
+        nbt.put(CAMO_TWO_NBT_KEY, CamoContainerHelper.writeToDisk(camoContainer));
 
-        super.saveAdditional(valueOutput);
+        super.saveAdditional(nbt, provider);
     }
 
     @Override
-    public void loadAdditional(ValueInput valueInput)
+    public void loadAdditional(CompoundTag nbt, HolderLookup.Provider provider)
     {
-        super.loadAdditional(valueInput);
-        camoContainer = loadAndValidateCamo(valueInput, CAMO_TWO_NBT_KEY);
-        camoOrientation = valueInput.read(CAMO_DIR_TWO_NBT_KEY, Direction.CODEC).orElse(null);
+        super.loadAdditional(nbt, provider);
+        camoContainer = loadAndValidateCamo(nbt, CAMO_TWO_NBT_KEY);
     }
 }

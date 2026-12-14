@@ -2,8 +2,8 @@ package io.github.xfacthd.framedblocks.api.model.wrapping;
 
 import io.github.xfacthd.framedblocks.api.model.ExtendedBlockModelPart;
 import io.github.xfacthd.framedblocks.platform.model.FixedLayerModelPart;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.model.BakedQuad;
-import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.Direction;
 import net.minecraft.util.TriState;
@@ -23,7 +23,7 @@ public interface DelegateBlockModelPart extends ExtendedBlockModelPart, FixedLay
     }
 
     @Override
-    default ChunkSectionLayer getRenderType(BlockState state)
+    default RenderType getRenderType(BlockState state)
     {
         return wrapped().getRenderType(state);
     }

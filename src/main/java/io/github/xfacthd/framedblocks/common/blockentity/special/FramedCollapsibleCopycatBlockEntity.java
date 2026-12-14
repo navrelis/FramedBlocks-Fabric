@@ -10,15 +10,15 @@ import io.github.xfacthd.framedblocks.common.data.component.CollapsibleCopycatBl
 import io.github.xfacthd.framedblocks.platform.model.ModelData;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.TypedDataComponent;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 
@@ -156,19 +156,19 @@ public class FramedCollapsibleCopycatBlockEntity extends FramedBlockEntity imple
     }
 
     @Override
-    protected void writeToDataPacket(ValueOutput valueOutput)
+    protected void writeToDataPacket(CompoundTag nbt, HolderLookup.Provider lookupProvider)
     {
-        super.writeToDataPacket(valueOutput);
-        valueOutput.putInt("offsets", packedOffsets);
-        valueOutput.putBoolean("occludesBeacon", occludesBeacon);
+        super.writeToDataPacket(nbt, lookupProvider);
+        nbt.putInt("offsets", packedOffsets);
+        nbt.putBoolean("occludesBeacon", occludesBeacon);
     }
 
     @Override
-    protected void readFromDataPacket(NetworkValueInput input)
+    protected boolean readFromDataPacket(CompoundTag nbt, HolderLookup.Provider lookupProvider)
     {
-        super.readFromDataPacket(input);
+        boolean needUpdate = super.readFromDataPacket(nbt, lookupProvider);
 
-        int packed = input.getIntOr("offsets", 0);
+        int packed = nbt.getIntOr("offsets", 0);
         if (packed != packedOffsets)
         {
             packedOffsets = packed;
@@ -177,7 +177,27 @@ public class FramedCollapsibleCopycatBlockEntity extends FramedBlockEntity imple
             input.requestCullingUpdate();
         }
 
-        occludesBeacon = input.getBooleanOr("occludesBeacon", true);
+        occludesBeacon = nbt.getBooleanOr("occludesBeacon", true);
+
+        return needUpdate;
+    }
+
+    @Override
+    public CompoundTag getUpdateTag(HolderLookup.Provider provider)
+    {
+        CompoundTag nbt = super.getUpdateTag(provider);
+        nbt.putInt("offsets", packedOffsets);
+        nbt.putBoolean("occludesBeacon", occludesBeacon);
+        return nbt;
+    }
+
+    @Override
+    public void handleUpdateTag(CompoundTag nbt, HolderLookup.Provider provider)
+    {
+        packedOffsets = nbt.getIntOr("offsets", 0);
+        occludesBeacon = nbt.getBooleanOr("occludesBeacon", true);
+
+        super.handleUpdateTag(nbt, provider);
     }
 
     @Override
@@ -196,10 +216,10 @@ public class FramedCollapsibleCopycatBlockEntity extends FramedBlockEntity imple
     }
 
     @Override
-    public void removeComponentsFromTag(ValueOutput valueOutput)
+    public void removeComponentsFromTag(CompoundTag tag)
     {
-        super.removeComponentsFromTag(valueOutput);
-        valueOutput.discard("offsets");
+        super.removeComponentsFromTag(tag);
+        tag.remove("offsets");
     }
 
     @Override
@@ -221,17 +241,17 @@ public class FramedCollapsibleCopycatBlockEntity extends FramedBlockEntity imple
     }
 
     @Override
-    public void saveAdditional(ValueOutput valueOutput)
+    public void saveAdditional(CompoundTag nbt, HolderLookup.Provider provider)
     {
-        super.saveAdditional(valueOutput);
-        valueOutput.putInt("offsets", packedOffsets);
+        super.saveAdditional(nbt, provider);
+        nbt.putInt("offsets", packedOffsets);
     }
 
     @Override
-    public void loadAdditional(ValueInput valueInput)
+    public void loadAdditional(CompoundTag nbt, HolderLookup.Provider provider)
     {
-        super.loadAdditional(valueInput);
-        packedOffsets = valueInput.getIntOr("offsets", 0);
+        super.loadAdditional(nbt, provider);
+        packedOffsets = nbt.getIntOr("offsets", 0);
         updateBeaconOcclusion();
     }
 

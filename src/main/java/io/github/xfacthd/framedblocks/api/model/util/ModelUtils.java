@@ -13,11 +13,11 @@ import io.github.xfacthd.framedblocks.platform.model.StandaloneModelKey;
 import io.github.xfacthd.framedblocks.platform.model.UnbakedStandaloneModel;
 import io.github.xfacthd.framedblocks.platform.util.Lazy;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.block.model.BlockModelPart;
 import net.minecraft.client.renderer.block.model.BlockStateModel;
 import net.minecraft.client.renderer.block.model.SingleVariant;
-import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.ModelBaker;
 import net.minecraft.core.BlockPos;
@@ -130,14 +130,14 @@ public final class ModelUtils
 
     public static ExtendedBlockModelPart makeModelPart(BlockModelPart srcPart, QuadMapBuilder quadMap, BlockState state, DefaultAO defaultAO, @Nullable BlockState shaderState)
     {
-        TriState partAO = defaultAO.apply(ModelHelper.ambientOcclusion(srcPart));
-        ChunkSectionLayer chunkLayer = ModelHelper.getRenderType(srcPart, state);
-        return makeModelPart(quadMap, partAO, srcPart.particleIcon(), chunkLayer, shaderState);
+        TriState partAO = defaultAO.apply(srcPart.ambientOcclusion());
+        RenderType renderType = srcPart.getRenderType(state);
+        return makeModelPart(quadMap, partAO, srcPart.particleIcon(), renderType, shaderState);
     }
 
-    public static ExtendedBlockModelPart makeModelPart(QuadMapBuilder quadMap, TriState partAO, TextureAtlasSprite particleSprite, ChunkSectionLayer chunkLayer, @Nullable BlockState shaderState)
+    public static ExtendedBlockModelPart makeModelPart(QuadMapBuilder quadMap, TriState partAO, TextureAtlasSprite particleSprite, RenderType renderType, @Nullable BlockState shaderState)
     {
-        return InternalClientAPI.INSTANCE.makeBlockModelPart(quadMap, partAO, particleSprite, chunkLayer, shaderState);
+        return InternalClientAPI.INSTANCE.makeBlockModelPart(quadMap, partAO, particleSprite, renderType, shaderState);
     }
 
     public static List<BlockModelPart> collectModelParts(BlockStateModel camoModel, BlockAndTintGetter level, BlockPos pos, BlockState state, RandomSource random, boolean supportDynamicGeometry)

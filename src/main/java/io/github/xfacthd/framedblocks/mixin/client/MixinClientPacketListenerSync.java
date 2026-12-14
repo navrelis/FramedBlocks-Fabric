@@ -1,12 +1,13 @@
 package io.github.xfacthd.framedblocks.mixin.client;
 
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.core.HolderLookup;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import io.github.xfacthd.framedblocks.platform.util.BlockEntitySyncExtension;
 import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.network.Connection;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.storage.ValueInput;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
@@ -28,18 +29,18 @@ public abstract class MixinClientPacketListenerSync
             method = "method_38542",
             at = @At(
                     value = "INVOKE",
-                    target = "Lnet/minecraft/world/level/block/entity/BlockEntity;loadWithComponents(Lnet/minecraft/world/level/storage/ValueInput;)V"
+                    target = "Lnet/minecraft/world/level/block/entity/BlockEntity;loadWithComponents(Lnet/minecraft/nbt/CompoundTag;Lnet/minecraft/core/HolderLookup$Provider;)V"
             )
     )
-    private void framedblocks$dispatchOnDataPacket(BlockEntity be, ValueInput input, Operation<Void> original)
+    private void framedblocks$dispatchOnDataPacket(BlockEntity be, CompoundTag tag, HolderLookup.Provider provider, Operation<Void> original)
     {
         if (be instanceof BlockEntitySyncExtension)
         {
-            BlockEntitySyncExtension.onDataPacket(be, getConnection(), input);
+            BlockEntitySyncExtension.onDataPacket(be, getConnection(), tag, provider);
         }
         else
         {
-            original.call(be, input);
+            original.call(be, tag, provider);
         }
     }
 }

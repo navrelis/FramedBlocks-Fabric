@@ -6,7 +6,7 @@ import io.github.xfacthd.framedblocks.api.model.wrapping.GeometryFactory;
 import io.github.xfacthd.framedblocks.api.util.DirUtils;
 import io.github.xfacthd.framedblocks.api.util.Utils;
 import io.github.xfacthd.framedblocks.common.config.ClientConfig;
-import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
@@ -38,6 +38,7 @@ public class FramedMarkedPressurePlateGeometry extends FramedPressurePlateGeomet
     @Override
     public boolean hasGeneratedOverlay(FramedBlockData blockData, @Nullable Object cacheKeyUserData)
     {
+<<<<<<< src/main/java/io/github/xfacthd/framedblocks/client/model/geometry/interactive/FramedMarkedPressurePlateGeometry.java
         return !blockData.getCamoContent().isEmpty();
     }
 
@@ -45,6 +46,19 @@ public class FramedMarkedPressurePlateGeometry extends FramedPressurePlateGeomet
     public void generateOverlayParts(OverlayPartGenerator generator, RandomSource rand, @Nullable Object cacheKeyUserData)
     {
         generator.generate(OVERLAY_CULL_FACES, frameSprite, DirUtils::isY, ChunkSectionLayer.CUTOUT, frameShaderState);
+||||||| C:/Users/nikol/AppData/Local/Temp/claude/s/689429679047/scratchpad/b
+        AbstractFramedBlockData fbData = data.get(AbstractFramedBlockData.PROPERTY);
+        if (fbData != null && !fbData.unwrap(state).getCamoContent().isEmpty())
+        {
+            generator.generate(OVERLAY_CULL_FACES, frameSprite, Utils::isY, ChunkSectionLayer.CUTOUT, frameShaderState);
+        }
+=======
+        AbstractFramedBlockData fbData = data.get(AbstractFramedBlockData.PROPERTY);
+        if (fbData != null && !fbData.unwrap(state).getCamoContent().isEmpty())
+        {
+            generator.generate(OVERLAY_CULL_FACES, frameSprite, Utils::isY, RenderType.cutout(), frameShaderState);
+        }
+>>>>>>> C:/Users/nikol/AppData/Local/Temp/claude/s/689429679047/scratchpad/t
     }
 
 

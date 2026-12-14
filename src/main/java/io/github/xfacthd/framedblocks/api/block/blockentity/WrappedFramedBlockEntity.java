@@ -6,11 +6,8 @@ import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.Connection;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 
 import java.util.function.BiConsumer;
-import java.util.function.Consumer;
 import java.util.function.Function;
 
 public final class WrappedFramedBlockEntity extends FramedBlockEntity
@@ -46,23 +43,23 @@ public final class WrappedFramedBlockEntity extends FramedBlockEntity
         suppressSave = true;
         CompoundTag tag = superTagWriter.apply(registries);
         suppressSave = false;
-        return appendUpdateTag(tag, registries);
+        return tag.merge(getUpdateTag(registries));
     }
 
-    public void handleUpdateTag(ValueInput input, Consumer<ValueInput> superTagReader)
+    public void handleUpdateTag(CompoundTag nbt, HolderLookup.Provider provider, BiConsumer<CompoundTag, HolderLookup.Provider> superTagReader)
     {
         suppressLoad = true;
-        superTagReader.accept(input);
+        superTagReader.accept(nbt, provider);
         suppressLoad = false;
-        handleUpdateTag(input);
+        handleUpdateTag(nbt, provider);
     }
 
-    public void onDataPacket(Connection con, ValueInput input, BiConsumer<Connection, ValueInput> superTagReader)
+    public void onDataPacket(Connection con, CompoundTag nbt, HolderLookup.Provider provider, BiConsumer<CompoundTag, HolderLookup.Provider> superTagReader)
     {
         suppressLoad = true;
-        superTagReader.accept(con, input);
+        superTagReader.accept(nbt, provider);
         suppressLoad = false;
-        onDataPacket(con, input);
+        onDataPacket(con, nbt, provider);
     }
 
     public void collectImplicitComponentsForDelegate(DataComponentMap.Builder builder)
@@ -76,22 +73,22 @@ public final class WrappedFramedBlockEntity extends FramedBlockEntity
     }
 
     @Override
-    public void loadAdditionalInternal(ValueInput valueInput)
+    public void loadAdditionalInternal(CompoundTag nbt, HolderLookup.Provider provider)
     {
         // Ensure loadAdditional() called from handleUpdateTag() in the wrapping BE does not attempt a "from-disk load" from a network tag
         if (!suppressLoad)
         {
-            super.loadAdditionalInternal(valueInput);
+            super.loadAdditionalInternal(nbt, provider);
         }
     }
 
     @Override
-    public void saveAdditionalInternal(ValueOutput valueOutput)
+    public void saveAdditionalInternal(CompoundTag nbt, HolderLookup.Provider provider)
     {
         // Ensure saveAdditional() called from getUpdateTag() in the wrapping BE does not attempt a "to-disk save" into a network tag
         if (!suppressSave)
         {
-            super.saveAdditionalInternal(valueOutput);
+            super.saveAdditionalInternal(nbt, provider);
         }
     }
 }

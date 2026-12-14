@@ -51,8 +51,6 @@ public final class TankItemModel<T> extends AbstractFramedBlockItemModel
         SimpleFluidContent fluid = stack.getOrDefault(FBContent.DC_TYPE_TANK_CONTENTS.value(), SimpleFluidContent.EMPTY);
         if (!fluid.isEmpty())
         {
-            state.setAnimated(); // Assume that all fluids use animated textures
-
             ItemStackRenderState.LayerRenderState specialLayer = state.newLayer();
             if (stack.hasFoil())
             {

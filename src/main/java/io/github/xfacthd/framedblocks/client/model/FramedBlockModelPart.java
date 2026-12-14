@@ -5,8 +5,8 @@ import io.github.xfacthd.framedblocks.api.util.DirUtils;
 import io.github.xfacthd.framedblocks.platform.model.FixedLayerModelPart;
 import io.github.xfacthd.framedblocks.platform.model.ModelHelper;
 import net.fabricmc.fabric.api.renderer.v1.mesh.QuadEmitter;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.model.BakedQuad;
-import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.Direction;
 import net.minecraft.util.TriState;
@@ -20,14 +20,14 @@ import java.util.function.Predicate;
  * @param quads            The quad lists this part is made up of
  * @param ambientOcclusion Whether AO should be used
  * @param particleIcon     The particle texture used by this part
- * @param chunkLayer       The {@link ChunkSectionLayer} this part should render with
+ * @param renderType       The {@link RenderType} this part should render with
  * @param shaderState      The {@link BlockState} the framed block or part thereof is pretending to be, for use by shader mods
  */
 public record FramedBlockModelPart(
         List<BakedQuad>[] quads,
         TriState ambientOcclusion,
         TextureAtlasSprite particleIcon,
-        ChunkSectionLayer chunkLayer,
+        RenderType renderType,
         @Nullable BlockState shaderState
 ) implements ExtendedBlockModelPart, FixedLayerModelPart
 {
@@ -44,9 +44,9 @@ public record FramedBlockModelPart(
     }
 
     @Override
-    public ChunkSectionLayer getRenderType(BlockState state)
+    public RenderType getRenderType(BlockState state)
     {
-        return chunkLayer;
+        return renderType;
     }
 
     @Nullable

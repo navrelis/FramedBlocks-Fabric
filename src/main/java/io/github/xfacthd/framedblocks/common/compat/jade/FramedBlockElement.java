@@ -1,5 +1,6 @@
 package io.github.xfacthd.framedblocks.common.compat.jade;
 
+import com.mojang.blaze3d.vertex.PoseStack;
 import io.github.xfacthd.framedblocks.api.block.IFramedBlock;
 import io.github.xfacthd.framedblocks.api.block.blockentity.IFramedBlockEntity;
 import io.github.xfacthd.framedblocks.api.util.SingleBlockFakeLevel;
@@ -37,12 +38,42 @@ final class FramedBlockElement extends Element
     @Override
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick)
     {
+        return SIZE_VEC;
+    }
+
+    @Override
+    public void render(GuiGraphics graphics, float x, float y, float maxX, float maxY)
+    {
         if (!state.isAir())
         {
-            ScreenRectangle bounds = new ScreenRectangle(getX(), getY(), SIZE, SIZE).transformMaxBounds(graphics.pose());
-            graphics.guiRenderState.submitPicturesInPictureState(BlockPictureInPictureRenderer.RenderState.of(
-                    state, fakeLevel, bounds.left(), bounds.top(), bounds.right(), bounds.bottom(), scale, graphics.scissorStack.peek()
-            ));
+            PoseStack poseStack = graphics.pose();
+            poseStack.pushPose();
+
+            poseStack.translate(x + (SIZE / 2F), y + (SIZE / 2F), Z_OFFSET);
+            poseStack.scale(RENDER_SIZE * scale, -RENDER_SIZE * scale, RENDER_SIZE * scale);
+            DEFAULT_TRANSFORM.apply(false, poseStack.last());
+            poseStack.translate(-.5F, -.5F, -.5F);
+
+            long seed = state.getSeed(BlockPos.ZERO);
+            RANDOM.setSeed(seed);
+            MultiBufferSource.BufferSource buffer = Minecraft.getInstance().renderBuffers().bufferSource();
+            List<BlockModelPart> modelParts = model.collectParts(fakeLevel, BlockPos.ZERO, state, RANDOM);
+            Minecraft.getInstance().getBlockRenderer().getModelRenderer().tesselateBlock(
+                    fakeLevel,
+                    modelParts,
+                    state,
+                    BlockPos.ZERO,
+                    poseStack,
+                    renderType -> buffer.getBuffer(RenderTypeHelper.getEntityRenderType(renderType)),
+                    false,
+                    OverlayTexture.NO_OVERLAY
+            );
+
+            RenderSystem.setupGuiFlatDiffuseLighting(DIFFUSE_LIGHT_0, DIFFUSE_LIGHT_1);
+            buffer.endBatch();
+            Lighting.setupFor3DItems();
+
+            poseStack.popPose();
         }
     }
 

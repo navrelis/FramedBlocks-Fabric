@@ -8,9 +8,9 @@ import io.github.xfacthd.framedblocks.api.model.util.ModelUtils;
 import io.github.xfacthd.framedblocks.client.model.QuadMapImpl;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import it.unimi.dsi.fastutil.objects.ObjectList;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.block.model.BlockModelPart;
-import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.Direction;
 import net.minecraft.util.TriState;
@@ -41,7 +41,7 @@ public final class OverlayModelPartGenerator implements OverlayPartGenerator
             SpriteGetter spriteGetter,
             TextureAtlasSprite primarySprite,
             Predicate<Direction> normalFilter,
-            ChunkSectionLayer chunkLayer,
+            RenderType renderType,
             @Nullable BlockState shaderState
     )
     {
@@ -58,10 +58,16 @@ public final class OverlayModelPartGenerator implements OverlayPartGenerator
                 hasQuads |= !outQuads.isEmpty();
             }
         }
+<<<<<<< src/main/java/io/github/xfacthd/framedblocks/client/model/overlaygen/OverlayModelPartGenerator.java
         if (hasQuads)
         {
             generatedParts.add(ModelUtils.makeModelPart(quadMap, ambientOcclusion, primarySprite, chunkLayer, shaderState));
         }
+||||||| C:/Users/nikol/AppData/Local/Temp/claude/s/689429679047/scratchpad/b
+        generatedParts.add(ModelUtils.makeModelPart(quadMap, ambientOcclusion, primarySprite, chunkLayer, shaderState));
+=======
+        generatedParts.add(ModelUtils.makeModelPart(quadMap, ambientOcclusion, primarySprite, renderType, shaderState));
+>>>>>>> C:/Users/nikol/AppData/Local/Temp/claude/s/689429679047/scratchpad/t
     }
 
     public void flush()

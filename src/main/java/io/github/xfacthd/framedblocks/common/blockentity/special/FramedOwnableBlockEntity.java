@@ -4,12 +4,12 @@ import io.github.xfacthd.framedblocks.api.block.blockentity.FramedBlockEntity;
 import io.github.xfacthd.framedblocks.api.block.blockentity.NetworkValueInput;
 import io.github.xfacthd.framedblocks.common.FBContent;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.UUIDUtil;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 import org.jspecify.annotations.Nullable;
 
 import java.util.UUID;
@@ -47,30 +47,45 @@ public class FramedOwnableBlockEntity extends FramedBlockEntity
     }
 
     @Override
-    protected void writeToDataPacket(ValueOutput valueOutput)
+    protected void writeToDataPacket(CompoundTag nbt, HolderLookup.Provider lookupProvider)
     {
-        super.writeToDataPacket(valueOutput);
-        valueOutput.storeNullable("owner", UUIDUtil.CODEC, owner);
+        super.writeToDataPacket(nbt, lookupProvider);
+        nbt.storeNullable("owner", UUIDUtil.CODEC, owner);
     }
 
     @Override
-    protected void readFromDataPacket(NetworkValueInput input)
+    protected boolean readFromDataPacket(CompoundTag nbt, HolderLookup.Provider lookupProvider)
     {
-        super.readFromDataPacket(input);
-        owner = input.read("owner", UUIDUtil.CODEC).orElse(null);
+        owner = nbt.read("owner", UUIDUtil.CODEC).orElse(null);
+        return super.readFromDataPacket(nbt, lookupProvider);
     }
 
     @Override
-    public void saveAdditional(ValueOutput valueOutput)
+    public CompoundTag getUpdateTag(HolderLookup.Provider provider)
     {
-        super.saveAdditional(valueOutput);
-        valueOutput.storeNullable("owner", UUIDUtil.CODEC, owner);
+        CompoundTag tag = super.getUpdateTag(provider);
+        tag.storeNullable("owner", UUIDUtil.CODEC, owner);
+        return tag;
     }
 
     @Override
-    public void loadAdditional(ValueInput valueInput)
+    public void handleUpdateTag(CompoundTag nbt, HolderLookup.Provider provider)
     {
-        super.loadAdditional(valueInput);
-        owner = valueInput.read("owner", UUIDUtil.CODEC).orElse(null);
+        super.handleUpdateTag(nbt, provider);
+        owner = nbt.read("owner", UUIDUtil.CODEC).orElse(null);
+    }
+
+    @Override
+    public void saveAdditional(CompoundTag tag, HolderLookup.Provider provider)
+    {
+        super.saveAdditional(tag, provider);
+        tag.storeNullable("owner", UUIDUtil.CODEC, owner);
+    }
+
+    @Override
+    public void loadAdditional(CompoundTag tag, HolderLookup.Provider provider)
+    {
+        super.loadAdditional(tag, provider);
+        owner = tag.read("owner", UUIDUtil.CODEC).orElse(null);
     }
 }

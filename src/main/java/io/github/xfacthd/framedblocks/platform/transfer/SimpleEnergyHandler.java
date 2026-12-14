@@ -1,8 +1,8 @@
 package io.github.xfacthd.framedblocks.platform.transfer;
 
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.core.HolderLookup;
 import io.github.xfacthd.framedblocks.platform.util.ValueIOSerializable;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 
 /**
  * Stand-in for NeoForge's {@code SimpleEnergyHandler}. This is a leaf handler: a private snapshot participant
@@ -76,15 +76,17 @@ public class SimpleEnergyHandler implements EnergyHandler, ValueIOSerializable
     protected void onEnergyChanged(int previousEnergy) { }
 
     @Override
-    public void serialize(ValueOutput output)
+    public CompoundTag serializeNBT(HolderLookup.Provider provider)
     {
-        output.putInt("energy", energy);
+        CompoundTag tag = new CompoundTag();
+        tag.putInt("energy", energy);
+        return tag;
     }
 
     @Override
-    public void deserialize(ValueInput input)
+    public void deserializeNBT(HolderLookup.Provider provider, CompoundTag tag)
     {
-        energy = Math.min(capacity, input.getIntOr("energy", 0));
+        energy = Math.min(capacity, tag.getIntOr("energy", 0));
     }
 
     private final class EnergyParticipant extends TrackedParticipant<Integer>

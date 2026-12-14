@@ -1,11 +1,11 @@
 package io.github.xfacthd.framedblocks.platform.transfer;
 
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.core.HolderLookup;
 import io.github.xfacthd.framedblocks.platform.util.ValueIOSerializable;
 import net.minecraft.core.NonNullList;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 
 import java.util.Objects;
 
@@ -149,16 +149,18 @@ public class ItemStacksResourceHandler implements ResourceHandler<ItemResource>,
     protected void onContentsChanged(int index, ItemStack previousContents) { }
 
     @Override
-    public void serialize(ValueOutput output)
+    public CompoundTag serializeNBT(HolderLookup.Provider provider)
     {
-        ContainerHelper.saveAllItems(output, stacks);
+        CompoundTag tag = new CompoundTag();
+        ContainerHelper.saveAllItems(tag, stacks, provider);
+        return tag;
     }
 
     @Override
-    public void deserialize(ValueInput input)
+    public void deserializeNBT(HolderLookup.Provider provider, CompoundTag tag)
     {
         stacks.clear();
-        ContainerHelper.loadAllItems(input, stacks);
+        ContainerHelper.loadAllItems(tag, stacks, provider);
     }
 
     private final class SlotParticipant extends TrackedParticipant<ItemStack>

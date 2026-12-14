@@ -18,8 +18,6 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.entity.HangingSignBlockEntity;
 import net.minecraft.world.level.block.entity.SignBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 
 public sealed class FramedSignBlockEntity extends SignBlockEntity implements DelegatingFramedBlockEntity, BlockEntitySyncExtension
 {
@@ -94,15 +92,15 @@ public sealed class FramedSignBlockEntity extends SignBlockEntity implements Del
     }
 
     @Override
-    public void handleUpdateTag(ValueInput input)
+    public void handleUpdateTag(CompoundTag nbt, HolderLookup.Provider provider)
     {
-        delegate.handleUpdateTag(input, super::loadWithComponents);
+        delegate.handleUpdateTag(nbt, provider, super::loadWithComponents);
     }
 
     @Override
-    public void onDataPacket(Connection net, ValueInput input)
+    public void onDataPacket(Connection net, CompoundTag nbt, HolderLookup.Provider provider)
     {
-        delegate.onDataPacket(net, input, (con, in) -> super.loadWithComponents(in));
+        delegate.onDataPacket(net, nbt, provider, super::loadWithComponents);
     }
 
     @Override
@@ -121,24 +119,24 @@ public sealed class FramedSignBlockEntity extends SignBlockEntity implements Del
 
     @Override
     @SuppressWarnings("deprecation")
-    public void removeComponentsFromTag(ValueOutput output)
+    public void removeComponentsFromTag(CompoundTag output)
     {
         super.removeComponentsFromTag(output);
         delegate.removeComponentsFromTag(output);
     }
 
     @Override
-    protected void loadAdditional(ValueInput input)
+    protected void loadAdditional(CompoundTag nbt, HolderLookup.Provider provider)
     {
-        super.loadAdditional(input);
-        delegate.loadAdditionalInternal(input);
+        super.loadAdditional(nbt, provider);
+        delegate.loadAdditionalInternal(nbt, provider);
     }
 
     @Override
-    protected void saveAdditional(ValueOutput output)
+    protected void saveAdditional(CompoundTag nbt, HolderLookup.Provider provider)
     {
-        super.saveAdditional(output);
-        delegate.saveAdditionalInternal(output);
+        super.saveAdditional(nbt, provider);
+        delegate.saveAdditionalInternal(nbt, provider);
     }
 
     public static final class Hanging extends FramedSignBlockEntity

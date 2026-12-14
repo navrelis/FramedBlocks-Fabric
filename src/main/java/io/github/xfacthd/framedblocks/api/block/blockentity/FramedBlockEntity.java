@@ -21,7 +21,6 @@ import io.github.xfacthd.framedblocks.api.model.data.FramedBlockData;
 import io.github.xfacthd.framedblocks.api.util.ConfigView;
 import io.github.xfacthd.framedblocks.api.util.DirUtils;
 import io.github.xfacthd.framedblocks.api.util.Utils;
-import io.github.xfacthd.framedblocks.api.util.serdes.FramedCodecs;
 import io.github.xfacthd.framedblocks.platform.light.AuxLightAccess;
 import io.github.xfacthd.framedblocks.platform.light.AuxiliaryLightManager;
 import io.github.xfacthd.framedblocks.platform.model.ModelData;
@@ -43,7 +42,6 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.network.Connection;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
-import net.minecraft.util.ProblemReporter;
 import net.minecraft.util.TriState;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -65,9 +63,6 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.MapColor;
-import net.minecraft.world.level.storage.TagValueOutput;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -1075,99 +1070,128 @@ public non-sealed class FramedBlockEntity extends BlockEntity implements IFramed
      */
 
     @Override
-    public final CompoundTag getUpdateTag(HolderLookup.Provider registries)
+    public CompoundTag getUpdateTag(HolderLookup.Provider provider)
     {
-        return appendUpdateTag(new CompoundTag(), registries);
-    }
-
-    final CompoundTag appendUpdateTag(CompoundTag tag, HolderLookup.Provider registries)
-    {
-        TagValueOutput valueOutput = new TagValueOutput(ProblemReporter.DISCARDING, registries.createSerializationContext(NbtOps.INSTANCE), tag);
-        writeToDataPacket(valueOutput);
-        return valueOutput.buildResult();
+        CompoundTag nbt = super.getUpdateTag(provider);
+        writeToDataPacket(nbt, provider);
+        return nbt;
     }
 
     @Override
     public final ClientboundBlockEntityDataPacket getUpdatePacket()
     {
-        return ClientboundBlockEntityDataPacket.create(this);
+        return ClientboundBlockEntityDataPacket.create(this, (be, registryAccess) ->
+        {
+            CompoundTag tag = new CompoundTag();
+            ((FramedBlockEntity) be).writeToDataPacket(tag, registryAccess);
+            return tag;
+        });
     }
 
     /**
-     * Replacement for NeoForge's {@code BlockEntity#handleUpdateTag(ValueInput)}, called by {@code MixinLevelChunkSync} when the update tag is received with the chunk data
+     * Replacement for NeoForge's {@code BlockEntity#handleUpdateTag()}, called by {@code MixinLevelChunkSync} when the update tag is received with the chunk data
      */
     @Override
-    public final void handleUpdateTag(ValueInput valueInput)
+    public void handleUpdateTag(CompoundTag nbt, HolderLookup.Provider provider)
     {
-        NetworkValueInput.handleUpdateTag(this, valueInput);
+        readFromDataPacket(nbt, provider);
+        cullStateDirty = true;
+        requestModelDataUpdate();
     }
 
     /**
-     * Replacement for NeoForge's {@code BlockEntity#onDataPacket(Connection, ValueInput)}, called by {@code MixinClientPacketListenerSync} when the update packet is received
+     * Replacement for NeoForge's {@code BlockEntity#onDataPacket()}, called by {@code MixinClientPacketListenerSync} when the update packet is received
      */
     @Override
-    public final void onDataPacket(Connection net, ValueInput valueInput)
+    public final void onDataPacket(Connection net, CompoundTag nbt, HolderLookup.Provider provider)
     {
-        NetworkValueInput.handleUpdatePacket(this, valueInput);
+        if (!nbt.isEmpty() && readFromDataPacket(nbt, provider))
+        {
+            level().sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_ALL);
+            requestModelDataUpdate();
+        }
     }
 
-    protected void writeToDataPacket(ValueOutput valueOutput)
+    protected void writeToDataPacket(CompoundTag nbt, HolderLookup.Provider provider)
     {
-        CamoContainerHelper.writeToNetwork(valueOutput.child(CAMO_NBT_KEY), camoContainer);
-        valueOutput.storeNullable(CAMO_DIR_NBT_KEY, FramedCodecs.DIRECTION_BY_INT, camoOrientation);
-        valueOutput.storeNullable(OVERLAY_NBT_KEY, BlockOverlay.CODEC, overlay);
-        valueOutput.putByte("flags", writeFlags());
+        nbt.put(CAMO_NBT_KEY, CamoContainerHelper.writeToNetwork(camoContainer));
+        nbt.storeNullable(CAMO_DIR_NBT_KEY, FramedCodecs.DIRECTION_BY_INT, camoOrientation);
+        nbt.storeNullable(OVERLAY_NBT_KEY, BlockOverlay.CODEC, provider.createSerializationContext(NbtOps.INSTANCE), overlay);
+        nbt.putByte("flags", writeFlags());
     }
 
-    protected void readFromDataPacket(NetworkValueInput input)
+    protected boolean readFromDataPacket(CompoundTag nbt, HolderLookup.Provider provider)
     {
-        camoContainer = input.readCamo(CAMO_NBT_KEY, false);
+        boolean needUpdate = false;
+        boolean needCullingUpdate = false;
 
-        Direction newOrientation = input.read(CAMO_DIR_NBT_KEY, FramedCodecs.DIRECTION_BY_INT).orElse(null);
+        CamoContainer<?, ?> newCamo = CamoContainerHelper.readFromNetwork(nbt.getCompoundOrEmpty(CAMO_NBT_KEY));
+        if (!newCamo.equals(camoContainer))
+        {
+            int oldLight = getLightValue();
+            camoContainer = newCamo;
+            if (oldLight != getLightValue())
+            {
+                doLightUpdate();
+            }
+
+            needUpdate = true;
+            needCullingUpdate = true;
+        }
+
+        Direction newOrientation = nbt.read(CAMO_DIR_NBT_KEY, FramedCodecs.DIRECTION_BY_INT).orElse(null);
         if (newOrientation != camoOrientation)
         {
             camoOrientation = newOrientation;
-            input.requestRenderUpdate();
+            needUpdate = true;
         }
 
-        Holder<BlockOverlay> newOverlay = input.read(OVERLAY_NBT_KEY, BlockOverlay.CODEC).orElse(null);
+        Holder<BlockOverlay> newOverlay = nbt.read(OVERLAY_NBT_KEY, BlockOverlay.CODEC, provider.createSerializationContext(NbtOps.INSTANCE)).orElse(null);
         if (newOverlay != overlay)
         {
             overlay = newOverlay;
-            input.requestRenderUpdate();
+            needUpdate = true;
         }
 
-        byte flags = input.getByteOr("flags", (byte) 0);
+        byte flags = nbt.getByteOr("flags", (byte) 0);
 
         boolean newGlow = readFlag(flags, FLAG_GLOWING);
         if (newGlow != glowing)
         {
             glowing = newGlow;
-            input.requestRenderUpdate();
-            input.requestLightUpdate();
+            needUpdate = true;
+
+            doLightUpdate();
         }
 
         boolean newIntangible = readFlag(flags, FLAG_INTANGIBLE);
         if (newIntangible != intangible)
         {
             intangible = newIntangible;
-            input.requestRenderUpdate();
-            input.requestCullingUpdate();
+            needUpdate = true;
+            needCullingUpdate = true;
         }
 
         boolean newReinforced = readFlag(flags, FLAG_REINFORCED);
         if (newReinforced != reinforced)
         {
             reinforced = newReinforced;
-            input.requestRenderUpdate();
+            needUpdate = true;
         }
 
         boolean newEmissive = readFlag(flags, FLAG_EMISSIVE);
         if (newEmissive != emissive)
         {
             emissive = newEmissive;
-            input.requestRenderUpdate();
+            needUpdate = true;
         }
+
+        if (needCullingUpdate)
+        {
+            updateCulling(true, false);
+        }
+
+        return needUpdate;
     }
 
     private byte writeFlags()
@@ -1310,16 +1334,16 @@ public non-sealed class FramedBlockEntity extends BlockEntity implements IFramed
      */
 
     @Override
-    public void removeComponentsFromTag(ValueOutput valueOutput)
+    public void removeComponentsFromTag(CompoundTag tag)
     {
-        valueOutput.discard(CAMO_NBT_KEY);
-        valueOutput.discard(CAMO_DIR_NBT_KEY);
-        valueOutput.discard(OVERLAY_NBT_KEY);
-        valueOutput.discard("glowing");
-        valueOutput.discard("intangible");
-        valueOutput.discard("reinforced");
-        valueOutput.discard("emissive");
-        valueOutput.discard("updated");
+        tag.remove(CAMO_NBT_KEY);
+        tag.remove(CAMO_DIR_NBT_KEY);
+        tag.remove(OVERLAY_NBT_KEY);
+        tag.remove("glowing");
+        tag.remove("intangible");
+        tag.remove("reinforced");
+        tag.remove("emissive");
+        tag.remove("updated");
     }
 
     @Override
@@ -1365,41 +1389,40 @@ public non-sealed class FramedBlockEntity extends BlockEntity implements IFramed
      */
 
     @Override
-    public void saveAdditional(ValueOutput valueOutput)
+    public void saveAdditional(CompoundTag nbt, HolderLookup.Provider provider)
     {
-        super.saveAdditional(valueOutput);
-        saveAdditionalInternal(valueOutput);
+        saveAdditionalInternal(nbt, provider);
+        super.saveAdditional(nbt, provider);
     }
 
-    void saveAdditionalInternal(ValueOutput valueOutput)
+    void saveAdditionalInternal(CompoundTag nbt, HolderLookup.Provider provider)
     {
-        valueOutput.store(CAMO_NBT_KEY, CamoContainerHelper.CODEC, camoContainer);
-        valueOutput.storeNullable(CAMO_DIR_NBT_KEY, Direction.CODEC, camoOrientation);
-        valueOutput.storeNullable(OVERLAY_NBT_KEY, BlockOverlay.CODEC, overlay);
-        valueOutput.putBoolean("glowing", glowing);
-        valueOutput.putBoolean("intangible", intangible);
-        valueOutput.putBoolean("reinforced", reinforced);
-        valueOutput.putBoolean("emissive", emissive);
-        valueOutput.putByte("updated", (byte) DATA_VERSION);
+        nbt.put(CAMO_NBT_KEY, CamoContainerHelper.writeToDisk(camoContainer));
+        nbt.putBoolean("glowing", glowing);
+        nbt.putBoolean("intangible", intangible);
+        nbt.putBoolean("reinforced", reinforced);
+        nbt.putBoolean("emissive", emissive);
+        nbt.putByte("updated", (byte) DATA_VERSION);
+        nbt.storeNullable(CAMO_DIR_NBT_KEY, Direction.CODEC, camoOrientation);
+        nbt.storeNullable(OVERLAY_NBT_KEY, BlockOverlay.CODEC, provider.createSerializationContext(NbtOps.INSTANCE), overlay);
     }
 
     @Override
-    public void loadAdditional(ValueInput valueInput)
+    public void loadAdditional(CompoundTag nbt, HolderLookup.Provider provider)
     {
-        super.loadAdditional(valueInput);
-        loadAdditionalInternal(valueInput);
+        super.loadAdditional(nbt, provider);
+        loadAdditionalInternal(nbt, provider);
     }
 
-    void loadAdditionalInternal(ValueInput valueInput)
+    void loadAdditionalInternal(CompoundTag nbt, HolderLookup.Provider provider)
     {
-        camoContainer = loadAndValidateCamo(valueInput, CAMO_NBT_KEY);
-        camoOrientation = valueInput.read(CAMO_DIR_NBT_KEY, Direction.CODEC).orElse(null);
-        overlay = valueInput.read(OVERLAY_NBT_KEY, BlockOverlay.CODEC).orElse(null);
-        glowing = valueInput.getBooleanOr("glowing", false);
-        intangible = valueInput.getBooleanOr("intangible", false);
-        reinforced = valueInput.getBooleanOr("reinforced", false);
-        emissive = valueInput.getBooleanOr("emissive", false);
-        recheckStates |= valueInput.getByteOr("updated", (byte) 0) < DATA_VERSION;
+        camoContainer = loadAndValidateCamo(nbt, CAMO_NBT_KEY);
+        camoOrientation = nbt.read(CAMO_DIR_NBT_KEY, Direction.CODEC).orElse(null);
+        overlay = nbt.read(OVERLAY_NBT_KEY, BlockOverlay.CODEC, provider.createSerializationContext(NbtOps.INSTANCE)).orElse(null);
+        glowing = nbt.getBooleanOr("glowing", false);
+        intangible = nbt.getBooleanOr("intangible", false);
+        reinforced = nbt.getBooleanOr("reinforced", false);
+        emissive = nbt.getBooleanOr("emissive", false);
 
         if (glowing)
         {
@@ -1407,9 +1430,9 @@ public non-sealed class FramedBlockEntity extends BlockEntity implements IFramed
         }
     }
 
-    final CamoContainer<?, ?> loadAndValidateCamo(ValueInput valueInput, String key)
+    protected final CamoContainer<?, ?> loadAndValidateCamo(CompoundTag tag, String key)
     {
-        CamoContainer<?, ?> camo = valueInput.read(key, CamoContainerHelper.CODEC).orElse(EmptyCamoContainer.EMPTY);
+        CamoContainer<?, ?> camo = CamoContainerHelper.readFromDisk(tag.getCompoundOrEmpty(key));
         if (!CamoContainerHelper.validateCamo(camo))
         {
             recheckStates = true;
@@ -1423,6 +1446,7 @@ public non-sealed class FramedBlockEntity extends BlockEntity implements IFramed
             return EmptyCamoContainer.EMPTY;
         }
         forceLightUpdate |= camo.getContent().getLightEmission() > 0;
+        recheckStates |= tag.getByteOr("updated", (byte) 0) < DATA_VERSION;
         return camo;
     }
 }

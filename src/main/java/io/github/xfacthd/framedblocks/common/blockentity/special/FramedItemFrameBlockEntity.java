@@ -9,7 +9,10 @@ import io.github.xfacthd.framedblocks.common.data.PropertyHolder;
 import io.github.xfacthd.framedblocks.common.data.component.FramedMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtOps;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
@@ -26,8 +29,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.saveddata.maps.MapId;
 import net.minecraft.world.level.saveddata.maps.MapItemSavedData;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.Objects;
@@ -231,42 +232,66 @@ public class FramedItemFrameBlockEntity extends FramedBlockEntity
 
     // Network
 
-    @Override
-    protected void readFromDataPacket(NetworkValueInput input)
+    private void readFromNetwork(CompoundTag tag, HolderLookup.Provider provider)
     {
-        super.readFromDataPacket(input);
+        heldItem = tag.read(ITEM_NBT_KEY, ItemStack.OPTIONAL_CODEC, provider.createSerializationContext(NbtOps.INSTANCE)).orElse(ItemStack.EMPTY);
+        rotation = tag.getByteOr("rotation", (byte) 0);
+    }
 
-        heldItem = input.read(ITEM_NBT_KEY, ItemStack.OPTIONAL_CODEC).orElse(ItemStack.EMPTY);
-        rotation = input.getByteOr("rotation", (byte) 0);
+    private void writeToNetwork(CompoundTag tag, HolderLookup.Provider provider)
+    {
+        tag.store(ITEM_NBT_KEY, ItemStack.OPTIONAL_CODEC, provider.createSerializationContext(NbtOps.INSTANCE), heldItem);
+        tag.putByte("rotation", (byte) rotation);
     }
 
     @Override
-    protected void writeToDataPacket(ValueOutput valueOutput)
+    protected boolean readFromDataPacket(CompoundTag tag, HolderLookup.Provider lookupProvider)
     {
-        super.writeToDataPacket(valueOutput);
-        valueOutput.store(ITEM_NBT_KEY, ItemStack.OPTIONAL_CODEC, heldItem);
-        valueOutput.putByte("rotation", (byte) rotation);
+        readFromNetwork(tag, lookupProvider);
+        return super.readFromDataPacket(tag, lookupProvider);
+    }
+
+    @Override
+    protected void writeToDataPacket(CompoundTag tag, HolderLookup.Provider lookupProvider)
+    {
+        super.writeToDataPacket(tag, lookupProvider);
+        writeToNetwork(tag, lookupProvider);
+    }
+
+    @Override
+    public void handleUpdateTag(CompoundTag tag, HolderLookup.Provider provider)
+    {
+        super.handleUpdateTag(tag, provider);
+        readFromNetwork(tag, provider);
+    }
+
+    @Override
+    public CompoundTag getUpdateTag(HolderLookup.Provider provider)
+    {
+        CompoundTag tag = super.getUpdateTag(provider);
+        writeToNetwork(tag, provider);
+        return tag;
     }
 
     // NBT
 
     @Override
-    public void loadAdditional(ValueInput valueInput)
+    public void loadAdditional(CompoundTag tag, HolderLookup.Provider provider)
     {
-        super.loadAdditional(valueInput);
+        super.loadAdditional(tag, provider);
 
-        heldItem = valueInput.read(ITEM_NBT_KEY, ItemStack.OPTIONAL_CODEC).orElse(ItemStack.EMPTY);
-        rotation = valueInput.getByteOr("rotation", (byte) 0);
-        mapTickOffset = valueInput.getIntOr("map_tick_offset", 0);
+        heldItem = tag.read(ITEM_NBT_KEY, ItemStack.OPTIONAL_CODEC, provider.createSerializationContext(NbtOps.INSTANCE)).orElse(ItemStack.EMPTY);
+        rotation = tag.getByteOr("rotation", (byte) 0);
+        mapTickOffset = tag.getIntOr("map_tick_offset", 0);
     }
 
     @Override
-    public void saveAdditional(ValueOutput valueInput)
+    public void saveAdditional(CompoundTag tag, HolderLookup.Provider provider)
     {
-        super.saveAdditional(valueInput);
+        super.saveAdditional(tag, provider);
 
-        valueInput.store(ITEM_NBT_KEY, ItemStack.OPTIONAL_CODEC, heldItem);
-        valueInput.putByte("rotation", (byte) rotation);
-        valueInput.putInt("map_tick_offset", mapTickOffset);
+        tag.store(ITEM_NBT_KEY, ItemStack.OPTIONAL_CODEC, provider.createSerializationContext(NbtOps.INSTANCE), heldItem);
+        tag.putByte("rotation", (byte) rotation);
+        tag.putInt("map_tick_offset", mapTickOffset);
     }
 }

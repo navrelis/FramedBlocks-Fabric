@@ -10,10 +10,10 @@ import io.github.xfacthd.framedblocks.platform.model.CapturedBlockModelPart;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.block.model.BlockElementFace;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.model.BlockStateModel;
 import net.minecraft.client.renderer.block.model.FaceBakery;
 import net.minecraft.client.renderer.block.model.SingleVariant;
-import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.BlockModelRotation;
 import net.minecraft.client.resources.model.ModelBaker;
@@ -76,10 +76,56 @@ public final class FluidModel
                 fluid
         );
         boolean singleTexture = flowingTexture.equals(stillTexture);
+<<<<<<< src/main/java/io/github/xfacthd/framedblocks/client/model/FluidModel.java
+||||||| C:/Users/nikol/AppData/Local/Temp/claude/s/689429679047/scratchpad/b
+        ResolvedModel bareModel = baker.getModel(singleTexture ? BARE_MODEL_SINGLE : BARE_MODEL);
+        Preconditions.checkNotNull(bareModel, "Bare fluid model not loaded!");
 
+        TextureSlots textures = new TextureSlots(Map.of(
+                "end", new Material(ClientUtils.BLOCK_ATLAS, stillTexture),
+                "side", new Material(ClientUtils.BLOCK_ATLAS, flowingTexture),
+                "particle", new Material(ClientUtils.BLOCK_ATLAS, stillTexture)
+        ));
+        QuadCollection fluidQuads = bareModel.getTopGeometry().bake(
+                textures,
+                baker,
+                BlockModelRotation.X0_Y0,
+                bareModel,
+                bareModel.getTopAdditionalProperties()
+        );
+        Preconditions.checkNotNull(fluidQuads, "Failed to bake fluid model for fluid %s", fluid);
+        ChunkSectionLayer chunkLayer = ItemBlockRenderTypes.getRenderLayer(fluid.defaultFluidState());
+=======
+        ResolvedModel bareModel = baker.getModel(singleTexture ? BARE_MODEL_SINGLE : BARE_MODEL);
+        Preconditions.checkNotNull(bareModel, "Bare fluid model not loaded!");
+
+        TextureSlots textures = new TextureSlots(Map.of(
+                "end", new Material(ClientUtils.BLOCK_ATLAS, stillTexture),
+                "side", new Material(ClientUtils.BLOCK_ATLAS, flowingTexture),
+                "particle", new Material(ClientUtils.BLOCK_ATLAS, stillTexture)
+        ));
+        QuadCollection fluidQuads = bareModel.getTopGeometry().bake(
+                textures,
+                baker,
+                BlockModelRotation.X0_Y0,
+                bareModel,
+                bareModel.getTopAdditionalProperties()
+        );
+        Preconditions.checkNotNull(fluidQuads, "Failed to bake fluid model for fluid %s", fluid);
+        RenderType layer = ItemBlockRenderTypes.getRenderLayer(fluid.defaultFluidState());
+>>>>>>> C:/Users/nikol/AppData/Local/Temp/claude/s/689429679047/scratchpad/t
+
+<<<<<<< src/main/java/io/github/xfacthd/framedblocks/client/model/FluidModel.java
         TextureAtlasSprite stillSprite = ClientUtils.getBlockSprite(stillTexture);
         TextureAtlasSprite sideSprite = singleTexture ? stillSprite : ClientUtils.getBlockSprite(flowingTexture);
         BlockModelRotation rotation = ROTATIONS[fluidCamo.getFlowDirection().ordinal()];
+||||||| C:/Users/nikol/AppData/Local/Temp/claude/s/689429679047/scratchpad/b
+        return new SingleVariant(new SimpleModelWrapper(fluidQuads, false, ClientUtils.getBlockSprite(stillTexture), chunkLayer));
+    }
+=======
+        return new SingleVariant(new SimpleModelWrapper(fluidQuads, false, ClientUtils.getBlockSprite(stillTexture), layer));
+    }
+>>>>>>> C:/Users/nikol/AppData/Local/Temp/claude/s/689429679047/scratchpad/t
 
         List<BakedQuad>[] quads = new List[7];
         for (int i = 0; i < quads.length; i++)

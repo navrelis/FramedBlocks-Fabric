@@ -14,7 +14,6 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
-import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.resources.ResourceLocation;
@@ -41,15 +40,15 @@ public class FramedTankRenderer implements BlockEntityRenderer<FramedTankBlockEn
         int tint = fluidExt.getTintColor(fluidState, be.getLevel(), be.getBlockPos());
         ResourceLocation stillTex = fluidExt.getStillTexture(fluidState, be.getLevel(), be.getBlockPos());
         ResourceLocation flowTex = fluidExt.getFlowingTexture(fluidState, be.getLevel(), be.getBlockPos());
-        ChunkSectionLayer chunkLayer = ItemBlockRenderTypes.getRenderLayer(fluidState);
+        RenderType renderType = ItemBlockRenderTypes.getRenderLayer(fluidState);
 
-        renderContents(poseStack, buffer, chunkLayer, light, fluid.getAmount(), stillTex, flowTex, tint);
+        renderContents(poseStack, buffer, renderType, light, fluid.getAmount(), stillTex, flowTex, tint);
     }
 
     public static void renderContents(
             PoseStack poseStack,
             MultiBufferSource buffer,
-            ChunkSectionLayer chunkLayer,
+            RenderType renderType,
             int light,
             int fluidAmount,
             ResourceLocation stillTex,
@@ -60,7 +59,13 @@ public class FramedTankRenderer implements BlockEntityRenderer<FramedTankBlockEn
         float height = Mth.clamp(fluidAmount / (float) TankFluidResourceHandler.CAPACITY, OFFSET, 1F - OFFSET);
         boolean sameTex = stillTex.equals(flowTex);
 
+<<<<<<< src/main/java/io/github/xfacthd/framedblocks/client/render/block/FramedTankRenderer.java
         RenderType bufferType = RenderUtils.getEntityRenderType(chunkLayer);
+||||||| C:/Users/nikol/AppData/Local/Temp/claude/s/689429679047/scratchpad/b
+        RenderType bufferType = RenderTypeHelper.getEntityRenderType(chunkLayer);
+=======
+        RenderType bufferType = RenderTypeHelper.getEntityRenderType(renderType);
+>>>>>>> C:/Users/nikol/AppData/Local/Temp/claude/s/689429679047/scratchpad/t
         VertexConsumer consumer = buffer.getBuffer(bufferType);
         PoseStack.Pose pose = poseStack.last();
 
