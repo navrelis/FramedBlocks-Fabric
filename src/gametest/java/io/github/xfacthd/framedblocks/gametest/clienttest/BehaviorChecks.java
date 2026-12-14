@@ -647,7 +647,7 @@ public final class BehaviorChecks
 
     private String verifyGlassWall()
     {
-        LOGGER.info("Behaviour check glass_camo_wall: camo model of glass is {}", mc.getBlockRenderer().getBlockModel(Blocks.GLASS.defaultBlockState()).getClass().getName());
+        LOGGER.info("Behaviour check glass_camo_wall: camo model of glass is {}", mc.getModelManager().getBlockStateModelSet().get(Blocks.GLASS.defaultBlockState()).getClass().getName());
         return null;
     }
 

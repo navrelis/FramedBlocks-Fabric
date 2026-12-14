@@ -98,7 +98,7 @@ public final class GeneratedTests
         // The test instance registry is only part of the loading layer of the game test server and of the singleplayer
         // world loading, other layers do not contain it
         Registry<GameTestInstance> instances = view.<GameTestInstance>getOptional(Registries.TEST_INSTANCE).orElse(null);
-        Registry<TestEnvironmentDefinition> environments = view.<TestEnvironmentDefinition>getOptional(Registries.TEST_ENVIRONMENT).orElse(null);
+        Registry<TestEnvironmentDefinition<?>> environments = view.<TestEnvironmentDefinition<?>>getOptional(Registries.TEST_ENVIRONMENT).orElse(null);
         if (instances == null || environments == null)
         {
             return;
@@ -106,19 +106,19 @@ public final class GeneratedTests
 
         // The environment entries are loaded after this callback, the registration lookup hands out a reference holder
         // that is bound once the entry gets loaded
-        if (!(environments instanceof MappedRegistry<TestEnvironmentDefinition> mappedEnvironments))
+        if (!(environments instanceof MappedRegistry<TestEnvironmentDefinition<?>> mappedEnvironments))
         {
             throw new IllegalStateException("Unexpected test environment registry type: " + environments.getClass());
         }
-        HolderGetter<TestEnvironmentDefinition> environmentLookup = mappedEnvironments.createRegistrationLookup();
-        Holder<TestEnvironmentDefinition> defaultEnvironment = environmentLookup.getOrThrow(
+        HolderGetter<TestEnvironmentDefinition<?>> environmentLookup = mappedEnvironments.createRegistrationLookup();
+        Holder<TestEnvironmentDefinition<?>> defaultEnvironment = environmentLookup.getOrThrow(
                 ResourceKey.create(Registries.TEST_ENVIRONMENT, DEFAULT_ENVIRONMENT)
         );
 
         for (Entry entry : ENTRIES)
         {
             ResourceKey<Consumer<GameTestHelper>> functionKey = ResourceKey.create(Registries.TEST_FUNCTION, entry.id());
-            TestData<Holder<TestEnvironmentDefinition>> data = new TestData<>(
+            TestData<Holder<TestEnvironmentDefinition<?>>> data = new TestData<>(
                     defaultEnvironment,
                     entry.structure(),
                     entry.maxTicks(),
@@ -128,7 +128,8 @@ public final class GeneratedTests
                     false,
                     1,
                     1,
-                    false
+                    false,
+                0
             );
             if (instances.containsKey(entry.id()))
             {

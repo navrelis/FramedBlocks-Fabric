@@ -32,7 +32,7 @@ public class AuxLightStoreTests
     public void manyPositionsInOneChunk(GameTestHelper helper)
     {
         ServerLevel level = helper.getLevel();
-        ChunkPos chunkPos = new ChunkPos(helper.absolutePos(BlockPos.ZERO));
+        ChunkPos chunkPos = ChunkPos.containing(helper.absolutePos(BlockPos.ZERO));
         LevelChunk chunk = new LevelChunk(level, chunkPos);
         List<BlockPos> positions = collectPositions(chunk);
         helper.assertTrue(positions.getFirst().getY() < 0, "Positions do not cover negative Y");
