@@ -47,3 +47,6 @@
 - Banners ported, item renderer reads camo from BlockEntityTag NBT (1fe2d6e47). NOT verified: compile blc6noum5 still running.
 - Lead is now local_1752dd60-174c-4d39-9c78-d95edc874895.
 - Open: pillar/brace, quickTest, 1.1.1-1.1.6 fixes, tests/lang/version.
+
+## Update
+- Fixed misplaced banner registrations (172b41097). NOT verified: compile bnylpk2pp still running.
