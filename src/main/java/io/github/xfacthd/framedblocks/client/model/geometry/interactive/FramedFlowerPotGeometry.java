@@ -17,7 +17,6 @@ import io.github.xfacthd.framedblocks.common.blockentity.special.FramedFlowerPot
 import io.github.xfacthd.framedblocks.platform.model.ModelData;
 import net.minecraft.client.resources.model.geometry.BakedQuad;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
-import io.github.xfacthd.framedblocks.common.compat.amendments.AmendmentsCompat;
 import io.github.xfacthd.framedblocks.common.data.PropertyHolder;
 import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.core.BlockPos;

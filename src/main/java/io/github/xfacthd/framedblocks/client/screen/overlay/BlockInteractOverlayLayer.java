@@ -33,7 +33,7 @@ public final class BlockInteractOverlayLayer implements HudElement
     private static final List<BlockInteractOverlayWrapper> OVERLAYS = new ArrayList<>();
 
     @Override
-    public void render(GuiGraphicsExtractor graphics, DeltaTracker delta)
+    public void extractRenderState(GuiGraphicsExtractor graphics, DeltaTracker delta)
     {
         Player player = Objects.requireNonNull(Minecraft.getInstance().player);
         if (player.isSpectator() || Minecraft.getInstance().options.hideGui) return;
