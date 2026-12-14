@@ -14,7 +14,7 @@ public class FramedBlocksSmokeTest implements FabricGameTest
     {
         BlockPos pos = new BlockPos(1, 1, 1);
         helper.setBlock(pos, FBContent.BLOCK_FRAMED_CUBE.value());
-        helper.assertBlockEntityData(pos, be -> be instanceof FramedBlockEntity, () -> "Framed cube has no framed block entity");
+        helper.assertTrue(helper.getBlockEntity(pos) instanceof FramedBlockEntity, "Framed cube has no framed block entity");
         helper.succeed();
     }
 }

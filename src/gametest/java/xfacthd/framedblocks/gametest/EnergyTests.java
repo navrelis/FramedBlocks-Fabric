@@ -223,7 +223,7 @@ public class EnergyTests implements FabricGameTest
     {
         BlockPos pos = new BlockPos(1, 2, 1);
         helper.setBlock(pos, FBContent.BLOCK_POWERED_FRAMING_SAW.value().defaultBlockState());
-        PoweredFramingSawBlockEntity saw = helper.getBlockEntity(pos);
+        PoweredFramingSawBlockEntity saw = (PoweredFramingSawBlockEntity) helper.getBlockEntity(pos);
         saw.getEnergyStorage().setEnergySilently(0);
         return saw;
     }

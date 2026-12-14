@@ -1,6 +1,7 @@
 package xfacthd.framedblocks.gametest.clienttest;
 
 import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.util.FastColor;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -595,14 +596,14 @@ public final class BehaviorChecks
         StringBuilder sections = new StringBuilder();
         for (BeaconBlockEntity.BeaconBeamSection section : beacon.getBeamSections())
         {
-            sections.append(String.format("[height %d color %06X] ", section.getHeight(), section.getColor() & 0xFFFFFF));
+            sections.append(String.format("[height %d color %06X] ", section.getHeight(), rgb(section.getColor())));
         }
         LOGGER.info("Behaviour check beacon_beam_through_framed_glass: client beam sections {}", sections);
         if (beacon.getBeamSections().isEmpty())
         {
             return "the client beacon has no beam sections";
         }
-        boolean tinted = beacon.getBeamSections().stream().anyMatch(section -> (section.getColor() & 0xFFFFFF) != 0xFFFFFF);
+        boolean tinted = beacon.getBeamSections().stream().anyMatch(section -> rgb(section.getColor()) != 0xFFFFFF);
         return tinted ? null : "the beam was not tinted by the framed stained glass: " + sections;
     }
     // endregion
@@ -737,4 +738,9 @@ public final class BehaviorChecks
             String name, Consumer<ShowcaseBuilder> build, Pose pose, boolean flyingRun, int ticks,
             IntConsumer onTick, Supplier<String> verify, boolean needsRendered
     ) { }
+
+    private static int rgb(float[] color)
+    {
+        return FastColor.ARGB32.color(0, Math.round(color[0] * 255F), Math.round(color[1] * 255F), Math.round(color[2] * 255F));
+    }
 }

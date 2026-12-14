@@ -95,7 +95,7 @@ public class FramingSawTests implements FabricGameTest
         {
             ServerPlayer player = makePlayer(helper);
             Failures failures = new Failures();
-            PoweredFramingSawBlockEntity be = helper.getBlockEntity(SAW_POS);
+            PoweredFramingSawBlockEntity be = (PoweredFramingSawBlockEntity) helper.getBlockEntity(SAW_POS);
             BlockPos absPos = helper.absolutePos(SAW_POS);
 
             try

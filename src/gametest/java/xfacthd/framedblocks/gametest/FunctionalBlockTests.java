@@ -36,7 +36,7 @@ public class FunctionalBlockTests implements FabricGameTest
     public void barrelOpenStateFollowsViewers(GameTestHelper helper)
     {
         helper.setBlock(POS, FBContent.BLOCK_FRAMED_BARREL.value().defaultBlockState());
-        FramedBarrelBlockEntity barrel = helper.getBlockEntity(POS);
+        FramedBarrelBlockEntity barrel = (FramedBarrelBlockEntity) helper.getBlockEntity(POS);
         Player playerOne = helper.makeMockPlayer(GameType.SURVIVAL);
         Player playerTwo = helper.makeMockPlayer(GameType.SURVIVAL);
 
@@ -66,7 +66,7 @@ public class FunctionalBlockTests implements FabricGameTest
     public void barrelStorageAndComparator(GameTestHelper helper)
     {
         helper.setBlock(POS, FBContent.BLOCK_FRAMED_BARREL.value().defaultBlockState());
-        FramedBarrelBlockEntity barrel = helper.getBlockEntity(POS);
+        FramedBarrelBlockEntity barrel = (FramedBarrelBlockEntity) helper.getBlockEntity(POS);
 
         BlockState state = helper.getBlockState(POS);
         helper.assertTrue(state.hasAnalogOutputSignal(), "Barrel has no analog output");

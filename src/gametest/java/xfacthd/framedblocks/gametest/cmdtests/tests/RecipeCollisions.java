@@ -91,7 +91,7 @@ public final class RecipeCollisions
                     .filter(other -> other.value() != recipe)
                     .forEach(other ->
                     {
-                        if (other.value().matches(container.asCraftInput(), level))
+                        if (other.value().matches(container, level))
                         {
                             collisions.put(holder.id(), other.id());
                         }

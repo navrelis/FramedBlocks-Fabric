@@ -215,8 +215,8 @@ public class TransferTests implements FabricGameTest
         check(helper, helper.getBlockState(posA).getValue(BlockStateProperties.CHEST_TYPE), ChestType.RIGHT, "chest type of first half");
         check(helper, helper.getBlockState(posB).getValue(BlockStateProperties.CHEST_TYPE), ChestType.LEFT, "chest type of second half");
 
-        FramedChestBlockEntity chestA = helper.getBlockEntity(posA);
-        FramedChestBlockEntity chestB = helper.getBlockEntity(posB);
+        FramedChestBlockEntity chestA = (FramedChestBlockEntity) helper.getBlockEntity(posA);
+        FramedChestBlockEntity chestB = (FramedChestBlockEntity) helper.getBlockEntity(posB);
         SlottedStorage<ItemVariant> storageA = (SlottedStorage<ItemVariant>) chestA.getItemStorage();
         SlottedStorage<ItemVariant> storageB = (SlottedStorage<ItemVariant>) chestB.getItemStorage();
         List<LevelChunk> chunks = List.of(
@@ -307,7 +307,7 @@ public class TransferTests implements FabricGameTest
     {
         BlockPos pos = new BlockPos(1, 2, 1);
         helper.setBlock(pos, FBContent.BLOCK_FRAMED_HOPPER.value().defaultBlockState().setValue(HopperBlock.FACING, Direction.DOWN));
-        FramedHopperBlockEntity hopper = helper.getBlockEntity(pos);
+        FramedHopperBlockEntity hopper = (FramedHopperBlockEntity) helper.getBlockEntity(pos);
         Storage<ItemVariant> storage = hopper.getItemStorage();
         int initialCooldown = cooldown(helper, hopper);
         helper.assertTrue(initialCooldown <= 0, "Hopper starts on cooldown");
