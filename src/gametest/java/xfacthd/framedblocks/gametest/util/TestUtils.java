@@ -3,6 +3,7 @@ package xfacthd.framedblocks.gametest.util;
 import com.mojang.logging.LogUtils;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.particle.ParticleEngine;
+import net.minecraft.core.SectionPos;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
@@ -35,6 +36,7 @@ import xfacthd.framedblocks.platform.light.AuxLight;
 import xfacthd.framedblocks.platform.util.BlockHooks;
 
 import java.util.*;
+import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.locks.LockSupport;
 import java.util.function.Predicate;
@@ -383,7 +385,7 @@ public final class TestUtils
 
     private static void assertBlockLight(GameTestHelper helper, BlockPos blockPos, BlockPos lightPos, int light)
     {
-        awaitLight(helper, () -> assertBlockLightNow(helper, blockPos, lightPos, light));
+        awaitLight(helper, lightPos, () -> assertBlockLightNow(helper, blockPos, lightPos, light));
     }
 
     /**
@@ -392,16 +394,22 @@ public final class TestUtils
      * The light engine processes updates on worker threads while the game test server ticks without pausing, a fixed
      * delay in ticks therefore doesn't guarantee that a light change was applied by the time the light level is checked.
      * The wait blocks the server thread (and therefore doesn't use up game test ticks) for at most
-     * {@value #LIGHT_TIMEOUT_SECONDS} seconds, the last failure is rethrown if the expected value never shows up.
+     * {@value #LIGHT_TIMEOUT_SECONDS} seconds, the failure is rethrown once the pending light tasks were processed.
      * The light engine has to be kicked manually because queued light tasks are only processed once an update is
      * scheduled, which is otherwise done by the server thread when ticking the chunk source
      */
-    private static void awaitLight(GameTestHelper helper, Runnable check)
+    private static void awaitLight(GameTestHelper helper, BlockPos lightPos, Runnable check)
     {
         ThreadedLevelLightEngine lightEngine = helper.getLevel().getChunkSource().getLightEngine();
         long start = System.nanoTime();
+        BlockPos pos = helper.absolutePos(lightPos);
+        // Completes once the light tasks queued so far for this chunk are processed, a failure after that is final
+        CompletableFuture<?> pending = lightEngine.waitForPendingTasks(
+                SectionPos.blockToSectionCoord(pos.getX()), SectionPos.blockToSectionCoord(pos.getZ())
+        );
         while (true)
         {
+            boolean settled = pending.isDone();
             try
             {
                 check.run();
@@ -409,7 +417,7 @@ public final class TestUtils
             }
             catch (GameTestAssertException e)
             {
-                if (System.nanoTime() - start > LIGHT_TIMEOUT_NANOS)
+                if (settled || System.nanoTime() - start > LIGHT_TIMEOUT_NANOS)
                 {
                     throw e;
                 }
