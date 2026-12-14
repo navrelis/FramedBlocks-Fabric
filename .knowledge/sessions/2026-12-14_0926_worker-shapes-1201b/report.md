@@ -59,3 +59,6 @@
 
 ## Update
 - First quickTest: client crashed (banner item renderer registered per block), barrel had 36 slots; both fixed (3d9a5ddf2). 26 optional occlusion fails were the known list: "Skipped 0" (mod init order, pre-existing skip code). Rerun running, NOT verified.
+
+## Update
+- quickTest run 2: GAMETEST PASS 887/887; CLIENT FAIL from 4 advancement parse errors (item predicate format). Fixed; run 3 (b93442t34) still running, NOT verified.
