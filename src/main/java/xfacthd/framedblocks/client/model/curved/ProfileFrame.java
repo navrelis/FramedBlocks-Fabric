@@ -25,7 +25,7 @@ public record ProfileFrame(Direction back, Direction base, Direction side)
      */
     public static ProfileFrame straight(Direction back, Direction base)
     {
-        Direction.Axis axis = Utils.getPerpendicularAxis(back.getAxis(), base.getAxis());
+        Direction.Axis axis = Utils.nextAxisNotEqualTo(back.getAxis(), base.getAxis());
         return new ProfileFrame(back, base, Direction.fromAxisAndDirection(axis, Direction.AxisDirection.NEGATIVE));
     }
 

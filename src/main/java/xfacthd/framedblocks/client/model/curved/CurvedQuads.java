@@ -5,8 +5,9 @@ import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3f;
-import xfacthd.framedblocks.api.model.quad.QuadData;
+import xfacthd.framedblocks.api.model.util.ModelUtils;
 import xfacthd.framedblocks.api.model.quad.QuadModifier;
+import xfacthd.framedblocks.api.model.util.ModelUtils;
 import xfacthd.framedblocks.common.data.shapes.curved.CurvedProfile;
 
 import java.util.ArrayList;
@@ -154,15 +155,16 @@ public final class CurvedQuads
         float planeCoord = region[0].get(axisIdx);
 
         // Source quad outline and UVs
-        QuadData srcData = new QuadData(quad);
+        int[] vertexData = quad.getVertices();
         float[][] src = new float[4][];
         float[][] srcUv = new float[4][];
-        Vector3f tmp = new Vector3f();
         for (int i = 0; i < 4; i++)
         {
-            srcData.pos(i, tmp);
-            src[i] = new float[] { tmp.get(aIdx), tmp.get(bIdx) };
-            srcUv[i] = new float[] { srcData.uv(i, 0), srcData.uv(i, 1) };
+            float[] pos = new float[3];
+            ModelUtils.unpackPosition(vertexData, pos, i);
+            src[i] = new float[] { pos[aIdx], pos[bIdx] };
+            srcUv[i] = new float[2];
+            ModelUtils.unpackUV(vertexData, srcUv[i], i);
         }
         float srcArea = signedArea(src);
         if (Math.abs(srcArea) < EPS)
@@ -226,12 +228,11 @@ public final class CurvedQuads
                     {
                         pos = mapping.apply(pos);
                     }
-                    data.pos(vert, pos.x, pos.y, pos.z);
-                    data.uv(
-                            vert,
-                            uvMap[0] + uvMap[2] * pt[0] + uvMap[3] * pt[1],
-                            uvMap[1] + uvMap[4] * pt[0] + uvMap[5] * pt[1]
-                    );
+                    data.pos()[vert][0] = pos.x;
+                    data.pos()[vert][1] = pos.y;
+                    data.pos()[vert][2] = pos.z;
+                    data.uv()[vert][0] = uvMap[0] + uvMap[2] * pt[0] + uvMap[3] * pt[1];
+                    data.uv()[vert][1] = uvMap[1] + uvMap[4] * pt[0] + uvMap[5] * pt[1];
                 }
                 return true;
             }).export(out);
@@ -347,14 +348,14 @@ public final class CurvedQuads
         List<float[]> result = new ArrayList<>(poly.size());
         for (float[] pt : poly)
         {
-            if (result.isEmpty() || !samePoint(result.getLast(), pt))
+            if (result.isEmpty() || !samePoint(result.get(result.size() - 1), pt))
             {
                 result.add(pt);
             }
         }
-        while (result.size() > 1 && samePoint(result.getFirst(), result.getLast()))
+        while (result.size() > 1 && samePoint(result.get(0), result.get(result.size() - 1)))
         {
-            result.removeLast();
+            result.remove(result.size() - 1);
         }
         return result;
     }
