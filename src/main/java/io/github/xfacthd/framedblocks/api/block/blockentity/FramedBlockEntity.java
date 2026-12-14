@@ -1239,7 +1239,8 @@ public non-sealed class FramedBlockEntity extends BlockEntity implements IFramed
         // The view-blocking value is never resolved from the second part, no point in computing it twice
         TriState viewBlocking = secondPart ? TriState.DEFAULT : Utils.toTriState(state.isSuffocating(level(), worldPosition));
         CamoContainer<?, ?> adjustedCamo = adjustCamoOrientation(camo, state, secondPart);
-        return new FramedBlockData(state, adjustedCamo, cullMask, secondPart, reinforced, emissive, viewBlocking, overlay);
+        boolean fullbright = emissive || (state.getBlock() instanceof IFramedBlock block && block.isEmissiveInState(state));
+        return new FramedBlockData(state, adjustedCamo, cullMask, secondPart, reinforced, fullbright, viewBlocking, overlay);
     }
 
     private CamoContainer<?, ?> adjustCamoOrientation(CamoContainer<?, ?> camo, BlockState state, boolean secondPart)
