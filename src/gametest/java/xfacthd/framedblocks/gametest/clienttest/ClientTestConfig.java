@@ -29,6 +29,14 @@ public final class ClientTestConfig
         return Boolean.getBoolean(SHOWCASE_PROPERTY);
     }
 
+    /**
+     * @return whether to also run the meshing and frame time benchmarks, which check nothing about correctness
+     */
+    public static boolean isPerf()
+    {
+        return Boolean.getBoolean("framedblocks.clienttest.perf");
+    }
+
     public static boolean saveShowcaseVariants()
     {
         return Boolean.getBoolean(SHOWCASE_VARIANTS_PROPERTY);
