@@ -46,7 +46,7 @@ public abstract class MixinChunkAccess implements AuxLightHolder
      * Predicate used by {@code findBlockLightSources()} (palette pre-check and per block) to find the light sources
      * when a chunk is lit from scratch. Stands in for NeoForge's {@code hasDynamicLightEmission()} check
      */
-    @ModifyReturnValue(method = "method_51523", at = @At("RETURN"))
+    @ModifyReturnValue(method = "lambda$findBlockLightSources$0", at = @At("RETURN"))
     private static boolean framedblocks$includeDynamicEmitters(boolean original, BlockState state)
     {
         return original || AuxLight.hasDynamicEmission(state);
