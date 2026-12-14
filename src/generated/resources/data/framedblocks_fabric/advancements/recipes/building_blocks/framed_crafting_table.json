@@ -5,7 +5,9 @@
       "conditions": {
         "items": [
           {
-            "items": "framedblocks_fabric:framed_cube"
+            "items": [
+              "framedblocks_fabric:framed_cube"
+            ]
           }
         ]
       },
