@@ -19,10 +19,10 @@ public abstract class MixinNewMinecartBehavior
 {
     @WrapOperation(
             method = { "moveAlongTrack", "calculateHaltTrackSpeed", "calculateBoostTrackSpeed" },
-            at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/state/BlockState;is(Lnet/minecraft/world/level/block/Block;)Z")
+            at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/state/BlockState;is(Ljava/lang/Object;)Z")
     )
-    private boolean framedblocks$treatFramedRailsLikeVanillaRails(BlockState state, Block block, Operation<Boolean> original)
+    private boolean framedblocks$treatFramedRailsLikeVanillaRails(BlockState state, Object block, Operation<Boolean> original)
     {
-        return original.call(state, block) || IPoweredRailBlock.isFramedRailOfKind(state, block);
+        return original.call(state, block) || IPoweredRailBlock.isFramedRailOfKind(state, (Block) block);
     }
 }

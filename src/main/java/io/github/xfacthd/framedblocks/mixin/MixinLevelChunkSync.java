@@ -21,7 +21,7 @@ import org.spongepowered.asm.mixin.injection.At;
 public abstract class MixinLevelChunkSync
 {
     @WrapOperation(
-            method = "method_31716",
+            method = "lambda$replaceWithPacketData$0",
             at = @At(
                     value = "INVOKE",
                     target = "Lnet/minecraft/world/level/block/entity/BlockEntity;loadWithComponents(Lnet/minecraft/world/level/storage/ValueInput;)V"

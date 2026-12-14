@@ -16,7 +16,7 @@ import org.spongepowered.asm.mixin.injection.At;
  * {@code ClientboundBlockEntityDataPacket} by calling {@code loadWithComponents()} from the lambda in
  * {@code handleBlockEntityData()}.
  * <p>
- * The target is the synthetic lambda method (intermediary name, there is no mapped name for lambdas)
+ * The target is the synthetic lambda method
  */
 @Mixin(ClientPacketListener.class)
 public abstract class MixinClientPacketListenerSync
@@ -25,7 +25,7 @@ public abstract class MixinClientPacketListenerSync
     public abstract Connection getConnection();
 
     @WrapOperation(
-            method = "method_38542",
+            method = "lambda$handleBlockEntityData$0",
             at = @At(
                     value = "INVOKE",
                     target = "Lnet/minecraft/world/level/block/entity/BlockEntity;loadWithComponents(Lnet/minecraft/world/level/storage/ValueInput;)V"

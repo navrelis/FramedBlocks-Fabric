@@ -38,15 +38,15 @@ public abstract class MixinPoweredRailBlock
 
     @WrapOperation(
             method = "isSameRailWithPower",
-            at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/state/BlockState;is(Lnet/minecraft/world/level/block/Block;)Z")
+            at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/state/BlockState;is(Ljava/lang/Object;)Z")
     )
-    private boolean framedblocks$connectToRailsOfSameKind(BlockState state, Block self, Operation<Boolean> original)
+    private boolean framedblocks$connectToRailsOfSameKind(BlockState state, Object self, Operation<Boolean> original)
     {
         if (original.call(state, self))
         {
             return true;
         }
-        int kind = IPoweredRailBlock.getRailKind(self);
+        int kind = IPoweredRailBlock.getRailKind((Block) self);
         return kind != IPoweredRailBlock.KIND_NONE && kind == IPoweredRailBlock.getRailKind(state.getBlock());
     }
 }

@@ -65,8 +65,8 @@ public class FramedPoweredRailSlopeBlock<BE extends FramedBlockEntity> extends P
     {
         // NeoForge's additional isPoweredRail constructor argument has no vanilla counterpart, vanilla distinguishes rails by block identity,
         // the kind is stored here and queried through IPoweredRailBlock by the rail and minecart mixins
-        super(IFramedBlock.applyDefaultProperties(props, type));
         this.type = type;
+        super(IFramedBlock.applyDefaultProperties(props, type));
         this.shapes = ShapeLookup.of(this);
         this.beFactory = beFactory;
         this.poweredRail = isPoweredRail;

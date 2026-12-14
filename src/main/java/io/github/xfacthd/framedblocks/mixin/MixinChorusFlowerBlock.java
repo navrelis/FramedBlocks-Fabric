@@ -18,8 +18,8 @@ import org.spongepowered.asm.mixin.injection.At;
  * ({@code IBlockExtension#canSustainPlant()}) to decide whether the flower may grow upwards. The survival check
  * ({@code canSurvive()}) is handled by {@link MixinPlantSurvival}.
  * <p>
- * Only the check of the block directly below the flower (the first {@code is(Block)} call of the method, the one for
- * end stone, verified against the 1.21.11 bytecode) is extended, the check of the soil below a stack of chorus plants
+ * Only the check of the block directly below the flower (the first {@code is(TagKey)} call of the method, the one for
+ * the supporting blocks, verified against the 26.1 bytecode) is extended, the check of the soil below a stack of chorus plants
  * (limits the height of the stack) is not
  */
 @Mixin(ChorusFlowerBlock.class)
@@ -29,7 +29,7 @@ public class MixinChorusFlowerBlock
             method = "randomTick",
             at = @At(
                     value = "INVOKE",
-                    target = "Lnet/minecraft/world/level/block/state/BlockState;is(Lnet/minecraft/world/level/block/Block;)Z",
+                    target = "Lnet/minecraft/world/level/block/state/BlockState;is(Lnet/minecraft/tags/TagKey;)Z",
                     ordinal = 0
             )
     )

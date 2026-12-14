@@ -42,7 +42,7 @@ public class MixinBlockLightEngine
      * Consumer passed to {@code LightChunk#findBlockLightSources()} by {@code propagateLightSources()}
      */
     @ModifyExpressionValue(
-            method = "method_51532",
+            method = "lambda$propagateLightSources$0",
             at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/state/BlockState;getLightEmission()I")
     )
     private int framedblocks$getSourceEmissionAtPos(int original, BlockPos pos, BlockState state)

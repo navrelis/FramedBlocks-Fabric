@@ -28,8 +28,8 @@ public class MixinChorusPlantBlock
             method = "canSurvive",
             at = @At(
                     value = "INVOKE",
-                    target = "Lnet/minecraft/world/level/block/state/BlockState;is(Lnet/minecraft/world/level/block/Block;)Z",
-                    ordinal = 4
+                    target = "Lnet/minecraft/world/level/block/state/BlockState;is(Lnet/minecraft/tags/TagKey;)Z",
+                    ordinal = 1
             )
     )
     private boolean framedblocks$canSurviveOnFramedBlock(
