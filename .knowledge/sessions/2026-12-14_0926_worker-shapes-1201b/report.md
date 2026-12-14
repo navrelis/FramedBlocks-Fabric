@@ -11,3 +11,7 @@
 - Step 1 fixes committed (6858e1510): use(), public getMenuProvider, lamp ctor, barrel BE (level, stat in open()), RegisteredBE.
 - NOT verified: the recompile (task bxce6jvsg) is still running.
 - Open: steps 2-7.
+
+## Update
+- Previous compile: main sources OK, 6 errors in FunctionalBlockTests; fixed and committed (020a0d099).
+- NOT verified: recompile b9pqlxn2b still running.
