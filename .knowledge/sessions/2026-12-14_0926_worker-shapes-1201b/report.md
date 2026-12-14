@@ -62,3 +62,7 @@
 
 ## Update
 - quickTest run 2: GAMETEST PASS 887/887; CLIENT FAIL from 4 advancement parse errors (item predicate format). Fixed; run 3 (b93442t34) still running, NOT verified.
+
+## Update
+- quickTest run 3 (up to banners): GAMETEST PASS 887/887, CLIENT PASS.
+- Pillar and brace ported (4b8af52a8). NOT verified: compile b0zpj62em still running.
