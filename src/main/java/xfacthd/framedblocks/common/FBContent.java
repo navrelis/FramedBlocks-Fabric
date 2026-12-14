@@ -349,6 +349,14 @@ public final class FBContent
             FramedDividedSlabBlockEntity::new,
             BlockType.FRAMED_DIVIDED_SLAB
     );
+    public static final RegisteredBE<FramedDividedBoardBlockEntity> BE_TYPE_FRAMED_DIVIDED_BOARD = createBlockEntityType(
+            FramedDividedBoardBlockEntity::new,
+            BlockType.FRAMED_DIVIDED_BOARD
+    );
+    public static final RegisteredBE<FramedDoubleCornerBoardBlockEntity> BE_TYPE_FRAMED_DOUBLE_CORNER_BOARD = createBlockEntityType(
+            FramedDoubleCornerBoardBlockEntity::new,
+            BlockType.FRAMED_DOUBLE_CORNER_BOARD
+    );
     public static final RegisteredBE<FramedDividedPanelBlockEntity> BE_TYPE_FRAMED_DIVIDED_PANEL = createBlockEntityType(
             FramedDividedPanelBlockEntity::new,
             BlockType.FRAMED_DIVIDED_PANEL_HORIZONTAL, BlockType.FRAMED_DIVIDED_PANEL_VERTICAL
