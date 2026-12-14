@@ -236,7 +236,8 @@ public class InteractionTests implements FabricGameTest
     @GameTest(template = STRUCTURE_PREFIX + "floor_1x1", batch = "interaction")
     public static void testPressurePlateInteract(GameTestHelper helper)
     {
-        helper.setBlock(POS_ABOVE_FLOOR.below(), Blocks.REDSTONE_LAMP);
+        // Glass does not conduct the power of the plate to the structure block below, which would reload the structure
+        helper.setBlock(POS_ABOVE_FLOOR.below(), Blocks.GLASS);
         int delay = TestUtils.chainTasks(helper, List.of(
                 () -> helper.setBlock(POS_ABOVE_FLOOR, FBContent.BLOCK_FRAMED_PRESSURE_PLATE.get()),
                 () -> helper.assertBlockProperty(POS_ABOVE_FLOOR, PressurePlateBlock.POWERED, false),
