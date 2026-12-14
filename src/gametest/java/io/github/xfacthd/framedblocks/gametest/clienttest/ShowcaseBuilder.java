@@ -10,7 +10,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.Property;
 import io.github.xfacthd.framedblocks.api.block.blockentity.FramedBlockEntity;
-import io.github.xfacthd.framedblocks.api.block.blockentity.IFramedDoubleBlockEntity;
+import io.github.xfacthd.framedblocks.api.block.blockentity.FramedDoubleBlockEntity;
 import io.github.xfacthd.framedblocks.api.camo.CamoContainer;
 import io.github.xfacthd.framedblocks.common.FBContent;
 import io.github.xfacthd.framedblocks.common.data.BlockType;
@@ -170,7 +170,7 @@ public final class ShowcaseBuilder
                 errors.add(type + " at " + pos.toShortString() + ": no framed block entity (" + be + "), state " + actual);
                 return null;
             }
-            boolean doubleBe = be instanceof IFramedDoubleBlockEntity;
+            boolean doubleBe = be instanceof FramedDoubleBlockEntity;
             if (camo != null)
             {
                 framedBe.setCamo(camo, false);
@@ -207,7 +207,7 @@ public final class ShowcaseBuilder
             if (camo != null && be instanceof FramedBlockEntity framedBe)
             {
                 framedBe.setCamo(camo, false);
-                if (be instanceof IFramedDoubleBlockEntity)
+                if (be instanceof FramedDoubleBlockEntity)
                 {
                     framedBe.setCamo(camo, true);
                 }
@@ -255,7 +255,7 @@ public final class ShowcaseBuilder
         if (level.getBlockEntity(pos) instanceof FramedBlockEntity be)
         {
             be.setCamo(camo, false);
-            if (be instanceof IFramedDoubleBlockEntity)
+            if (be instanceof FramedDoubleBlockEntity)
             {
                 be.setCamo(camoSecondary != null ? camoSecondary : camo, true);
             }

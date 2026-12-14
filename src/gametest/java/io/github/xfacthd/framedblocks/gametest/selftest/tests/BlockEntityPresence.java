@@ -1,15 +1,15 @@
 package io.github.xfacthd.framedblocks.gametest.selftest.tests;
 
-import net.minecraft.core.Holder;
-import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.entity.BlockEntityType;
+import io.github.xfacthd.framedblocks.api.block.IBlockType;
 import io.github.xfacthd.framedblocks.api.block.IFramedBlock;
-import io.github.xfacthd.framedblocks.api.type.IBlockType;
 import io.github.xfacthd.framedblocks.api.util.Utils;
 import io.github.xfacthd.framedblocks.common.FBContent;
 import io.github.xfacthd.framedblocks.gametest.selftest.SelfTestReporter;
+import net.minecraft.core.Holder;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 
 import java.util.List;
 import java.util.Set;
@@ -24,7 +24,6 @@ public final class BlockEntityPresence
         blocks.forEach(block ->
         {
             Set<Holder<BlockEntityType<?>>> types = FBContent.getBlockEntities()
-                    .stream()
                     .filter(type -> type.value().isValid(block.defaultBlockState()))
                     .collect(Collectors.toSet());
 
@@ -40,8 +39,8 @@ public final class BlockEntityPresence
             {
                 String typesString = types.stream()
                         .map(Utils::getKeyOrThrow)
-                        .map(ResourceKey::location)
-                        .map(ResourceLocation::toString)
+                        .map(ResourceKey::identifier)
+                        .map(Identifier::toString)
                         .collect(Collectors.joining(", "));
                 reporter.warn(
                         "Block '{}' is valid for multiple BE types: [{}] (double: {}, special: {})",

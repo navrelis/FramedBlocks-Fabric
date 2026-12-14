@@ -1,15 +1,15 @@
 package io.github.xfacthd.framedblocks.gametest.selftest.tests;
 
-import net.minecraft.core.BlockPos;
-import net.minecraft.world.level.EmptyBlockGetter;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.phys.shapes.*;
 import io.github.xfacthd.framedblocks.api.block.FramedProperties;
-import io.github.xfacthd.framedblocks.api.util.Utils;
-import io.github.xfacthd.framedblocks.common.block.IFramedDoubleBlock;
-import io.github.xfacthd.framedblocks.common.data.doubleblock.DoubleBlockStateCache;
-import io.github.xfacthd.framedblocks.common.data.doubleblock.SolidityCheck;
+import io.github.xfacthd.framedblocks.api.block.IFramedDoubleBlock;
+import io.github.xfacthd.framedblocks.api.block.cache.DoubleBlockStateCache;
+import io.github.xfacthd.framedblocks.api.block.doubleblock.SolidityCheck;
+import io.github.xfacthd.framedblocks.api.util.DirUtils;
 import io.github.xfacthd.framedblocks.gametest.selftest.SelfTestReporter;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.phys.shapes.BooleanOp;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.VoxelShape;
 
 import java.util.List;
 
@@ -27,9 +27,9 @@ public final class DoubleBlockSolidSideConsistency
                     if (!state.hasProperty(FramedProperties.SOLID) || !state.getValue(FramedProperties.SOLID)) return;
 
                     DoubleBlockStateCache cache = block.getCache(state);
-                    Utils.forAllDirections(false, side ->
+                    DirUtils.forAllDirections(side ->
                     {
-                        VoxelShape faceShape = state.getFaceOcclusionShape(EmptyBlockGetter.INSTANCE, BlockPos.ZERO, side);
+                        VoxelShape faceShape = state.getFaceOcclusionShape(side);
                         boolean solidShape = !Shapes.joinIsNotEmpty(faceShape, Shapes.block(), BooleanOp.ONLY_SECOND);
                         boolean solidCache = cache.getSolidityCheck(side) != SolidityCheck.NONE;
 
@@ -45,8 +45,6 @@ public final class DoubleBlockSolidSideConsistency
 
         reporter.endTest();
     }
-
-
 
     private DoubleBlockSolidSideConsistency() { }
 }

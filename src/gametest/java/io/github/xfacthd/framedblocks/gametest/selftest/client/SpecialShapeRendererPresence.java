@@ -2,7 +2,7 @@ package io.github.xfacthd.framedblocks.gametest.selftest.client;
 
 import net.minecraft.world.level.block.Block;
 import io.github.xfacthd.framedblocks.api.block.IFramedBlock;
-import io.github.xfacthd.framedblocks.api.type.IBlockType;
+import io.github.xfacthd.framedblocks.api.block.IBlockType;
 import io.github.xfacthd.framedblocks.client.render.special.BlockOutlineRenderer;
 import io.github.xfacthd.framedblocks.gametest.selftest.SelfTestReporter;
 
@@ -17,11 +17,11 @@ public final class SpecialShapeRendererPresence
         blocks.forEach(block ->
         {
             IBlockType type = ((IFramedBlock) block).getBlockType();
-            if (type.hasSpecialHitbox() && !BlockOutlineRenderer.hasOutlineRenderer(type))
+            if (type.hasSpecialOutline() && !BlockOutlineRenderer.hasOutlineRenderer(type))
             {
                 reporter.warn("Block '{}' requests custom outline rendering but no OutlineRender was registered", block);
             }
-            else if (!type.hasSpecialHitbox() && BlockOutlineRenderer.hasOutlineRenderer(type))
+            else if (!type.hasSpecialOutline() && BlockOutlineRenderer.hasOutlineRenderer(type))
             {
                 reporter.warn("Block '{}' requests standard outline rendering but an OutlineRender was registered", block);
             }

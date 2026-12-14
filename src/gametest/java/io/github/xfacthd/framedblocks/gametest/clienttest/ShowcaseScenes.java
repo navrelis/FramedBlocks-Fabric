@@ -22,8 +22,8 @@ import io.github.xfacthd.framedblocks.common.FBContent;
 import io.github.xfacthd.framedblocks.common.blockentity.special.FramedFlowerPotBlockEntity;
 import io.github.xfacthd.framedblocks.common.blockentity.special.FramedItemFrameBlockEntity;
 import io.github.xfacthd.framedblocks.common.blockentity.special.FramedSignBlockEntity;
-import io.github.xfacthd.framedblocks.common.crafting.FramingSawRecipe;
-import io.github.xfacthd.framedblocks.common.crafting.FramingSawRecipeCache;
+import io.github.xfacthd.framedblocks.common.crafting.saw.FramingSawRecipe;
+import io.github.xfacthd.framedblocks.common.crafting.saw.FramingSawRecipeCache;
 import io.github.xfacthd.framedblocks.common.data.BlockType;
 import io.github.xfacthd.framedblocks.common.data.camo.fluid.FluidCamoContainer;
 import io.github.xfacthd.framedblocks.common.menu.FramingSawMenu;
@@ -705,8 +705,8 @@ public final class ShowcaseScenes
         String[][] props = {
                 { "top=false" }, { "facing=north", "type=bottom" }, { "facing=north" }, { "facing=south" }, { "facing=north", "type=bottom" }, {}
         };
-        CamoContainer<?, ?> water = new FluidCamoContainer(Fluids.WATER);
-        CamoContainer<?, ?> lava = new FluidCamoContainer(Fluids.LAVA);
+        CamoContainer<?, ?> water = new FluidCamoContainer(Fluids.WATER, Direction.UP);
+        CamoContainer<?, ?> lava = new FluidCamoContainer(Fluids.LAVA, Direction.UP);
         for (int i = 0; i < types.length; i++)
         {
             int x = i * 2;

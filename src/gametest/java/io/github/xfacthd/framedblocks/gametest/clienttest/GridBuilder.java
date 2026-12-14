@@ -1,6 +1,7 @@
 package io.github.xfacthd.framedblocks.gametest.clienttest;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -8,7 +9,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluids;
 import io.github.xfacthd.framedblocks.api.block.blockentity.FramedBlockEntity;
-import io.github.xfacthd.framedblocks.api.block.blockentity.IFramedDoubleBlockEntity;
+import io.github.xfacthd.framedblocks.api.block.blockentity.FramedDoubleBlockEntity;
 import io.github.xfacthd.framedblocks.api.camo.CamoContainer;
 import io.github.xfacthd.framedblocks.api.camo.block.SimpleBlockCamoContainer;
 import io.github.xfacthd.framedblocks.common.FBContent;
@@ -64,7 +65,7 @@ public final class GridBuilder
                     skipped.add(new Skipped(cell, "no framed block entity (" + be + ")"));
                     continue;
                 }
-                boolean doubleBe = be instanceof IFramedDoubleBlockEntity;
+                boolean doubleBe = be instanceof FramedDoubleBlockEntity;
                 if (doubleBe != cell.type().isDoubleBlock())
                 {
                     skipped.add(new Skipped(cell, "block entity double-block status does not match the block type"));
@@ -126,7 +127,7 @@ public final class GridBuilder
                 be.setCamo(blockCamo(Blocks.OAK_PLANKS), false);
                 be.setCamo(blockCamo(Blocks.LAPIS_BLOCK), true);
             }
-            case WATER -> applyBoth(be, new FluidCamoContainer(Fluids.WATER), doubleBe);
+            case WATER -> applyBoth(be, new FluidCamoContainer(Fluids.WATER, Direction.UP), doubleBe);
         }
     }
 

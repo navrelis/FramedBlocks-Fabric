@@ -2,8 +2,8 @@ package io.github.xfacthd.framedblocks.gametest.cmdtests.client;
 
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.properties.Property;
-import io.github.xfacthd.framedblocks.client.modelwrapping.ModelWrappingHandler;
-import io.github.xfacthd.framedblocks.client.modelwrapping.ModelWrappingManager;
+import io.github.xfacthd.framedblocks.client.model.wrapping.ModelWrappingHandler;
+import io.github.xfacthd.framedblocks.client.model.wrapping.ModelWrappingManager;
 
 import java.util.stream.Collectors;
 

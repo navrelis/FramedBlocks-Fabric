@@ -105,38 +105,60 @@ public class LightSourceTests
 
         // Remove remnants of multi-block types (e.g. the upper half of a door) at the measured position
         helper.setBlock(EMISSION_LIGHT, Blocks.AIR);
+        // Some block types deliberately keep the block entity of the block they replace (e.g. bars and panes, which
+        // can be swapped for each other without losing their data), the flags of the previous type would leak into
+        // the next one
+        if (state.shouldChangedStateKeepBlockEntity(helper.getBlockState(EMISSION_BLOCK)))
+        {
+            helper.setBlock(EMISSION_BLOCK, Blocks.AIR);
+        }
         helper.setBlock(EMISSION_BLOCK, state);
         awaitLight(helper);
         // Base emission, also covers replacing the glowing block of the previous type
-        TestUtils.assertBlockLightEmission(helper, EMISSION_BLOCK, EMISSION_LIGHT, 0);
+        assertEmission(helper, "base emission", 0);
 
         TestUtils.applyCamo(helper, EMISSION_BLOCK, Blocks.GLOWSTONE, camoSides);
         awaitLight(helper);
-        TestUtils.assertBlockLightEmission(helper, EMISSION_BLOCK, EMISSION_LIGHT, glowstoneLight); // Camo emission
+        assertEmission(helper, "Camo emission", glowstoneLight);
 
         TestUtils.applyCamo(helper, EMISSION_BLOCK, Blocks.AIR, camoSides);
         awaitLight(helper);
-        TestUtils.assertBlockLightEmission(helper, EMISSION_BLOCK, EMISSION_LIGHT, 0); // Camo emission reset
+        assertEmission(helper, "Camo emission reset", 0);
 
         TestUtils.clickWithItem(helper, EMISSION_BLOCK, Items.GLOWSTONE_DUST);
         awaitLight(helper);
-        TestUtils.assertBlockLightEmission(helper, EMISSION_BLOCK, EMISSION_LIGHT, 15); // Glowstone dust without camo
+        assertEmission(helper, "Glowstone dust without camo", 15);
 
         TestUtils.applyCamo(helper, EMISSION_BLOCK, Blocks.GLASS, camoSides);
         awaitLight(helper);
-        TestUtils.assertBlockLightEmission(helper, EMISSION_BLOCK, EMISSION_LIGHT, 15); // Glowstone dust with non-solid camo
+        assertEmission(helper, "Glowstone dust with non-solid camo", 15);
 
         TestUtils.applyCamo(helper, EMISSION_BLOCK, Blocks.AIR, camoSides);
         awaitLight(helper);
-        TestUtils.assertBlockLightEmission(helper, EMISSION_BLOCK, EMISSION_LIGHT, 15); // Glowstone dust after non-solid camo removed
+        assertEmission(helper, "Glowstone dust after non-solid camo removed", 15);
 
         TestUtils.applyCamo(helper, EMISSION_BLOCK, Blocks.GRANITE, camoSides);
         awaitLight(helper);
-        TestUtils.assertBlockLightEmission(helper, EMISSION_BLOCK, EMISSION_LIGHT, 15); // Glowstone dust with solid camo
+        assertEmission(helper, "Glowstone dust with solid camo", 15);
 
         TestUtils.applyCamo(helper, EMISSION_BLOCK, Blocks.AIR, camoSides);
         awaitLight(helper);
-        TestUtils.assertBlockLightEmission(helper, EMISSION_BLOCK, EMISSION_LIGHT, 15); // Glowstone dust after solid camo removed
+        assertEmission(helper, "Glowstone dust after solid camo removed", 15);
+    }
+
+    private static void assertEmission(GameTestHelper helper, String step, int light)
+    {
+        try
+        {
+            TestUtils.assertBlockLightEmission(helper, EMISSION_BLOCK, EMISSION_LIGHT, light);
+        }
+        catch (GameTestAssertException e)
+        {
+            throw new GameTestAssertException(
+                    Component.literal("[" + step + "] " + e.getMessage() + " (camos: " + TestUtils.describeCamos(helper, EMISSION_BLOCK) + ")"),
+                    (int) helper.getTick()
+            );
+        }
     }
 
     /**

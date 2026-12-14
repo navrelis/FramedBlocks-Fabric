@@ -1,11 +1,11 @@
 package io.github.xfacthd.framedblocks.gametest.selftest.tests;
 
-import net.minecraft.world.level.block.Block;
-import io.github.xfacthd.framedblocks.api.util.Utils;
-import io.github.xfacthd.framedblocks.common.block.IFramedDoubleBlock;
-import io.github.xfacthd.framedblocks.common.data.doubleblock.CamoGetter;
-import io.github.xfacthd.framedblocks.common.data.doubleblock.DoubleBlockStateCache;
+import io.github.xfacthd.framedblocks.api.block.IFramedDoubleBlock;
+import io.github.xfacthd.framedblocks.api.block.cache.DoubleBlockStateCache;
+import io.github.xfacthd.framedblocks.api.block.doubleblock.CamoGetter;
+import io.github.xfacthd.framedblocks.api.util.DirUtils;
 import io.github.xfacthd.framedblocks.gametest.selftest.SelfTestReporter;
+import net.minecraft.world.level.block.Block;
 
 import java.util.List;
 
@@ -21,7 +21,7 @@ public final class DoubleBlockCamoConnectionConsistency
                 .forEach(block -> ((Block) block).getStateDefinition().getPossibleStates().forEach(state ->
                 {
                     DoubleBlockStateCache cache = block.getCache(state);
-                    Utils.forAllDirections(false, side -> Utils.forAllDirections(edge ->
+                    DirUtils.forAllDirections(side -> DirUtils.forAllDirectionsAndNull(edge ->
                     {
                         boolean connect = cache.canConnectFullEdge(side, edge);
                         boolean hasCamo = cache.getCamoGetter(side, edge) != CamoGetter.NONE;
@@ -38,8 +38,6 @@ public final class DoubleBlockCamoConnectionConsistency
 
         reporter.endTest();
     }
-
-
 
     private DoubleBlockCamoConnectionConsistency() { }
 }

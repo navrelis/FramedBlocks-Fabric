@@ -1,16 +1,15 @@
 package io.github.xfacthd.framedblocks.gametest;
 
 import com.mojang.brigadier.tree.CommandNode;
-import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
 import net.minecraft.commands.CommandSourceStack;
-import net.minecraft.gametest.framework.GameTest;
+import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import io.github.xfacthd.framedblocks.gametest.cmdtests.SpecialTestCommand;
 import io.github.xfacthd.framedblocks.platform.Platform;
 
-public class TestCommandTests implements FabricGameTest
+public class TestCommandTests
 {
-    @GameTest(template = EMPTY_STRUCTURE)
+    @GameTest(maxTicks = 100)
     public void commandRegistered(GameTestHelper helper)
     {
         CommandNode<CommandSourceStack> root = helper.getLevel()
