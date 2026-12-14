@@ -1,5 +1,6 @@
 package xfacthd.framedblocks.client;
 
+import net.fabricmc.fabric.api.client.rendering.v1.BuiltinItemRendererRegistry;
 import xfacthd.framedblocks.common.data.property.CompoundDirection;
 import xfacthd.framedblocks.common.data.PropertyHolder;
 import xfacthd.framedblocks.api.model.geometry.GeometryModel;
@@ -128,7 +129,6 @@ public final class FBClient implements ClientModInitializer
 
         BlockOutlineRenderers.register();
         GhostBlockRenderer.init();
-        FramedBannerRenderer.onModelsLoaded(mc.getModelManager());
         GhostRenderBehaviours.register();
 
         registerKeyMappings();
@@ -500,8 +500,8 @@ public final class FBClient implements ClientModInitializer
         wrapGeometry(FBContent.BLOCK_FRAMED_OUTER_CROWN_MOLDING_CORNER, registry, FramedCrownMoldingCornerGeometry::outer, ClientUtils.IGNORE_WATERLOGGED);
         wrapGeometry(FBContent.BLOCK_FRAMED_ARCH, registry, FramedArchGeometry::arch, ClientUtils.IGNORE_WATERLOGGED);
         wrapGeometry(FBContent.BLOCK_FRAMED_INNER_ARCH, registry, FramedArchGeometry::innerArch, ClientUtils.IGNORE_WATERLOGGED);
-        wrapGeometry(FBContent.BLOCK_FRAMED_BANNER, registry, FramedBannerGeometry::new, ClientUtils.IGNORE_ALL);
-        wrapGeometry(FBContent.BLOCK_FRAMED_WALL_BANNER, registry, FramedBannerGeometry::new, ClientUtils.IGNORE_ALL);
+        ClientUtils.replaceModelsSpecial(FBContent.BLOCK_FRAMED_BANNER, registry, (state, model) -> new GeometryModel(state, model, FramedBannerGeometry::new), ClientUtils.IGNORE_ALL);
+        ClientUtils.replaceModelsSpecial(FBContent.BLOCK_FRAMED_WALL_BANNER, registry, (state, model) -> new GeometryModel(state, model, FramedBannerGeometry::new), ClientUtils.IGNORE_ALL);
         ClientUtils.replaceModels(FBContent.BLOCK_FRAMED_CRAFTING_TABLE, registry, FramedCubeModel::new, ClientUtils.IGNORE_SOLID);
         ClientUtils.replaceModels(FBContent.BLOCK_FRAMED_REDSTONE_LAMP, registry, FramedRedstoneLampModel::new, ClientUtils.IGNORE_SOLID);
         replaceDoubleBlockModels(FBContent.BLOCK_FRAMED_DOUBLE_STAIRS, registry, FramedDoubleStairsBlock.itemSource(), ClientUtils.IGNORE_SOLID);
@@ -556,6 +556,7 @@ public final class FBClient implements ClientModInitializer
     {
         ModelCache.clear();
         FramedChestRenderer.onModelsLoaded(event.getModels());
+        FramedBannerRenderer.onModelsLoaded(event.getModels());
         FramedBlockModel.captureReinforcementModel(event.getModels());
         FramedOneWayWindowModel.captureTintedGlassModel(event.getModels());
         FramedCollapsibleBlockModel.captureAltBaseModel(event.getModels());

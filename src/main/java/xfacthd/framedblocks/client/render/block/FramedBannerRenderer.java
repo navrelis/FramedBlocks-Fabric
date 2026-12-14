@@ -1,5 +1,6 @@
 package xfacthd.framedblocks.client.render.block;
 
+import java.util.Map;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
@@ -15,7 +16,6 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.client.resources.model.ModelBakery;
-import net.minecraft.client.resources.model.ModelManager;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
@@ -26,9 +26,12 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.RotationSegment;
 import xfacthd.framedblocks.api.block.FramedProperties;
 import xfacthd.framedblocks.api.model.wrapping.GeometryFactory;
-import xfacthd.framedblocks.api.model.wrapping.TextureLookup;
-import xfacthd.framedblocks.api.render.RenderUtils;
-import xfacthd.framedblocks.client.model.FramedBlockModel;
+import xfacthd.framedblocks.platform.model.ModelRenderHelper;
+import xfacthd.framedblocks.platform.model.RenderTypeHelper;
+import xfacthd.framedblocks.api.model.geometry.GeometryModel;
+import net.minecraft.client.renderer.Sheets;
+import net.minecraft.resources.ResourceLocation;
+import xfacthd.framedblocks.api.model.FramedBlockModel;
 import xfacthd.framedblocks.client.model.interactive.FramedBannerFlagGeometry;
 import xfacthd.framedblocks.common.FBContent;
 import xfacthd.framedblocks.common.block.interactive.banner.FramedBannerBlock;
@@ -187,12 +190,12 @@ public class FramedBannerRenderer implements BlockEntityRenderer<FramedBannerBlo
         RANDOM.setSeed(42);
         for (RenderType type : ModelBridge.getRenderTypes(model, state, RANDOM, modelData))
         {
-            RenderUtils.renderModel(
+            RenderType bufferType = type == RenderType.solid() ? Sheets.solidBlockSheet() : RenderTypeHelper.getEntityRenderType(type, false);
+            ModelRenderHelper.renderModel(
                     poseStack.last(),
-                    buffer.getBuffer(RenderUtils.getEntityRenderType(type)),
+                    buffer.getBuffer(bufferType),
                     state,
                     model,
-                    RANDOM,
                     red, green, blue,
                     light,
                     overlay,
@@ -212,7 +215,7 @@ public class FramedBannerRenderer implements BlockEntityRenderer<FramedBannerBlo
 
 
 
-    public static void onModelsLoaded(ModelManager models)
+    public static void onModelsLoaded(Map<ResourceLocation, BakedModel> models)
     {
         for (Direction dir : DIRECTIONS)
         {
@@ -220,14 +223,13 @@ public class FramedBannerRenderer implements BlockEntityRenderer<FramedBannerBlo
                     .defaultBlockState()
                     .setValue(FramedProperties.FACING_HOR, dir);
 
-            BakedModel baseModel = models.getModel(BlockModelShaper.stateToModelLocation(state));
+            BakedModel baseModel = models.get(BlockModelShaper.stateToModelLocation(state));
             if (baseModel instanceof FramedBlockModel fbModel)
             {
                 baseModel = fbModel.getBaseModel();
             }
-            GeometryFactory.Context ctx = new GeometryFactory.Context(state, baseModel, models::getModel, TextureLookup.runtime());
-            FLAG_MODELS[makeModelIndex(dir, true)] = new FramedBlockModel(ctx, new FramedBannerFlagGeometry(ctx, true));
-            FLAG_MODELS[makeModelIndex(dir, false)] = new FramedBlockModel(ctx, new FramedBannerFlagGeometry(ctx, false));
+            FLAG_MODELS[makeModelIndex(dir, true)] = new GeometryModel(state, baseModel, ctx -> new FramedBannerFlagGeometry(ctx, true));
+            FLAG_MODELS[makeModelIndex(dir, false)] = new GeometryModel(state, baseModel, ctx -> new FramedBannerFlagGeometry(ctx, false));
         }
     }
 
