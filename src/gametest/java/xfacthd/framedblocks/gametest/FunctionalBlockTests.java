@@ -15,7 +15,6 @@ import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -36,9 +35,9 @@ public class FunctionalBlockTests implements FabricGameTest
     public void barrelOpenStateFollowsViewers(GameTestHelper helper)
     {
         helper.setBlock(POS, FBContent.BLOCK_FRAMED_BARREL.get().defaultBlockState());
-        FramedBarrelBlockEntity barrel = helper.getBlockEntity(POS);
-        Player playerOne = helper.makeMockPlayer(GameType.SURVIVAL);
-        Player playerTwo = helper.makeMockPlayer(GameType.SURVIVAL);
+        FramedBarrelBlockEntity barrel = (FramedBarrelBlockEntity) helper.getBlockEntity(POS);
+        Player playerOne = helper.makeMockPlayer();
+        Player playerTwo = helper.makeMockPlayer();
 
         helper.assertBlockProperty(POS, BlockStateProperties.OPEN, false);
 
@@ -66,7 +65,7 @@ public class FunctionalBlockTests implements FabricGameTest
     public void barrelStorageAndComparator(GameTestHelper helper)
     {
         helper.setBlock(POS, FBContent.BLOCK_FRAMED_BARREL.get().defaultBlockState());
-        FramedBarrelBlockEntity barrel = helper.getBlockEntity(POS);
+        FramedBarrelBlockEntity barrel = (FramedBarrelBlockEntity) helper.getBlockEntity(POS);
 
         BlockState state = helper.getBlockState(POS);
         helper.assertTrue(state.hasAnalogOutputSignal(), "Barrel has no analog output");
@@ -99,7 +98,7 @@ public class FunctionalBlockTests implements FabricGameTest
     {
         helper.setBlock(POS, FBContent.BLOCK_FRAMED_CRAFTING_TABLE.get().defaultBlockState());
         BlockPos absPos = helper.absolutePos(POS);
-        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        Player player = helper.makeMockPlayer();
         player.setPos(Vec3.atCenterOf(absPos));
 
         BlockState state = helper.getBlockState(POS);
