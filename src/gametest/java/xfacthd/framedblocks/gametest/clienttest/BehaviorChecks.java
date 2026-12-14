@@ -50,7 +50,7 @@ public final class BehaviorChecks
     private static final int ORIGIN_OFFSET_Z = -40;
     private static final int AREA_RADIUS = 10;
     private static final int AREA_HEIGHT = 14;
-    private static final int MIN_WAIT_TICKS = 20;
+    private static final int MIN_WAIT_TICKS = 5;
     private static final int WAIT_TIMEOUT_TICKS = 600;
     private static final CamoContainer<?, ?> NO_CAMO = null;
     private static final int TANK_AMOUNT = 4000;
