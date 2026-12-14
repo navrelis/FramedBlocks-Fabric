@@ -7,3 +7,9 @@
 - Running: dedicated server start (background task bdnsox9x1, script in scratchpad, log server.log, port 25713). Not verified yet.
 - Left: server "Done" and gametests, mixin check, client smoke test Indigo and Sodium, message lead, 1.21.2 server start.
 - Note: mc/1.21.3 is checked out in worktree hopeful-mendeleev-dd1774; commits are on this worktree's branch, not on mc/1.21.3.
+
+### Update
+- Fixed for 1.21.3: mixins retargeted (LivingEntity travelInAir, minecart behaviors, AbstractBoat, LevelEventHandler, ItemRenderer.renderItemModelRaw, ServerLevel in dragon/wither, DelegateBakedModel, LightEngine signature), item ids for tool items.
+- Evidence: runServer 1.21.3 "Done (5.209s)", BUILD SUCCESSFUL; the LightEngine fix came after that run and is not yet re-verified.
+- Running: runGameTest in background (bv3bmccfa, log scratchpad gametest.log).
+- Not verified: client mixins (incl. rail multi-target on client, Indigo face hiding), client smoke tests, 1.21.2.
