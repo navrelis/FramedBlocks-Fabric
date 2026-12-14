@@ -66,3 +66,6 @@
 ## Update
 - quickTest run 3 (up to banners): GAMETEST PASS 887/887, CLIENT PASS.
 - Pillar and brace ported (4b8af52a8). NOT verified: compile b0zpj62em still running.
+
+## Update
+- First pillar/brace apply only added the skip predicate (ShowcaseScenes.java absent); reapplied (58c9f76cf). NOT verified: compile bx9hmz62j still running.
