@@ -4,7 +4,7 @@ import com.mojang.blaze3d.platform.NativeImage;
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
 import net.fabricmc.fabric.api.client.renderer.v1.Renderer;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.SharedConstants;
@@ -25,6 +25,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.clock.WorldClocks;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.LevelSettings;
 import net.minecraft.world.level.WorldDataConfiguration;
@@ -204,7 +205,7 @@ public final class ClientTestHarness
             }
             step(true);
         });
-        WorldRenderEvents.END_MAIN.register(ctx -> onFrame());
+        LevelRenderEvents.END_MAIN.register(ctx -> onFrame());
 
         Thread watchdog = new Thread(this::watchdog, "FBClientTest-Watchdog");
         watchdog.setDaemon(true);
@@ -442,7 +443,7 @@ public final class ClientTestHarness
                 .build();
         GameRules rules = new GameRules(FeatureFlags.DEFAULT_FLAGS, ruleMap);
         LevelSettings settings = new LevelSettings(
-                ClientTestConfig.WORLD_NAME, GameType.CREATIVE, false, Difficulty.PEACEFUL, true, rules, WorldDataConfiguration.DEFAULT
+                ClientTestConfig.WORLD_NAME, GameType.CREATIVE, new LevelSettings.DifficultySettings(Difficulty.PEACEFUL, false, false), true, WorldDataConfiguration.DEFAULT
         );
         WorldOptions options = new WorldOptions(0L, false, false);
         mc.createWorldOpenFlows().createFreshLevel(
@@ -505,8 +506,8 @@ public final class ClientTestHarness
             pending = onServer(() ->
             {
                 ServerLevel level = mc.getSingleplayerServer().overworld();
-                level.setDayTime(6000);
-                level.setWeatherParameters(6000, 0, false, false);
+                setClockTime(level, 6000);
+                level.getServer().setWeatherParameters(6000, 0, false, false);
 
                 BlockPos spawn = level.getRespawnData().pos();
                 int surface = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, spawn.getX(), spawn.getZ());
@@ -860,7 +861,7 @@ public final class ClientTestHarness
                 {
                     pending = onServer(() ->
                     {
-                        mc.getSingleplayerServer().overworld().setDayTime(view.dayTime);
+                        ClientTestHarness.setClockTime(mc.getSingleplayerServer().overworld(), view.dayTime);
                         teleport(view);
                         return Boolean.TRUE;
                     });
@@ -1087,9 +1088,14 @@ public final class ClientTestHarness
         }
     }
 
+    static void setClockTime(ServerLevel level, long ticks)
+    {
+        level.getServer().clockManager().setTotalTicks(level.registryAccess().getOrThrow(WorldClocks.OVERWORLD), ticks);
+    }
+
     private void selectCreativeTab(CreativeModeInventoryScreen screen)
     {
-        if (!screen.setSelectedItemGroup(FBContent.MAIN_TAB.value()))
+        if (!screen.setSelectedTab(FBContent.MAIN_TAB.value()))
         {
             report.note("The FramedBlocks creative tab could not be selected");
         }

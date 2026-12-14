@@ -130,6 +130,7 @@ public final class GeneratedTests
                     1,
                     false,
                     0
+                0
             );
             if (instances.containsKey(entry.id()))
             {

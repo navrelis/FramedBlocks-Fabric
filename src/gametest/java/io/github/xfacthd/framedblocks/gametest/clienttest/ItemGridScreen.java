@@ -1,6 +1,6 @@
 package io.github.xfacthd.framedblocks.gametest.clienttest;
 
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -39,10 +39,10 @@ public final class ItemGridScreen extends Screen
     }
 
     @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick)
+    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick)
     {
         graphics.fill(0, 0, width, height, 0xFF2B2B2B);
-        graphics.drawString(font, heading + " (" + stacks.size() + " stacks)", MARGIN, 3, 0xFFFFFFFF);
+        graphics.text(font, heading + " (" + stacks.size() + " stacks)", MARGIN, 3, 0xFFFFFFFF);
 
         int columns = columns(width);
         for (int i = 0; i < stacks.size(); i++)
@@ -50,8 +50,8 @@ public final class ItemGridScreen extends Screen
             int x = MARGIN + (i % columns) * CELL;
             int y = HEADER + (i / columns) * CELL;
             ItemStack stack = stacks.get(i);
-            graphics.renderItem(stack, x, y);
-            graphics.renderItemDecorations(font, stack, x, y);
+            graphics.item(stack, x, y);
+            graphics.itemDecorations(font, stack, x, y);
         }
     }
 

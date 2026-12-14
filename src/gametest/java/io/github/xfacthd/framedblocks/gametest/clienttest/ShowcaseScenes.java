@@ -4,6 +4,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.RecipeHolder;
@@ -850,7 +851,7 @@ public final class ShowcaseScenes
         net.minecraft.world.item.Item slope = FBContent.byType(BlockType.FRAMED_SLOPE).asItem();
         for (int i = 0; i < recipes.size(); i++)
         {
-            if (recipes.get(i).value().getResult().getItem() == slope)
+            if (recipes.get(i).value().assemble(new SingleRecipeInput(ItemStack.EMPTY)).getItem() == slope)
             {
                 menu.clickMenuButton(player, i);
                 break;

@@ -1,6 +1,6 @@
 package io.github.xfacthd.framedblocks.gametest.clienttest;
 
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
@@ -27,7 +27,7 @@ public final class ShowcaseItemsScreen extends Screen
     }
 
     @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick)
+    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick)
     {
         graphics.fillGradient(0, 0, width, height, BACKGROUND_TOP, BACKGROUND_BOTTOM);
 
@@ -44,7 +44,7 @@ public final class ShowcaseItemsScreen extends Screen
             graphics.pose().pushMatrix();
             graphics.pose().translate(centerX, centerY);
             graphics.pose().scale(scale, scale);
-            graphics.renderItem(stacks.get(i), -8, -8);
+            graphics.item(stacks.get(i), -8, -8);
             graphics.pose().popMatrix();
         }
     }
