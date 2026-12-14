@@ -47,13 +47,14 @@ import java.util.function.*;
 public final class TestUtils
 {
     private static final Logger LOGGER = LogUtils.getLogger();
-    private static final BlockPos OCCLUSION_BLOCK_TOP_BOTTOM = new BlockPos(1, 3, 1);
-    private static final BlockPos OCCLUSION_BLOCK_SIDE = new BlockPos(1, 2, 2);
-    private static final BlockPos OCCLUSION_LIGHT_TOP = new BlockPos(1, 4, 1);
-    private static final BlockPos OCCLUSION_LIGHT_BOTTOM = new BlockPos(1, 2, 1);
-    private static final BlockPos OCCLUSION_LIGHT_SIDE = new BlockPos(1, 2, 3);
-    private static final BlockPos EMISSION_BLOCK = new BlockPos(1, 2, 1);
-    private static final BlockPos EMISSION_LIGHT = new BlockPos(1, 3, 1);
+    // Positions inside the test structures; since 1.21.2 relative positions start at the structure itself
+    private static final BlockPos OCCLUSION_BLOCK_TOP_BOTTOM = new BlockPos(1, 2, 1);
+    private static final BlockPos OCCLUSION_BLOCK_SIDE = new BlockPos(1, 1, 2);
+    private static final BlockPos OCCLUSION_LIGHT_TOP = new BlockPos(1, 3, 1);
+    private static final BlockPos OCCLUSION_LIGHT_BOTTOM = new BlockPos(1, 1, 1);
+    private static final BlockPos OCCLUSION_LIGHT_SIDE = new BlockPos(1, 1, 3);
+    private static final BlockPos EMISSION_BLOCK = new BlockPos(1, 1, 1);
+    private static final BlockPos EMISSION_LIGHT = new BlockPos(1, 2, 1);
     private static final BlockPos INTANGIBILITY_BLOCK = new BlockPos(0, 2, 0);
     private static final BlockPos BEACON_TINT_BLOCK = new BlockPos(0, 2, 0);
     private static final BlockPos BEACON_TINT_BEACON = new BlockPos(0, 0, 0);
