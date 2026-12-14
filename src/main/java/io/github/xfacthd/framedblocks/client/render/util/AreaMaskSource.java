@@ -14,8 +14,7 @@ import net.minecraft.client.renderer.texture.atlas.SpriteSource;
 import net.minecraft.client.renderer.texture.atlas.sources.LazyLoadedImage;
 import net.minecraft.client.resources.metadata.animation.AnimationMetadataSection;
 import net.minecraft.client.resources.metadata.animation.FrameSize;
-import net.minecraft.client.resources.metadata.texture.TextureMetadataSection;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.metadata.MetadataSectionType;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.server.packs.resources.ResourceManager;
@@ -30,8 +29,8 @@ import java.util.Optional;
 import java.util.Set;
 
 public record AreaMaskSource(
-        Identifier resource,
-        Identifier sprite,
+        ResourceLocation resource,
+        ResourceLocation sprite,
         int x,
         int y,
         int w,
@@ -42,8 +41,8 @@ public record AreaMaskSource(
 {
     private static final Logger LOGGER = LogUtils.getLogger();
     public static final MapCodec<AreaMaskSource> CODEC = RecordCodecBuilder.<AreaMaskSource>mapCodec(inst -> inst.group(
-            Identifier.CODEC.fieldOf("resource").forGetter(AreaMaskSource::resource),
-            Identifier.CODEC.fieldOf("sprite").forGetter(AreaMaskSource::sprite),
+            ResourceLocation.CODEC.fieldOf("resource").forGetter(AreaMaskSource::resource),
+            ResourceLocation.CODEC.fieldOf("sprite").forGetter(AreaMaskSource::sprite),
             Codec.intRange(0, 15).fieldOf("x").forGetter(AreaMaskSource::x),
             Codec.intRange(0, 15).fieldOf("y").forGetter(AreaMaskSource::y),
             Codec.intRange(1, 16).fieldOf("width").forGetter(AreaMaskSource::w),
@@ -60,7 +59,7 @@ public record AreaMaskSource(
         if (res.y + res.h + res.offY > 16) return DataResult.error(() -> "y + height + offset_y must be <= 16");
         return DataResult.success(res);
     });
-    public static final Identifier ID = Utils.id("mask");
+    public static final ResourceLocation ID = Utils.id("mask");
 
     @Override
     public void run(ResourceManager manager, Output out)
@@ -70,7 +69,7 @@ public record AreaMaskSource(
 
     public void run(ResourceManager manager, Output out, Set<MetadataSectionType<?>> additionalMetadata)
     {
-        Identifier srcPath = TEXTURE_ID_CONVERTER.idToFile(resource);
+        ResourceLocation srcPath = TEXTURE_ID_CONVERTER.idToFile(resource);
         Optional<Resource> optSource = manager.getResource(srcPath);
         if (optSource.isEmpty())
         {
@@ -90,19 +89,19 @@ public record AreaMaskSource(
     }
 
     public record AreaMaskInstance(
-            Identifier srcPath,
+            ResourceLocation srcPath,
             Resource srcRes,
             LazyLoadedImage srcImg,
             Rect2i rect,
             int offX,
             int offY,
-            Identifier sprite,
+            ResourceLocation sprite,
             Set<MetadataSectionType<?>> additionalMetadata
-    ) implements DiscardableLoader
+    ) implements SpriteSource.SpriteSupplier
     {
         @Override
         @Nullable
-        public SpriteContents get(SpriteResourceLoader loader)
+        public SpriteContents apply(SpriteResourceLoader loader)
         {
             try
             {
@@ -125,8 +124,7 @@ public record AreaMaskSource(
                 List<FrameInfo> frames = collectFrames(source, frameSize, sourceAnim);
                 buildOutputImage(frames, source, rect, offX, offY, imageOut, frameSize);
                 List<MetadataSectionType.WithValue<?>> metadata = srcMeta.getTypedSections(additionalMetadata);
-                Optional<TextureMetadataSection> texMeta = srcMeta.getSection(TextureMetadataSection.TYPE);
-                return new SpriteContents(sprite, frameSize, imageOut, Optional.ofNullable(sourceAnim), metadata, texMeta);
+                return new SpriteContents(sprite, frameSize, imageOut, Optional.ofNullable(sourceAnim), metadata);
             }
             catch (Exception e)
             {

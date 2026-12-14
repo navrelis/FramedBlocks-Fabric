@@ -12,7 +12,7 @@ import com.mojang.serialization.MapLike;
 import com.mojang.serialization.RecordBuilder;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.client.renderer.block.model.BlockModelDefinition;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import org.jspecify.annotations.Nullable;
 
 import java.util.Optional;
@@ -46,12 +46,12 @@ public final class CustomBlockModelDefinitions
             ? DataResult.error(() -> "Neither 'variants' nor 'multipart' found")
             : DataResult.success(def)
     );
-    private static final BiMap<Identifier, MapCodec<? extends CustomBlockModelDefinition>> TYPES = Maps.synchronizedBiMap(HashBiMap.create());
+    private static final BiMap<ResourceLocation, MapCodec<? extends CustomBlockModelDefinition>> TYPES = Maps.synchronizedBiMap(HashBiMap.create());
 
     /**
      * Registers a custom definition type. Must be called during client initialization
      */
-    public static void register(Identifier id, MapCodec<? extends CustomBlockModelDefinition> codec)
+    public static void register(ResourceLocation id, MapCodec<? extends CustomBlockModelDefinition> codec)
     {
         if (TYPES.putIfAbsent(id, codec) != null)
         {
@@ -98,7 +98,7 @@ public final class CustomBlockModelDefinitions
                     T typeValue = map.get(TYPE_KEY);
                     if (typeValue != null)
                     {
-                        Optional<Identifier> typeId = Identifier.CODEC.parse(ops, typeValue).result();
+                        Optional<ResourceLocation> typeId = ResourceLocation.CODEC.parse(ops, typeValue).result();
                         MapCodec<? extends CustomBlockModelDefinition> codec = typeId.map(TYPES::get).orElse(null);
                         if (codec != null)
                         {
@@ -132,7 +132,7 @@ public final class CustomBlockModelDefinitions
     private static <C extends CustomBlockModelDefinition, T> DataResult<T> encodeCustom(CustomBlockModelDefinition custom, DynamicOps<T> ops, T prefix)
     {
         MapCodec<C> codec = (MapCodec<C>) custom.codec();
-        Identifier typeId = TYPES.inverse().get(codec);
+        ResourceLocation typeId = TYPES.inverse().get(codec);
         if (typeId == null)
         {
             return DataResult.error(() -> "Unregistered custom block model definition type: " + codec);

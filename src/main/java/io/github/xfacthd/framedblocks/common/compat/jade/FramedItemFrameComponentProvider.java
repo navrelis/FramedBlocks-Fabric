@@ -1,7 +1,7 @@
 package io.github.xfacthd.framedblocks.common.compat.jade;
 
 import io.github.xfacthd.framedblocks.common.blockentity.special.FramedItemFrameBlockEntity;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import org.jspecify.annotations.Nullable;
 import snownee.jade.api.BlockAccessor;
 import snownee.jade.api.IBlockComponentProvider;
@@ -38,7 +38,7 @@ final class FramedItemFrameComponentProvider implements IBlockComponentProvider
     }
 
     @Override
-    public Identifier getUid()
+    public ResourceLocation getUid()
     {
         return JadeCompat.ID_ITEM_FRAME;
     }

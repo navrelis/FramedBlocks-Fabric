@@ -6,7 +6,6 @@ import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import net.fabricmc.fabric.api.client.model.loading.v1.wrapper.WrapperBlockStateModel;
 import net.fabricmc.fabric.api.renderer.v1.Renderer;
 import net.fabricmc.fabric.api.renderer.v1.mesh.MutableMesh;
-import net.fabricmc.fabric.api.renderer.v1.mesh.QuadAtlas;
 import net.fabricmc.fabric.api.renderer.v1.mesh.QuadEmitter;
 import net.fabricmc.fabric.api.renderer.v1.mesh.QuadView;
 import net.fabricmc.fabric.api.renderer.v1.mesh.ShadeMode;
@@ -424,7 +423,7 @@ public final class ModelHelper
         if (mesh.size() == 0) return;
 
         Map<CaptureGroup, List<BakedQuad>[]> groups = new LinkedHashMap<>();
-        SpriteFinder[] finders = new SpriteFinder[QuadAtlas.values().length];
+        SpriteFinder[] finders = new SpriteFinder[1];
         mesh.forEach(quad ->
         {
             CaptureGroup group = new CaptureGroup(quad.renderLayer(), quad.ambientOcclusion(), quad.emissive());
@@ -454,15 +453,14 @@ public final class ModelHelper
 
     private static TextureAtlasSprite findSprite(SpriteFinder[] finders, QuadView quad)
     {
-        QuadAtlas atlas = quad.atlas();
-        SpriteFinder finder = finders[atlas.ordinal()];
+        SpriteFinder finder = finders[0];
         if (finder == null)
         {
             finder = Minecraft.getInstance()
                     .getAtlasManager()
-                    .getAtlasOrThrow(atlas == QuadAtlas.ITEM ? AtlasIds.ITEMS : AtlasIds.BLOCKS)
+                    .getAtlasOrThrow(AtlasIds.BLOCKS)
                     .spriteFinder();
-            finders[atlas.ordinal()] = finder;
+            finders[0] = finder;
         }
         return finder.find(quad);
     }

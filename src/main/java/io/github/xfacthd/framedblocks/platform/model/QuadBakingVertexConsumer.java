@@ -1,7 +1,6 @@
 package io.github.xfacthd.framedblocks.platform.model;
 
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import net.minecraft.client.model.geom.builders.UVPair;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.Direction;
@@ -88,7 +87,7 @@ public final class QuadBakingVertexConsumer implements VertexConsumer
     @Override
     public VertexConsumer setUv(float u, float v)
     {
-        uvs[vertex] = UVPair.pack(u, v);
+        uvs[vertex] = BakedQuadHelper.packUV(u, v);
         return this;
     }
 
@@ -110,13 +109,6 @@ public final class QuadBakingVertexConsumer implements VertexConsumer
         normals[vertex] = BakedNormals.pack(x, y, z);
         return this;
     }
-
-    @Override
-    public VertexConsumer setLineWidth(float width)
-    {
-        return this;
-    }
-
     public BakedQuad bakeQuad()
     {
         if (vertex != 3)

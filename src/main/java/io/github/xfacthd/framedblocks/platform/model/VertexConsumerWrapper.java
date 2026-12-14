@@ -61,12 +61,4 @@ public abstract class VertexConsumerWrapper implements VertexConsumer
     {
         parent.setNormal(x, y, z);
         return this;
-    }
-
-    @Override
-    public VertexConsumer setLineWidth(float width)
-    {
-        parent.setLineWidth(width);
-        return this;
-    }
-}
+    }}

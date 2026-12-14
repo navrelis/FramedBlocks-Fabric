@@ -2,7 +2,7 @@ package io.github.xfacthd.framedblocks.api.util.registration;
 
 import io.github.xfacthd.framedblocks.platform.registry.DeferredHolder;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -16,7 +16,7 @@ public final class DeferredBlockEntity<T extends BlockEntity> extends DeferredHo
 
 
 
-    public static <T extends BlockEntity> DeferredBlockEntity<T> createBlockEntity(Identifier name)
+    public static <T extends BlockEntity> DeferredBlockEntity<T> createBlockEntity(ResourceLocation name)
     {
         return createBlockEntity(ResourceKey.create(Registries.BLOCK_ENTITY_TYPE, name));
     }

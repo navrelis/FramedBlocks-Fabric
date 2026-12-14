@@ -6,7 +6,7 @@ import io.github.xfacthd.framedblocks.api.block.blockentity.IFramedBlockEntity;
 import io.github.xfacthd.framedblocks.api.camo.CamoContainer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import org.jspecify.annotations.Nullable;
@@ -60,7 +60,7 @@ final class FramedBlockComponentProvider implements IBlockComponentProvider
     }
 
     @Override
-    public Identifier getUid()
+    public ResourceLocation getUid()
     {
         return JadeCompat.ID_FRAMED_BLOCK;
     }

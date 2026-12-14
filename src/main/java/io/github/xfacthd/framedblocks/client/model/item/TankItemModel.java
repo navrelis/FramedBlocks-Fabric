@@ -15,7 +15,7 @@ import net.minecraft.client.renderer.item.ItemModels;
 import net.minecraft.client.renderer.item.ItemStackRenderState;
 import net.minecraft.client.renderer.special.SpecialModelRenderer;
 import net.minecraft.client.renderer.special.SpecialModelRenderers;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.ItemOwner;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
@@ -72,7 +72,7 @@ public final class TankItemModel<T> extends AbstractFramedBlockItemModel
 
     public record Unbaked(FramedBlockItemModel.Unbaked base, SpecialModelRenderer.Unbaked specialModel) implements ItemModel.Unbaked
     {
-        public static final Identifier ID = Utils.id("tank");
+        public static final ResourceLocation ID = Utils.id("tank");
         public static final MapCodec<TankItemModel.Unbaked> CODEC = RecordCodecBuilder.mapCodec(inst -> inst.group(
                 ItemModels.CODEC.fieldOf("base").flatXmap(TankItemModel.Unbaked::validateBaseModel, DataResult::success).forGetter(TankItemModel.Unbaked::base),
                 SpecialModelRenderers.CODEC.fieldOf("renderer").forGetter(TankItemModel.Unbaked::specialModel)

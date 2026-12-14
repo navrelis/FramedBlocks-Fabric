@@ -8,7 +8,7 @@ import net.fabricmc.fabric.api.recipe.v1.ingredient.CustomIngredientSerializer;
 import net.minecraft.core.Holder;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.display.SlotDisplay;
@@ -30,10 +30,10 @@ public record JeiCamoApplicationDummyIngredient(DummyIngredientType dummyType) i
             .map(JeiCamoApplicationDummyIngredient::new, JeiCamoApplicationDummyIngredient::dummyType);
     public static final CustomIngredientSerializer<JeiCamoApplicationDummyIngredient> SERIALIZER = new CustomIngredientSerializer<>()
     {
-        private static final Identifier ID = Utils.id("jei_camo_dummy");
+        private static final ResourceLocation ID = Utils.id("jei_camo_dummy");
 
         @Override
-        public Identifier getIdentifier()
+        public ResourceLocation getIdentifier()
         {
             return ID;
         }

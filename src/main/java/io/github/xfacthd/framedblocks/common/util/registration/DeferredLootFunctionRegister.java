@@ -6,7 +6,7 @@ import io.github.xfacthd.framedblocks.platform.registry.DeferredHolder;
 import io.github.xfacthd.framedblocks.platform.registry.DeferredRegister;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.storage.loot.functions.LootItemFunction;
 import net.minecraft.world.level.storage.loot.functions.LootItemFunctionType;
@@ -21,7 +21,7 @@ public final class DeferredLootFunctionRegister extends DeferredRegister<LootIte
     @Override
     @SuppressWarnings({ "unchecked", "NullableProblems" })
     protected <I extends LootItemFunctionType<?>> DeferredHolder<LootItemFunctionType<?>, I> createHolder(
-            ResourceKey<? extends Registry<LootItemFunctionType<?>>> registryKey, Identifier key
+            ResourceKey<? extends Registry<LootItemFunctionType<?>>> registryKey, ResourceLocation key
     )
     {
         return (DeferredHolder<LootItemFunctionType<?>, I>) DeferredLootFunction.createLootFunction(ResourceKey.create(registryKey, key));

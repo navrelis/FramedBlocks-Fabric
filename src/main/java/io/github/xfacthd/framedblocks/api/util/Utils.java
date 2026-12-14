@@ -23,7 +23,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.StringRepresentable;
@@ -53,7 +53,7 @@ import java.util.Set;
 
 public final class Utils
 {
-    private static final Identifier RL_TEMPLATE = Utils.id(FramedConstants.MOD_ID, "");
+    private static final ResourceLocation RL_TEMPLATE = Utils.id(FramedConstants.MOD_ID, "");
     public static final boolean PRODUCTION = Platform.isProduction();
     public static final boolean CLIENT_DIST = Platform.isClient();
     private static final TagKey<Item>[] DYE_TAGS = makeDyeTags();
@@ -166,7 +166,7 @@ public final class Utils
 
     public static MutableComponent translateTag(TagKey<?> tag)
     {
-        Identifier registry = tag.registry().identifier();
+        ResourceLocation registry = tag.registry().location();
         String registryName = registry.getNamespace().equals("minecraft") ? registry.getPath() : registry.getNamespace() + "." + registry.getPath();
         String key = "tag." + registryName.replace('/', '.') + "." + tag.location().toString().replace(':', '.').replace('/', '.');
         return Component.translatableWithFallback(key, "#" + tag.location());
@@ -217,7 +217,7 @@ public final class Utils
         TagKey<Item>[] tags = new TagKey[DyeColor.values().length];
         for (DyeColor color : DyeColor.values())
         {
-            tags[color.getId()] = TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("c", "dyes/" + color.getName()));
+            tags[color.getId()] = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "dyes/" + color.getName()));
         }
         return tags;
     }
@@ -242,14 +242,14 @@ public final class Utils
         return TagKey.create(Registries.ITEM, Utils.id(modid, name));
     }
 
-    public static Identifier id(String path)
+    public static ResourceLocation id(String path)
     {
         return RL_TEMPLATE.withPath(path);
     }
 
-    public static Identifier id(String namespace, String path)
+    public static ResourceLocation id(String namespace, String path)
     {
-        return Identifier.fromNamespaceAndPath(namespace, path);
+        return ResourceLocation.fromNamespaceAndPath(namespace, path);
     }
 
     public static <T extends CustomPacketPayload> CustomPacketPayload.Type<T> payloadType(String path)

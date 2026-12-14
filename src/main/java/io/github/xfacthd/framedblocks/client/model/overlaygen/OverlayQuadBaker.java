@@ -3,7 +3,6 @@ package io.github.xfacthd.framedblocks.client.model.overlaygen;
 import io.github.xfacthd.framedblocks.platform.model.BakedColors;
 import io.github.xfacthd.framedblocks.platform.model.BakedNormals;
 import io.github.xfacthd.framedblocks.platform.model.BakedQuadHelper;
-import net.minecraft.client.model.geom.builders.UVPair;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.Direction;
@@ -34,7 +33,7 @@ final class OverlayQuadBaker
     void vertex(int index, Vector3fc pos, float u, float v)
     {
         positions[index].set(pos);
-        uvs[index] = UVPair.pack(u, v);
+        uvs[index] = BakedQuadHelper.packUV(u, v);
     }
 
     /**

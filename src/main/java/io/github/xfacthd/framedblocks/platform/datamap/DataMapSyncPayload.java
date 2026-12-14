@@ -6,7 +6,7 @@ import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -17,14 +17,14 @@ import java.util.Map;
  * <p>
  * Owner: N-C2
  */
-public record DataMapSyncPayload(Map<Identifier, Map<Identifier, Tag>> maps) implements CustomPacketPayload
+public record DataMapSyncPayload(Map<ResourceLocation, Map<ResourceLocation, Tag>> maps) implements CustomPacketPayload
 {
     public static final CustomPacketPayload.Type<DataMapSyncPayload> TYPE = Utils.payloadType("sync_data_maps");
     public static final StreamCodec<FriendlyByteBuf, DataMapSyncPayload> CODEC = StreamCodec.composite(
             ByteBufCodecs.map(
                     LinkedHashMap::new,
-                    Identifier.STREAM_CODEC,
-                    ByteBufCodecs.map(LinkedHashMap::new, Identifier.STREAM_CODEC, ByteBufCodecs.TRUSTED_TAG)
+                    ResourceLocation.STREAM_CODEC,
+                    ByteBufCodecs.map(LinkedHashMap::new, ResourceLocation.STREAM_CODEC, ByteBufCodecs.TRUSTED_TAG)
             ),
             DataMapSyncPayload::maps,
             DataMapSyncPayload::new

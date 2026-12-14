@@ -35,13 +35,13 @@ import net.minecraft.ReportedException;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.block.model.BlockStateModel;
 import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
-import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.state.LevelRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.util.context.ContextKey;
-import net.minecraft.util.Util;
+import net.minecraft.Util;
 import net.minecraft.util.profiling.Profiler;
 import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.InteractionHand;
@@ -327,7 +327,8 @@ public final class GhostBlockRenderer
                         RenderSystem.getModelViewMatrix(),
                         new Vector4f(1.0F, 1.0F, 1.0F, 1.0F),
                         new Vector3f(),
-                        new Matrix4f()
+                        new Matrix4f(),
+                        0.0F
                 );
 
         RenderTarget target = config.getRenderTarget();
@@ -413,7 +414,7 @@ public final class GhostBlockRenderer
             int slot = switch (layer)
             {
                 case SOLID -> SLOT_SOLID;
-                case CUTOUT -> SLOT_CUTOUT;
+                case CUTOUT, CUTOUT_MIPPED -> SLOT_CUTOUT;
                 case TRANSLUCENT, TRIPWIRE -> SLOT_TRANSLUCENT;
             };
             VertexConsumer consumer = consumers[slot];

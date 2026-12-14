@@ -2,7 +2,7 @@ package io.github.xfacthd.framedblocks.platform.datamap;
 
 import com.mojang.serialization.Codec;
 import net.minecraft.core.Registry;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 import org.jspecify.annotations.Nullable;
 
@@ -14,14 +14,14 @@ import org.jspecify.annotations.Nullable;
  */
 public final class DataMapType<R, T>
 {
-    private final Identifier id;
+    private final ResourceLocation id;
     private final ResourceKey<? extends Registry<R>> registryKey;
     private final Codec<T> codec;
     @Nullable
     private final Codec<T> networkCodec;
     private final boolean mandatorySync;
 
-    private DataMapType(Identifier id, ResourceKey<? extends Registry<R>> registryKey, Codec<T> codec, @Nullable Codec<T> networkCodec, boolean mandatorySync)
+    private DataMapType(ResourceLocation id, ResourceKey<? extends Registry<R>> registryKey, Codec<T> codec, @Nullable Codec<T> networkCodec, boolean mandatorySync)
     {
         this.id = id;
         this.registryKey = registryKey;
@@ -30,7 +30,7 @@ public final class DataMapType<R, T>
         this.mandatorySync = mandatorySync;
     }
 
-    public Identifier id()
+    public ResourceLocation id()
     {
         return id;
     }
@@ -59,21 +59,21 @@ public final class DataMapType<R, T>
         return mandatorySync;
     }
 
-    public static <R, T> Builder<R, T> builder(Identifier id, ResourceKey<? extends Registry<R>> registryKey, Codec<T> codec)
+    public static <R, T> Builder<R, T> builder(ResourceLocation id, ResourceKey<? extends Registry<R>> registryKey, Codec<T> codec)
     {
         return new Builder<>(id, registryKey, codec);
     }
 
     public static final class Builder<R, T>
     {
-        private final Identifier id;
+        private final ResourceLocation id;
         private final ResourceKey<? extends Registry<R>> registryKey;
         private final Codec<T> codec;
         @Nullable
         private Codec<T> networkCodec = null;
         private boolean mandatorySync = false;
 
-        private Builder(Identifier id, ResourceKey<? extends Registry<R>> registryKey, Codec<T> codec)
+        private Builder(ResourceLocation id, ResourceKey<? extends Registry<R>> registryKey, Codec<T> codec)
         {
             this.id = id;
             this.registryKey = registryKey;

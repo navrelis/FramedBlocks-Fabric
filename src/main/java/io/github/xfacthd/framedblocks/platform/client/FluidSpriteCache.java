@@ -3,7 +3,7 @@ package io.github.xfacthd.framedblocks.platform.client;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.data.AtlasIds;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 
 /**
  * Stand-in for NeoForge's {@code FluidSpriteCache}: provides access to block atlas sprites by name
@@ -12,7 +12,7 @@ import net.minecraft.resources.Identifier;
  */
 public final class FluidSpriteCache
 {
-    public static TextureAtlasSprite getSprite(Identifier id)
+    public static TextureAtlasSprite getSprite(ResourceLocation id)
     {
         return Minecraft.getInstance().getAtlasManager().getAtlasOrThrow(AtlasIds.BLOCKS).getSprite(id);
     }

@@ -21,7 +21,7 @@ import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.inventory.tooltip.TooltipComponent;
@@ -38,7 +38,7 @@ import java.util.Optional;
 
 public class PoweredFramingSawScreen extends AbstractContainerScreen<PoweredFramingSawMenu> implements IFramingSawScreen
 {
-    private static final Identifier BACKGROUND = Utils.id("textures/gui/powered_framing_saw.png");
+    private static final ResourceLocation BACKGROUND = Utils.id("textures/gui/powered_framing_saw.png");
     public static final Component TITLE_TARGETBLOCK = Utils.translate("title", "powered_saw.target_block");
     public static final MutableComponent MSG_STATUS = Utils.translate("msg", "powered_saw.status");
     public static final Component MSG_STATUS_NO_RECIPE = Utils.translate("msg", "powered_saw.status.no_recipe")

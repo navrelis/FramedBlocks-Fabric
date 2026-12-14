@@ -22,7 +22,7 @@ import mezz.jei.api.recipe.types.IRecipeType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.context.ContextMap;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -37,7 +37,7 @@ import java.util.Objects;
 
 public final class FramingSawRecipeCategory implements IRecipeCategory<FramingSawRecipe>
 {
-    private static final Identifier BACKGROUND = Utils.id("textures/gui/framing_saw_jei.png");
+    private static final ResourceLocation BACKGROUND = Utils.id("textures/gui/framing_saw_jei.png");
     private static final int WIDTH = 118;
     private static final int HEIGHT = 41;
     private static final int WARNING_X = 38;

@@ -29,7 +29,7 @@ import net.minecraft.client.renderer.item.TrackingItemStackRenderState;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.ARGB;
@@ -68,8 +68,8 @@ public class FramingSawScreen extends AbstractContainerScreen<FramingSawMenu> im
     public static final String TOOLTIP_USE_INTERMEDIATE = Utils.translationKey("tooltip", "framing_saw.use_intermediate");
     public static final Component MSG_HINT_SEARCH = Utils.translate("msg", "framing_saw.search")
             .withStyle(style -> style.withShadowColor(ARGB.scaleRGB(0xFFFFFFFF, .25F)));
-    private static final Identifier BACKGROUND = Utils.id("textures/gui/framing_saw.png");
-    public static final Identifier WARNING_ICON = Utils.id("neoforge", "textures/gui/experimental_warning.png");
+    private static final ResourceLocation BACKGROUND = Utils.id("textures/gui/framing_saw.png");
+    public static final ResourceLocation WARNING_ICON = Utils.id("neoforge", "textures/gui/experimental_warning.png");
     private static final int IMAGE_WIDTH = 256;
     private static final int IMAGE_HEIGHT = 233;
     private static final int RECIPES_X = 48;
@@ -179,7 +179,7 @@ public class FramingSawScreen extends AbstractContainerScreen<FramingSawMenu> im
         }
     }
 
-    protected Identifier getBackground()
+    protected ResourceLocation getBackground()
     {
         return BACKGROUND;
     }

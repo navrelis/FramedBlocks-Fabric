@@ -13,10 +13,10 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.RegistryFixedCodec;
 import net.minecraft.util.StringRepresentable;
-import net.minecraft.util.Util;
+import net.minecraft.Util;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
@@ -37,8 +37,8 @@ import java.util.Set;
  * @param translucent  Whether the overlay has translucent pixels
  */
 public record BlockOverlay(
-        Identifier solidTexture,
-        @Nullable Identifier edgeTexture,
+        ResourceLocation solidTexture,
+        @Nullable ResourceLocation edgeTexture,
         SolidFace solidFace,
         @Nullable Holder<Block> tintSource,
         Holder<Item> sourceItem,
@@ -47,8 +47,8 @@ public record BlockOverlay(
 {
     private static final Set<Direction> HORIZONTAL_DIRECTIONS = Set.of(Direction.Plane.HORIZONTAL.stream().toArray(Direction[]::new));
     public static final Codec<BlockOverlay> DIRECT_CODEC = RecordCodecBuilder.<BlockOverlay>create(inst -> inst.group(
-            Identifier.CODEC.fieldOf("solid_texture").forGetter(BlockOverlay::solidTexture),
-            Identifier.CODEC.optionalFieldOf("edge_texture").forGetter(BlockOverlay::edgeTextureForSerialization),
+            ResourceLocation.CODEC.fieldOf("solid_texture").forGetter(BlockOverlay::solidTexture),
+            ResourceLocation.CODEC.optionalFieldOf("edge_texture").forGetter(BlockOverlay::edgeTextureForSerialization),
             SolidFace.CODEC.fieldOf("solid_face").forGetter(BlockOverlay::solidFace),
             BuiltInRegistries.BLOCK.holderByNameCodec().optionalFieldOf("tint_source").forGetter(BlockOverlay::tintSourceForSerialization),
             BuiltInRegistries.ITEM.holderByNameCodec().fieldOf("source_item").forGetter(BlockOverlay::sourceItem),
@@ -60,8 +60,8 @@ public record BlockOverlay(
     public static final int OVERLAY_TINT_INDEX = Integer.MAX_VALUE;
 
     private BlockOverlay(
-            Identifier solidTexture,
-            Optional<Identifier> edgeTexture,
+            ResourceLocation solidTexture,
+            Optional<ResourceLocation> edgeTexture,
             SolidFace solidFace,
             Optional<Holder<Block>> tintSource,
             Holder<Item> sourceItem,
@@ -81,7 +81,7 @@ public record BlockOverlay(
     }
 
     @SuppressWarnings("NullableProblems")
-    private Optional<Identifier> edgeTextureForSerialization()
+    private Optional<ResourceLocation> edgeTextureForSerialization()
     {
         return Optional.ofNullable(edgeTexture);
     }
@@ -111,7 +111,7 @@ public record BlockOverlay(
 
     public static String getDescriptionId(Holder<BlockOverlay> overlay)
     {
-        return Util.makeDescriptionId("block_overlay", Utils.getKeyOrThrow(overlay).identifier());
+        return Util.makeDescriptionId("block_overlay", Utils.getKeyOrThrow(overlay).location());
     }
 
     public static BlockOverlayBuilder builder(String namespace)

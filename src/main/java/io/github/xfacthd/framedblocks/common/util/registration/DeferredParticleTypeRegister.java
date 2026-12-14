@@ -11,7 +11,7 @@ import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 
 public final class DeferredParticleTypeRegister extends DeferredRegister<ParticleType<?>>
@@ -24,7 +24,7 @@ public final class DeferredParticleTypeRegister extends DeferredRegister<Particl
     @Override
     @SuppressWarnings({ "unchecked", "NullableProblems" })
     protected <I extends ParticleType<?>> DeferredHolder<ParticleType<?>, I> createHolder(
-            ResourceKey<? extends Registry<ParticleType<?>>> registryKey, Identifier key
+            ResourceKey<? extends Registry<ParticleType<?>>> registryKey, ResourceLocation key
     )
     {
         return (DeferredHolder<ParticleType<?>, I>) DeferredParticleType.createParticleType(ResourceKey.create(registryKey, key));

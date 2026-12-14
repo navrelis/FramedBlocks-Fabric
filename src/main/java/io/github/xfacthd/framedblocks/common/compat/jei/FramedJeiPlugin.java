@@ -25,7 +25,7 @@ import mezz.jei.api.registration.IRecipeTransferRegistration;
 import mezz.jei.api.registration.IVanillaCategoryExtensionRegistration;
 import mezz.jei.api.runtime.IIngredientManager;
 import net.fabricmc.fabric.api.recipe.v1.sync.SynchronizedRecipes;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeType;
@@ -36,7 +36,7 @@ import java.util.Optional;
 @JeiPlugin
 public final class FramedJeiPlugin implements IModPlugin
 {
-    private static final Identifier ID = Utils.id("jei_plugin");
+    private static final ResourceLocation ID = Utils.id("jei_plugin");
     static final IRecipeType<FramingSawRecipe> FRAMING_SAW_RECIPE_TYPE = IRecipeType.create(
             Utils.id("framing_saw"), FramingSawRecipe.class
     );
@@ -157,7 +157,7 @@ public final class FramedJeiPlugin implements IModPlugin
     }
 
     @Override
-    public Identifier getPluginUid()
+    public ResourceLocation getPluginUid()
     {
         return ID;
     }

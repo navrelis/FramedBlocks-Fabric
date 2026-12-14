@@ -2,7 +2,7 @@ package io.github.xfacthd.framedblocks.api.block.overlay;
 
 import io.github.xfacthd.framedblocks.api.util.Utils;
 import net.minecraft.Optionull;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import org.jspecify.annotations.Nullable;
@@ -14,9 +14,9 @@ public final class BlockOverlayBuilder
 {
     private final String namespace;
     @Nullable
-    private Identifier solidTexture;
+    private ResourceLocation solidTexture;
     @Nullable
-    private Identifier edgeTexture;
+    private ResourceLocation edgeTexture;
     private BlockOverlay.@Nullable SolidFace solidFace = null;
     @Nullable
     private Block tintSource;
@@ -34,7 +34,7 @@ public final class BlockOverlayBuilder
         return solidTexture(Utils.id(namespace, BlockOverlay.TEXTURE_PREFIX + solidTexture));
     }
 
-    public BlockOverlayBuilder solidTexture(Identifier solidTexture)
+    public BlockOverlayBuilder solidTexture(ResourceLocation solidTexture)
     {
         this.solidTexture = solidTexture;
         return this;
@@ -45,7 +45,7 @@ public final class BlockOverlayBuilder
         return edgeTexture(Utils.id(namespace, BlockOverlay.TEXTURE_PREFIX + edgeTexture + "_edge"));
     }
 
-    public BlockOverlayBuilder edgeTexture(Identifier edgeTexture)
+    public BlockOverlayBuilder edgeTexture(ResourceLocation edgeTexture)
     {
         this.edgeTexture = edgeTexture;
         return this;

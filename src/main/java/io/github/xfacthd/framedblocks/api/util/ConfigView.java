@@ -1,7 +1,7 @@
 package io.github.xfacthd.framedblocks.api.util;
 
 import io.github.xfacthd.framedblocks.api.predicate.contex.ConTexMode;
-import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.RenderType;
 import org.jetbrains.annotations.ApiStatus;
 
 @SuppressWarnings("unused")

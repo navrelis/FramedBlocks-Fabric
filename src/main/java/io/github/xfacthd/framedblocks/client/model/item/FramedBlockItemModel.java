@@ -31,7 +31,6 @@ import net.fabricmc.fabric.api.renderer.v1.Renderer;
 import net.fabricmc.fabric.api.renderer.v1.mesh.Mesh;
 import net.fabricmc.fabric.api.renderer.v1.mesh.MutableMesh;
 import net.fabricmc.fabric.api.renderer.v1.mesh.QuadEmitter;
-import net.fabricmc.fabric.api.renderer.v1.render.ItemRenderTypeGetter;
 import net.fabricmc.fabric.api.util.TriState;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.Sheets;
@@ -53,7 +52,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.ItemOwner;
 import net.minecraft.world.item.ItemDisplayContext;
@@ -74,8 +73,7 @@ public final class FramedBlockItemModel extends AbstractFramedBlockItemModel
 {
     private static final RandomSource RANDOM = RandomSource.create();
     private static final Direction[] DIRECTIONS = Arrays.copyOf(Direction.values(), 7);
-    private static final Identifier ERROR_MODEL_LOCATION = Utils.id("item/error");
-    private static final ItemRenderTypeGetter RENDER_TYPE_GETTER = (atlas, layer) -> layer != null ? RenderUtils.getEntityRenderType(layer) : null;
+    private static final ResourceLocation ERROR_MODEL_LOCATION = Utils.id("item/error");
 
     private final Map<Object, ModelSet> itemModelCache = new Object2ObjectOpenHashMap<>();
     private final BlockState state;
@@ -161,7 +159,6 @@ public final class FramedBlockItemModel extends AbstractFramedBlockItemModel
         ItemStackRenderState.LayerRenderState layer = renderState.newLayer();
         modelSet.mesh.outputTo(layer.emitter());
         layer.setRenderType(Sheets.cutoutBlockSheet());
-        layer.setRenderTypeGetter(RENDER_TYPE_GETTER);
         if (stack.hasFoil())
         {
             layer.setFoilType(ItemStackRenderState.FoilType.STANDARD);
@@ -261,22 +258,22 @@ public final class FramedBlockItemModel extends AbstractFramedBlockItemModel
             boolean animated
     ) { }
 
-    public record Unbaked(Block block, BlockItemModelProvider modelProvider, DynamicItemTintProvider tintProvider, Identifier baseModel) implements ItemModel.Unbaked
+    public record Unbaked(Block block, BlockItemModelProvider modelProvider, DynamicItemTintProvider tintProvider, ResourceLocation baseModel) implements ItemModel.Unbaked
     {
-        public static final Identifier ID = Utils.id("block");
+        public static final ResourceLocation ID = Utils.id("block");
         public static final MapCodec<FramedBlockItemModel.Unbaked> CODEC = RecordCodecBuilder.mapCodec(inst -> inst.group(
                 BuiltInRegistries.BLOCK.byNameCodec().fieldOf("block").validate(FramedBlockItemModel.Unbaked::validateBlock).forGetter(FramedBlockItemModel.Unbaked::block),
                 BlockItemModelProviders.CODEC.optionalFieldOf("model_provider", BlockItemModelProvider.DEFAULT).forGetter(FramedBlockItemModel.Unbaked::modelProvider),
                 DynamicItemTintProviders.CODEC.optionalFieldOf("tint_provider", FramedBlockItemTintProvider.INSTANCE_SINGLE).forGetter(FramedBlockItemModel.Unbaked::tintProvider),
-                Identifier.CODEC.fieldOf("base_model").forGetter(FramedBlockItemModel.Unbaked::baseModel)
+                ResourceLocation.CODEC.fieldOf("base_model").forGetter(FramedBlockItemModel.Unbaked::baseModel)
         ).apply(inst, FramedBlockItemModel.Unbaked::new));
         private static final ModelBaker.SharedOperationKey<ItemModel> ERROR_MODEL_KEY = ModelUtils.makeSharedOpsKey(baker ->
         {
             ResolvedModel model = baker.getModel(ERROR_MODEL_LOCATION);
             TextureSlots textureslots = model.getTopTextureSlots();
-            List<BakedQuad> quads = model.bakeTopGeometry(textureslots, baker, BlockModelRotation.IDENTITY).getAll();
+            List<BakedQuad> quads = model.bakeTopGeometry(textureslots, baker, BlockModelRotation.X0_Y0).getAll();
             ModelRenderProperties renderProps = ModelRenderProperties.fromResolvedModel(baker, model, model.getTopTextureSlots());
-            return new BlockModelWrapper(List.of(), quads, renderProps, BlockModelWrapper.ITEM_RENDER_TYPE_GETTER);
+            return new BlockModelWrapper(List.of(), quads, renderProps);
         });
 
         public Unbaked

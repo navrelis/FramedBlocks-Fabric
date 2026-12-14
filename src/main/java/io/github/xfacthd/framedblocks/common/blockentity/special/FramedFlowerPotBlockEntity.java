@@ -12,7 +12,7 @@ import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.TypedDataComponent;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -82,7 +82,7 @@ public class FramedFlowerPotBlockEntity extends FramedBlockEntity
     {
         super.readFromDataPacket(input);
 
-        Block flower = BuiltInRegistries.BLOCK.getValue(Identifier.parse(input.getStringOr("flower", "")));
+        Block flower = BuiltInRegistries.BLOCK.getValue(ResourceLocation.parse(input.getStringOr("flower", "")));
         if (flower != flowerBlock)
         {
             flowerBlock = flower;
@@ -143,6 +143,6 @@ public class FramedFlowerPotBlockEntity extends FramedBlockEntity
     public void loadAdditional(ValueInput valueInput)
     {
         super.loadAdditional(valueInput);
-        flowerBlock = BuiltInRegistries.BLOCK.getValue(Identifier.tryParse(valueInput.getStringOr("flower", "")));
+        flowerBlock = BuiltInRegistries.BLOCK.getValue(ResourceLocation.tryParse(valueInput.getStringOr("flower", "")));
     }
 }

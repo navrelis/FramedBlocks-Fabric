@@ -11,7 +11,7 @@ import net.minecraft.core.HolderSet;
 import net.minecraft.core.Registry;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.nbt.Tag;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.server.packs.resources.ResourceManager;
@@ -43,11 +43,11 @@ import java.util.Set;
 final class DataMapManager
 {
     private static final Logger LOGGER = LogUtils.getLogger();
-    private static final Map<Identifier, DataMapType<?, ?>> TYPES = new LinkedHashMap<>();
+    private static final Map<ResourceLocation, DataMapType<?, ?>> TYPES = new LinkedHashMap<>();
     // Raw file contents per type in data pack order (lowest priority first). Written on the main thread by the reload listener
-    private static volatile Map<Identifier, List<Layer<?>>> layers = Map.of();
+    private static volatile Map<ResourceLocation, List<Layer<?>>> layers = Map.of();
     // Resolved maps by type id. On a remote client this is what was received from the server
-    private static volatile Map<Identifier, Map<ResourceKey<?>, Object>> resolved = Map.of();
+    private static volatile Map<ResourceLocation, Map<ResourceKey<?>, Object>> resolved = Map.of();
     @Nullable
     private static volatile DataMapSyncPayload syncPayload = null;
 
@@ -69,7 +69,7 @@ final class DataMapManager
     }
 
     @Nullable
-    static synchronized DataMapType<?, ?> getType(Identifier id)
+    static synchronized DataMapType<?, ?> getType(ResourceLocation id)
     {
         return TYPES.get(id);
     }
@@ -92,7 +92,7 @@ final class DataMapManager
 
     static void load(ResourceManager resourceManager)
     {
-        Map<Identifier, List<Layer<?>>> loaded = new HashMap<>();
+        Map<ResourceLocation, List<Layer<?>>> loaded = new HashMap<>();
         for (DataMapType<?, ?> type : getTypes())
         {
             loaded.put(type.id(), List.copyOf(loadLayers(resourceManager, type)));
@@ -102,8 +102,8 @@ final class DataMapManager
 
     static String getFilePath(DataMapType<?, ?> type)
     {
-        Identifier registryId = type.registryKey().identifier();
-        String registryPath = registryId.getNamespace().equals(Identifier.DEFAULT_NAMESPACE)
+        ResourceLocation registryId = type.registryKey().location();
+        String registryPath = registryId.getNamespace().equals(ResourceLocation.DEFAULT_NAMESPACE)
                 ? registryId.getPath()
                 : registryId.getNamespace() + "/" + registryId.getPath();
         return "data_maps/" + registryPath + "/" + type.id().getPath() + ".json";
@@ -111,7 +111,7 @@ final class DataMapManager
 
     private static <T> List<Layer<?>> loadLayers(ResourceManager resourceManager, DataMapType<?, T> type)
     {
-        Identifier file = Identifier.fromNamespaceAndPath(type.id().getNamespace(), getFilePath(type));
+        ResourceLocation file = ResourceLocation.fromNamespaceAndPath(type.id().getNamespace(), getFilePath(type));
         List<Layer<?>> result = new ArrayList<>();
         // Resources are ordered from the lowest to the highest priority pack
         for (Resource resource : resourceManager.getResourceStack(file))
@@ -128,12 +128,12 @@ final class DataMapManager
         return result;
     }
 
-    private static <T> Layer<T> readLayer(DataMapType<?, T> type, Identifier file, String pack, JsonObject root)
+    private static <T> Layer<T> readLayer(DataMapType<?, T> type, ResourceLocation file, String pack, JsonObject root)
     {
         boolean replace = GsonHelper.getAsBoolean(root, "replace", false);
 
-        Map<Identifier, T> entries = new LinkedHashMap<>();
-        Map<Identifier, T> tagEntries = new LinkedHashMap<>();
+        Map<ResourceLocation, T> entries = new LinkedHashMap<>();
+        Map<ResourceLocation, T> tagEntries = new LinkedHashMap<>();
         if (root.has("values"))
         {
             for (Map.Entry<String, JsonElement> entry : GsonHelper.getAsJsonObject(root, "values").entrySet())
@@ -142,8 +142,8 @@ final class DataMapManager
             }
         }
 
-        Set<Identifier> removedEntries = new LinkedHashSet<>();
-        Set<Identifier> removedTags = new LinkedHashSet<>();
+        Set<ResourceLocation> removedEntries = new LinkedHashSet<>();
+        Set<ResourceLocation> removedTags = new LinkedHashSet<>();
         if (root.has("remove"))
         {
             JsonElement remove = root.get("remove");
@@ -169,16 +169,16 @@ final class DataMapManager
 
     private static <T> void readValue(
             DataMapType<?, T> type,
-            Identifier file,
+            ResourceLocation file,
             String pack,
             String key,
             JsonElement element,
-            Map<Identifier, T> entries,
-            Map<Identifier, T> tagEntries
+            Map<ResourceLocation, T> entries,
+            Map<ResourceLocation, T> tagEntries
     )
     {
         boolean tag = key.startsWith("#");
-        Identifier id = Identifier.tryParse(tag ? key.substring(1) : key);
+        ResourceLocation id = ResourceLocation.tryParse(tag ? key.substring(1) : key);
         if (id == null)
         {
             LOGGER.error("Invalid key '{}' in data map '{}' from pack '{}'", key, file, pack);
@@ -193,7 +193,7 @@ final class DataMapManager
             valueElement = element.getAsJsonObject().get("value");
         }
 
-        Map<Identifier, T> target = tag ? tagEntries : entries;
+        Map<ResourceLocation, T> target = tag ? tagEntries : entries;
         type.codec().parse(JsonOps.INSTANCE, valueElement)
                 .ifSuccess(value -> target.put(id, value))
                 .ifError(error -> LOGGER.error(
@@ -201,10 +201,10 @@ final class DataMapManager
                 ));
     }
 
-    private static void readRemoval(Identifier file, String pack, String key, Set<Identifier> entries, Set<Identifier> tags)
+    private static void readRemoval(ResourceLocation file, String pack, String key, Set<ResourceLocation> entries, Set<ResourceLocation> tags)
     {
         boolean tag = key.startsWith("#");
-        Identifier id = Identifier.tryParse(tag ? key.substring(1) : key);
+        ResourceLocation id = ResourceLocation.tryParse(tag ? key.substring(1) : key);
         if (id == null)
         {
             LOGGER.error("Invalid removal '{}' in data map '{}' from pack '{}'", key, file, pack);
@@ -223,8 +223,8 @@ final class DataMapManager
      */
     static Set<ResourceKey<? extends Registry<?>>> resolveAll(HolderLookup.Provider registries)
     {
-        Map<Identifier, List<Layer<?>>> rawLayers = layers;
-        Map<Identifier, Map<ResourceKey<?>, Object>> result = new HashMap<>();
+        Map<ResourceLocation, List<Layer<?>>> rawLayers = layers;
+        Map<ResourceLocation, Map<ResourceKey<?>, Object>> result = new HashMap<>();
         Set<ResourceKey<? extends Registry<?>>> registryKeys = new LinkedHashSet<>();
         for (DataMapType<?, ?> type : getTypes())
         {
@@ -272,14 +272,14 @@ final class DataMapManager
             });
 
             // Removals run after additions
-            for (Identifier tagId : layer.removedTags())
+            for (ResourceLocation tagId : layer.removedTags())
             {
                 for (Holder<R> holder : getTagContents(lookup, type, tagId))
                 {
                     holder.unwrapKey().ifPresent(result::remove);
                 }
             }
-            for (Identifier id : layer.removedEntries())
+            for (ResourceLocation id : layer.removedEntries())
             {
                 result.remove(ResourceKey.create(type.registryKey(), id));
             }
@@ -287,7 +287,7 @@ final class DataMapManager
         return (Map<ResourceKey<?>, Object>) (Map<?, ?>) Map.copyOf(result);
     }
 
-    private static <R> List<Holder<R>> getTagContents(HolderLookup.RegistryLookup<R> lookup, DataMapType<R, ?> type, Identifier tagId)
+    private static <R> List<Holder<R>> getTagContents(HolderLookup.RegistryLookup<R> lookup, DataMapType<R, ?> type, ResourceLocation tagId)
     {
         return lookup.get(TagKey.create(type.registryKey(), tagId))
                 .map(set -> set.stream().toList())
@@ -314,7 +314,7 @@ final class DataMapManager
 
     private static DataMapSyncPayload encodeSyncPayload()
     {
-        Map<Identifier, Map<Identifier, Tag>> result = new LinkedHashMap<>();
+        Map<ResourceLocation, Map<ResourceLocation, Tag>> result = new LinkedHashMap<>();
         for (DataMapType<?, ?> type : getTypes())
         {
             if (type.networkCodec() != null)
@@ -325,13 +325,13 @@ final class DataMapManager
         return new DataMapSyncPayload(result);
     }
 
-    private static <R, T> Map<Identifier, Tag> encodeValues(DataMapType<R, T> type)
+    private static <R, T> Map<ResourceLocation, Tag> encodeValues(DataMapType<R, T> type)
     {
         Codec<T> codec = type.networkCodec();
-        Map<Identifier, Tag> encoded = new LinkedHashMap<>();
+        Map<ResourceLocation, Tag> encoded = new LinkedHashMap<>();
         getValues(type).forEach((key, value) -> codec.encodeStart(NbtOps.INSTANCE, value)
-                .ifSuccess(tag -> encoded.put(key.identifier(), tag))
-                .ifError(error -> LOGGER.error("Failed to encode value of data map '{}' for entry '{}': {}", type.id(), key.identifier(), error.message()))
+                .ifSuccess(tag -> encoded.put(key.location(), tag))
+                .ifError(error -> LOGGER.error("Failed to encode value of data map '{}' for entry '{}': {}", type.id(), key.location(), error.message()))
         );
         return encoded;
     }
@@ -342,7 +342,7 @@ final class DataMapManager
      */
     static Set<ResourceKey<? extends Registry<?>>> applySynced(DataMapSyncPayload payload)
     {
-        Map<Identifier, Map<ResourceKey<?>, Object>> result = new HashMap<>();
+        Map<ResourceLocation, Map<ResourceKey<?>, Object>> result = new HashMap<>();
         Set<ResourceKey<? extends Registry<?>>> registryKeys = new LinkedHashSet<>();
         payload.maps().forEach((typeId, values) ->
         {
@@ -357,7 +357,7 @@ final class DataMapManager
         });
 
         // Types which the server did not sync keep an empty map
-        Set<Identifier> missing = new HashSet<>();
+        Set<ResourceLocation> missing = new HashSet<>();
         for (DataMapType<?, ?> type : getTypes())
         {
             if (!result.containsKey(type.id()))
@@ -378,7 +378,7 @@ final class DataMapManager
     }
 
     @SuppressWarnings("unchecked")
-    private static <R, T> Map<ResourceKey<?>, Object> decodeValues(DataMapType<R, T> type, Map<Identifier, Tag> encoded)
+    private static <R, T> Map<ResourceKey<?>, Object> decodeValues(DataMapType<R, T> type, Map<ResourceLocation, Tag> encoded)
     {
         Codec<T> codec = type.networkCodec();
         Map<ResourceKey<R>, T> decoded = new LinkedHashMap<>();
@@ -391,10 +391,10 @@ final class DataMapManager
 
     private record Layer<T>(
             boolean replace,
-            Map<Identifier, T> entries,
-            Map<Identifier, T> tagEntries,
-            Set<Identifier> removedEntries,
-            Set<Identifier> removedTags
+            Map<ResourceLocation, T> entries,
+            Map<ResourceLocation, T> tagEntries,
+            Set<ResourceLocation> removedEntries,
+            Set<ResourceLocation> removedTags
     ) { }
 
     private DataMapManager() { }

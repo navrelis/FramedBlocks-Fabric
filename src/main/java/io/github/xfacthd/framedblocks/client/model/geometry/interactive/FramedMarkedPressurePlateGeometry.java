@@ -9,7 +9,7 @@ import io.github.xfacthd.framedblocks.common.config.ClientConfig;
 import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.Direction;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.PressurePlateBlock;
@@ -19,10 +19,10 @@ import org.jspecify.annotations.Nullable;
 
 public class FramedMarkedPressurePlateGeometry extends FramedPressurePlateGeometry
 {
-    private static final Identifier STONE_FRAME_LOCATION = Utils.id("block/stone_plate_frame");
-    private static final Identifier OBSIDIAN_FRAME_LOCATION = Utils.id("block/obsidian_plate_frame");
-    private static final Identifier GOLD_FRAME_LOCATION = Utils.id("block/gold_plate_frame");
-    private static final Identifier IRON_FRAME_LOCATION = Utils.id("block/iron_plate_frame");
+    private static final ResourceLocation STONE_FRAME_LOCATION = Utils.id("block/stone_plate_frame");
+    private static final ResourceLocation OBSIDIAN_FRAME_LOCATION = Utils.id("block/obsidian_plate_frame");
+    private static final ResourceLocation GOLD_FRAME_LOCATION = Utils.id("block/gold_plate_frame");
+    private static final ResourceLocation IRON_FRAME_LOCATION = Utils.id("block/iron_plate_frame");
     private static final @Nullable Direction[] OVERLAY_CULL_FACES = { Direction.DOWN, null };
 
     private final TextureAtlasSprite frameSprite;

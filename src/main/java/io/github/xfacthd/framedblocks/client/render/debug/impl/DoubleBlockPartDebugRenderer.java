@@ -22,7 +22,7 @@ import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.OutlineBufferSource;
 import net.minecraft.client.renderer.block.model.BlockStateModel;
-import net.minecraft.client.renderer.rendertype.RenderTypes;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.state.LevelRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
@@ -76,7 +76,7 @@ public class DoubleBlockPartDebugRenderer implements BlockDebugRenderer<FramedDo
         OutlineBufferSource outlineBuffer = Minecraft.getInstance().renderBuffers().outlineBufferSource();
         outlineBuffer.setColor(data.color);
 
-        VertexConsumer consumer = outlineBuffer.getBuffer(RenderTypes.outline(ClientUtils.BLOCK_ATLAS));
+        VertexConsumer consumer = outlineBuffer.getBuffer(RenderType.outline(ClientUtils.BLOCK_ATLAS));
         // Fabric Renderer API: renders the model with the level context of the fake level (camo from the render data)
         // into one consumer for all render layers (outline buffer), the part state sits at the origin of the fake level
         FabricBlockModelRenderer.render(

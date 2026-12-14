@@ -4,7 +4,7 @@ import net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderHandler;
 import net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderHandlerRegistry;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
@@ -24,19 +24,19 @@ import org.jspecify.annotations.Nullable;
  */
 public interface IClientFluidTypeExtensions
 {
-    Identifier WATER_STILL = Identifier.withDefaultNamespace("block/water_still");
-    Identifier WATER_FLOW = Identifier.withDefaultNamespace("block/water_flow");
-    Identifier LAVA_STILL = Identifier.withDefaultNamespace("block/lava_still");
-    Identifier LAVA_FLOW = Identifier.withDefaultNamespace("block/lava_flow");
+    ResourceLocation WATER_STILL = ResourceLocation.withDefaultNamespace("block/water_still");
+    ResourceLocation WATER_FLOW = ResourceLocation.withDefaultNamespace("block/water_flow");
+    ResourceLocation LAVA_STILL = ResourceLocation.withDefaultNamespace("block/lava_still");
+    ResourceLocation LAVA_FLOW = ResourceLocation.withDefaultNamespace("block/lava_flow");
 
-    Identifier getStillTexture();
+    ResourceLocation getStillTexture();
 
-    Identifier getFlowingTexture();
+    ResourceLocation getFlowingTexture();
 
     /**
      * {@return the still texture of the given fluid state at the given position}
      */
-    default Identifier getStillTexture(FluidState state, BlockAndTintGetter level, BlockPos pos)
+    default ResourceLocation getStillTexture(FluidState state, BlockAndTintGetter level, BlockPos pos)
     {
         return getStillTexture();
     }
@@ -44,7 +44,7 @@ public interface IClientFluidTypeExtensions
     /**
      * {@return the flowing texture of the given fluid state at the given position}
      */
-    default Identifier getFlowingTexture(FluidState state, BlockAndTintGetter level, BlockPos pos)
+    default ResourceLocation getFlowingTexture(FluidState state, BlockAndTintGetter level, BlockPos pos)
     {
         return getFlowingTexture();
     }
@@ -97,25 +97,25 @@ public interface IClientFluidTypeExtensions
         }
 
         @Override
-        public Identifier getStillTexture()
+        public ResourceLocation getStillTexture()
         {
             return getTexture(null, null, fluid.defaultFluidState(), 0);
         }
 
         @Override
-        public Identifier getFlowingTexture()
+        public ResourceLocation getFlowingTexture()
         {
             return getTexture(null, null, fluid.defaultFluidState(), 1);
         }
 
         @Override
-        public Identifier getStillTexture(FluidState state, BlockAndTintGetter level, BlockPos pos)
+        public ResourceLocation getStillTexture(FluidState state, BlockAndTintGetter level, BlockPos pos)
         {
             return getTexture(level, pos, state, 0);
         }
 
         @Override
-        public Identifier getFlowingTexture(FluidState state, BlockAndTintGetter level, BlockPos pos)
+        public ResourceLocation getFlowingTexture(FluidState state, BlockAndTintGetter level, BlockPos pos)
         {
             return getTexture(level, pos, state, 1);
         }
@@ -132,7 +132,7 @@ public interface IClientFluidTypeExtensions
             return getTint(level, pos, state);
         }
 
-        private Identifier getTexture(@Nullable BlockAndTintGetter level, @Nullable BlockPos pos, FluidState state, int index)
+        private ResourceLocation getTexture(@Nullable BlockAndTintGetter level, @Nullable BlockPos pos, FluidState state, int index)
         {
             TextureAtlasSprite[] sprites = handler.getFluidSprites(level, pos, state);
             if (sprites != null && sprites.length > index && sprites[index] != null)
@@ -152,7 +152,7 @@ public interface IClientFluidTypeExtensions
     /**
      * Vanilla water or lava textures without tint, for fluids without a render handler
      */
-    record Fallback(Identifier getStillTexture, Identifier getFlowingTexture) implements IClientFluidTypeExtensions
+    record Fallback(ResourceLocation getStillTexture, ResourceLocation getFlowingTexture) implements IClientFluidTypeExtensions
     {
         private static final Fallback WATER = new Fallback(WATER_STILL, WATER_FLOW);
         private static final Fallback LAVA = new Fallback(LAVA_STILL, LAVA_FLOW);

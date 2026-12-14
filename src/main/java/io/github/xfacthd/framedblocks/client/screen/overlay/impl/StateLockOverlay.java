@@ -7,7 +7,7 @@ import io.github.xfacthd.framedblocks.api.util.Utils;
 import io.github.xfacthd.framedblocks.common.FBContent;
 import io.github.xfacthd.framedblocks.common.config.ClientConfig;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
@@ -23,7 +23,7 @@ public final class StateLockOverlay extends BlockInteractOverlay
             Component.translatable(LOCK_MESSAGE, ShapeLockableBlock.STATE_LOCKED)
     );
 
-    private static final Identifier SYMBOL_TEXTURE = Utils.id("textures/overlay/state_lock_symbols.png");
+    private static final ResourceLocation SYMBOL_TEXTURE = Utils.id("textures/overlay/state_lock_symbols.png");
     private static final Texture TEXTURE_FALSE = new Texture(SYMBOL_TEXTURE, 0, 0, 22, 22, 44, 22);
     private static final Texture TEXTURE_TRUE = new Texture(SYMBOL_TEXTURE, 22, 0, 22, 22, 44, 22);
 

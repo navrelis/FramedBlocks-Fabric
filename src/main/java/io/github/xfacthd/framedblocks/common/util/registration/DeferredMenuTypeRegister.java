@@ -7,7 +7,7 @@ import io.github.xfacthd.framedblocks.platform.registry.DeferredHolder;
 import io.github.xfacthd.framedblocks.platform.registry.DeferredRegister;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -23,7 +23,7 @@ public final class DeferredMenuTypeRegister extends DeferredRegister<MenuType<?>
     @Override
     @SuppressWarnings({ "unchecked", "NullableProblems" })
     protected <I extends MenuType<?>> DeferredHolder<MenuType<?>, I> createHolder(
-            ResourceKey<? extends Registry<MenuType<?>>> registryKey, Identifier key
+            ResourceKey<? extends Registry<MenuType<?>>> registryKey, ResourceLocation key
     )
     {
         return (DeferredHolder<MenuType<?>, I>) DeferredMenuType.createMenuType(ResourceKey.create(registryKey, key));

@@ -13,8 +13,7 @@ import net.minecraft.client.renderer.texture.atlas.sources.LazyLoadedImage;
 import net.minecraft.client.resources.metadata.animation.AnimationFrame;
 import net.minecraft.client.resources.metadata.animation.AnimationMetadataSection;
 import net.minecraft.client.resources.metadata.animation.FrameSize;
-import net.minecraft.client.resources.metadata.texture.TextureMetadataSection;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.metadata.MetadataSectionType;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.server.packs.resources.ResourceManager;
@@ -25,10 +24,10 @@ import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 
-public record AnimationSplitterSource(Identifier resource, List<Frame> frames) implements SpriteSource
+public record AnimationSplitterSource(ResourceLocation resource, List<Frame> frames) implements SpriteSource
 {
     public static final MapCodec<AnimationSplitterSource> CODEC = RecordCodecBuilder.mapCodec(inst -> inst.group(
-            Identifier.CODEC.fieldOf("resource").forGetter(s -> s.resource),
+            ResourceLocation.CODEC.fieldOf("resource").forGetter(s -> s.resource),
             ExtraCodecs.nonEmptyList(Frame.CODEC.listOf()).fieldOf("frames").forGetter(s -> s.frames)
     ).apply(inst, AnimationSplitterSource::new));
 
@@ -40,7 +39,7 @@ public record AnimationSplitterSource(Identifier resource, List<Frame> frames) i
 
     public void run(ResourceManager mgr, Output out, Set<MetadataSectionType<?>> additionalMetadata)
     {
-        Identifier texPath = TEXTURE_ID_CONVERTER.idToFile(resource);
+        ResourceLocation texPath = TEXTURE_ID_CONVERTER.idToFile(resource);
         Optional<Resource> optResource = mgr.getResource(texPath);
         if (optResource.isPresent())
         {
@@ -60,24 +59,24 @@ public record AnimationSplitterSource(Identifier resource, List<Frame> frames) i
         return CODEC;
     }
 
-    public record Frame(int frameIdx, Identifier outLoc)
+    public record Frame(int frameIdx, ResourceLocation outLoc)
     {
         private static final Codec<Frame> CODEC = RecordCodecBuilder.create(inst -> inst.group(
                 Codec.intRange(0, Integer.MAX_VALUE).fieldOf("frame_idx").forGetter(Frame::frameIdx),
-                Identifier.CODEC.fieldOf("sprite").forGetter(Frame::outLoc)
+                ResourceLocation.CODEC.fieldOf("sprite").forGetter(Frame::outLoc)
         ).apply(inst, Frame::new));
     }
 
     public record FrameInstance(
             Resource resource,
-            Identifier texPath,
+            ResourceLocation texPath,
             LazyLoadedImage lazyImage,
             Frame frame,
             Set<MetadataSectionType<?>> additionalMetadata
-    ) implements DiscardableLoader
+    ) implements SpriteSource.SpriteSupplier
     {
         @Override
-        public SpriteContents get(SpriteResourceLoader loader)
+        public SpriteContents apply(SpriteResourceLoader loader)
         {
             try
             {
@@ -105,8 +104,7 @@ public record AnimationSplitterSource(Identifier resource, List<Frame> frames) i
                 NativeImage imageOut = new NativeImage(NativeImage.Format.RGBA, frameW, frameH, false);
                 image.copyRect(imageOut, srcX, srcY, 0, 0, frameW, frameH, false, false);
                 List<MetadataSectionType.WithValue<?>> metaSections = srcMeta.getTypedSections(additionalMetadata);
-                Optional<TextureMetadataSection> textureMetadata = srcMeta.getSection(TextureMetadataSection.TYPE);
-                return new SpriteContents(frame.outLoc, new FrameSize(frameW, frameH), imageOut, Optional.empty(), metaSections, textureMetadata);
+                return new SpriteContents(frame.outLoc, new FrameSize(frameW, frameH), imageOut, Optional.empty(), metaSections);
             }
             catch (Exception e)
             {
@@ -120,7 +118,7 @@ public record AnimationSplitterSource(Identifier resource, List<Frame> frames) i
         }
 
         private static void checkFrameExists(
-                Identifier texPath, AnimationMetadataSection anim, int frameIdx, int frameCount
+                ResourceLocation texPath, AnimationMetadataSection anim, int frameIdx, int frameCount
         )
         {
             boolean frameFound = false;

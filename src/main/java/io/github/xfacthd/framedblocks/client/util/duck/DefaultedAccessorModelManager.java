@@ -3,7 +3,7 @@ package io.github.xfacthd.framedblocks.client.util.duck;
 import io.github.xfacthd.framedblocks.mixin.client.AccessorModelManager;
 import net.minecraft.client.renderer.item.ItemModel;
 import net.minecraft.client.resources.model.ModelBakery;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 
 import java.util.Map;
 
@@ -11,7 +11,7 @@ import java.util.Map;
 public interface DefaultedAccessorModelManager extends AccessorModelManager
 {
     @Override
-    default Map<Identifier, ItemModel> framedblocks$getBakedItemStackModels()
+    default Map<ResourceLocation, ItemModel> framedblocks$getBakedItemStackModels()
     {
         throw new AssertionError();
     }

@@ -6,7 +6,7 @@ import io.github.xfacthd.framedblocks.platform.registry.DeferredRegister;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 
 import java.util.function.UnaryOperator;
@@ -21,7 +21,7 @@ public final class DeferredDataComponentTypeRegister extends DeferredRegister.Da
     @Override
     @SuppressWarnings({ "unchecked", "NullableProblems" })
     protected <I extends DataComponentType<?>> DeferredHolder<DataComponentType<?>, I> createHolder(
-            ResourceKey<? extends Registry<DataComponentType<?>>> registryKey, Identifier key
+            ResourceKey<? extends Registry<DataComponentType<?>>> registryKey, ResourceLocation key
     )
     {
         return (DeferredHolder<DataComponentType<?>, I>) DeferredDataComponentType.createDataComponent(ResourceKey.create(registryKey, key));

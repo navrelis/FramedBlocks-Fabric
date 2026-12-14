@@ -37,13 +37,13 @@ public class MixinLevelRenderer
             CallbackInfo ci
     )
     {
-        framedblocks$lastCutoutLeaves = mc.options.cutoutLeaves().get();
+        framedblocks$lastCutoutLeaves = Minecraft.useFancyGraphics();
     }
 
     @Inject(method = "allChanged", at = @At("HEAD"))
     private void framedblocks$handleRedrawOnCutoutLeavesChange(CallbackInfo ci)
     {
-        boolean cutoutLeaves = minecraft.options.cutoutLeaves().get();
+        boolean cutoutLeaves = Minecraft.useFancyGraphics();
         if (cutoutLeaves != framedblocks$lastCutoutLeaves)
         {
             framedblocks$lastCutoutLeaves = cutoutLeaves;

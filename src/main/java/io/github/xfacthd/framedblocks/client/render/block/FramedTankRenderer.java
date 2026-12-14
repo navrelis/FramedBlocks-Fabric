@@ -15,12 +15,12 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
-import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.state.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.material.FluidState;
@@ -43,8 +43,8 @@ public class FramedTankRenderer implements BlockEntityRenderer<FramedTankBlockEn
 
         ChunkSectionLayer chunkLayer = renderState.chunkLayer;
         int light = renderState.lightCoords;
-        Identifier stillTex = renderState.stillTex;
-        Identifier flowTex = renderState.flowTex;
+        ResourceLocation stillTex = renderState.stillTex;
+        ResourceLocation flowTex = renderState.flowTex;
         int tint = renderState.tint;
         renderContents(poseStack, submitNodeCollector, chunkLayer, light, fluidAmount, stillTex, flowTex, tint);
     }
@@ -86,8 +86,8 @@ public class FramedTankRenderer implements BlockEntityRenderer<FramedTankBlockEn
             ChunkSectionLayer chunkLayer,
             int light,
             int fluidAmount,
-            Identifier stillTex,
-            Identifier flowTex,
+            ResourceLocation stillTex,
+            ResourceLocation flowTex,
             int tint
     )
     {

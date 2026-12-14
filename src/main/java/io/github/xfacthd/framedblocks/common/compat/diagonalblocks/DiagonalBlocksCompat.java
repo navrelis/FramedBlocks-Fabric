@@ -1,7 +1,7 @@
 package io.github.xfacthd.framedblocks.common.compat.diagonalblocks;
 
-import fuzs.diagonalblocks.api.v2.block.type.DiagonalBlockType;
-import fuzs.diagonalblocks.api.v2.block.type.DiagonalBlockTypes;
+import fuzs.diagonalblocks.api.v2.DiagonalBlockType;
+import fuzs.diagonalblocks.api.v2.DiagonalBlockTypes;
 import io.github.xfacthd.framedblocks.FramedBlocks;
 import io.github.xfacthd.framedblocks.api.block.render.FramedBlockColor;
 import io.github.xfacthd.framedblocks.api.block.render.FramedClientBlockExtensions;
@@ -21,7 +21,7 @@ import net.fabricmc.fabric.api.event.registry.RegistryEntryAddedCallback;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
@@ -124,7 +124,7 @@ public final class DiagonalBlocksCompat
 
         private static void onBlockAdded(Holder.Reference<Block> holder)
         {
-            Identifier id = holder.key().identifier();
+            ResourceLocation id = holder.key().location();
             if (isDiagonalVariant(DiagonalBlockTypes.FENCE, FBContent.BLOCK_FRAMED_FENCE, id) ||
                 isDiagonalVariant(DiagonalBlockTypes.WINDOW, FBContent.BLOCK_FRAMED_PANE, id))
             {
@@ -132,7 +132,7 @@ public final class DiagonalBlocksCompat
             }
         }
 
-        private static boolean isDiagonalVariant(DiagonalBlockType type, Holder<Block> srcBlock, Identifier id)
+        private static boolean isDiagonalVariant(DiagonalBlockType type, Holder<Block> srcBlock, ResourceLocation id)
         {
             return id.equals(getBlockName(type, srcBlock));
         }
@@ -147,9 +147,9 @@ public final class DiagonalBlocksCompat
             return state.getBlock() instanceof FramedDiagonalGlassPaneBlock;
         }
 
-        private static Identifier getBlockName(DiagonalBlockType type, Holder<Block> srcBlock)
+        private static ResourceLocation getBlockName(DiagonalBlockType type, Holder<Block> srcBlock)
         {
-            Identifier srcName = Utils.getKeyOrThrow(srcBlock).identifier();
+            ResourceLocation srcName = Utils.getKeyOrThrow(srcBlock).location();
             return type.id(srcName.getNamespace() + "/" + srcName.getPath());
         }
 

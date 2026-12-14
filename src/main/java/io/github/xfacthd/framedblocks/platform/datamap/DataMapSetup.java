@@ -13,7 +13,7 @@ import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.Registry;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.packs.PackType;
@@ -42,8 +42,8 @@ import java.util.Set;
 public final class DataMapSetup
 {
     private static final Logger LOGGER = LogUtils.getLogger();
-    private static final Identifier LOADER_ID = Utils.id("data_maps");
-    private static final Identifier RESOLVE_PHASE = Utils.id("resolve_data_maps");
+    private static final ResourceLocation LOADER_ID = Utils.id("data_maps");
+    private static final ResourceLocation RESOLVE_PHASE = Utils.id("resolve_data_maps");
 
     public static void init()
     {

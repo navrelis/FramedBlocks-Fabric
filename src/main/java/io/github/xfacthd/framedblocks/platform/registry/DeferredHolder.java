@@ -6,7 +6,7 @@ import net.minecraft.core.HolderOwner;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import org.jspecify.annotations.Nullable;
 
@@ -45,9 +45,9 @@ public class DeferredHolder<R, T extends R> implements Holder<R>, Supplier<T>
         return value();
     }
 
-    public Identifier getId()
+    public ResourceLocation getId()
     {
-        return key.identifier();
+        return key.location();
     }
 
     public ResourceKey<R> getKey()
@@ -63,9 +63,9 @@ public class DeferredHolder<R, T extends R> implements Holder<R>, Supplier<T>
     }
 
     @Override
-    public boolean is(Identifier id)
+    public boolean is(ResourceLocation id)
     {
-        return id.equals(key.identifier());
+        return id.equals(key.location());
     }
 
     @Override
@@ -128,7 +128,7 @@ public class DeferredHolder<R, T extends R> implements Holder<R>, Supplier<T>
     @Override
     public String getRegisteredName()
     {
-        return key.identifier().toString();
+        return key.location().toString();
     }
 
     void bind(Holder<R> holder)
@@ -158,7 +158,7 @@ public class DeferredHolder<R, T extends R> implements Holder<R>, Supplier<T>
         if (throwOnMissing)
         {
             throw new IllegalStateException(
-                    "Registry entry not present or not yet registered: " + key.registry() + " / " + key.identifier()
+                    "Registry entry not present or not yet registered: " + key.registry() + " / " + key.location()
             );
         }
     }
@@ -183,7 +183,7 @@ public class DeferredHolder<R, T extends R> implements Holder<R>, Supplier<T>
 
 
 
-    public static <T, R extends T> DeferredHolder<T, R> create(ResourceKey<? extends Registry<T>> registryKey, Identifier id)
+    public static <T, R extends T> DeferredHolder<T, R> create(ResourceKey<? extends Registry<T>> registryKey, ResourceLocation id)
     {
         return create(ResourceKey.create(registryKey, id));
     }

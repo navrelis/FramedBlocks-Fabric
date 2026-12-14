@@ -10,7 +10,7 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
@@ -25,7 +25,7 @@ public final class DeferredRecipeSerializerRegister extends DeferredRegister<Rec
     @Override
     @SuppressWarnings({ "unchecked", "NullableProblems" })
     protected <I extends RecipeSerializer<?>> DeferredHolder<RecipeSerializer<?>, I> createHolder(
-            ResourceKey<? extends Registry<RecipeSerializer<?>>> registryKey, Identifier key
+            ResourceKey<? extends Registry<RecipeSerializer<?>>> registryKey, ResourceLocation key
     )
     {
         return (DeferredHolder<RecipeSerializer<?>, I>) DeferredRecipeSerializer.createRecipeSerializer(ResourceKey.create(registryKey, key));

@@ -19,9 +19,9 @@ import net.minecraft.client.resources.model.BlockModelRotation;
 import net.minecraft.client.resources.model.ModelBaker;
 import net.minecraft.client.resources.model.ModelBakery;
 import net.minecraft.core.Direction;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.TriState;
-import net.minecraft.util.Util;
+import net.minecraft.Util;
 import net.minecraft.world.level.material.Fluid;
 import org.joml.Vector3f;
 import org.joml.Vector3fc;
@@ -44,17 +44,16 @@ import java.util.List;
  */
 public final class FluidModel
 {
-    public static final Identifier BARE_MODEL = Utils.id("fluid/bare");
-    public static final Identifier BARE_MODEL_SINGLE = Utils.id("fluid/bare_single");
-    private static final ModelBaker.PartCache PART_CACHE = new ModelBakery.PartCacheImpl();
+    public static final ResourceLocation BARE_MODEL = Utils.id("fluid/bare");
+    public static final ResourceLocation BARE_MODEL_SINGLE = Utils.id("fluid/bare_single");
     private static final BlockModelRotation[] ROTATIONS = Util.make(new BlockModelRotation[6], arr ->
     {
-        arr[Direction.DOWN.ordinal()] = BlockModelRotation.IDENTITY;
-        arr[Direction.UP.ordinal()] = BlockModelRotation.get(Quadrant.fromXYAngles(Quadrant.R180, Quadrant.R0));
-        arr[Direction.NORTH.ordinal()] = BlockModelRotation.get(Quadrant.fromXYAngles(Quadrant.R270, Quadrant.R0));
-        arr[Direction.SOUTH.ordinal()] = BlockModelRotation.get(Quadrant.fromXYAngles(Quadrant.R90, Quadrant.R0));
-        arr[Direction.WEST.ordinal()] = BlockModelRotation.get(Quadrant.fromXYAngles(Quadrant.R90, Quadrant.R90));
-        arr[Direction.EAST.ordinal()] = BlockModelRotation.get(Quadrant.fromXYAngles(Quadrant.R90, Quadrant.R270));
+        arr[Direction.DOWN.ordinal()] = BlockModelRotation.X0_Y0;
+        arr[Direction.UP.ordinal()] = BlockModelRotation.by(Quadrant.R180, Quadrant.R0);
+        arr[Direction.NORTH.ordinal()] = BlockModelRotation.by(Quadrant.R270, Quadrant.R0);
+        arr[Direction.SOUTH.ordinal()] = BlockModelRotation.by(Quadrant.R90, Quadrant.R0);
+        arr[Direction.WEST.ordinal()] = BlockModelRotation.by(Quadrant.R90, Quadrant.R90);
+        arr[Direction.EAST.ordinal()] = BlockModelRotation.by(Quadrant.R90, Quadrant.R270);
     });
     private static final Vector3fc FROM = new Vector3f(0, 0, 0);
     private static final Vector3fc TO = new Vector3f(16, 16, 16);
@@ -66,12 +65,12 @@ public final class FluidModel
     {
         Fluid fluid = fluidCamo.getFluid();
         IClientFluidTypeExtensions props = IClientFluidTypeExtensions.of(fluid);
-        Identifier stillTexture = Preconditions.checkNotNull(
+        ResourceLocation stillTexture = Preconditions.checkNotNull(
                 props.getStillTexture(),
                 "Fluid %s returned null from IClientFluidTypeExtensions#getStillTexture()",
                 fluid
         );
-        Identifier flowingTexture = Preconditions.checkNotNull(
+        ResourceLocation flowingTexture = Preconditions.checkNotNull(
                 props.getFlowingTexture(),
                 "Fluid %s returned null from IClientFluidTypeExtensions#getFlowingTexture()",
                 fluid
@@ -93,7 +92,7 @@ public final class FluidModel
             BlockElementFace.UVs uvs = vertical || singleTexture ? UVS_FULL : UVS_SIDE;
             BlockElementFace elementFace = new BlockElementFace(face, 0, vertical ? "#end" : "#side", uvs, Quadrant.R0);
             BakedQuad quad = FaceBakery.bakeQuad(
-                    PART_CACHE, FROM, TO, elementFace, vertical ? stillSprite : sideSprite, face, rotation, null, true, 0
+                    FROM, TO, elementFace, vertical ? stillSprite : sideSprite, face, rotation, null, true, 0
             );
             // Cube faces: the cull face of the rotated quad is the direction the rotated quad faces
             quads[quad.direction().ordinal()].add(quad);

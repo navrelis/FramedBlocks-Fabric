@@ -20,7 +20,7 @@ record OverlayCacheKey(
 {
     public OverlayCacheKey(BakedQuad quad, TextureAtlasSprite sprite, boolean forceEmissive)
     {
-        this(quad.direction(), quad.position0(), quad.position1(), quad.position2(), quad.position3(), BakedQuadHelper.normals(quad), sprite, forceEmissive);
+        this(quad.direction(), BakedQuadHelper.position(quad, 0), BakedQuadHelper.position(quad, 1), BakedQuadHelper.position(quad, 2), BakedQuadHelper.position(quad, 3), BakedQuadHelper.normals(quad), sprite, forceEmissive);
     }
 
     @Override

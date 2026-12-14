@@ -7,7 +7,7 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
@@ -48,7 +48,7 @@ public class DeferredRegister<T>
             throw new IllegalStateException("Cannot register new entries to DeferredRegister after registration has been performed");
         }
 
-        Identifier id = Identifier.fromNamespaceAndPath(namespace, name);
+        ResourceLocation id = ResourceLocation.fromNamespaceAndPath(namespace, name);
         DeferredHolder<T, I> holder = createHolder(registryKey, id);
         if (entries.putIfAbsent(holder, supplier) != null)
         {
@@ -57,7 +57,7 @@ public class DeferredRegister<T>
         return holder;
     }
 
-    protected <I extends T> DeferredHolder<T, I> createHolder(ResourceKey<? extends Registry<T>> registryKey, Identifier id)
+    protected <I extends T> DeferredHolder<T, I> createHolder(ResourceKey<? extends Registry<T>> registryKey, ResourceLocation id)
     {
         return DeferredHolder.create(registryKey, id);
     }
@@ -70,14 +70,14 @@ public class DeferredRegister<T>
     {
         if (registered)
         {
-            throw new IllegalStateException("DeferredRegister for " + registryKey.identifier() + " was already registered");
+            throw new IllegalStateException("DeferredRegister for " + registryKey.location() + " was already registered");
         }
         registered = true;
 
-        Registry<T> registry = (Registry<T>) BuiltInRegistries.REGISTRY.getValue(registryKey.identifier());
+        Registry<T> registry = (Registry<T>) BuiltInRegistries.REGISTRY.getValue(registryKey.location());
         if (registry == null)
         {
-            throw new IllegalStateException("Registry " + registryKey.identifier() + " does not exist");
+            throw new IllegalStateException("Registry " + registryKey.location() + " does not exist");
         }
 
         entries.forEach((holder, supplier) -> holder.bind(Registry.registerForHolder(registry, holder.getKey(), supplier.get())));
@@ -124,7 +124,7 @@ public class DeferredRegister<T>
         return new DeferredRegister<>(registryKey, namespace);
     }
 
-    public static <T> DeferredRegister<T> create(Identifier registryName, String namespace)
+    public static <T> DeferredRegister<T> create(ResourceLocation registryName, String namespace)
     {
         return new DeferredRegister<>(ResourceKey.createRegistryKey(registryName), namespace);
     }
@@ -151,7 +151,7 @@ public class DeferredRegister<T>
         @Override
         @SuppressWarnings({ "unchecked", "rawtypes" })
         protected <I extends Block> DeferredHolder<Block, I> createHolder(
-                ResourceKey<? extends Registry<Block>> registryKey, Identifier id
+                ResourceKey<? extends Registry<Block>> registryKey, ResourceLocation id
         )
         {
             return (DeferredHolder) DeferredBlock.createBlock(ResourceKey.create(registryKey, id));
@@ -168,7 +168,7 @@ public class DeferredRegister<T>
          */
         public <B extends Block> DeferredBlock<B> registerBlock(String name, Function<BlockBehaviour.Properties, ? extends B> factory)
         {
-            ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(getNamespace(), name));
+            ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath(getNamespace(), name));
             return register(name, () -> factory.apply(BlockBehaviour.Properties.of().setId(key)));
         }
     }
@@ -183,7 +183,7 @@ public class DeferredRegister<T>
         @Override
         @SuppressWarnings({ "unchecked", "rawtypes" })
         protected <I extends Item> DeferredHolder<Item, I> createHolder(
-                ResourceKey<? extends Registry<Item>> registryKey, Identifier id
+                ResourceKey<? extends Registry<Item>> registryKey, ResourceLocation id
         )
         {
             return (DeferredHolder) DeferredItem.createItem(ResourceKey.create(registryKey, id));
@@ -200,7 +200,7 @@ public class DeferredRegister<T>
          */
         public <I extends Item> DeferredItem<I> registerItem(String name, Function<Item.Properties, ? extends I> factory)
         {
-            ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(getNamespace(), name));
+            ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(getNamespace(), name));
             return register(name, () -> factory.apply(new Item.Properties().setId(key)));
         }
 
@@ -217,7 +217,7 @@ public class DeferredRegister<T>
          */
         public DeferredItem<BlockItem> registerSimpleBlockItem(Holder<Block> block)
         {
-            String name = block.unwrapKey().orElseThrow().identifier().getPath();
+            String name = block.unwrapKey().orElseThrow().location().getPath();
             return registerItem(name, props -> new BlockItem(block.value(), props.useBlockDescriptionPrefix()));
         }
     }

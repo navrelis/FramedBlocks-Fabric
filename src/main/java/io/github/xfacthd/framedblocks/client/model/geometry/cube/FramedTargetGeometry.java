@@ -12,7 +12,7 @@ import io.github.xfacthd.framedblocks.platform.model.ModelData;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.block.model.BlockStateModel;
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockAndTintGetter;
@@ -21,7 +21,7 @@ import org.jspecify.annotations.Nullable;
 
 public class FramedTargetGeometry extends Geometry
 {
-    public static final Identifier OVERLAY_LOCATION = Utils.id("block/target_overlay");
+    public static final ResourceLocation OVERLAY_LOCATION = Utils.id("block/target_overlay");
     public static final String OVERLAY_KEY = "overlay";
     public static final int OVERLAY_TINT_IDX = 1024;
     private static final ItemModelInfo ITEM_MODEL_INFO = new TargetItemModelInfo();

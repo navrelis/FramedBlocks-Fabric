@@ -86,10 +86,10 @@ public final class ModelBasedOutlineRenderer implements SimpleOutlineRenderer
             {
                 for (BakedQuad quad : part.getQuads(dir))
                 {
-                    Vector3fc v0 = quad.position0();
-                    Vector3fc v1 = quad.position1();
-                    Vector3fc v2 = quad.position2();
-                    Vector3fc v3 = quad.position3();
+                    Vector3fc v0 = BakedQuadHelper.position(quad, 0);
+                    Vector3fc v1 = BakedQuadHelper.position(quad, 1);
+                    Vector3fc v2 = BakedQuadHelper.position(quad, 2);
+                    Vector3fc v3 = BakedQuadHelper.position(quad, 3);
                     int normal = BakedQuadHelper.normals(quad).normal(0);
                     uniqueQuads.add(new Quad(v0, v1, v2, v3, normal));
                 }

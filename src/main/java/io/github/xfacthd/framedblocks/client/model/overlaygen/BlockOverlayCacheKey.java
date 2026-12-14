@@ -110,7 +110,7 @@ record BlockOverlayCacheKey(
                     int normal = BakedQuadHelper.normals(quad).normal(0);
                     if (BakedNormals.isUnspecified(normal))
                     {
-                        normal = BakedNormals.computeQuadNormal(quad.position0(), quad.position1(), quad.position2(), quad.position3());
+                        normal = BakedNormals.computeQuadNormal(BakedQuadHelper.position(quad, 0), BakedQuadHelper.position(quad, 1), BakedQuadHelper.position(quad, 2), BakedQuadHelper.position(quad, 3));
                     }
                     if (quadsByNormal == null)
                     {
@@ -137,7 +137,7 @@ record BlockOverlayCacheKey(
             Set<QuadBounds> quadBounds = new LinkedHashSet<>(quads.size());
             for (BakedQuad quad : quads)
             {
-                quadBounds.add(new QuadBounds(quad.position0(), quad.position1(), quad.position2(), quad.position3()));
+                quadBounds.add(new QuadBounds(BakedQuadHelper.position(quad, 0), BakedQuadHelper.position(quad, 1), BakedQuadHelper.position(quad, 2), BakedQuadHelper.position(quad, 3)));
             }
             bounds.add(new Bounds(key.cullFace, key.normalDir, key.normal, SurfaceBounds.FULL, quadBounds));
         }
@@ -168,7 +168,7 @@ record BlockOverlayCacheKey(
                 {
                     for (int i = 0; i < 4; i++)
                     {
-                        Vector3fc pos = quad.position(i);
+                        Vector3fc pos = BakedQuadHelper.position(quad, i);
                         minX = Math.min(minX, (float) axisX.choose(pos.x(), pos.y(), pos.z()));
                         minY = Math.min(minY, (float) axisY.choose(pos.x(), pos.y(), pos.z()));
                         maxX = Math.max(maxX, (float) axisX.choose(pos.x(), pos.y(), pos.z()));
@@ -181,7 +181,7 @@ record BlockOverlayCacheKey(
             Set<QuadBounds> quadBounds = new LinkedHashSet<>(quads.size());
             for (BakedQuad quad : quads)
             {
-                quadBounds.add(new QuadBounds(quad.position0(), quad.position1(), quad.position2(), quad.position3()));
+                quadBounds.add(new QuadBounds(BakedQuadHelper.position(quad, 0), BakedQuadHelper.position(quad, 1), BakedQuadHelper.position(quad, 2), BakedQuadHelper.position(quad, 3)));
             }
 
             bounds.add(new Bounds(key.cullFace, normalDir, key.normal, surfaceBounds, quadBounds));

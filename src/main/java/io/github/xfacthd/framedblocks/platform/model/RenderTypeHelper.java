@@ -2,7 +2,7 @@ package io.github.xfacthd.framedblocks.platform.model;
 
 import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
-import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.RenderType;
 
 /**
  * Stand-in for NeoForge's {@code RenderTypeHelper}
@@ -20,8 +20,8 @@ public final class RenderTypeHelper
     {
         return switch (layer)
         {
-            case SOLID, CUTOUT -> Sheets.cutoutBlockSheet();
-            case TRANSLUCENT, TRIPWIRE -> Sheets.translucentBlockItemSheet();
+            case SOLID, CUTOUT, CUTOUT_MIPPED -> Sheets.cutoutBlockSheet();
+            case TRANSLUCENT, TRIPWIRE -> Sheets.translucentItemSheet();
         };
     }
 

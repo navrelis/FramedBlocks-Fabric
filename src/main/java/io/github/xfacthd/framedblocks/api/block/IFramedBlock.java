@@ -25,7 +25,7 @@ import io.github.xfacthd.framedblocks.platform.model.ModelDataHelper;
 import net.fabricmc.fabric.api.block.v1.FabricBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.TriState;
@@ -66,7 +66,7 @@ public interface IFramedBlock extends EntityBlock, FabricBlock
 {
     String CAMO_LABEL = Utils.translationKey("desc", "block.stored_camo");
     String CAMO_LABEL_MULTI = Utils.translationKey("desc", "block.stored_camo_multi");
-    Identifier DYNAMIC_DROPS = Utils.id("dynamic_drops");
+    ResourceLocation DYNAMIC_DROPS = Utils.id("dynamic_drops");
 
     IBlockType getBlockType();
 

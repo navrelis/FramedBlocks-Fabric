@@ -1,6 +1,6 @@
 package io.github.xfacthd.framedblocks.platform.transfer;
 
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 
 /**
  * Stand-in for NeoForge's {@code BlockCapability}: a key identifying a type of handler which can be queried from
@@ -10,14 +10,14 @@ import net.minecraft.resources.Identifier;
  */
 public final class BlockCapability<T, C>
 {
-    private final Identifier id;
+    private final ResourceLocation id;
 
-    private BlockCapability(Identifier id)
+    private BlockCapability(ResourceLocation id)
     {
         this.id = id;
     }
 
-    public Identifier id()
+    public ResourceLocation id()
     {
         return id;
     }
@@ -28,7 +28,7 @@ public final class BlockCapability<T, C>
         return "BlockCapability{" + id + "}";
     }
 
-    public static <T, C> BlockCapability<T, C> create(Identifier id)
+    public static <T, C> BlockCapability<T, C> create(ResourceLocation id)
     {
         return new BlockCapability<>(id);
     }

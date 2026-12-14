@@ -4,7 +4,6 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.fabricmc.fabric.api.renderer.v1.mesh.MutableQuadView;
 import net.fabricmc.fabric.api.renderer.v1.mesh.QuadView;
-import net.minecraft.client.model.geom.builders.UVPair;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
@@ -32,6 +31,42 @@ import org.jspecify.annotations.Nullable;
  */
 public final class BakedQuadHelper
 {
+    /** Ints per vertex of {@link BakedQuad#vertices()}: position (3), color, UV (2), light, normal */
+    private static final int STRIDE = 8;
+
+    public static Vector3f position(BakedQuad quad, int vertex)
+    {
+        int offset = vertex * STRIDE;
+        int[] vertices = quad.vertices();
+        return new Vector3f(
+                Float.intBitsToFloat(vertices[offset]),
+                Float.intBitsToFloat(vertices[offset + 1]),
+                Float.intBitsToFloat(vertices[offset + 2])
+        );
+    }
+
+    public static long packedUV(BakedQuad quad, int vertex)
+    {
+        int offset = vertex * STRIDE + 4;
+        int[] vertices = quad.vertices();
+        return packUV(Float.intBitsToFloat(vertices[offset]), Float.intBitsToFloat(vertices[offset + 1]));
+    }
+
+    public static long packUV(float u, float v)
+    {
+        return (long) Float.floatToIntBits(u) << 32 | Float.floatToIntBits(v) & 0xFFFFFFFFL;
+    }
+
+    public static float unpackU(long uv)
+    {
+        return Float.intBitsToFloat((int) (uv >>> 32));
+    }
+
+    public static float unpackV(long uv)
+    {
+        return Float.intBitsToFloat((int) uv);
+    }
+
     /**
      * {@return the normals of the quad} Explicit normals are returned as is, quads without explicit normals get the
      * face normal computed from the vertex positions (NeoForge would return {@code UNSPECIFIED} normals in that case,
@@ -45,7 +80,7 @@ public final class BakedQuadHelper
             return normals;
         }
         return BakedNormals.of(BakedNormals.computeQuadNormal(
-                quad.position0(), quad.position1(), quad.position2(), quad.position3()
+                position(quad, 0), position(quad, 1), position(quad, 2), position(quad, 3)
         ));
     }
 
@@ -100,7 +135,20 @@ public final class BakedQuadHelper
             boolean ambientOcclusion
     )
     {
-        BakedQuad quad = new BakedQuad(pos0, pos1, pos2, pos3, uv0, uv1, uv2, uv3, tintIndex, direction, sprite, shade, lightEmission);
+        int[] vertices = new int[4 * STRIDE];
+        Vector3fc[] positions = { pos0, pos1, pos2, pos3 };
+        long[] uvs = { uv0, uv1, uv2, uv3 };
+        for (int i = 0; i < 4; i++)
+        {
+            int offset = i * STRIDE;
+            vertices[offset] = Float.floatToRawIntBits(positions[i].x());
+            vertices[offset + 1] = Float.floatToRawIntBits(positions[i].y());
+            vertices[offset + 2] = Float.floatToRawIntBits(positions[i].z());
+            vertices[offset + 3] = -1;
+            vertices[offset + 4] = Float.floatToRawIntBits(unpackU(uvs[i]));
+            vertices[offset + 5] = Float.floatToRawIntBits(unpackV(uvs[i]));
+        }
+        BakedQuad quad = new BakedQuad(vertices, tintIndex, direction, sprite, shade, lightEmission);
         setExtras(quad, normals, colors, ambientOcclusion);
         return quad;
     }
@@ -223,12 +271,12 @@ public final class BakedQuadHelper
                 normal = pose.transformNormal(vertNormal, vertNormal);
             }
 
-            matrix.transformPosition(quad.position(i), pos);
-            long uv = quad.packedUV(i);
+            matrix.transformPosition(position(quad, i), pos);
+            long uv = packedUV(quad, i);
             consumer.addVertex(
                     pos.x(), pos.y(), pos.z(),
                     color,
-                    UVPair.unpackU(uv), UVPair.unpackV(uv),
+                    unpackU(uv), unpackV(uv),
                     packedOverlay,
                     light,
                     normal.x(), normal.y(), normal.z()

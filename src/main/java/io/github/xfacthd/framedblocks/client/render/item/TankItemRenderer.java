@@ -11,13 +11,13 @@ import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 import net.minecraft.client.renderer.special.SpecialModelRenderer;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
-import org.joml.Vector3fc;
+import org.joml.Vector3f;
 import org.jspecify.annotations.Nullable;
 
-import java.util.function.Consumer;
+import java.util.Set;
 
 public final class TankItemRenderer implements SpecialModelRenderer<SimpleFluidContent>
 {
@@ -40,8 +40,8 @@ public final class TankItemRenderer implements SpecialModelRenderer<SimpleFluidC
         if (content == null || content.isEmpty()) return;
 
         IClientFluidTypeExtensions fluidExt = IClientFluidTypeExtensions.of(content.getFluid());
-        Identifier stillTex = fluidExt.getStillTexture();
-        Identifier flowTex = fluidExt.getFlowingTexture();
+        ResourceLocation stillTex = fluidExt.getStillTexture();
+        ResourceLocation flowTex = fluidExt.getFlowingTexture();
         int tint = fluidExt.getTintColor();
         ChunkSectionLayer chunkLayer = ItemBlockRenderTypes.getRenderLayer(content.getFluid().defaultFluidState());
 
@@ -55,14 +55,14 @@ public final class TankItemRenderer implements SpecialModelRenderer<SimpleFluidC
     }
 
     @Override
-    public void getExtents(Consumer<Vector3fc> extents)
+    public void getExtents(Set<Vector3f> extents)
     {
         // NO-OP: this is always combined with another model which already provides correct extents
     }
 
     public static final class Unbaked implements SpecialModelRenderer.Unbaked
     {
-        public static final Identifier ID = Utils.id("tank");
+        public static final ResourceLocation ID = Utils.id("tank");
         public static final TankItemRenderer.Unbaked INSTANCE = new TankItemRenderer.Unbaked();
         public static final MapCodec<TankItemRenderer.Unbaked> CODEC = MapCodec.unit(INSTANCE);
 

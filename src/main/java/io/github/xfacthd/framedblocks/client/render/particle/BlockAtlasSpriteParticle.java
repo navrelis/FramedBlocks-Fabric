@@ -4,7 +4,7 @@ import io.github.xfacthd.framedblocks.api.util.ClientUtils;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.SingleQuadParticle;
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 
 public abstract class BlockAtlasSpriteParticle extends SingleQuadParticle
 {
@@ -20,7 +20,7 @@ public abstract class BlockAtlasSpriteParticle extends SingleQuadParticle
             double xSpeed,
             double ySpeed,
             double zSpeed,
-            Identifier sprite
+            ResourceLocation sprite
     )
     {
         super(level, x, y, z, xSpeed, ySpeed, zSpeed, ClientUtils.getBlockSprite(sprite));

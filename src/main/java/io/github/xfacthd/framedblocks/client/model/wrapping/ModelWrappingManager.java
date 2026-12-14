@@ -222,7 +222,7 @@ public final class ModelWrappingManager
 
     private static void debugStateMerger(Holder<Block> block, StateMerger stateMerger)
     {
-        String blockId = Utils.getKeyOrThrow(block).identifier().toString();
+        String blockId = Utils.getKeyOrThrow(block).location().toString();
         debugStateMerger(block, blockId, stateMerger);
     }
 

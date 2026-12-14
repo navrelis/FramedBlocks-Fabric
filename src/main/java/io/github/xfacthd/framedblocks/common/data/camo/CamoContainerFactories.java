@@ -67,7 +67,7 @@ public final class CamoContainerFactories
         {
             if (entry.getValue() != FBContent.FACTORY_EMPTY.value() && !factories.contains(entry.getValue()))
             {
-                builder.append("\t- ").append(entry.getKey().identifier()).append("\n");
+                builder.append("\t- ").append(entry.getKey().location()).append("\n");
             }
         });
     }

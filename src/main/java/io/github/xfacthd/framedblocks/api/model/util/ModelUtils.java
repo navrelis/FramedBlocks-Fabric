@@ -1,5 +1,6 @@
 package io.github.xfacthd.framedblocks.api.model.util;
 
+import io.github.xfacthd.framedblocks.platform.model.BakedQuadHelper;
 import io.github.xfacthd.framedblocks.api.internal.InternalClientAPI;
 import io.github.xfacthd.framedblocks.api.model.ExtendedBlockModelPart;
 import io.github.xfacthd.framedblocks.api.model.data.QuadMapBuilder;
@@ -21,7 +22,7 @@ import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.ModelBaker;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.TriState;
@@ -37,11 +38,14 @@ import java.util.Collections;
 import java.util.List;
 import java.util.function.Function;
 import java.util.function.Supplier;
+import net.minecraft.client.renderer.block.model.SimpleModelWrapper;
+import net.minecraft.client.resources.model.BlockModelRotation;
+import net.minecraft.client.resources.model.MissingBlockModel;
 
 public final class ModelUtils
 {
     public static final ModelBaker.SharedOperationKey<BlockStateModel> MISSING_MODEL_KEY = makeSharedOpsKey(
-            baker -> new SingleVariant(baker.missingBlockModelPart())
+            baker -> new SingleVariant(SimpleModelWrapper.bake(baker, MissingBlockModel.LOCATION, BlockModelRotation.X0_Y0))
     );
 
     /**
@@ -178,7 +182,7 @@ public final class ModelUtils
 
             for (int vert = 0; vert < 4; ++vert)
             {
-                Vector3fc pos = quad.position(vert);
+                Vector3fc pos = BakedQuadHelper.position(quad, vert);
 
                 minX = Math.min(minX, pos.x());
                 minY = Math.min(minY, pos.y());
@@ -228,7 +232,7 @@ public final class ModelUtils
      * @param event The registration event
      * @param model The model to register
      */
-    public static void registerStandaloneForLoading(ModelEvent.RegisterStandalone event, Identifier model)
+    public static void registerStandaloneForLoading(ModelEvent.RegisterStandalone event, ResourceLocation model)
     {
         event.register(new StandaloneModelKey<>(model::toString), new UnbakedStandaloneModel<Unit>()
         {

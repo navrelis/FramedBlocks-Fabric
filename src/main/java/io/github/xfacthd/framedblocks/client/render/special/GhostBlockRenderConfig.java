@@ -4,12 +4,11 @@ import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.blaze3d.pipeline.RenderTarget;
 import com.mojang.blaze3d.systems.RenderPass;
 import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.textures.FilterMode;
 import io.github.xfacthd.framedblocks.api.util.ClientUtils;
 import io.github.xfacthd.framedblocks.common.config.ClientConfig;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.RenderPipelines;
-import net.minecraft.client.renderer.rendertype.RenderTypes;
+import net.minecraft.client.renderer.texture.OverlayTexture;
 
 abstract sealed class GhostBlockRenderConfig
 {
@@ -23,15 +22,13 @@ abstract sealed class GhostBlockRenderConfig
 
     void setupSamplers(RenderPass renderPass)
     {
-        renderPass.bindTexture(
+        renderPass.bindSampler(
                 "Sampler0",
-                Minecraft.getInstance().getTextureManager().getTexture(ClientUtils.BLOCK_ATLAS).getTextureView(),
-                RenderTypes.MOVING_BLOCK_SAMPLER.get()
+                Minecraft.getInstance().getTextureManager().getTexture(ClientUtils.BLOCK_ATLAS).getTextureView()
         );
-        renderPass.bindTexture(
+        renderPass.bindSampler(
                 "Sampler2",
-                Minecraft.getInstance().gameRenderer.lightTexture().getTextureView(),
-                RenderSystem.getSamplerCache().getClampToEdge(FilterMode.LINEAR)
+                Minecraft.getInstance().gameRenderer.lightTexture().getTextureView()
         );
     }
 
@@ -41,13 +38,6 @@ abstract sealed class GhostBlockRenderConfig
 
     private static final class Default extends GhostBlockRenderConfig
     {
-        @Override
-        void setupSamplers(RenderPass renderPass)
-        {
-            super.setupSamplers(renderPass);
-            renderPass.bindTexture("Sampler1", null, null);
-        }
-
         @Override
         RenderPipeline getPipeline()
         {
@@ -68,11 +58,10 @@ abstract sealed class GhostBlockRenderConfig
         void setupSamplers(RenderPass renderPass)
         {
             super.setupSamplers(renderPass);
-            renderPass.bindTexture(
-                    "Sampler1",
-                    Minecraft.getInstance().gameRenderer.overlayTexture().getTextureView(),
-                    RenderSystem.getSamplerCache().getClampToEdge(FilterMode.LINEAR)
-            );
+            OverlayTexture overlay = Minecraft.getInstance().gameRenderer.overlayTexture();
+            overlay.setupOverlayColor();
+            renderPass.bindSampler("Sampler1", RenderSystem.getShaderTexture(1));
+            overlay.teardownOverlayColor();
         }
 
         @Override

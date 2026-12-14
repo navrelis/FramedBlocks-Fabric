@@ -4,7 +4,6 @@ import io.github.xfacthd.framedblocks.api.model.util.ModelUtils;
 import io.github.xfacthd.framedblocks.platform.model.BakedNormals;
 import io.github.xfacthd.framedblocks.platform.model.BakedQuadHelper;
 import net.minecraft.Optionull;
-import net.minecraft.client.model.geom.builders.UVPair;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.core.Direction;
 import org.joml.Vector3f;
@@ -42,14 +41,14 @@ public final class QuadData
     public QuadData(BakedQuad quad)
     {
         this.quad = quad;
-        this.pos0 = quad.position0();
-        this.pos1 = quad.position1();
-        this.pos2 = quad.position2();
-        this.pos3 = quad.position3();
-        this.uv0 = quad.packedUV0();
-        this.uv1 = quad.packedUV1();
-        this.uv2 = quad.packedUV2();
-        this.uv3 = quad.packedUV3();
+        this.pos0 = BakedQuadHelper.position(quad, 0);
+        this.pos1 = BakedQuadHelper.position(quad, 1);
+        this.pos2 = BakedQuadHelper.position(quad, 2);
+        this.pos3 = BakedQuadHelper.position(quad, 3);
+        this.uv0 = BakedQuadHelper.packedUV(quad, 0);
+        this.uv1 = BakedQuadHelper.packedUV(quad, 1);
+        this.uv2 = BakedQuadHelper.packedUV(quad, 2);
+        this.uv3 = BakedQuadHelper.packedUV(quad, 3);
         this.normals = BakedQuadHelper.normals(quad);
         this.tintIndex = quad.tintIndex();
         this.shade = quad.shade();
@@ -129,7 +128,7 @@ public final class QuadData
 
     public void uv(int vert, float u, float v)
     {
-        long packed = UVPair.pack(u, v);
+        long packed = BakedQuadHelper.packUV(u, v);
         switch (vert)
         {
             case 0 -> uv0 = packed;

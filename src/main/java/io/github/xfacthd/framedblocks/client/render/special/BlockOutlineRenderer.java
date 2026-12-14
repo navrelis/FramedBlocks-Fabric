@@ -17,8 +17,8 @@ import io.github.xfacthd.framedblocks.platform.event.ModEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.rendertype.RenderType;
-import net.minecraft.client.renderer.rendertype.RenderTypes;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.state.BlockOutlineRenderState;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.CommonColors;
@@ -125,7 +125,7 @@ public final class BlockOutlineRenderer
         {
             return new HighContrastLineDrawer(pose, buffer);
         }
-        return new DefaultLineDrawer(pose, buffer.getBuffer(RenderTypes.lines()), DEFAULT_LINE_COLOR);
+        return new DefaultLineDrawer(pose, buffer.getBuffer(RenderType.lines()), DEFAULT_LINE_COLOR);
     }
 
     public static void init()
@@ -149,17 +149,15 @@ public final class BlockOutlineRenderer
     private static abstract class AbstractLineDrawer implements SimpleOutlineRenderer.LineDrawer
     {
         final PoseStack.Pose pose;
-        final float lineWidth;
 
         AbstractLineDrawer(PoseStack.Pose pose)
         {
             this.pose = pose;
-            this.lineWidth = Minecraft.getInstance().getWindow().getAppropriateLineWidth();
         }
 
         abstract void finish();
 
-        final void drawLine(VertexConsumer builder, float x1, float y1, float z1, float x2, float y2, float z2, int color, float lineWidth)
+        final void drawLine(VertexConsumer builder, float x1, float y1, float z1, float x2, float y2, float z2, int color)
         {
             float nX = x2 - x1;
             float nY = y2 - y1;
@@ -170,8 +168,8 @@ public final class BlockOutlineRenderer
             nY = nY / nLen;
             nZ = nZ / nLen;
 
-            builder.addVertex(pose, x1, y1, z1).setColor(color).setNormal(pose, nX, nY, nZ).setLineWidth(lineWidth);
-            builder.addVertex(pose, x2, y2, z2).setColor(color).setNormal(pose, nX, nY, nZ).setLineWidth(lineWidth);
+            builder.addVertex(pose, x1, y1, z1).setColor(color).setNormal(pose, nX, nY, nZ);
+            builder.addVertex(pose, x2, y2, z2).setColor(color).setNormal(pose, nX, nY, nZ);
         }
     }
 
@@ -190,7 +188,7 @@ public final class BlockOutlineRenderer
         @Override
         public void drawLine(float x1, float y1, float z1, float x2, float y2, float z2)
         {
-            drawLine(builder, x1, y1, z1, x2, y2, z2, lineColor, lineWidth);
+            drawLine(builder, x1, y1, z1, x2, y2, z2, lineColor);
         }
 
         @Override
@@ -262,16 +260,16 @@ public final class BlockOutlineRenderer
         @Override
         void finish()
         {
-            drawBufferedLines(RenderTypes.secondaryBlockOutline(), CommonColors.BLACK, 7F);
-            drawBufferedLines(RenderTypes.lines(), CommonColors.HIGH_CONTRAST_DIAMOND, lineWidth);
+            drawBufferedLines(RenderType.secondaryBlockOutline(), CommonColors.BLACK);
+            drawBufferedLines(RenderType.lines(), CommonColors.HIGH_CONTRAST_DIAMOND);
         }
 
-        private void drawBufferedLines(RenderType renderType, int color, float lineWidth)
+        private void drawBufferedLines(RenderType renderType, int color)
         {
             VertexConsumer builder = buffer.getBuffer(renderType);
             for (int i = 0; i < pointer; i += LINE_STRIDE)
             {
-                drawLine(builder, lines[i], lines[i + 1], lines[i + 2], lines[i + 3], lines[i + 4], lines[i + 5], color, lineWidth);
+                drawLine(builder, lines[i], lines[i + 1], lines[i + 2], lines[i + 3], lines[i + 4], lines[i + 5], color);
             }
         }
     }

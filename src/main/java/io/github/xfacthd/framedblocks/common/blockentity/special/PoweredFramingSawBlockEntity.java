@@ -19,7 +19,7 @@ import io.github.xfacthd.framedblocks.platform.transfer.ResourceHandler;
 import io.github.xfacthd.framedblocks.platform.transfer.Transaction;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.player.Player;
@@ -384,7 +384,7 @@ public class PoweredFramingSawBlockEntity extends BlockEntity
         Optional<String> optRecipe = valueInput.getString("recipe");
         if (optRecipe.isPresent())
         {
-            Identifier recipe = Identifier.tryParse(optRecipe.get());
+            ResourceLocation recipe = ResourceLocation.tryParse(optRecipe.get());
             selectedRecipeId = recipe != null ? ResourceKey.create(Registries.RECIPE, recipe) : null;
         }
         itemHandler.deserialize(valueInput.childOrEmpty("inventory"));
