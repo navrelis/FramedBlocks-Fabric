@@ -22,7 +22,7 @@ public class MixinIndigoFaceHiding
     public BlockPos blockPos;
 
     @WrapOperation(
-            method = "shouldDrawFace",
+            method = "shouldDrawSide",
             at = @At(
                     value = "INVOKE",
                     target = "Lnet/minecraft/world/level/block/Block;shouldRenderFace(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/core/Direction;)Z",

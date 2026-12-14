@@ -72,7 +72,10 @@ public record FramedBlockItemModel(BlockState state, TintProvider tintProvider) 
         {
             PoseStack poseStack = new PoseStack();
             boolean leftHand = ctx == ItemDisplayContext.FIRST_PERSON_LEFT_HAND || ctx == ItemDisplayContext.THIRD_PERSON_LEFT_HAND;
+            // Quads are positioned before the -0.5 offset of the layer, the transform expects to be applied after it
+            poseStack.translate(.5F, .5F, .5F);
             info.applyItemTransform(poseStack, ctx, leftHand);
+            poseStack.translate(-.5F, -.5F, -.5F);
             transform = new Matrix4f(poseStack.last().pose());
         }
 

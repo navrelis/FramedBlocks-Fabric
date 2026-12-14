@@ -4,8 +4,7 @@
     "compatibilityLevel": "JAVA_21",
     "client": [
         "AccessorModelBakerImpl",
-        "AccessorModelBakery",
-        "MixinItemRenderer"
+        "AccessorModelBakery"
     ],
     "injectors": {
         "defaultRequire": 1
