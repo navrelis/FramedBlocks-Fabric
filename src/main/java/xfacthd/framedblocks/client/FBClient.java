@@ -481,6 +481,9 @@ public final class FBClient implements ClientModInitializer
         wrapGeometry(FBContent.BLOCK_FRAMED_CHAIR, registry, FramedRectGeometry::chair, ClientUtils.IGNORE_WATERLOGGED);
         wrapGeometry(FBContent.BLOCK_FRAMED_STOOL, registry, FramedRectGeometry::stool, ClientUtils.IGNORE_WATERLOGGED);
         wrapGeometry(FBContent.BLOCK_FRAMED_CORBEL, registry, FramedRectGeometry::corbel, ClientUtils.IGNORE_WATERLOGGED);
+        wrapGeometry(FBContent.BLOCK_FRAMED_BARREL, registry, FramedBarrelGeometry::new, Utils.concat(List.of(BlockStateProperties.OPEN), ClientUtils.IGNORE_ALWAYS));
+        ClientUtils.replaceModels(FBContent.BLOCK_FRAMED_CRAFTING_TABLE, registry, FramedCubeModel::new, ClientUtils.IGNORE_SOLID);
+        ClientUtils.replaceModels(FBContent.BLOCK_FRAMED_REDSTONE_LAMP, registry, FramedRedstoneLampModel::new, ClientUtils.IGNORE_SOLID);
         replaceDoubleBlockModels(FBContent.BLOCK_FRAMED_DOUBLE_STAIRS, registry, FramedDoubleStairsBlock.itemSource(), ClientUtils.IGNORE_SOLID);
         replaceDoubleBlockModels(FBContent.BLOCK_FRAMED_VERTICAL_DOUBLE_STAIRS, registry, FramedVerticalDoubleStairsBlock.itemModelSource(), ClientUtils.IGNORE_SOLID);
         ClientUtils.replaceModels(FBContent.BLOCK_FRAMED_WALL_BOARD, registry, FramedWallBoardModel::new, ClientUtils.IGNORE_DEFAULT);

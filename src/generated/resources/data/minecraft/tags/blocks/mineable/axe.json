@@ -214,6 +214,9 @@
     "framedblocks_fabric:framed_table",
     "framedblocks_fabric:framed_chair",
     "framedblocks_fabric:framed_stool",
-    "framedblocks_fabric:framed_corbel"
+    "framedblocks_fabric:framed_corbel",
+    "framedblocks_fabric:framed_barrel",
+    "framedblocks_fabric:framed_crafting_table",
+    "framedblocks_fabric:framed_redstone_lamp"
   ]
 }

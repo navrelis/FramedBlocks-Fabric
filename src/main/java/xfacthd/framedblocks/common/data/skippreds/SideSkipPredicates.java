@@ -124,6 +124,8 @@ public final class SideSkipPredicates extends BlockTypeMap<SideSkipPredicate>
         put(BlockType.FRAMED_THICK_LATTICE, new ThickLatticeSkipPredicate());
         put(BlockType.FRAMED_CHEST, SideSkipPredicate.FALSE);
         put(BlockType.FRAMED_SECRET_STORAGE, SideSkipPredicate.FALSE);
+        put(BlockType.FRAMED_BARREL, SideSkipPredicate.FALSE);
+        put(BlockType.FRAMED_CRAFTING_TABLE, SideSkipPredicate.FALSE);
         put(BlockType.FRAMED_BARS, SideSkipPredicate.FALSE);
         put(BlockType.FRAMED_PANE, new PaneSkipPredicate());
         put(BlockType.FRAMED_HORIZONTAL_PANE, new HorizontalPaneSkipPredicate());
@@ -227,6 +229,7 @@ public final class SideSkipPredicates extends BlockTypeMap<SideSkipPredicate>
         put(BlockType.FRAMED_LARGE_INNER_PRISM_CORNER_SLOPE_PANEL, new LargeInnerPrismSlopePanelCornerSkipPredicate());
         put(BlockType.FRAMED_LARGE_INNER_PRISM_CORNER_SLOPE_PANEL_W, new LargeInnerPrismSlopePanelCornerWallSkipPredicate());
         put(BlockType.FRAMED_GLOWING_CUBE, SideSkipPredicate.FALSE);
+        put(BlockType.FRAMED_REDSTONE_LAMP, SideSkipPredicate.FALSE);
         put(BlockType.FRAMED_PYRAMID, SideSkipPredicate.FALSE);
         put(BlockType.FRAMED_PYRAMID_SLAB, SideSkipPredicate.FALSE);
         put(BlockType.FRAMED_TARGET, SideSkipPredicate.FALSE);

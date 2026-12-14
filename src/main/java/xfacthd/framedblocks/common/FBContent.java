@@ -309,6 +309,9 @@ public final class FBContent
     public static final RegistryObject<Block> BLOCK_FRAMED_CHAIR = registerBlock(FramedChairBlock::new, BlockType.FRAMED_CHAIR);
     public static final RegistryObject<Block> BLOCK_FRAMED_STOOL = registerBlock(FramedStoolBlock::new, BlockType.FRAMED_STOOL);
     public static final RegistryObject<Block> BLOCK_FRAMED_CORBEL = registerBlock(FramedWallMountedBlock::new, BlockType.FRAMED_CORBEL);
+    public static final RegistryObject<Block> BLOCK_FRAMED_BARREL = registerBlock(FramedBarrelBlock::new, BlockType.FRAMED_BARREL);
+    public static final RegistryObject<Block> BLOCK_FRAMED_CRAFTING_TABLE = registerBlock(FramedCraftingTableBlock::new, BlockType.FRAMED_CRAFTING_TABLE);
+    public static final RegistryObject<Block> BLOCK_FRAMED_REDSTONE_LAMP = registerBlock(FramedRedstoneLampBlock::new, BlockType.FRAMED_REDSTONE_LAMP);
     // endregion
 
     // region Items
@@ -388,6 +391,10 @@ public final class FBContent
     public static final RegisteredBE<FramedChestBlockEntity> blockEntityTypeFramedChest = createBlockEntityType(
             FramedChestBlockEntity::new,
             BlockType.FRAMED_CHEST
+    );
+    public static final DeferredBlockEntity<FramedBarrelBlockEntity> BE_TYPE_FRAMED_BARREL = registerBlockEntity(
+            FramedBarrelBlockEntity::new,
+            BlockType.FRAMED_BARREL
     );
     public static final RegisteredBE<FramedFlowerPotBlockEntity> BE_TYPE_FRAMED_FLOWER_POT = createBlockEntityType(
             FramedFlowerPotBlockEntity::new,

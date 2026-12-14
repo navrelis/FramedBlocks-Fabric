@@ -361,5 +361,9 @@
   "block.framedblocks_fabric.framed_stool": "Framed Stool",
   "block.framedblocks_fabric.framed_table": "Framed Table",
   "block.framedblocks_fabric.framed_wall_shelf": "Framed Wall Shelf",
-  "block.framedblocks_fabric.framed_window_frame": "Framed Window Frame"
+  "block.framedblocks_fabric.framed_window_frame": "Framed Window Frame",
+  "block.framedblocks_fabric.framed_barrel": "Framed Barrel",
+  "block.framedblocks_fabric.framed_crafting_table": "Framed Crafting Table",
+  "block.framedblocks_fabric.framed_redstone_lamp": "Framed Redstone Lamp",
+  "title.framedblocks_fabric.framed_barrel": "Framed Barrel"
 }
