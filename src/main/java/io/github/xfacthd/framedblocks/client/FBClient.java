@@ -102,7 +102,7 @@ import io.github.xfacthd.framedblocks.common.data.BlockType;
 import io.github.xfacthd.framedblocks.platform.client.ClientBlockEffects;
 import io.github.xfacthd.framedblocks.platform.client.ClientEffectsSetup;
 import io.github.xfacthd.framedblocks.platform.client.RenderingSetup;
-import io.github.xfacthd.framedblocks.platform.client.event.ExtractBlockOutlineRenderStateEvent;
+import io.github.xfacthd.framedblocks.platform.client.event.RenderBlockOutlineEvent;
 import io.github.xfacthd.framedblocks.platform.event.ModEvents;
 import io.github.xfacthd.framedblocks.platform.model.ModelEvent;
 import io.github.xfacthd.framedblocks.platform.net.NetworkSetup;
@@ -143,8 +143,8 @@ public final class FBClient implements ClientModInitializer
         ModEvents.addListener(ModelEvent.BakingCompleted.class, FBClient::onModelsLoaded);
         ModEvents.addListener(RegisterClientPayloadHandlersEvent.class, ClientNetworkHandler::onRegisterPayloadHandlers);
         // Posted by WorldRenderBridge (RenderingSetup#initWorldRendering). The indicator has to run after the outline renderer, also if the event was cancelled
-        ModEvents.addListener(ExtractBlockOutlineRenderStateEvent.class, BlockOutlineRenderer::onRenderBlockHighlight);
-        ModEvents.addListener(ExtractBlockOutlineRenderStateEvent.class, CollapsibleBlockIndicatorRenderer::onRenderBlockHighlight);
+        ModEvents.addListener(RenderBlockOutlineEvent.class, BlockOutlineRenderer::onRenderBlockHighlight);
+        ModEvents.addListener(RenderBlockOutlineEvent.class, CollapsibleBlockIndicatorRenderer::onRenderBlockHighlight);
 
         // Item model types, tint sources and special renderers are registered by RenderingSetup#initItemModels() (N-B2)
         registerMenuScreens();

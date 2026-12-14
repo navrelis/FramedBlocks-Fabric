@@ -103,7 +103,7 @@ final class BlockOverlayMetaCache
             edgeSprite = FluidSpriteCache.getSprite(overlay.edgeTexture());
 
             SpriteContents contents = edgeSprite.contents();
-            if (contents.isAnimated())
+            if (contents.getUniqueFrames().count() > 1)
             {
                 edgeHeight = (float) contents.getUniqueFrames()
                         .mapToDouble(frame -> computeSpriteHeight(contents, frame))

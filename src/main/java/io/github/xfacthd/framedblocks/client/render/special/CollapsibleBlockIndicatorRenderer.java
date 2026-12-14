@@ -8,7 +8,8 @@ import io.github.xfacthd.framedblocks.common.FBContent;
 import io.github.xfacthd.framedblocks.common.blockentity.special.FramedCollapsibleBlockEntity;
 import io.github.xfacthd.framedblocks.common.data.collapsible.HammerTarget;
 import io.github.xfacthd.framedblocks.common.data.collapsible.TargetCalculator;
-import io.github.xfacthd.framedblocks.platform.client.event.ExtractBlockOutlineRenderStateEvent;
+import io.github.xfacthd.framedblocks.platform.client.event.RenderBlockOutlineEvent;
+import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -26,8 +27,10 @@ public final class CollapsibleBlockIndicatorRenderer
 {
     private static final int LINE_COLOR = ARGB.color(153, 255, 0, 0);
 
-    public static void onRenderBlockHighlight(ExtractBlockOutlineRenderStateEvent event)
+    public static void onRenderBlockHighlight(RenderBlockOutlineEvent event)
     {
+        if (!event.isInTranslucentPass()) return;
+
         Player player = Objects.requireNonNull(Minecraft.getInstance().player);
         if (!player.getMainHandItem().is(FBContent.ITEM_FRAMED_HAMMER)) return;
 
@@ -41,36 +44,30 @@ public final class CollapsibleBlockIndicatorRenderer
         HammerTarget target = TargetCalculator.computeTarget(be, player, hit, true, 1F);
         if (target == null) return;
 
-        Vec3 offset = Vec3.atLowerCornerOf(pos).subtract(event.getCamera().position());
+        Vec3 offset = Vec3.atLowerCornerOf(pos).subtract(event.getCamera().getPosition());
         float[] vY = TargetCalculator.getVertexHeights(be, be.getCollapsedFace());
 
-        event.addCustomRenderer((renderState, buffer, poseStack, translucentPass, levelRenderState) ->
+        PoseStack poseStack = event.getPoseStack();
+        poseStack.pushPose();
+        poseStack.translate(offset.x + .5, offset.y + .5, offset.z + .5);
+        if (target.face() == Direction.DOWN)
         {
-            if (translucentPass)
-            {
-                poseStack.pushPose();
-                poseStack.translate(offset.x + .5, offset.y + .5, offset.z + .5);
-                if (target.face() == Direction.DOWN)
-                {
-                    poseStack.mulPose(Quaternions.XP_180);
-                }
-                else if (target.face() != Direction.UP)
-                {
-                    poseStack.mulPose(OutlineRenderer.YN_DIR[target.face().get2DDataValue()]);
-                    poseStack.mulPose(Quaternions.XP_90);
-                }
-                poseStack.translate(-.5, -.5, -.5);
+            poseStack.mulPose(Quaternions.XP_180);
+        }
+        else if (target.face() != Direction.UP)
+        {
+            poseStack.mulPose(OutlineRenderer.YN_DIR[target.face().get2DDataValue()]);
+            poseStack.mulPose(Quaternions.XP_90);
+        }
+        poseStack.translate(-.5, -.5, -.5);
 
-                OutlineRenderer.LineDrawer drawer = new BlockOutlineRenderer.DefaultLineDrawer(
-                        poseStack.last(), buffer.getBuffer(FramedRenderTypes.LINES_NO_DEPTH), LINE_COLOR
-                );
-                drawSectionOverlay(drawer, vY);
-                drawCornerMarkers(drawer, target.face(), target.pos(), vY);
+        OutlineRenderer.LineDrawer drawer = new BlockOutlineRenderer.DefaultLineDrawer(
+                poseStack.last(), event.getMultiBufferSource().getBuffer(FramedRenderTypes.LINES_NO_DEPTH), LINE_COLOR
+        );
+        drawSectionOverlay(drawer, vY);
+        drawCornerMarkers(drawer, target.face(), target.pos(), vY);
 
-                poseStack.popPose();
-            }
-            return false;
-        });
+        poseStack.popPose();
     }
 
     private static void drawSectionOverlay(OutlineRenderer.LineDrawer drawer, float[] vY)

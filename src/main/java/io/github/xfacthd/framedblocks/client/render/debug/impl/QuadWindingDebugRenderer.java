@@ -1,15 +1,16 @@
 package io.github.xfacthd.framedblocks.client.render.debug.impl;
 
+import io.github.xfacthd.framedblocks.api.block.blockentity.IFramedBlockEntity;
+import io.github.xfacthd.framedblocks.platform.model.ModelDataHelper;
+import io.github.xfacthd.framedblocks.platform.model.ModelHelper;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
-import io.github.xfacthd.framedblocks.api.block.blockentity.IFramedBlockEntity;
+import io.github.xfacthd.framedblocks.api.block.blockentity.FramedBlockEntity;
 import io.github.xfacthd.framedblocks.api.model.quad.QuadData;
 import io.github.xfacthd.framedblocks.api.render.debug.BlockDebugRenderer;
 import io.github.xfacthd.framedblocks.api.util.SingleBlockFakeLevel;
 import io.github.xfacthd.framedblocks.api.util.Triangle;
-import io.github.xfacthd.framedblocks.api.util.Utils;
 import io.github.xfacthd.framedblocks.common.config.DevToolsConfig;
-import io.github.xfacthd.framedblocks.platform.client.RenderStateData;
 import io.github.xfacthd.framedblocks.platform.model.ModelData;
 import io.github.xfacthd.framedblocks.platform.model.ModelDataHelper;
 import io.github.xfacthd.framedblocks.platform.model.ModelHelper;
@@ -21,11 +22,9 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.block.model.BlockModelPart;
 import net.minecraft.client.renderer.block.model.BlockStateModel;
-import net.minecraft.client.renderer.state.LevelRenderState;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
-import net.minecraft.util.context.ContextKey;
 import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
@@ -41,10 +40,9 @@ public class QuadWindingDebugRenderer implements BlockDebugRenderer<IFramedBlock
     private static final Direction[] DIRECTIONS = Arrays.copyOf(Direction.values(), 7);
     private static final int[] VERT_INDEX_COLORS = { 0xFFFFFFFF, 0xFFFF0000, 0xFF00FF00, 0xFF0000FF };
     private static final RandomSource RANDOM = RandomSource.create();
-    private static final ContextKey<QuadWindingRenderState> DATA_KEY = new ContextKey<>(Utils.id("quad_winding_debug_renderer"));
 
     @Override
-    public void extract(IFramedBlockEntity be, BlockHitResult blockHit, float partialTick, LevelRenderState renderState)
+    public void render(IFramedBlockEntity be, BlockHitResult blockHit, float partialTick, PoseStack poseStack, MultiBufferSource buffer, int light, int overlay)
     {
         BlockPos pos = be.getBlockPos();
         BlockState state = be.getBlockState();
@@ -57,22 +55,9 @@ public class QuadWindingDebugRenderer implements BlockDebugRenderer<IFramedBlock
 
         ModelData modelData = ModelDataHelper.get(Objects.requireNonNull(be.getLevel()), pos);
         BlockAndTintGetter level = SingleBlockFakeLevel.withoutRealLevel(state, modelData);
-
-        RenderStateData.set(renderState, DATA_KEY, new QuadWindingRenderState(level, state, pos, model, eyePos, viewVector, sneak));
-    }
-
-    @Override
-    public void render(LevelRenderState renderState, PoseStack poseStack, MultiBufferSource buffer, int light, int overlay)
-    {
-        QuadWindingRenderState renderData = RenderStateData.get(renderState, DATA_KEY);
-        if (renderData == null) return;
-
-        Vec3 eyePos = renderData.eyePos;
-        Vec3 viewVector = renderData.viewVector;
-        boolean sneak = renderData.sneak;
         Vector3f vertPos = new Vector3f();
         Vector3f vertNorm = new Vector3f();
-        for (BlockModelPart part : ModelHelper.collectParts(renderData.model, renderData.level, renderData.pos, renderData.state, RANDOM))
+        for (BlockModelPart part : ModelHelper.collectParts(model, level, pos, state, RANDOM))
         {
             for (Direction side : DIRECTIONS)
             {
@@ -141,14 +126,4 @@ public class QuadWindingDebugRenderer implements BlockDebugRenderer<IFramedBlock
     {
         return DevToolsConfig.VIEW.isQuadWindingDebugRendererEnabled();
     }
-
-    private record QuadWindingRenderState(
-            BlockAndTintGetter level,
-            BlockState state,
-            BlockPos pos,
-            BlockStateModel model,
-            Vec3 eyePos,
-            Vec3 viewVector,
-            boolean sneak
-    ) { }
 }

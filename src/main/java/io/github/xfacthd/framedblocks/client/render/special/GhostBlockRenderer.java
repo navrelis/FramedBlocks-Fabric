@@ -23,8 +23,6 @@ import io.github.xfacthd.framedblocks.api.util.SingleBlockFakeLevel;
 import io.github.xfacthd.framedblocks.api.util.Utils;
 import io.github.xfacthd.framedblocks.client.render.util.GhostVertexConsumer;
 import io.github.xfacthd.framedblocks.common.config.ClientConfig;
-import io.github.xfacthd.framedblocks.platform.client.RenderStateData;
-import io.github.xfacthd.framedblocks.platform.client.event.ExtractLevelRenderStateEvent;
 import io.github.xfacthd.framedblocks.platform.client.event.RenderLevelStageEvent;
 import io.github.xfacthd.framedblocks.platform.event.ModEvents;
 import io.github.xfacthd.framedblocks.platform.model.ModelData;
@@ -36,11 +34,9 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.block.model.BlockStateModel;
 import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.state.LevelRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
-import net.minecraft.util.context.ContextKey;
 import net.minecraft.Util;
 import net.minecraft.util.profiling.Profiler;
 import net.minecraft.util.profiling.ProfilerFiller;
@@ -87,9 +83,8 @@ public final class GhostBlockRenderer
             builders[i] = new ByteBufferBuilder(RenderType.TRANSIENT_BUFFER_SIZE);
         }
     });
-    private static final ContextKey<List<GhostRenderState>> DATA_KEY = new ContextKey<>(Utils.id("placement_preview"));
 
-    private static void onExtractRenderState(ExtractLevelRenderStateEvent event)
+    private static void onRenderLevelStage(RenderLevelStageEvent.AfterParticles event)
     {
         if (!ClientConfig.VIEW.showGhostBlocks())
         {
@@ -100,7 +95,11 @@ public final class GhostBlockRenderer
         profiler.push(DEBUG_NAME);
         try
         {
-            tryExtractGhostBlock(event.getRenderState(), profiler);
+            List<GhostRenderState> renderStates = tryExtractGhostBlock(profiler);
+            if (!renderStates.isEmpty())
+            {
+                render(event.getPoseStack(), renderStates, profiler);
+            }
         }
         catch (Throwable t)
         {
@@ -124,21 +123,21 @@ public final class GhostBlockRenderer
         }
     }
 
-    private static void tryExtractGhostBlock(LevelRenderState renderState, ProfilerFiller profiler)
+    private static List<GhostRenderState> tryExtractGhostBlock(ProfilerFiller profiler)
     {
         if (mc().player.isSpectator())
         {
-            return;
+            return List.of();
         }
         if (!(mc().hitResult instanceof BlockHitResult hit) || hit.getType() != HitResult.Type.BLOCK)
         {
-            return;
+            return List.of();
         }
 
         ItemStack stack = mc().player.getMainHandItem();
         if (stack.isEmpty())
         {
-            return;
+            return List.of();
         }
 
         GhostRenderBehaviour behaviour = RENDER_BEHAVIOURS.getOrDefault(stack.getItem(), DEFAULT_BEHAVIOUR);
@@ -151,7 +150,7 @@ public final class GhostBlockRenderer
         if (!behaviour.mayRender(stack, proxiedStack))
         {
             profiler.pop(); //may_render
-            return;
+            return List.of();
         }
         profiler.pop(); //may_render
 
@@ -169,10 +168,7 @@ public final class GhostBlockRenderer
                 break;
             }
         }
-        if (!renderStates.isEmpty())
-        {
-            RenderStateData.set(renderState, DATA_KEY, renderStates);
-        }
+        return renderStates;
     }
 
     private static boolean extractGhostBlock(
@@ -227,25 +223,14 @@ public final class GhostBlockRenderer
         return true;
     }
 
-    private static void onRenderLevelStage(RenderLevelStageEvent.AfterParticles event)
+    private static void render(PoseStack poseStack, List<GhostRenderState> renderStates, ProfilerFiller profiler)
     {
-        ProfilerFiller profiler = Profiler.get();
-        profiler.push(DEBUG_NAME);
-
-        List<GhostRenderState> renderStates = RenderStateData.get(event.getLevelRenderState(), DATA_KEY);
-        if (renderStates == null)
-        {
-            profiler.pop(); // DEBUG_NAME
-            return;
-        }
-
         profiler.push("setup_buffer");
         GhostBlockRenderConfig config = GhostBlockRenderConfig.get();
         LayerBuffers buffers = new LayerBuffers(config.getPipeline(), ClientConfig.VIEW.getGhostRenderOpacity());
         profiler.pop(); //setup_buffer
 
         profiler.push("render_all");
-        PoseStack poseStack = event.getPoseStack();
         for (GhostRenderState renderState : renderStates)
         {
             doRenderGhostBlock(buffers, poseStack, profiler, renderState);
@@ -268,8 +253,6 @@ public final class GhostBlockRenderer
             }
         }
         profiler.pop(); //upload
-
-        profiler.pop();
     }
 
     private static void doRenderGhostBlock(BlockVertexConsumerProvider buffers, PoseStack poseStack, ProfilerFiller profiler, GhostRenderState renderState)
@@ -277,7 +260,7 @@ public final class GhostBlockRenderer
         profiler.push("prepare");
         BlockPos pos = renderState.pos;
         BlockState state = renderState.state;
-        Vec3 offset = Vec3.atLowerCornerOf(pos).subtract(mc().gameRenderer.getMainCamera().position());
+        Vec3 offset = Vec3.atLowerCornerOf(pos).subtract(mc().gameRenderer.getMainCamera().getPosition());
         BlockAndTintGetter level = SingleBlockFakeLevel.atPos(mc().level, pos, state, renderState.modelData);
         profiler.pop(); //prepare
 
@@ -380,8 +363,7 @@ public final class GhostBlockRenderer
                 }
         ));
 
-        // Posted by WorldRenderBridge: END_EXTRACTION for the extraction, the particle pass mixin for AfterParticles
-        ModEvents.addListener(ExtractLevelRenderStateEvent.class, GhostBlockRenderer::onExtractRenderState);
+        // Posted by WorldRenderBridge: AFTER_TRANSLUCENT
         ModEvents.addListener(RenderLevelStageEvent.AfterParticles.class, GhostBlockRenderer::onRenderLevelStage);
     }
 

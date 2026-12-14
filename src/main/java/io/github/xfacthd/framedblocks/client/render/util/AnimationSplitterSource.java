@@ -1,10 +1,12 @@
 package io.github.xfacthd.framedblocks.client.render.util;
 
+import io.github.xfacthd.framedblocks.client.util.NoAnimationResourceMetadata;
 import com.mojang.blaze3d.platform.NativeImage;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.github.xfacthd.framedblocks.FramedBlocks;
+import io.github.xfacthd.framedblocks.client.util.NoAnimationResourceMetadata;
 import net.minecraft.client.renderer.texture.MissingTextureAtlasSprite;
 import net.minecraft.client.renderer.texture.SpriteContents;
 import net.minecraft.client.renderer.texture.atlas.SpriteResourceLoader;
@@ -14,7 +16,6 @@ import net.minecraft.client.resources.metadata.animation.AnimationFrame;
 import net.minecraft.client.resources.metadata.animation.AnimationMetadataSection;
 import net.minecraft.client.resources.metadata.animation.FrameSize;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.packs.metadata.MetadataSectionType;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.ResourceMetadata;
@@ -22,7 +23,6 @@ import net.minecraft.util.ExtraCodecs;
 
 import java.util.List;
 import java.util.Optional;
-import java.util.Set;
 
 public record AnimationSplitterSource(ResourceLocation resource, List<Frame> frames) implements SpriteSource
 {
@@ -34,18 +34,13 @@ public record AnimationSplitterSource(ResourceLocation resource, List<Frame> fra
     @Override
     public void run(ResourceManager mgr, Output out)
     {
-        run(mgr, out, Set.of());
-    }
-
-    public void run(ResourceManager mgr, Output out, Set<MetadataSectionType<?>> additionalMetadata)
-    {
         ResourceLocation texPath = TEXTURE_ID_CONVERTER.idToFile(resource);
         Optional<Resource> optResource = mgr.getResource(texPath);
         if (optResource.isPresent())
         {
             Resource res = optResource.get();
             LazyLoadedImage image = new LazyLoadedImage(texPath, res, frames.size());
-            frames.forEach(frame -> out.add(frame.outLoc, new FrameInstance(res, texPath, image, frame, additionalMetadata)));
+            frames.forEach(frame -> out.add(frame.outLoc, new FrameInstance(res, texPath, image, frame)));
         }
         else
         {
@@ -67,13 +62,7 @@ public record AnimationSplitterSource(ResourceLocation resource, List<Frame> fra
         ).apply(inst, Frame::new));
     }
 
-    public record FrameInstance(
-            Resource resource,
-            ResourceLocation texPath,
-            LazyLoadedImage lazyImage,
-            Frame frame,
-            Set<MetadataSectionType<?>> additionalMetadata
-    ) implements SpriteSource.SpriteSupplier
+    public record FrameInstance(Resource resource, ResourceLocation texPath, LazyLoadedImage lazyImage, Frame frame) implements SpriteSupplier
     {
         @Override
         public SpriteContents apply(SpriteResourceLoader loader)
@@ -103,8 +92,7 @@ public record AnimationSplitterSource(ResourceLocation resource, List<Frame> fra
 
                 NativeImage imageOut = new NativeImage(NativeImage.Format.RGBA, frameW, frameH, false);
                 image.copyRect(imageOut, srcX, srcY, 0, 0, frameW, frameH, false, false);
-                List<MetadataSectionType.WithValue<?>> metaSections = srcMeta.getTypedSections(additionalMetadata);
-                return new SpriteContents(frame.outLoc, new FrameSize(frameW, frameH), imageOut, Optional.empty(), metaSections);
+                return new SpriteContents(frame.outLoc, new FrameSize(frameW, frameH), imageOut, new NoAnimationResourceMetadata(srcMeta));
             }
             catch (Exception e)
             {

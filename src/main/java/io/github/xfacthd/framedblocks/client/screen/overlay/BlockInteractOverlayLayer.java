@@ -9,14 +9,15 @@ import io.github.xfacthd.framedblocks.platform.event.ModEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
-import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
+import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
+import net.fabricmc.fabric.api.resource.SimpleSynchronousResourceReloadListener;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.resources.ResourceManager;
-import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
+import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.world.entity.player.Player;
 
 import java.util.ArrayList;
@@ -66,9 +67,20 @@ public final class BlockInteractOverlayLayer implements HudElement
         // below all screens, same as with NeoForge. The call site of the player list is only reached while the HUD is
         // visible, which the layer checks as well
         HudElementRegistry.attachElementAfter(VanillaHudElements.PLAYER_LIST, Utils.id("block_interact"), new BlockInteractOverlayLayer());
-        ResourceLoader.get(PackType.CLIENT_RESOURCES).registerReloader(
-                LISTENER_ID, (ResourceManagerReloadListener) BlockInteractOverlayLayer::onResourceReload
-        );
+        ResourceManagerHelper.get(PackType.CLIENT_RESOURCES).registerReloadListener(new SimpleSynchronousResourceReloadListener()
+        {
+            @Override
+            public ResourceLocation getFabricId()
+            {
+                return LISTENER_ID;
+            }
+
+            @Override
+            public void onResourceManagerReload(ResourceManager manager)
+            {
+                BlockInteractOverlayLayer.onResourceReload(manager);
+            }
+        });
     }
 
     private static void init()

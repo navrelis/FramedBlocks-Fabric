@@ -1,9 +1,10 @@
 package io.github.xfacthd.framedblocks.client.render.block;
 
+import net.minecraft.world.level.block.SignBlock;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
-import net.minecraft.world.level.block.SignBlock;
+import net.minecraft.world.level.block.state.BlockState;
 import org.joml.Vector3f;
 
 public final class FramedHangingSignRenderer extends FramedSignRenderer
@@ -17,7 +18,7 @@ public final class FramedHangingSignRenderer extends FramedSignRenderer
     }
 
     @Override
-    protected void applyTransforms(PoseStack poseStack, float yRot, boolean standing)
+    protected void applyTransforms(PoseStack poseStack, float yRot, BlockState state)
     {
         poseStack.translate(0.5D, 0.9375D, 0.5D);
         poseStack.mulPose(Axis.YP.rotationDegrees(yRot));

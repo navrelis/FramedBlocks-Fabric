@@ -13,16 +13,13 @@ import io.github.xfacthd.framedblocks.common.blockentity.special.FramedCollapsib
 import io.github.xfacthd.framedblocks.common.config.DevToolsConfig;
 import io.github.xfacthd.framedblocks.common.data.collapsible.DebugInfo;
 import io.github.xfacthd.framedblocks.common.data.collapsible.TargetCalculator;
-import io.github.xfacthd.framedblocks.platform.client.RenderStateData;
 import net.minecraft.Optionull;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.state.LevelRenderState;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.util.context.ContextKey;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
@@ -33,7 +30,6 @@ import java.util.Objects;
 public final class CollapsibleBlockDebugRenderer implements BlockDebugRenderer<FramedCollapsibleBlockEntity>
 {
     public static final CollapsibleBlockDebugRenderer INSTANCE = new CollapsibleBlockDebugRenderer();
-    private static final ContextKey<DebugInfo> DATA_KEY = new ContextKey<>(Utils.id("collapsible_block_debug_renderer"));
     private static final float VERT_TEXT_SCALE = 16F;
     private static final float TARGET_TEXT_SCALE = 64F;
     private static final int TARGET_COLOR = 0xFF404040;
@@ -41,17 +37,12 @@ public final class CollapsibleBlockDebugRenderer implements BlockDebugRenderer<F
     private CollapsibleBlockDebugRenderer() { }
 
     @Override
-    public void extract(FramedCollapsibleBlockEntity be, BlockHitResult blockHit, float partialTick, LevelRenderState renderState)
+    public void render(
+            FramedCollapsibleBlockEntity be, BlockHitResult blockHit, float partialTick, PoseStack poseStack, MultiBufferSource buffer, int light, int overlay
+    )
     {
         Player player = Objects.requireNonNull(Minecraft.getInstance().player);
-        DebugInfo debugInfo = TargetCalculator.computeDebugInfo(be, player, blockHit, partialTick);
-        RenderStateData.set(renderState, DATA_KEY, debugInfo);
-    }
-
-    @Override
-    public void render(LevelRenderState renderState, PoseStack poseStack, MultiBufferSource buffer, int light, int overlay)
-    {
-        DebugInfo data = RenderStateData.get(renderState, DATA_KEY);
+        DebugInfo data = TargetCalculator.computeDebugInfo(be, player, blockHit, partialTick);
         if (data == null) return;
 
         poseStack.pushPose();

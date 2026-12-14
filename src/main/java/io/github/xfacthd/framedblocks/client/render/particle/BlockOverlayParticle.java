@@ -6,7 +6,6 @@ import io.github.xfacthd.framedblocks.common.particle.BlockOverlayParticleOption
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.ParticleProvider;
-import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
 
 public final class BlockOverlayParticle extends BlockAtlasSpriteParticle
@@ -36,8 +35,7 @@ public final class BlockOverlayParticle extends BlockAtlasSpriteParticle
                 double z,
                 double sx,
                 double sy,
-                double sz,
-                RandomSource random
+                double sz
         )
         {
             return new BlockOverlayParticle(level, x, y, z, sx, sy, sz, options.overlay().value());

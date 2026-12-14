@@ -41,8 +41,7 @@ public final class SpinningItemPictureInPictureRenderer extends PictureInPicture
 
         GameRenderer gameRenderer = Minecraft.getInstance().gameRenderer;
         gameRenderer.getLighting().setupFor(Lighting.Entry.ITEMS_FLAT);
-        renderState.submit(poseStack, gameRenderer.getSubmitNodeStorage(), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, 0);
-        gameRenderer.getFeatureRenderDispatcher().renderAllFeatures();
+        renderState.render(poseStack, bufferSource, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
 
         lastModelIdentity = renderState.getModelIdentity();
         lastRotY = state.rotY;

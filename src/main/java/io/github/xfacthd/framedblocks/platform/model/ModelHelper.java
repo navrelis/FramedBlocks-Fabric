@@ -27,7 +27,7 @@ import net.minecraft.client.resources.model.ModelManager;
 import net.minecraft.client.resources.model.WeightedVariants;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.data.AtlasIds;
+import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.TriState;
 import net.minecraft.world.level.BlockAndTintGetter;
@@ -457,8 +457,8 @@ public final class ModelHelper
         if (finder == null)
         {
             finder = Minecraft.getInstance()
-                    .getAtlasManager()
-                    .getAtlasOrThrow(AtlasIds.BLOCKS)
+                    .getModelManager()
+                    .getAtlas(TextureAtlas.LOCATION_BLOCKS)
                     .spriteFinder();
             finders[0] = finder;
         }

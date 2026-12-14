@@ -16,7 +16,7 @@ import net.minecraft.client.renderer.item.ItemStackRenderState;
 import net.minecraft.client.renderer.special.SpecialModelRenderer;
 import net.minecraft.client.renderer.special.SpecialModelRenderers;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.entity.ItemOwner;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.Nullable;
@@ -39,7 +39,7 @@ public final class TankItemModel<T> extends AbstractFramedBlockItemModel
             ItemModelResolver resolver,
             ItemDisplayContext ctx,
             @Nullable ClientLevel level,
-            @Nullable ItemOwner owner,
+            @Nullable LivingEntity owner,
             int seed
     )
     {
@@ -81,7 +81,7 @@ public final class TankItemModel<T> extends AbstractFramedBlockItemModel
         @Override
         public ItemModel bake(BakingContext ctx)
         {
-            SpecialModelRenderer<?> renderer = specialModel.bake(ctx);
+            SpecialModelRenderer<?> renderer = specialModel.bake(ctx.entityModelSet());
             if (renderer != null)
             {
                 return new TankItemModel<>(base.bake(ctx), renderer);

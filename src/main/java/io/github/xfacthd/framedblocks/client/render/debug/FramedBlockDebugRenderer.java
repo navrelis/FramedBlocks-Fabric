@@ -1,24 +1,22 @@
 package io.github.xfacthd.framedblocks.client.render.debug;
 
-import com.google.common.collect.Sets;
 import com.mojang.blaze3d.vertex.PoseStack;
 import io.github.xfacthd.framedblocks.api.block.blockentity.IFramedBlockEntity;
 import io.github.xfacthd.framedblocks.api.render.debug.AttachDebugRenderersEvent;
 import io.github.xfacthd.framedblocks.api.render.debug.BlockDebugRenderer;
+import io.github.xfacthd.framedblocks.common.config.DevToolsConfig;
+import it.unimi.dsi.fastutil.objects.ReferenceOpenHashSet;
 import io.github.xfacthd.framedblocks.api.util.Utils;
-import io.github.xfacthd.framedblocks.platform.client.RenderStateData;
-import io.github.xfacthd.framedblocks.platform.client.event.ExtractLevelRenderStateEvent;
 import io.github.xfacthd.framedblocks.platform.client.event.RenderLevelStageEvent;
 import io.github.xfacthd.framedblocks.platform.event.ModEvents;
-import it.unimi.dsi.fastutil.objects.ReferenceOpenHashSet;
+import net.minecraft.client.Camera;
+import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.state.LevelRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
-import net.minecraft.util.context.ContextKey;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
@@ -33,21 +31,16 @@ public final class FramedBlockDebugRenderer
 {
     private static final Map<BlockEntityType<?>, Set<BlockDebugRenderer<? extends IFramedBlockEntity>>> RENDERERS_BY_TYPE = new IdentityHashMap<>();
     private static final Set<BlockDebugRenderer<?>> RENDERERS = new ReferenceOpenHashSet<>();
-    private static final ContextKey<DebugRenderState> DATA_KEY = new ContextKey<>(Utils.id("debug_renderers"));
 
     @SuppressWarnings("unchecked")
-    private static void onExtractRenderState(ExtractLevelRenderStateEvent event)
+    private static void onRenderLevelStage(RenderLevelStageEvent.AfterEntities event)
     {
-        Set<BlockDebugRenderer<?>> activeRenderers = new ReferenceOpenHashSet<>();
+        boolean anyEnabled = false;
         for (BlockDebugRenderer<?> renderer : RENDERERS)
         {
-            if (renderer.isEnabled())
-            {
-                activeRenderers.add(renderer);
-            }
+            anyEnabled |= renderer.isEnabled();
         }
-
-        if (activeRenderers.isEmpty()) return;
+        if (!anyEnabled) return;
 
         HitResult hit = Minecraft.getInstance().hitResult;
         if (!(hit instanceof BlockHitResult blockHit)) return;
@@ -59,35 +52,22 @@ public final class FramedBlockDebugRenderer
         Set<BlockDebugRenderer<?>> renderers = RENDERERS_BY_TYPE.get(be.getType());
         if (renderers == null || renderers.isEmpty()) return;
 
-        renderers = Set.copyOf(Sets.intersection(renderers, activeRenderers));
-
-        LevelRenderState renderState = event.getRenderState();
-        float partialTick = event.getDeltaTracker().getGameTimeDeltaPartialTick(false);
-        for (BlockDebugRenderer<?> renderer : renderers)
-        {
-            //noinspection NullableProblems - IDEA's nullability checks are broken
-            ((BlockDebugRenderer<IFramedBlockEntity>) renderer).extract(be, blockHit, partialTick, renderState);
-        }
-        RenderStateData.set(renderState, DATA_KEY, new DebugRenderState(pos, renderers));
-    }
-
-    private static void onRenderLevelStage(RenderLevelStageEvent.AfterEntities event)
-    {
-        LevelRenderState levelRenderState = event.getLevelRenderState();
-        DebugRenderState renderState = RenderStateData.get(levelRenderState, DATA_KEY);
-        if (renderState == null) return;
-
+        DeltaTracker delta = event.getPartialTick();
+        Camera camera = event.getCamera();
         PoseStack poseStack = event.getPoseStack();
 
-        Vec3 offset = Vec3.atLowerCornerOf(renderState.pos).subtract(levelRenderState.cameraRenderState.pos);
+        Vec3 offset = Vec3.atLowerCornerOf(pos).subtract(camera.getPosition());
         poseStack.pushPose();
         poseStack.translate(offset.x, offset.y, offset.z);
 
+        float partialTick = delta.getGameTimeDeltaPartialTick(false);
         MultiBufferSource.BufferSource buffer = Minecraft.getInstance().renderBuffers().bufferSource();
-        for (BlockDebugRenderer<?> renderer : renderState.renderers)
+        for (BlockDebugRenderer<? extends IFramedBlockEntity> renderer : renderers)
         {
+            if (!renderer.isEnabled()) continue;
+
             poseStack.pushPose();
-            renderer.render(levelRenderState, poseStack, buffer, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+            ((BlockDebugRenderer<IFramedBlockEntity>) renderer).render(be, blockHit, partialTick, poseStack, buffer, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
             poseStack.popPose();
         }
         poseStack.popPose();
@@ -104,12 +84,8 @@ public final class FramedBlockDebugRenderer
             RENDERERS.add(renderer);
         }));
 
-        // Posted by WorldRenderBridge: END_EXTRACTION and AFTER_ENTITIES
-        ModEvents.addListener(ExtractLevelRenderStateEvent.class, FramedBlockDebugRenderer::onExtractRenderState);
         ModEvents.addListener(RenderLevelStageEvent.AfterEntities.class, FramedBlockDebugRenderer::onRenderLevelStage);
     }
-
-    private record DebugRenderState(BlockPos pos, Set<BlockDebugRenderer<?>> renderers) { }
 
     private FramedBlockDebugRenderer() { }
 }

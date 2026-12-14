@@ -1,5 +1,6 @@
 package io.github.xfacthd.framedblocks.client.render.debug.impl;
 
+import io.github.xfacthd.framedblocks.client.render.util.FramedRenderTypes;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
@@ -9,41 +10,42 @@ import io.github.xfacthd.framedblocks.api.block.cache.StateCache;
 import io.github.xfacthd.framedblocks.api.block.doubleblock.CamoGetter;
 import io.github.xfacthd.framedblocks.api.render.Quaternions;
 import io.github.xfacthd.framedblocks.api.render.debug.BlockDebugRenderer;
-import io.github.xfacthd.framedblocks.api.util.Utils;
-import io.github.xfacthd.framedblocks.client.render.util.FramedRenderTypes;
+import io.github.xfacthd.framedblocks.api.util.ClientUtils;
 import io.github.xfacthd.framedblocks.common.config.DevToolsConfig;
-import io.github.xfacthd.framedblocks.platform.client.RenderStateData;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.state.LevelRenderState;
+import net.minecraft.client.renderer.Sheets;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.client.renderer.texture.TextureAtlas;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.Direction;
-import net.minecraft.util.context.ContextKey;
 import net.minecraft.world.phys.BlockHitResult;
 
 public class ConnectionPredicateDebugRenderer implements BlockDebugRenderer<IFramedBlockEntity>
 {
     public static final ConnectionPredicateDebugRenderer INSTANCE = new ConnectionPredicateDebugRenderer();
-    private static final ContextKey<ConnectionPredicateRenderState> DATA_KEY = new ContextKey<>(Utils.id("con_pred_debug_renderer"));
+
+    private static float dummyU0 = 0F;
+    private static float dummyU1 = 1F;
+    private static float dummyV0 = 0F;
+    private static float dummyV1 = 1F;
 
     private ConnectionPredicateDebugRenderer() { }
 
     @Override
-    public void extract(IFramedBlockEntity be, BlockHitResult blockHit, float partialTick, LevelRenderState renderState)
+    public void render(
+            IFramedBlockEntity be,
+            BlockHitResult blockHit,
+            float partialTick,
+            PoseStack poseStack,
+            MultiBufferSource buffer,
+            int light,
+            int overlay
+    )
     {
-        Direction face = blockHit.getDirection();
-        StateCache cache = be.getBlockState().framedblocks$getCache();
-        RenderStateData.set(renderState, DATA_KEY, new ConnectionPredicateRenderState(face, cache));
-    }
-
-    @Override
-    public void render(LevelRenderState renderState, PoseStack poseStack, MultiBufferSource buffer, int light, int overlay)
-    {
-        ConnectionPredicateRenderState data = RenderStateData.get(renderState, DATA_KEY);
-        if (data == null) return;
-
         poseStack.translate(.5, .5, .5);
 
-        Direction face = data.face;
-        StateCache cache = data.cache;
+        Direction face = blockHit.getDirection();
+        StateCache cache = be.getBlockState().framedblocks$getCache();
         switch (face)
         {
             case UP ->
@@ -154,6 +156,4 @@ public class ConnectionPredicateDebugRenderer implements BlockDebugRenderer<IFra
     {
         return DevToolsConfig.VIEW.isConnectionDebugRendererEnabled();
     }
-
-    private record ConnectionPredicateRenderState(Direction face, StateCache cache) { }
 }

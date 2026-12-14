@@ -17,7 +17,7 @@ import org.lwjgl.glfw.GLFW;
 
 public final class KeyMappings
 {
-    public static final KeyMapping.Category KEY_CATEGORY = KeyMapping.Category.register(Utils.id("main"));
+    public static final String KEY_CATEGORY = "key.category." + FramedConstants.MOD_ID + ".main";
     public static final Lazy<KeyMapping> KEYMAPPING_UPDATE_CULLING = makeKeyMapping("update_cull", GLFW.GLFW_KEY_F9);
     public static final Lazy<KeyMapping> KEYMAPPING_WIPE_CACHE = makeKeyMapping("wipe_cache", -1);
 

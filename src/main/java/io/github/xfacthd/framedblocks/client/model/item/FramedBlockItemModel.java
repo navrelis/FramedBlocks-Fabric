@@ -54,7 +54,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.entity.ItemOwner;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockAndTintGetter;
@@ -107,7 +107,7 @@ public final class FramedBlockItemModel extends AbstractFramedBlockItemModel
             ItemModelResolver resolver,
             ItemDisplayContext ctx,
             @Nullable ClientLevel level,
-            @Nullable ItemOwner owner,
+            @Nullable LivingEntity owner,
             int seed
     )
     {
@@ -201,7 +201,7 @@ public final class FramedBlockItemModel extends AbstractFramedBlockItemModel
                             // secondary (negative) tint indices of double blocks which FRAPI would not tint on items
                             quad = bakeTint(quad, tintProvider, stack, camos, tintValues);
                         }
-                        if (quad.sprite().contents().isAnimated())
+                        if (quad.sprite().contents().getUniqueFrames().count() > 1)
                         {
                             animated = true;
                         }

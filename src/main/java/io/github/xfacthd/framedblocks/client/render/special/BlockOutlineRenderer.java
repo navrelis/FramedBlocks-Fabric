@@ -12,14 +12,16 @@ import io.github.xfacthd.framedblocks.api.render.outline.RegisterOutlineRenderer
 import io.github.xfacthd.framedblocks.api.render.outline.SimpleOutlineRenderer;
 import io.github.xfacthd.framedblocks.common.config.ClientConfig;
 import io.github.xfacthd.framedblocks.common.config.DevToolsConfig;
-import io.github.xfacthd.framedblocks.platform.client.event.ExtractBlockOutlineRenderStateEvent;
+import io.github.xfacthd.framedblocks.platform.client.event.RenderBlockOutlineEvent;
 import io.github.xfacthd.framedblocks.platform.event.ModEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.state.BlockOutlineRenderState;
+import net.minecraft.client.renderer.ItemBlockRenderTypes;
+import net.minecraft.client.renderer.ShapeRenderer;
+import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.CommonColors;
 import net.minecraft.util.Mth;
@@ -40,7 +42,7 @@ public final class BlockOutlineRenderer
     private static final Map<IBlockType, OutlineRenderer<?>> OUTLINE_RENDERERS = new IdentityHashMap<>();
     private static final Set<IBlockType> ERRORED_TYPES = new HashSet<>();
 
-    public static void onRenderBlockHighlight(ExtractBlockOutlineRenderStateEvent event)
+    public static void onRenderBlockHighlight(RenderBlockOutlineEvent event)
     {
         if (!ClientConfig.VIEW.useFancySelectionBoxes() && !DevToolsConfig.VIEW.isOcclusionShapeDebugRenderingEnabled())
         {
@@ -62,13 +64,20 @@ public final class BlockOutlineRenderer
             {
                 newState = newState.setValue(FramedProperties.SOLID, true);
             }
-            event.getLevelRenderState().blockOutlineRenderState = new BlockOutlineRenderState(
-                    result.getBlockPos(),
-                    event.isInTranslucentPass(),
-                    event.isHighContrast(),
-                    newState.getOcclusionShape()
-            );
-            event.setCanceled(true);
+            if (event.isInTranslucentPass() == isTranslucent(state))
+            {
+                Vec3 offset = Vec3.atLowerCornerOf(result.getBlockPos()).subtract(event.getCamera().getPosition());
+                VoxelShape shape = newState.getOcclusionShape();
+                if (event.isHighContrast())
+                {
+                    VertexConsumer builder = event.getMultiBufferSource().getBuffer(RenderType.secondaryBlockOutline());
+                    ShapeRenderer.renderShape(event.getPoseStack(), builder, shape, offset.x, offset.y, offset.z, CommonColors.BLACK);
+                }
+                VertexConsumer builder = event.getMultiBufferSource().getBuffer(RenderType.lines());
+                int color = event.isHighContrast() ? CommonColors.HIGH_CONTRAST_DIAMOND : DEFAULT_LINE_COLOR;
+                ShapeRenderer.renderShape(event.getPoseStack(), builder, shape, offset.x, offset.y, offset.z, color);
+                event.setCanceled(true);
+            }
             return;
         }
 
@@ -85,30 +94,33 @@ public final class BlockOutlineRenderer
                 return;
             }
 
-            Object data = renderer.extractOutlineData(state, level, result.getBlockPos());
-            if (data == null) return;
-
-            Vec3 offset = Vec3.atLowerCornerOf(result.getBlockPos()).subtract(event.getCamera().position());
-            boolean highContrast = event.isHighContrast();
-            event.addCustomRenderer((renderState, buffer, poseStack, translucentPass, levelRenderState) ->
+            if (event.isInTranslucentPass() == isTranslucent(state))
             {
-                if (translucentPass == renderState.isTranslucent())
-                {
-                    poseStack.pushPose();
-                    poseStack.translate(offset.x, offset.y, offset.z);
-                    poseStack.translate(.5, .5, .5);
-                    renderer.rotateMatrix(poseStack, state);
-                    poseStack.translate(-.5, -.5, -.5);
+                Object data = renderer.extractOutlineData(state, level, result.getBlockPos());
+                if (data == null) return;
 
-                    AbstractLineDrawer drawer = createDrawer(poseStack.last(), buffer, highContrast);
-                    renderer.draw(state, data, drawer);
-                    drawer.finish();
+                PoseStack poseStack = event.getPoseStack();
+                Vec3 offset = Vec3.atLowerCornerOf(result.getBlockPos()).subtract(event.getCamera().getPosition());
 
-                    poseStack.popPose();
-                }
-                return true;
-            });
+                poseStack.pushPose();
+                poseStack.translate(offset.x, offset.y, offset.z);
+                poseStack.translate(.5, .5, .5);
+                renderer.rotateMatrix(poseStack, state);
+                poseStack.translate(-.5, -.5, -.5);
+
+                AbstractLineDrawer drawer = createDrawer(poseStack.last(), event.getMultiBufferSource(), event.isHighContrast());
+                renderer.draw(state, data, drawer);
+                drawer.finish();
+
+                poseStack.popPose();
+            }
+            event.setCanceled(true);
         }
+    }
+
+    private static boolean isTranslucent(BlockState state)
+    {
+        return ItemBlockRenderTypes.getChunkRenderType(state).sortOnUpload();
     }
 
     @Nullable

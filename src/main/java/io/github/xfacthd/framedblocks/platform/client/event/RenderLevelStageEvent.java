@@ -1,29 +1,26 @@
 package io.github.xfacthd.framedblocks.platform.client.event;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.minecraft.client.renderer.state.LevelRenderState;
+import net.minecraft.client.Camera;
+import net.minecraft.client.DeltaTracker;
 
 /**
  * Stand-in for NeoForge's {@code RenderLevelStageEvent} and the stages used by FramedBlocks.
- * Fabric counterparts: {@code WorldRenderEvents.AFTER_ENTITIES} and, for {@link AfterParticles}, none
- * (see the port map, risk 1 / section 3.1)
+ * Fabric counterparts: {@code WorldRenderEvents.AFTER_ENTITIES} and {@code WorldRenderEvents.AFTER_TRANSLUCENT}
  * <p>
  * Owner: N-B3 (posts the events through {@link io.github.xfacthd.framedblocks.platform.event.ModEvents})
  */
 public abstract class RenderLevelStageEvent
 {
-    private final LevelRenderState levelRenderState;
     private final PoseStack poseStack;
+    private final Camera camera;
+    private final DeltaTracker partialTick;
 
-    private RenderLevelStageEvent(LevelRenderState levelRenderState, PoseStack poseStack)
+    private RenderLevelStageEvent(PoseStack poseStack, Camera camera, DeltaTracker partialTick)
     {
-        this.levelRenderState = levelRenderState;
         this.poseStack = poseStack;
-    }
-
-    public LevelRenderState getLevelRenderState()
-    {
-        return levelRenderState;
+        this.camera = camera;
+        this.partialTick = partialTick;
     }
 
     public PoseStack getPoseStack()
@@ -31,19 +28,29 @@ public abstract class RenderLevelStageEvent
         return poseStack;
     }
 
+    public Camera getCamera()
+    {
+        return camera;
+    }
+
+    public DeltaTracker getPartialTick()
+    {
+        return partialTick;
+    }
+
     public static final class AfterEntities extends RenderLevelStageEvent
     {
-        public AfterEntities(LevelRenderState levelRenderState, PoseStack poseStack)
+        public AfterEntities(PoseStack poseStack, Camera camera, DeltaTracker partialTick)
         {
-            super(levelRenderState, poseStack);
+            super(poseStack, camera, partialTick);
         }
     }
 
     public static final class AfterParticles extends RenderLevelStageEvent
     {
-        public AfterParticles(LevelRenderState levelRenderState, PoseStack poseStack)
+        public AfterParticles(PoseStack poseStack, Camera camera, DeltaTracker partialTick)
         {
-            super(levelRenderState, poseStack);
+            super(poseStack, camera, partialTick);
         }
     }
 }

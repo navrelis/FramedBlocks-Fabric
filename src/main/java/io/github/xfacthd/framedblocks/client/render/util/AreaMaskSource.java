@@ -15,7 +15,6 @@ import net.minecraft.client.renderer.texture.atlas.sources.LazyLoadedImage;
 import net.minecraft.client.resources.metadata.animation.AnimationMetadataSection;
 import net.minecraft.client.resources.metadata.animation.FrameSize;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.packs.metadata.MetadataSectionType;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.ResourceMetadata;
@@ -64,11 +63,6 @@ public record AreaMaskSource(
     @Override
     public void run(ResourceManager manager, Output out)
     {
-        run(manager, out, Set.of());
-    }
-
-    public void run(ResourceManager manager, Output out, Set<MetadataSectionType<?>> additionalMetadata)
-    {
         ResourceLocation srcPath = TEXTURE_ID_CONVERTER.idToFile(resource);
         Optional<Resource> optSource = manager.getResource(srcPath);
         if (optSource.isEmpty())
@@ -79,7 +73,7 @@ public record AreaMaskSource(
 
         Resource srcRes = optSource.get();
         Rect2i rect = new Rect2i(x, y, w - 1, h - 1);
-        out.add(sprite, new AreaMaskInstance(srcPath, srcRes, new LazyLoadedImage(srcPath, srcRes, 1), rect, offX, offY, sprite, additionalMetadata));
+        out.add(sprite, new AreaMaskInstance(srcPath, srcRes, new LazyLoadedImage(srcPath, srcRes, 1), rect, offX, offY, sprite));
     }
 
     @Override
@@ -95,8 +89,7 @@ public record AreaMaskSource(
             Rect2i rect,
             int offX,
             int offY,
-            ResourceLocation sprite,
-            Set<MetadataSectionType<?>> additionalMetadata
+            ResourceLocation sprite
     ) implements SpriteSource.SpriteSupplier
     {
         @Override
@@ -123,8 +116,7 @@ public record AreaMaskSource(
                 NativeImage imageOut = new NativeImage(NativeImage.Format.RGBA, source.getWidth(), source.getHeight(), false);
                 List<FrameInfo> frames = collectFrames(source, frameSize, sourceAnim);
                 buildOutputImage(frames, source, rect, offX, offY, imageOut, frameSize);
-                List<MetadataSectionType.WithValue<?>> metadata = srcMeta.getTypedSections(additionalMetadata);
-                return new SpriteContents(sprite, frameSize, imageOut, Optional.ofNullable(sourceAnim), metadata);
+                return new SpriteContents(sprite, frameSize, imageOut, srcMeta);
             }
             catch (Exception e)
             {

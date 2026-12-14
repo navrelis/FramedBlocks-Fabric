@@ -8,7 +8,6 @@ import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.ParticleProvider;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.LightTexture;
-import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
 import org.jspecify.annotations.Nullable;
@@ -49,8 +48,7 @@ public final class FluidSpriteParticle extends BlockAtlasSpriteParticle
                 double z,
                 double sx,
                 double sy,
-                double sz,
-                RandomSource random
+                double sz
         )
         {
             if (options.fluid() != Fluids.EMPTY)

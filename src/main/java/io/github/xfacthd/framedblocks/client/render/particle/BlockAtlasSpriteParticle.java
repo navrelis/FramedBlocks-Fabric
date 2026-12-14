@@ -2,11 +2,12 @@ package io.github.xfacthd.framedblocks.client.render.particle;
 
 import io.github.xfacthd.framedblocks.api.util.ClientUtils;
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.client.particle.SingleQuadParticle;
+import net.minecraft.client.particle.ParticleRenderType;
+import net.minecraft.client.particle.TextureSheetParticle;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 
-public abstract class BlockAtlasSpriteParticle extends SingleQuadParticle
+public abstract class BlockAtlasSpriteParticle extends TextureSheetParticle
 {
     protected final BlockPos pos;
     private final float uo;
@@ -23,7 +24,8 @@ public abstract class BlockAtlasSpriteParticle extends SingleQuadParticle
             ResourceLocation sprite
     )
     {
-        super(level, x, y, z, xSpeed, ySpeed, zSpeed, ClientUtils.getBlockSprite(sprite));
+        super(level, x, y, z, xSpeed, ySpeed, zSpeed);
+        setSprite(ClientUtils.getBlockSprite(sprite));
         this.pos = BlockPos.containing(x, y, z);
         this.gravity = 1F;
         this.quadSize /= 2F;
@@ -32,9 +34,9 @@ public abstract class BlockAtlasSpriteParticle extends SingleQuadParticle
     }
 
     @Override
-    public Layer getLayer()
+    public ParticleRenderType getRenderType()
     {
-        return Layer.TERRAIN;
+        return ParticleRenderType.TERRAIN_SHEET;
     }
 
     @Override

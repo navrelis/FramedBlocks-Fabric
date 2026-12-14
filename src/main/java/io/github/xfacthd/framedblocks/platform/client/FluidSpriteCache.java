@@ -1,8 +1,7 @@
 package io.github.xfacthd.framedblocks.platform.client;
 
-import net.minecraft.client.Minecraft;
+import io.github.xfacthd.framedblocks.api.util.ClientUtils;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.data.AtlasIds;
 import net.minecraft.resources.ResourceLocation;
 
 /**
@@ -14,7 +13,7 @@ public final class FluidSpriteCache
 {
     public static TextureAtlasSprite getSprite(ResourceLocation id)
     {
-        return Minecraft.getInstance().getAtlasManager().getAtlasOrThrow(AtlasIds.BLOCKS).getSprite(id);
+        return ClientUtils.getBlockSprite(id);
     }
 
     private FluidSpriteCache() { }
