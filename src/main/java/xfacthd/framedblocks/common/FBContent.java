@@ -25,6 +25,7 @@ import xfacthd.framedblocks.common.block.slopeedge.*;
 import xfacthd.framedblocks.common.block.special.FramingSawBlock;
 import xfacthd.framedblocks.common.block.special.PoweredFramingSawBlock;
 import xfacthd.framedblocks.common.block.cube.*;
+import xfacthd.framedblocks.common.block.curved.*;
 import xfacthd.framedblocks.common.block.door.*;
 import xfacthd.framedblocks.common.block.interactive.*;
 import xfacthd.framedblocks.common.block.pane.*;
@@ -317,6 +318,11 @@ public final class FBContent
     public static final RegistryObject<Block> BLOCK_FRAMED_CORNER_BOARD = registerBlock(FramedPartialBoardBlock::new, BlockType.FRAMED_CORNER_BOARD);
     public static final RegistryObject<Block> BLOCK_FRAMED_INNER_CORNER_BOARD = registerBlock(FramedPartialBoardBlock::new, BlockType.FRAMED_INNER_CORNER_BOARD);
     public static final RegistryObject<Block> BLOCK_FRAMED_DOUBLE_CORNER_BOARD = registerBlock(FramedDoubleCornerBoardBlock::new, BlockType.FRAMED_DOUBLE_CORNER_BOARD);
+    public static final RegistryObject<Block> BLOCK_FRAMED_CROWN_MOLDING = registerBlock(FramedCurvedBlock::new, BlockType.FRAMED_CROWN_MOLDING);
+    public static final RegistryObject<Block> BLOCK_FRAMED_INNER_CROWN_MOLDING_CORNER = registerBlock(FramedCrownMoldingCornerBlock::new, BlockType.FRAMED_INNER_CROWN_MOLDING_CORNER);
+    public static final RegistryObject<Block> BLOCK_FRAMED_OUTER_CROWN_MOLDING_CORNER = registerBlock(FramedCrownMoldingCornerBlock::new, BlockType.FRAMED_OUTER_CROWN_MOLDING_CORNER);
+    public static final RegistryObject<Block> BLOCK_FRAMED_ARCH = registerBlock(FramedCurvedBlock::new, BlockType.FRAMED_ARCH);
+    public static final RegistryObject<Block> BLOCK_FRAMED_INNER_ARCH = registerBlock(FramedCurvedBlock::new, BlockType.FRAMED_INNER_ARCH);
     // endregion
 
     // region Items

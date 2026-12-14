@@ -2,6 +2,7 @@ package xfacthd.framedblocks.client.data;
 
 import xfacthd.framedblocks.api.render.OutlineRenderer;
 import xfacthd.framedblocks.client.data.outline.*;
+import xfacthd.framedblocks.client.model.curved.*;
 import xfacthd.framedblocks.client.model.slopepanelcorner.*;
 import xfacthd.framedblocks.client.render.special.BlockOutlineRenderer;
 import xfacthd.framedblocks.common.data.BlockType;
@@ -94,6 +95,11 @@ public final class BlockOutlineRenderers
         register(BlockType.FRAMED_DIVIDED_SLOPE, SlopeOutlineRenderer.INSTANCE);
         register(BlockType.FRAMED_SLOPED_STAIRS, new SlopedStairsOutlineRenderer());
         register(BlockType.FRAMED_VERTICAL_SLOPED_STAIRS, new VerticalSlopedStairsOutlineRenderer());
+        register(BlockType.FRAMED_CROWN_MOLDING, new GeometryOutlineRenderer(FramedCrownMoldingGeometry::new));
+        register(BlockType.FRAMED_INNER_CROWN_MOLDING_CORNER, new GeometryOutlineRenderer(FramedCrownMoldingCornerGeometry::inner));
+        register(BlockType.FRAMED_OUTER_CROWN_MOLDING_CORNER, new GeometryOutlineRenderer(FramedCrownMoldingCornerGeometry::outer));
+        register(BlockType.FRAMED_ARCH, new GeometryOutlineRenderer(FramedArchGeometry::arch));
+        register(BlockType.FRAMED_INNER_ARCH, new GeometryOutlineRenderer(FramedArchGeometry::innerArch));
     }
 
     private static void register(BlockType type, OutlineRenderer renderer)

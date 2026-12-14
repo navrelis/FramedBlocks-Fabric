@@ -370,5 +370,10 @@
   "block.framedblocks_fabric.framed_divided_board": "Framed Divided Board",
   "block.framedblocks_fabric.framed_double_corner_board": "Framed Double Corner Board",
   "block.framedblocks_fabric.framed_half_board": "Framed Half Board",
-  "block.framedblocks_fabric.framed_inner_corner_board": "Framed Inner Corner Board"
+  "block.framedblocks_fabric.framed_inner_corner_board": "Framed Inner Corner Board",
+  "block.framedblocks_fabric.framed_arch": "Framed Arch",
+  "block.framedblocks_fabric.framed_crown_molding": "Framed Crown Molding",
+  "block.framedblocks_fabric.framed_inner_arch": "Framed Inner Arch",
+  "block.framedblocks_fabric.framed_inner_crown_molding_corner": "Framed Inner Crown Molding Corner",
+  "block.framedblocks_fabric.framed_outer_crown_molding_corner": "Framed Outer Crown Molding Corner"
 }
