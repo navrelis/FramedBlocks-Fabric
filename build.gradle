@@ -264,6 +264,11 @@ dependencies {
     }
 }
 
+// REI, Architectury and Cloth Config ask for old fabric-loader versions too
+configurations.named('modLocalRuntime') {
+    exclude group: 'net.fabricmc', module: 'fabric-loader'
+}
+
 tasks.withType(ProcessResources).configureEach {
     var replaceProperties = [
             version: project.version
