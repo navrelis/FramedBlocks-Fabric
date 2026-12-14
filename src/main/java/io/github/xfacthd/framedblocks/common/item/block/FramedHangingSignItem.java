@@ -16,7 +16,7 @@ public final class FramedHangingSignItem extends HangingSignItem implements IFra
 {
     public FramedHangingSignItem(Properties properties)
     {
-        super(FBContent.BLOCK_FRAMED_HANGING_SIGN.value(), FBContent.BLOCK_FRAMED_WALL_HANGING_SIGN.value(), properties.stacksTo(16));
+        super(FBContent.BLOCK_FRAMED_HANGING_SIGN.value(), FBContent.BLOCK_FRAMED_WALL_HANGING_SIGN.value(), properties.stacksTo(16).signText());
     }
 
     @Override

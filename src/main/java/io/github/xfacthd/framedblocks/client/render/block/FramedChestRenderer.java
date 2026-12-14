@@ -61,7 +61,7 @@ public final class FramedChestRenderer implements BlockEntityRenderer<FramedChes
         float xOff = renderState.rotOriginX;
         float zOff = renderState.rotOriginZ;
         poseStack.translate(xOff, 9F/16F, zOff);
-        poseStack.mulPose(renderState.lidAngle);
+        poseStack.rotate(renderState.lidAngle);
         poseStack.translate(-xOff, -9F/16F, -zOff);
 
         renderState.modelRenderState.submit(poseStack, submitNodeCollector, renderState.lightCoords, OverlayTexture.NO_OVERLAY, 0);

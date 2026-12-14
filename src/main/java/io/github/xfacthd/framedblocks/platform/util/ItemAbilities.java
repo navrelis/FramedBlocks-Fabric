@@ -1,7 +1,6 @@
 package io.github.xfacthd.framedblocks.platform.util;
 
 import net.minecraft.tags.ItemTags;
-import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.item.ItemStack;
 
 public final class ItemAbilities
@@ -22,7 +21,7 @@ public final class ItemAbilities
         }
         if (ability == AXE_SCRAPE || ability == AXE_WAX_OFF)
         {
-            return stack.getItem() instanceof AxeItem || stack.is(ItemTags.AXES);
+            return stack.is(ItemTags.AXES);
         }
         if (ability == PICKAXE_DIG)
         {

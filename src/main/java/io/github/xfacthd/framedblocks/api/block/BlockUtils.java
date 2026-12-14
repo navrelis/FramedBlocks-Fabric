@@ -1,5 +1,6 @@
 package io.github.xfacthd.framedblocks.api.block;
 
+import net.minecraft.world.level.block.state.BlockBehaviour;
 import com.google.common.base.Preconditions;
 import io.github.xfacthd.framedblocks.api.block.blockentity.CamoOrientation;
 import io.github.xfacthd.framedblocks.api.block.blockentity.FrameModifier;
@@ -119,15 +120,15 @@ public final class BlockUtils
 
         for (Property<?> property : REQUIRED_STATE_PROPERTIES)
         {
-            to = Block.copyProperty(from, to, property);
+            to = BlockBehaviour.BlockStateBase.copyProperty(from, to, property);
         }
         if (block.getBlockType().canOccludeWithSolidCamo())
         {
-            to = Block.copyProperty(from, to, FramedProperties.SOLID);
+            to = BlockBehaviour.BlockStateBase.copyProperty(from, to, FramedProperties.SOLID);
         }
         if (copyWaterlogging && block.getBlockType().supportsWaterLogging())
         {
-            to = Block.copyProperty(from, to, BlockStateProperties.WATERLOGGED);
+            to = BlockBehaviour.BlockStateBase.copyProperty(from, to, BlockStateProperties.WATERLOGGED);
         }
         return to;
     }

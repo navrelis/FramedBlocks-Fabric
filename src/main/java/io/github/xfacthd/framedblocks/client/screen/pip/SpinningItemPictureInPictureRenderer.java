@@ -28,8 +28,8 @@ public final class SpinningItemPictureInPictureRenderer extends PictureInPicture
         TrackingItemStackRenderState renderState = state.renderState;
 
         poseStack.scale(1, -1, -1);
-        poseStack.mulPose(ROT_22_5_XP);
-        poseStack.mulPose(Axis.YP.rotationDegrees(state.rotY));
+        poseStack.rotate(ROT_22_5_XP);
+        poseStack.rotate(Axis.YP.rotationDegrees(state.rotY));
 
         Minecraft.getInstance().gameRenderer.lighting().setupFor(Lighting.Entry.ITEMS_FLAT);
         renderState.submit(poseStack, submitNodeCollector, LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, 0);

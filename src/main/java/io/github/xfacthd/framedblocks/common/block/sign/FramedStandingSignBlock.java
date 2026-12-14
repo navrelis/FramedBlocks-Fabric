@@ -1,5 +1,7 @@
 package io.github.xfacthd.framedblocks.common.block.sign;
 
+import io.github.xfacthd.framedblocks.common.item.block.FramedStandingAndWallBlockItem;
+import net.minecraft.world.level.block.entity.SignTextSlot;
 import io.github.xfacthd.framedblocks.api.block.BlockUtils;
 import io.github.xfacthd.framedblocks.api.block.FramedProperties;
 import io.github.xfacthd.framedblocks.api.block.IFramedBlock;
@@ -10,7 +12,6 @@ import io.github.xfacthd.framedblocks.common.FBContent;
 import io.github.xfacthd.framedblocks.common.block.IFramedBlockInternal;
 import io.github.xfacthd.framedblocks.common.blockentity.special.FramedSignBlockEntity;
 import io.github.xfacthd.framedblocks.common.data.BlockType;
-import io.github.xfacthd.framedblocks.common.item.block.FramedSignItem;
 import io.github.xfacthd.framedblocks.common.net.payload.clientbound.ClientboundOpenSignScreenPayload;
 import io.github.xfacthd.framedblocks.platform.net.PacketDistributor;
 import net.minecraft.core.BlockPos;
@@ -120,10 +121,10 @@ public final class FramedStandingSignBlock extends StandingSignBlock implements 
     }
 
     @Override
-    public void openTextEdit(Player player, SignBlockEntity signEntity, boolean isFrontText)
+    public void openTextEdit(Player player, SignBlockEntity signEntity, SignTextSlot slot)
     {
         signEntity.setAllowedPlayerEditor(player.getUUID());
-        PacketDistributor.sendToPlayer((ServerPlayer) player, new ClientboundOpenSignScreenPayload(signEntity.getBlockPos(), isFrontText));
+        PacketDistributor.sendToPlayer((ServerPlayer) player, new ClientboundOpenSignScreenPayload(signEntity.getBlockPos(), slot));
     }
 
     @Override
@@ -142,7 +143,7 @@ public final class FramedStandingSignBlock extends StandingSignBlock implements 
     @Override
     public BlockItem createBlockItem(Item.Properties props)
     {
-        return new FramedSignItem(props);
+        return new FramedStandingAndWallBlockItem(this, FBContent.BLOCK_FRAMED_WALL_SIGN.value(), Direction.DOWN, props.stacksTo(16).signText());
     }
 
     @Override

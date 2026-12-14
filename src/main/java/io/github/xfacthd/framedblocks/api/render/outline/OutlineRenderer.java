@@ -63,7 +63,7 @@ public interface OutlineRenderer<T>
     {
         Direction dir = getRotationDir(state);
         Preconditions.checkState(dir.getAxis().isHorizontal(), "Rotation direction must be horizontal");
-        poseStack.mulPose(YN_DIR[dir.get2DDataValue()]);
+        poseStack.rotate(YN_DIR[dir.get2DDataValue()]);
     }
 
     /**
@@ -74,10 +74,10 @@ public interface OutlineRenderer<T>
      */
     static void mirrorHorizontally(PoseStack pstack, boolean rotY90)
     {
-        pstack.mulPose(Quaternions.ZP_180);
+        pstack.rotate(Quaternions.ZP_180);
         if (rotY90)
         {
-            pstack.mulPose(Quaternions.YN_90);
+            pstack.rotate(Quaternions.YN_90);
         }
     }
 

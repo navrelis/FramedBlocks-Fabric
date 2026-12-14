@@ -64,12 +64,12 @@ public final class CollapsibleBlockDebugRenderer implements BlockDebugRenderer<F
             poseStack.translate(.5, .5, .5);
             if (face == Direction.DOWN)
             {
-                poseStack.mulPose(Quaternions.XP_180);
+                poseStack.rotate(Quaternions.XP_180);
             }
             else if (face != Direction.UP)
             {
-                poseStack.mulPose(OutlineRenderer.YN_DIR[face.get2DDataValue()]);
-                poseStack.mulPose(Quaternions.XP_90);
+                poseStack.rotate(OutlineRenderer.YN_DIR[face.get2DDataValue()]);
+                poseStack.rotate(Quaternions.XP_90);
             }
             poseStack.translate(-.5, -.5, -.5);
 
@@ -113,7 +113,7 @@ public final class CollapsibleBlockDebugRenderer implements BlockDebugRenderer<F
     {
         poseStack.pushPose();
         poseStack.translate(x, y, z);
-        poseStack.mulPose(Axis.XP.rotationDegrees(90));
+        poseStack.rotate(Axis.XP.rotationDegrees(90));
         poseStack.scale(1F / scale, 1F / scale, 1F / scale);
 
         collector.submitText(

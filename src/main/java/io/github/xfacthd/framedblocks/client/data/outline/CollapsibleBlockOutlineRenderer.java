@@ -21,7 +21,7 @@ public final class CollapsibleBlockOutlineRenderer implements OutlineRenderer<Co
     @Override
     public void rotateMatrix(PoseStack poseStack, BlockState state)
     {
-        poseStack.mulPose(ROTATION);
+        poseStack.rotate(ROTATION);
 
         NullableDirection face = state.getValue(PropertyHolder.NULLABLE_FACE);
         if (face != NullableDirection.NONE)
@@ -30,12 +30,12 @@ public final class CollapsibleBlockOutlineRenderer implements OutlineRenderer<Co
 
             if (faceDir == Direction.UP)
             {
-                poseStack.mulPose(Quaternions.XP_180);
+                poseStack.rotate(Quaternions.XP_180);
             }
             else if (faceDir != Direction.DOWN)
             {
-                poseStack.mulPose(OutlineRenderer.YN_DIR[faceDir.getOpposite().get2DDataValue()]);
-                poseStack.mulPose(Quaternions.XN_90);
+                poseStack.rotate(OutlineRenderer.YN_DIR[faceDir.getOpposite().get2DDataValue()]);
+                poseStack.rotate(Quaternions.XN_90);
             }
         }
     }

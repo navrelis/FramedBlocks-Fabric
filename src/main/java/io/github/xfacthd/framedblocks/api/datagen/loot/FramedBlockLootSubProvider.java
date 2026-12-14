@@ -1,11 +1,13 @@
 package io.github.xfacthd.framedblocks.api.datagen.loot;
 
+import net.minecraft.data.loot.LootTableSubProvider;
+import net.minecraft.world.level.storage.loot.predicates.MatchBlock;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import io.github.xfacthd.framedblocks.api.block.IFramedBlock;
 import io.github.xfacthd.framedblocks.api.datagen.loot.objects.RetainCamoLootCondition;
 import io.github.xfacthd.framedblocks.api.datagen.loot.objects.SplitCamoLootFunction;
 import io.github.xfacthd.framedblocks.api.util.Utils;
 import net.minecraft.advancements.predicates.StatePropertiesPredicate;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.data.loot.BlockLootSubProvider;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.level.block.Block;
@@ -15,20 +17,18 @@ import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.DynamicLoot;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
-import net.minecraft.world.level.storage.loot.entries.LootPoolSingletonContainer;
+import net.minecraft.world.level.storage.loot.entries.UniformContainerBase;
 import net.minecraft.world.level.storage.loot.functions.CopyComponentsFunction;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
-import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition;
-import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 
 import java.util.Set;
 import java.util.function.Consumer;
 
 public abstract class FramedBlockLootSubProvider extends BlockLootSubProvider
 {
-    protected FramedBlockLootSubProvider(HolderLookup.Provider lookupProvider)
+    protected FramedBlockLootSubProvider(LootTableSubProvider.Context context)
     {
-        super(Set.of(), FeatureFlags.VANILLA_SET, lookupProvider);
+        super(Set.of(), FeatureFlags.VANILLA_SET, context);
     }
 
     protected void dropSelfWithCamo(Block block)
@@ -36,7 +36,7 @@ public abstract class FramedBlockLootSubProvider extends BlockLootSubProvider
         dropWithCamo(block, block);
     }
 
-    protected void dropSelfWithCamo(Block block, Consumer<LootPoolSingletonContainer.Builder<?>> itemModifier)
+    protected void dropSelfWithCamo(Block block, Consumer<UniformContainerBase.Builder<?>> itemModifier)
     {
         dropWithCamo(block, block, itemModifier);
     }
@@ -66,12 +66,7 @@ public abstract class FramedBlockLootSubProvider extends BlockLootSubProvider
     protected final void dropDoorWithCamo(Block block)
     {
         dropWithCamo(block, block, builder -> builder.when(
-                LootItemBlockStatePropertyCondition
-                        .hasBlockStateProperties(block)
-                        .setProperties(StatePropertiesPredicate.Builder
-                                .properties()
-                                .hasProperty(DoorBlock.HALF, DoubleBlockHalf.LOWER)
-                        )
+                MatchBlock.blockMatches(this.blocks, block, StatePropertiesPredicate.Builder.properties().hasProperty(DoorBlock.HALF, DoubleBlockHalf.LOWER))
         ));
     }
 
@@ -80,7 +75,7 @@ public abstract class FramedBlockLootSubProvider extends BlockLootSubProvider
         dropWithCamo(block, drop, _ -> {});
     }
 
-    protected final void dropWithCamo(Block block, Block drop, Consumer<LootPoolSingletonContainer.Builder<?>> itemModifier)
+    protected final void dropWithCamo(Block block, Block drop, Consumer<UniformContainerBase.Builder<?>> itemModifier)
     {
         add(block, funcBlock -> LootTable.lootTable()
                 .withPool(createDropWithCamoPool(funcBlock, drop, itemModifier))
@@ -93,16 +88,16 @@ public abstract class FramedBlockLootSubProvider extends BlockLootSubProvider
         return createDropWithCamoPool(block, block, _ -> {});
     }
 
-    protected final LootPool.Builder createDropWithCamoPool(Block block, Block drop, Consumer<LootPoolSingletonContainer.Builder<?>> itemModifier)
+    protected final LootPool.Builder createDropWithCamoPool(Block block, Block drop, Consumer<UniformContainerBase.Builder<?>> itemModifier)
     {
-        LootPoolSingletonContainer.Builder<?> tableItem = LootItem.lootTableItem(drop)
+        UniformContainerBase.Builder<?> tableItem = LootItem.lootTableItem(drop)
                 .apply(CopyComponentsFunction.copyComponentsFromBlockEntity(LootContextParams.BLOCK_ENTITY)
                         .include(Utils.DC_TYPE_CAMO_LIST.value())
                         .when(RetainCamoLootCondition.BUILDER)
                 );
         itemModifier.accept(tableItem);
         return applyExplosionCondition(block, LootPool.lootPool()
-                .setRolls(ConstantValue.exactly(1))
+                .setRolls(ContextIntProviders.exactly(1))
                 .add(applyExplosionDecay(block, tableItem))
         );
     }
@@ -110,7 +105,7 @@ public abstract class FramedBlockLootSubProvider extends BlockLootSubProvider
     protected final LootPool.Builder createDynamicDropPool(Block block)
     {
         return applyExplosionCondition(block, LootPool.lootPool()
-                .setRolls(ConstantValue.exactly(1.0F))
+                .setRolls(ContextIntProviders.exactly(1))
                 .add(applyExplosionDecay(block, DynamicLoot.dynamicEntry(IFramedBlock.DYNAMIC_DROPS)))
         );
     }

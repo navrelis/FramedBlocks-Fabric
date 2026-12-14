@@ -139,7 +139,7 @@ public class MutableQuad
      */
     public MutableQuad setSprite(Material.Baked material, Transparency transparency)
     {
-        this.materialInfo = BakedQuad.MaterialInfo.of(material, transparency, -1, true, 0);
+        this.materialInfo = BakedQuad.MaterialInfo.of(material, transparency, -1, null, 0);
         return this;
     }
 
@@ -156,18 +156,18 @@ public class MutableQuad
     public MutableQuad setTintIndex(int tintIndex)
     {
         BakedQuad.MaterialInfo info = materialInfo();
-        return setMaterialInfo(tintIndex, info.shade(), info.lightEmission());
+        return setMaterialInfo(tintIndex, info.shadeDirectionOverride(), info.lightEmission());
     }
 
     public boolean shade()
     {
-        return materialInfo().shade();
+        return materialInfo().shadeDirectionOverride() == null;
     }
 
     public MutableQuad setShade(boolean shade)
     {
         BakedQuad.MaterialInfo info = materialInfo();
-        return setMaterialInfo(info.tintIndex(), shade, info.lightEmission());
+        return setMaterialInfo(info.tintIndex(), shade ? null : Direction.UP, info.lightEmission());
     }
 
     public int lightEmission()
@@ -178,15 +178,15 @@ public class MutableQuad
     public MutableQuad setLightEmission(int lightEmission)
     {
         BakedQuad.MaterialInfo info = materialInfo();
-        return setMaterialInfo(info.tintIndex(), info.shade(), lightEmission);
+        return setMaterialInfo(info.tintIndex(), info.shadeDirectionOverride(), lightEmission);
     }
 
-    private MutableQuad setMaterialInfo(int tintIndex, boolean shade, int lightEmission)
+    private MutableQuad setMaterialInfo(int tintIndex, @Nullable Direction shadeOverride, int lightEmission)
     {
         BakedQuad.MaterialInfo info = materialInfo();
-        if (info.tintIndex() != tintIndex || info.shade() != shade || info.lightEmission() != lightEmission)
+        if (info.tintIndex() != tintIndex || info.shadeDirectionOverride() != shadeOverride || info.lightEmission() != lightEmission)
         {
-            this.materialInfo = new BakedQuad.MaterialInfo(info.sprite(), info.layer(), info.itemRenderType(), tintIndex, shade, lightEmission);
+            this.materialInfo = new BakedQuad.MaterialInfo(info.sprite(), info.layer(), info.itemRenderType(), info.itemGlintRenderType(), info.itemGlintSpecialRenderType(), tintIndex, shadeOverride, lightEmission);
         }
         return this;
     }

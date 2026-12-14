@@ -26,7 +26,7 @@ public final class RuntimeMaterialBaker extends MaterialBaker implements Materia
 
     private RuntimeMaterialBaker(SpriteLoader.Preparations blockAtlas)
     {
-        super(blockAtlas.missing());
+        super(blockAtlas, blockAtlas);
         this.blockAtlas = blockAtlas;
     }
 
@@ -40,13 +40,6 @@ public final class RuntimeMaterialBaker extends MaterialBaker implements Materia
     {
         return get(material, () -> "");
     }
-
-    @Override
-    protected Material.@Nullable Baked bake(Material material)
-    {
-        return bakeForAtlas(material, blockAtlas);
-    }
-
     public static CompletableFuture<Void> reload(
             PreparableReloadListener.SharedState currentReload,
             @SuppressWarnings("unused") Executor taskExecutor,

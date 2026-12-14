@@ -228,12 +228,13 @@ final class PartConsumerImpl implements PartConsumer
         BakedQuad.MaterialInfo materialInfo = quad.materialInfo();
         ChunkSectionLayer layer = forceOpaque ? ChunkSectionLayer.SOLID : materialInfo.layer();
         int tintIndex = materialInfo.isTinted() ? materialInfo.tintIndex() + tintIndexOffset : materialInfo.tintIndex();
-        boolean shade = !forceEmissive && materialInfo.shade();
+        Direction prevShadeOverride = materialInfo.shadeDirectionOverride();
+        Direction shadeOverride = prevShadeOverride != null || !forceEmissive ? prevShadeOverride : Direction.UP;
         int lightEmission = emissive ? LightEngine.MAX_LEVEL : materialInfo.lightEmission();
         boolean ao = !forceEmissive && BakedQuadHelper.hasAmbientOcclusion(quad);
-        if (layer != materialInfo.layer() || tintIndex != materialInfo.tintIndex() || shade != materialInfo.shade() || lightEmission != materialInfo.lightEmission())
+        if (layer != materialInfo.layer() || tintIndex != materialInfo.tintIndex() || shadeOverride != prevShadeOverride || lightEmission != materialInfo.lightEmission())
         {
-            materialInfo = new BakedQuad.MaterialInfo(materialInfo.sprite(), layer, materialInfo.itemRenderType(), tintIndex, shade, lightEmission);
+            materialInfo = new BakedQuad.MaterialInfo(materialInfo.sprite(), layer, materialInfo.itemRenderType(), materialInfo.itemGlintRenderType(), materialInfo.itemGlintSpecialRenderType(), tintIndex, shadeOverride, lightEmission);
         }
         return BakedQuadHelper.create(
                 quad.position0(),

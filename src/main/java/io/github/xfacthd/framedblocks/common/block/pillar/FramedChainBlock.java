@@ -1,6 +1,5 @@
 package io.github.xfacthd.framedblocks.common.block.pillar;
 
-import com.mojang.serialization.MapCodec;
 import io.github.xfacthd.framedblocks.api.block.BlockUtils;
 import io.github.xfacthd.framedblocks.api.block.IBlockType;
 import io.github.xfacthd.framedblocks.api.block.IFramedBlock;
@@ -141,11 +140,4 @@ public class FramedChainBlock extends ChainBlock implements IFramedBlockInternal
     public BlockState getJadeRenderState(BlockState state)
     {
         return defaultBlockState();
-    }
-
-    @Override
-    public MapCodec<ChainBlock> codec()
-    {
-        throw new UnsupportedOperationException();
-    }
-}
+    }}

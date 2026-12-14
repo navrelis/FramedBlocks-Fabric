@@ -61,17 +61,17 @@ public class FramedItemFrameRenderer implements BlockEntityRenderer<FramedItemFr
         float yRot = vert ? 0 : dir.toYRot();
         if (vert)
         {
-            poseStack.mulPose(Axis.XP.rotationDegrees(-90F * dir.getAxisDirection().getStep()));
+            poseStack.rotate(Axis.XP.rotationDegrees(-90F * dir.getAxisDirection().getStep()));
         }
-        poseStack.mulPose(Axis.YP.rotationDegrees(180.0F - yRot));
+        poseStack.rotate(Axis.YP.rotationDegrees(180.0F - yRot));
 
         poseStack.translate(0.0D, 0.0D, ITEM_Z_OFF);
         float itemRotation = renderState.mapId != null ? (renderState.rotation % 4 * 2) : renderState.rotation;
-        poseStack.mulPose(Axis.ZP.rotationDegrees(itemRotation * 360.0F / 8.0F));
+        poseStack.rotate(Axis.ZP.rotationDegrees(itemRotation * 360.0F / 8.0F));
 
         if (renderState.mapId != null)
         {
-            poseStack.mulPose(Axis.ZP.rotationDegrees(180.0F));
+            poseStack.rotate(Axis.ZP.rotationDegrees(180.0F));
 
             poseStack.scale(MAP_SCALE, MAP_SCALE, MAP_SCALE);
             poseStack.translate(-64.0D, -64.0D, -1.0D);

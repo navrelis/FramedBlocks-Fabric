@@ -1,5 +1,7 @@
 package io.github.xfacthd.framedblocks.platform.transfer;
 
+import java.util.List;
+import java.util.stream.Stream;
 import net.fabricmc.fabric.api.transfer.v1.context.ContainerItemContext;
 import net.fabricmc.fabric.api.transfer.v1.transaction.base.SnapshotParticipant;
 import net.minecraft.core.component.DataComponentPatch;
@@ -11,7 +13,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import org.jspecify.annotations.Nullable;
 
-import java.util.Map;
 
 /**
  * Stand-in for NeoForge's {@code ItemAccess}: access to a single stack in some inventory which can be modified in
@@ -168,12 +169,18 @@ public interface ItemAccess
         private static void setState(ItemStack stack, DataComponentPatch patch, int count)
         {
             stack.setCount(Math.max(count, 1));
-            for (DataComponentType<?> type : stack.getComponentsPatch().entrySet().stream().map(Map.Entry::getKey).toList())
+            for (DataComponentType<?> type : patchedTypes(stack.getComponentsPatch()))
             {
                 resetToPrototype(stack, type);
             }
             stack.applyComponents(patch);
             stack.setCount(count);
+        }
+
+        private static List<DataComponentType<?>> patchedTypes(DataComponentPatch patch)
+        {
+            DataComponentPatch.SplitResult split = patch.split();
+            return Stream.concat(split.added().keySet().stream(), split.removed().stream()).toList();
         }
 
         private static <T> void resetToPrototype(ItemStack stack, DataComponentType<T> type)

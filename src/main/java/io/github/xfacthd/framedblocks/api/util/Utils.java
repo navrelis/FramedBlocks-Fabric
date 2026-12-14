@@ -1,5 +1,6 @@
 package io.github.xfacthd.framedblocks.api.util;
 
+import net.minecraft.util.Prediction;
 import com.google.common.base.Preconditions;
 import io.github.xfacthd.framedblocks.api.block.overlay.BlockOverlay;
 import io.github.xfacthd.framedblocks.api.camo.CamoList;
@@ -282,7 +283,7 @@ public final class Utils
         {
             if (!player.getInventory().add(stack))
             {
-                player.drop(stack, false);
+                player.drop(stack, false, Prediction.SERVER_ONLY);
             }
         }
         else if (creative && !player.getInventory().contains(stack))

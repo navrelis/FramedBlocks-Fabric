@@ -1,9 +1,10 @@
 package io.github.xfacthd.framedblocks.api.datagen.recipes;
 
+import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.advancements.Advancement;
+import net.minecraft.data.worldgen.BootstrapContext;
 import io.github.xfacthd.framedblocks.api.datagen.recipes.builders.FramingSawRecipeBuilder;
 import net.minecraft.core.Holder;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
@@ -14,9 +15,9 @@ public abstract class AbstractFramingSawRecipeProvider extends RecipeProvider
 {
     public static final int CUBE_MATERIAL_VALUE = 6144; // Empirically determined value
 
-    protected AbstractFramingSawRecipeProvider(HolderLookup.Provider registries, RecipeOutput output)
+    protected AbstractFramingSawRecipeProvider(BootstrapContext<Recipe<?>> recipeOutput, BootstrapContext<Advancement> advancementOutput)
     {
-        super(registries, output);
+        super(recipeOutput, advancementOutput);
     }
 
     protected static <T extends ItemLike> FramingSawRecipeBuilder sawRecipe(Holder<T> result)

@@ -1,5 +1,6 @@
 package io.github.xfacthd.framedblocks.api.datagen.loot.objects;
 
+import net.minecraft.world.item.ItemInstance;
 import com.mojang.serialization.MapCodec;
 import io.github.xfacthd.framedblocks.api.block.blockentity.IFramedBlockEntity;
 import io.github.xfacthd.framedblocks.api.util.Utils;
@@ -21,7 +22,7 @@ public final class RetainCamoLootCondition implements LootItemCondition
     @Override
     public boolean test(LootContext ctx)
     {
-        if (ctx.getOptionalParameter(LootContextParams.BLOCK_ENTITY) instanceof IFramedBlockEntity be)
+        if (ctx.getOptional(LootContextParams.BLOCK_ENTITY) instanceof IFramedBlockEntity be)
         {
             return !be.canTriviallyDropAllCamos();
         }

@@ -20,7 +20,7 @@ public final class FramedHangingSignRenderer extends FramedSignRenderer
     protected void applyTransforms(PoseStack poseStack, float yRot, boolean standing)
     {
         poseStack.translate(0.5D, 0.9375D, 0.5D);
-        poseStack.mulPose(Axis.YP.rotationDegrees(yRot));
+        poseStack.rotate(Axis.YP.rotationDegrees(yRot));
         poseStack.translate(0.0F, -0.3125F, 0.0F);
     }
 

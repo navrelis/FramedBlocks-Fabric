@@ -1,5 +1,6 @@
 package io.github.xfacthd.framedblocks.common.block.sign;
 
+import net.minecraft.world.level.block.entity.SignTextSlot;
 import io.github.xfacthd.framedblocks.api.block.BlockUtils;
 import io.github.xfacthd.framedblocks.api.block.FramedProperties;
 import io.github.xfacthd.framedblocks.api.block.IFramedBlock;
@@ -110,10 +111,10 @@ public final class FramedWallHangingSignBlock extends WallHangingSignBlock imple
     }
 
     @Override
-    public void openTextEdit(Player player, SignBlockEntity signEntity, boolean isFrontText)
+    public void openTextEdit(Player player, SignBlockEntity signEntity, SignTextSlot slot)
     {
         signEntity.setAllowedPlayerEditor(player.getUUID());
-        PacketDistributor.sendToPlayer((ServerPlayer) player, new ClientboundOpenSignScreenPayload(signEntity.getBlockPos(), isFrontText));
+        PacketDistributor.sendToPlayer((ServerPlayer) player, new ClientboundOpenSignScreenPayload(signEntity.getBlockPos(), slot));
     }
 
     @Override

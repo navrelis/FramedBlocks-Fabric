@@ -87,7 +87,7 @@ public final class FluidCubeModel
             Transparency transparency = material.forceTranslucent() ? Transparency.TRANSLUCENT : material.sprite().transparency();
             BakedQuad quad = FaceBakery.bakeQuad(
                     INTERNER, FROM, TO, vertical || singleTexture ? UVS_FULL : UVS_SIDE, Quadrant.R0,
-                    BakedQuad.MaterialInfo.of(material, transparency, 0, true, 0), face, rotation, null
+                    BakedQuad.MaterialInfo.of(material, transparency, 0, null, 0), face, rotation, null
             );
             // Cube faces: the cull face of the rotated quad is the direction the rotated quad faces
             quads[quad.direction().ordinal()].add(quad);

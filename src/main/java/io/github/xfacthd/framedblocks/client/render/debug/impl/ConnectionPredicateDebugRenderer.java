@@ -48,17 +48,17 @@ public class ConnectionPredicateDebugRenderer implements BlockDebugRenderer<IFra
         {
             case UP ->
             {
-                poseStack.mulPose(Quaternions.XN_90);
+                poseStack.rotate(Quaternions.XN_90);
                 submitIndicators(collector, poseStack, cache, face, Direction.NORTH, Direction.SOUTH, Direction.EAST, Direction.WEST);
             }
             case DOWN ->
             {
-                poseStack.mulPose(Quaternions.XP_90);
+                poseStack.rotate(Quaternions.XP_90);
                 submitIndicators(collector, poseStack, cache, face, Direction.SOUTH, Direction.NORTH, Direction.EAST, Direction.WEST);
             }
             default ->
             {
-                poseStack.mulPose(Axis.YN.rotationDegrees(face.toYRot()));
+                poseStack.rotate(Axis.YN.rotationDegrees(face.toYRot()));
                 submitIndicators(collector, poseStack, cache, face, Direction.UP, Direction.DOWN, face.getCounterClockWise(), face.getClockWise());
             }
         }

@@ -1,5 +1,6 @@
 package io.github.xfacthd.framedblocks.client.util;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import io.github.xfacthd.framedblocks.FramedBlocks;
 import io.github.xfacthd.framedblocks.api.block.blockentity.IFramedBlockEntity;
 import io.github.xfacthd.framedblocks.api.util.FramedConstants;
@@ -13,13 +14,12 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
-import org.lwjgl.glfw.GLFW;
 
 public final class KeyMappings
 {
     public static final KeyMapping.Category KEY_CATEGORY = KeyMapping.Category.register(Utils.id("main"));
-    public static final Lazy<KeyMapping> KEYMAPPING_UPDATE_CULLING = makeKeyMapping("update_cull", GLFW.GLFW_KEY_F9);
-    public static final Lazy<KeyMapping> KEYMAPPING_WIPE_CACHE = makeKeyMapping("wipe_cache", -1);
+    public static final Lazy<KeyMapping> KEYMAPPING_UPDATE_CULLING = makeKeyMapping("update_cull", InputConstants.KEY_F9);
+    public static final Lazy<KeyMapping> KEYMAPPING_WIPE_CACHE = makeKeyMapping("wipe_cache", 0);
 
     private static Lazy<KeyMapping> makeKeyMapping(String name, int key)
     {

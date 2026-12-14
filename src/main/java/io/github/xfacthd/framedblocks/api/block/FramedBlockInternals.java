@@ -1,5 +1,7 @@
 package io.github.xfacthd.framedblocks.api.block;
 
+import net.minecraft.world.phys.AABB;
+import net.minecraft.tags.BlockTags;
 import io.github.xfacthd.framedblocks.api.model.data.AbstractFramedBlockData;
 import io.github.xfacthd.framedblocks.api.util.ConfigView;
 import io.github.xfacthd.framedblocks.platform.model.ModelDataHelper;
@@ -10,7 +12,7 @@ import net.minecraft.world.level.block.state.BlockState;
 
 final class FramedBlockInternals
 {
-    static boolean isViewBlocking(BlockState state, BlockGetter level, BlockPos pos)
+    static boolean isViewBlocking(BlockState state, BlockGetter level, BlockPos pos, @SuppressWarnings("unused") AABB nearPlaneBox)
     {
         AbstractFramedBlockData fbData = ModelDataHelper.get(level, pos).get(AbstractFramedBlockData.PROPERTY);
         TriState viewBlocking;
@@ -37,7 +39,7 @@ final class FramedBlockInternals
     private static boolean isSuffocatingDefault(BlockState state, BlockGetter level, BlockPos pos)
     {
         // Copy of the default suffocation check
-        return state.blocksMotion() && state.isCollisionShapeFullBlock(level, pos);
+        return state.is(BlockTags.CAUSES_SUFFOCATION) && state.isCollisionShapeFullBlock(level, pos);
     }
 
     private FramedBlockInternals() { }

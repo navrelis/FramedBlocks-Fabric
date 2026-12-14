@@ -50,6 +50,13 @@ public abstract class VertexConsumerWrapper implements VertexConsumer
     }
 
     @Override
+    public VertexConsumer setUv3(float u, float v)
+    {
+        parent.setUv3(u, v);
+        return this;
+    }
+
+    @Override
     public VertexConsumer setUv2(int u, int v)
     {
         parent.setUv2(u, v);

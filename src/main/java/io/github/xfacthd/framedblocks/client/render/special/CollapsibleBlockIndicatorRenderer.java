@@ -50,12 +50,12 @@ public final class CollapsibleBlockIndicatorRenderer
             poseStack.translate(offset.x + .5, offset.y + .5, offset.z + .5);
             if (target.face() == Direction.DOWN)
             {
-                poseStack.mulPose(Quaternions.XP_180);
+                poseStack.rotate(Quaternions.XP_180);
             }
             else if (target.face() != Direction.UP)
             {
-                poseStack.mulPose(OutlineRenderer.YN_DIR[target.face().get2DDataValue()]);
-                poseStack.mulPose(Quaternions.XP_90);
+                poseStack.rotate(OutlineRenderer.YN_DIR[target.face().get2DDataValue()]);
+                poseStack.rotate(Quaternions.XP_90);
             }
             poseStack.translate(-.5, -.5, -.5);
 

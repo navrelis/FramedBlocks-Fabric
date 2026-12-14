@@ -1,12 +1,13 @@
 package io.github.xfacthd.framedblocks.api.datagen.recipes;
 
+import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.advancements.Advancement;
+import net.minecraft.data.worldgen.BootstrapContext;
 import io.github.xfacthd.framedblocks.api.datagen.recipes.builders.ExtShapedRecipeBuilder;
 import io.github.xfacthd.framedblocks.api.datagen.recipes.builders.ExtShapelessRecipeBuilder;
 import net.minecraft.core.HolderGetter;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.recipes.RecipeCategory;
-import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.ItemLike;
@@ -15,10 +16,10 @@ public abstract class AbstractFramedRecipeProvider extends RecipeProvider
 {
     protected final HolderGetter<Item> itemRegistry;
 
-    protected AbstractFramedRecipeProvider(HolderLookup.Provider registries, RecipeOutput output)
+    protected AbstractFramedRecipeProvider(BootstrapContext<Recipe<?>> recipeOutput, BootstrapContext<Advancement> advancementOutput)
     {
-        super(registries, output);
-        this.itemRegistry = registries.lookupOrThrow(Registries.ITEM);
+        super(recipeOutput, advancementOutput);
+        this.itemRegistry = recipeOutput.lookup(Registries.ITEM);
     }
 
     protected final ExtShapedRecipeBuilder shapedBuildingBlock(ItemLike output)

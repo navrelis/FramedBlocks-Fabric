@@ -1,5 +1,6 @@
 package io.github.xfacthd.framedblocks.client.render.block;
 
+import net.minecraft.world.level.block.entity.SignTextSlot;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import io.github.xfacthd.framedblocks.api.render.Quaternions;
@@ -79,8 +80,8 @@ public sealed class FramedSignRenderer implements BlockEntityRenderer<FramedSign
 
         renderState.standing = state.getBlock() instanceof FramedStandingSignBlock;
         renderState.yRot = -signBlock.getYRotationDegrees(state);
-        renderState.frontText = blockEntity.getText(true);
-        renderState.backText = blockEntity.getText(false);
+        renderState.frontText = blockEntity.getText(SignTextSlot.FRONT);
+        renderState.backText = blockEntity.getText(SignTextSlot.BACK);
         renderState.textOffset = getTextOffset(signBlock);
         renderState.lineHeight = blockEntity.getTextLineHeight();
         renderState.lineWidth = blockEntity.getMaxTextLineWidth();
@@ -103,7 +104,7 @@ public sealed class FramedSignRenderer implements BlockEntityRenderer<FramedSign
     protected void applyTransforms(PoseStack poseStack, float yRot, boolean standing)
     {
         poseStack.translate(.5F, .75F * RENDER_SCALE, .5F);
-        poseStack.mulPose(Axis.YP.rotationDegrees(yRot));
+        poseStack.rotate(Axis.YP.rotationDegrees(yRot));
         if (!standing)
         {
             poseStack.translate(0F, -5F/16F, -7F/16F);
@@ -114,7 +115,7 @@ public sealed class FramedSignRenderer implements BlockEntityRenderer<FramedSign
     {
         if (!front)
         {
-            poseStack.mulPose(Quaternions.YP_180);
+            poseStack.rotate(Quaternions.YP_180);
         }
 
         poseStack.translate(offset.x, offset.y, offset.z);

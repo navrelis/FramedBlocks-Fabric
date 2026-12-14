@@ -1,5 +1,7 @@
 package io.github.xfacthd.framedblocks.api.datagen.loot.objects;
 
+import net.minecraft.core.Holder;
+import java.util.Optional;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -25,9 +27,9 @@ public final class SplitCamoLootFunction extends LootItemConditionalFunction
 
     private final int camoIndex;
 
-    private SplitCamoLootFunction(List<LootItemCondition> conditions, int camoIndex)
+    private SplitCamoLootFunction(Optional<Holder<LootItemCondition>> condition, int camoIndex)
     {
-        super(conditions);
+        super(condition);
         this.camoIndex = camoIndex;
     }
 
@@ -75,7 +77,7 @@ public final class SplitCamoLootFunction extends LootItemConditionalFunction
         @Override
         public LootItemFunction build()
         {
-            return new SplitCamoLootFunction(getConditions(), camoIndex);
+            return new SplitCamoLootFunction(getCondition(), camoIndex);
         }
     }
 }

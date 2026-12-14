@@ -34,12 +34,12 @@ public class FramedRedstoneTorchBlock extends RedstoneTorchBlock implements IFra
 {
     public FramedRedstoneTorchBlock(Properties props)
     {
-        super(props.pushReaction(PushReaction.DESTROY)
+        super(props.pushReaction(PushReaction.POPPED)
                 .noCollision()
                 .instabreak()
                 .sound(SoundType.WOOD)
                 .lightLevel(state -> state.getValue(BlockStateProperties.LIT) ? 7 : 0)
-                .pushReaction(PushReaction.DESTROY)
+                .pushReaction(PushReaction.POPPED)
         );
         BlockUtils.configureStandardProperties(this);
     }

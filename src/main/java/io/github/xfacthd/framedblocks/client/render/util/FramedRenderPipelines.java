@@ -1,8 +1,8 @@
 package io.github.xfacthd.framedblocks.client.render.util;
 
-import com.mojang.blaze3d.pipeline.DepthStencilState;
-import com.mojang.blaze3d.pipeline.RenderPipeline;
-import com.mojang.blaze3d.platform.CompareOp;
+import com.mojang.renderpearl.api.pipeline.DepthStencilState;
+import com.mojang.renderpearl.api.pipeline.RenderPipeline;
+import com.mojang.renderpearl.api.pipeline.CompareOp;
 import io.github.xfacthd.framedblocks.api.util.Utils;
 import net.minecraft.client.renderer.RenderPipelines;
 
@@ -14,7 +14,6 @@ public final class FramedRenderPipelines
             .build();
     public static final RenderPipeline DEBUG_QUADS_DEPTH = RenderPipeline.builder(RenderPipelines.DEBUG_FILLED_SNIPPET)
             .withLocation(Utils.id("pipeline/debug_quads_depth"))
-            .withCull(false)
             .withDepthStencilState(DepthStencilState.DEFAULT)
             .build();
 
