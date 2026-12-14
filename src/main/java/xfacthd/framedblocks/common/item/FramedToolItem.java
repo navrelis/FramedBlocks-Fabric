@@ -1,5 +1,6 @@
 package xfacthd.framedblocks.common.item;
 
+import xfacthd.framedblocks.platform.registry.RegistryIds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -15,7 +16,7 @@ public class FramedToolItem extends Item implements ItemAbilityProvider
 
     public FramedToolItem(FramedToolType type)
     {
-        this(type, new Properties());
+        this(type, RegistryIds.itemProps());
     }
 
     public FramedToolItem(FramedToolType type, Properties props)

@@ -6,7 +6,7 @@ import com.llamalad7.mixinextras.sugar.Share;
 import com.llamalad7.mixinextras.sugar.ref.LocalRef;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.boss.wither.WitherBoss;
-import net.minecraft.world.level.Level;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -19,11 +19,11 @@ public class MixinWitherBoss
             method = "customServerAiStep",
             at = @At(
                     value = "INVOKE",
-                    target = "Lnet/minecraft/world/level/Level;getBlockState(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;"
+                    target = "Lnet/minecraft/server/level/ServerLevel;getBlockState(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;"
             )
     )
     private BlockState framedblocks$captureDestroyedPos(
-            Level level, BlockPos pos, Operation<BlockState> original, @Share("framedblocks$destroyPos") LocalRef<BlockPos> posRef
+            ServerLevel level, BlockPos pos, Operation<BlockState> original, @Share("framedblocks$destroyPos") LocalRef<BlockPos> posRef
     )
     {
         posRef.set(pos);

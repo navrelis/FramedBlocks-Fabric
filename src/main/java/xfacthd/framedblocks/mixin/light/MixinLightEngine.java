@@ -1,8 +1,6 @@
 package xfacthd.framedblocks.mixin.light;
 
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
-import net.minecraft.core.BlockPos;
-import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.lighting.LightEngine;
 import org.spongepowered.asm.mixin.Mixin;
@@ -18,7 +16,7 @@ public class MixinLightEngine
      */
     @ModifyReturnValue(method = "hasDifferentLightProperties", at = @At("RETURN"))
     private static boolean framedblocks$checkGlowingChanged(
-            boolean original, BlockGetter level, BlockPos pos, BlockState firstState, BlockState secondState
+            boolean original, BlockState firstState, BlockState secondState
     )
     {
         return original || AuxLight.isGlowingFramedBlock(firstState) != AuxLight.isGlowingFramedBlock(secondState);
