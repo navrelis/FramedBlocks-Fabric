@@ -29,8 +29,7 @@ import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.LevelSettings;
 import net.minecraft.world.level.WorldDataConfiguration;
 import net.minecraft.world.flag.FeatureFlags;
-import net.minecraft.world.level.gamerules.GameRuleMap;
-import net.minecraft.world.level.gamerules.GameRules;
+import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -435,12 +434,10 @@ public final class ClientTestHarness
 
         deleteRecursively(mc.getLevelSource().getBaseDir().resolve(ClientTestConfig.WORLD_NAME));
 
-        GameRuleMap ruleMap = new GameRuleMap.Builder()
-                .set(GameRules.ADVANCE_TIME, false)
-                .set(GameRules.ADVANCE_WEATHER, false)
-                .set(GameRules.SPAWN_MOBS, false)
-                .build();
-        GameRules rules = new GameRules(FeatureFlags.DEFAULT_FLAGS, ruleMap);
+        GameRules rules = new GameRules(FeatureFlags.DEFAULT_FLAGS);
+        rules.getRule(GameRules.RULE_DAYLIGHT).set(false, null);
+        rules.getRule(GameRules.RULE_WEATHER_CYCLE).set(false, null);
+        rules.getRule(GameRules.RULE_DOMOBSPAWNING).set(false, null);
         LevelSettings settings = new LevelSettings(
                 ClientTestConfig.WORLD_NAME, GameType.CREATIVE, false, Difficulty.PEACEFUL, true, rules, WorldDataConfiguration.DEFAULT
         );

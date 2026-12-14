@@ -2,7 +2,7 @@ package io.github.xfacthd.framedblocks.gametest.clienttest;
 
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.runtime.IJeiRuntime;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import org.jetbrains.annotations.Nullable;
 
 /**
@@ -11,7 +11,7 @@ import org.jetbrains.annotations.Nullable;
  */
 public final class JeiTestPlugin implements IModPlugin
 {
-    private static final Identifier ID = Identifier.fromNamespaceAndPath("framedblocks_fabric_gametest", "jei_search_check");
+    private static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath("framedblocks_fabric_gametest", "jei_search_check");
     @Nullable
     private static volatile IJeiRuntime runtime = null;
 
@@ -22,7 +22,7 @@ public final class JeiTestPlugin implements IModPlugin
     }
 
     @Override
-    public Identifier getPluginUid()
+    public ResourceLocation getPluginUid()
     {
         return ID;
     }

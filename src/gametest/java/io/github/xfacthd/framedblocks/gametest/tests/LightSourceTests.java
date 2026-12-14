@@ -57,7 +57,7 @@ public class LightSourceTests
                 .map(LightSourceTests::resolveTestState)
                 .filter(LightSourceTests::isNotSelfEmitting)
                 .toList();
-        helper.assertTrue(!states.isEmpty(), "No block types to test");
+        helper.assertTrue(!states.isEmpty(), Component.literal("No block types to test"));
 
         List<String> failures = new ArrayList<>();
         int[] index = { 0 };

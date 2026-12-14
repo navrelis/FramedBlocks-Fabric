@@ -1,5 +1,6 @@
 package io.github.xfacthd.framedblocks.gametest;
 
+import net.minecraft.network.chat.Component;
 import com.mojang.brigadier.tree.CommandNode;
 import net.minecraft.commands.CommandSourceStack;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
@@ -18,7 +19,7 @@ public class TestCommandTests
                 .getDispatcher()
                 .getRoot()
                 .getChild(SpecialTestCommand.ROOT_NAME);
-        helper.assertTrue(root != null, "Command '/" + SpecialTestCommand.ROOT_NAME + "' is not registered");
+        helper.assertTrue(root != null, Component.literal("Command '/" + SpecialTestCommand.ROOT_NAME + "' is not registered"));
 
         assertChild(helper, root, "skippredicates", "errors");
         assertChild(helper, root, "skippredicates", "consistency");
@@ -30,7 +31,7 @@ public class TestCommandTests
         boolean modelPerf = root.getChild("modelperf") != null;
         helper.assertTrue(
                 modelPerf == Platform.isClient(),
-                "Subcommand 'modelperf' must be registered only in a client environment, registered: " + modelPerf
+                Component.literal("Subcommand 'modelperf' must be registered only in a client environment, registered: " + modelPerf)
         );
 
         helper.succeed();
@@ -42,7 +43,7 @@ public class TestCommandTests
         for (String name : path)
         {
             current = current.getChild(name);
-            helper.assertTrue(current != null, "Missing command node '" + name + "' in path " + String.join(" ", path));
+            helper.assertTrue(current != null, Component.literal("Missing command node '" + name + "' in path " + String.join(" ", path)));
         }
     }
 }

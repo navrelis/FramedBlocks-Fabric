@@ -1,5 +1,6 @@
 package io.github.xfacthd.framedblocks.gametest.tests;
 
+import net.minecraft.network.chat.Component;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -12,7 +13,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.item.ItemEntity;
-import net.minecraft.world.entity.animal.pig.Pig;
+import net.minecraft.world.entity.animal.Pig;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.ExplosionDamageCalculator;
@@ -49,11 +50,11 @@ public class PlatformHookTests
         ServerLevel level = helper.getLevel();
         helper.assertTrue(
                 fire.canSurvive(level, helper.absolutePos(CUBE.east())),
-                "Fire next to a framed cube with a wood camo can not survive, FireBlock does not see the camo as flammable"
+                Component.literal("Fire next to a framed cube with a wood camo can not survive, FireBlock does not see the camo as flammable")
         );
         helper.assertFalse(
                 fire.canSurvive(level, helper.absolutePos(OTHER_CUBE.east())),
-                "Fire next to a framed cube with a stone camo can survive, FireBlock sees the cube as flammable"
+                Component.literal("Fire next to a framed cube with a stone camo can survive, FireBlock sees the cube as flammable")
         );
         helper.succeed();
     }
@@ -65,13 +66,13 @@ public class PlatformHookTests
         ServerLevel level = helper.getLevel();
 
         helper.setBlock(CUBE, FBContent.BLOCK_FRAMED_CUBE.value());
-        helper.assertFalse(sapling.canSurvive(level, helper.absolutePos(CUBE.above())), "Sapling survives on a framed cube without camo");
+        helper.assertFalse(sapling.canSurvive(level, helper.absolutePos(CUBE.above())), Component.literal("Sapling survives on a framed cube without camo"));
 
         TestUtils.applyCamo(helper, CUBE, Blocks.DIRT, List.of(Direction.UP));
-        helper.assertTrue(sapling.canSurvive(level, helper.absolutePos(CUBE.above())), "Sapling does not survive on a framed cube with a dirt camo");
+        helper.assertTrue(sapling.canSurvive(level, helper.absolutePos(CUBE.above())), Component.literal("Sapling does not survive on a framed cube with a dirt camo"));
 
         placeCube(helper, OTHER_CUBE, Blocks.STONE);
-        helper.assertFalse(sapling.canSurvive(level, helper.absolutePos(OTHER_CUBE.above())), "Sapling survives on a framed cube with a stone camo");
+        helper.assertFalse(sapling.canSurvive(level, helper.absolutePos(OTHER_CUBE.above())), Component.literal("Sapling survives on a framed cube with a stone camo"));
         helper.succeed();
     }
 
@@ -82,10 +83,10 @@ public class PlatformHookTests
         ServerLevel level = helper.getLevel();
 
         placeCube(helper, CUBE, Blocks.SAND);
-        helper.assertTrue(cactus.canSurvive(level, helper.absolutePos(CUBE.above())), "Cactus does not survive on a framed cube with a sand camo");
+        helper.assertTrue(cactus.canSurvive(level, helper.absolutePos(CUBE.above())), Component.literal("Cactus does not survive on a framed cube with a sand camo"));
 
         placeCube(helper, OTHER_CUBE, Blocks.STONE);
-        helper.assertFalse(cactus.canSurvive(level, helper.absolutePos(OTHER_CUBE.above())), "Cactus survives on a framed cube with a stone camo");
+        helper.assertFalse(cactus.canSurvive(level, helper.absolutePos(OTHER_CUBE.above())), Component.literal("Cactus survives on a framed cube with a stone camo"));
         helper.succeed();
     }
 
@@ -104,7 +105,7 @@ public class PlatformHookTests
         float dirt = resistance(helper, calculator, explosion, OTHER_CUBE);
         helper.assertTrue(
                 obsidian > dirt,
-                "Explosion resistance of the cube with obsidian camo (" + obsidian + ") is not larger than with dirt camo (" + dirt + ")"
+                Component.literal("Explosion resistance of the cube with obsidian camo (" + obsidian + ") is not larger than with dirt camo (" + dirt + ")")
         );
         helper.succeed();
     }
@@ -130,7 +131,7 @@ public class PlatformHookTests
             double stoneSpeed = onStone.getDeltaMovement().x;
             helper.assertTrue(
                     iceSpeed > stoneSpeed * 4D,
-                    "Item on the cubes with the blue ice camo (" + iceSpeed + ") does not slide much further than the one on the stone camo (" + stoneSpeed + ")"
+                    Component.literal("Item on the cubes with the blue ice camo (" + iceSpeed + ") does not slide much further than the one on the stone camo (" + stoneSpeed + ")")
             );
             helper.succeed();
         });
@@ -141,10 +142,10 @@ public class PlatformHookTests
     {
         helper.setBlock(CUBE, FBContent.BLOCK_FRAMED_LADDER.value());
         Pig pig = helper.spawnWithNoFreeWill(EntityType.PIG, CUBE);
-        helper.assertTrue(pig.onClimbable(), "Entity inside of a framed ladder is not climbing");
+        helper.assertTrue(pig.onClimbable(), Component.literal("Entity inside of a framed ladder is not climbing"));
 
         Pig other = helper.spawnWithNoFreeWill(EntityType.PIG, OTHER_CUBE);
-        helper.assertFalse(other.onClimbable(), "Entity in empty space is climbing");
+        helper.assertFalse(other.onClimbable(), Component.literal("Entity in empty space is climbing"));
         helper.succeed();
     }
 
@@ -154,7 +155,7 @@ public class PlatformHookTests
         placeCube(helper, CUBE, Blocks.RED_WOOL);
         BlockState state = helper.getBlockState(CUBE);
         MapColor color = state.getMapColor(helper.getLevel(), helper.absolutePos(CUBE));
-        helper.assertTrue(color == MapColor.COLOR_RED, "Map color of a cube with red wool camo is " + color + ", expected the color of the camo");
+        helper.assertTrue(color == MapColor.COLOR_RED, Component.literal("Map color of a cube with red wool camo is " + color + ", expected the color of the camo"));
         helper.succeed();
     }
 
@@ -200,7 +201,7 @@ public class PlatformHookTests
         BlockHitResult hit = new BlockHitResult(Vec3.atCenterOf(absPos), Direction.UP, absPos, false);
 
         InteractionResult result = player.gameMode.useItemOn(player, helper.getLevel(), brush, InteractionHand.MAIN_HAND, hit);
-        helper.assertTrue(result.consumesAction(), "Using a brush on a glowing framed cube while sneaking did not consume the action, got " + result);
+        helper.assertTrue(result.consumesAction(), Component.literal("Using a brush on a glowing framed cube while sneaking did not consume the action, got " + result));
         helper.assertBlockProperty(CUBE, FramedProperties.GLOWING, false);
         helper.succeed();
     }

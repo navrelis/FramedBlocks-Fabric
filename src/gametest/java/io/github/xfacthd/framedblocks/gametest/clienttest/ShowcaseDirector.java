@@ -9,7 +9,7 @@ import net.minecraft.client.MouseHandler;
 import net.minecraft.client.Options;
 import net.minecraft.server.level.ParticleStatus;
 import net.minecraft.client.Screenshot;
-import net.minecraft.client.GraphicsPreset;
+import net.minecraft.client.GraphicsStatus;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -679,7 +679,7 @@ public final class ShowcaseDirector
         options.cloudStatus().set(CloudStatus.OFF);
         options.ambientOcclusion().set(true);
         options.chatVisibility().set(ChatVisiblity.HIDDEN);
-        options.graphicsPreset().set(GraphicsPreset.FANCY);
+        options.graphicsMode().set(GraphicsStatus.FANCY);
         options.particles().set(ParticleStatus.MINIMAL);
         options.mipmapLevels().set(4);
         options.biomeBlendRadius().set(5);

@@ -4,7 +4,7 @@ import com.google.common.base.Preconditions;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -111,7 +111,7 @@ public final class BeaconTintTests
                 .filter(type -> !NON_TINTING.contains(type))
                 .map(type -> new GeneratedTests.Entry(
                         GeneratedTests.id(modId, getTestName(type)),
-                        Identifier.parse(STRUCTURE_NAME),
+                        ResourceLocation.parse(STRUCTURE_NAME),
                         100,
                         true,
                         helper ->

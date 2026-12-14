@@ -7,7 +7,7 @@ import com.mojang.brigadier.context.CommandContext;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.CraftingInput;
@@ -44,12 +44,12 @@ public final class RecipeCollisions
         RecipeManager recipeManager = level.recipeAccess();
         List<RecipeHolder<CraftingRecipe>> recipes = recipeManager.getRecipes()
                 .stream()
-                .filter(h -> h.id().identifier().getNamespace().equals(FramedConstants.MOD_ID))
+                .filter(h -> h.id().location().getNamespace().equals(FramedConstants.MOD_ID))
                 .filter(h -> h.value() instanceof CraftingRecipe)
                 .map(h -> (RecipeHolder<CraftingRecipe>) h)
                 .toList();
 
-        Multimap<Identifier, Identifier> collisions = ArrayListMultimap.create();
+        Multimap<ResourceLocation, ResourceLocation> collisions = ArrayListMultimap.create();
         MutableInt combinations = new MutableInt(0);
         recipes.forEach(holder ->
         {
@@ -93,7 +93,7 @@ public final class RecipeCollisions
                     {
                         if (other.value().matches(input, level))
                         {
-                            collisions.put(holder.id().identifier(), other.id().identifier());
+                            collisions.put(holder.id().location(), other.id().location());
                         }
 
                         int value = combinations.incrementAndGet();

@@ -14,7 +14,7 @@ import net.minecraft.commands.arguments.blocks.BlockStateArgument;
 import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.HoverEvent;
-import net.minecraft.util.Util;
+import net.minecraft.Util;
 import io.github.xfacthd.framedblocks.FramedBlocks;
 import io.github.xfacthd.framedblocks.common.data.shapes.ShapeReloader;
 import io.github.xfacthd.framedblocks.gametest.cmdtests.client.ModelPerformanceTest;

@@ -15,7 +15,7 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.gametest.framework.GameTestInstance;
 import net.minecraft.gametest.framework.TestData;
 import net.minecraft.gametest.framework.TestEnvironmentDefinition;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.block.Rotation;
 import org.slf4j.Logger;
@@ -39,22 +39,22 @@ public final class GeneratedTests
 {
     private static final Logger LOGGER = LogUtils.getLogger();
     private static final String FABRIC_GAMETEST_PROPERTY = "fabric-api.gametest";
-    private static final Identifier DEFAULT_ENVIRONMENT = Identifier.withDefaultNamespace("default");
-    private static final Identifier DEFAULT_STRUCTURE = Identifier.fromNamespaceAndPath("fabric-gametest-api-v1", "empty");
+    private static final ResourceLocation DEFAULT_ENVIRONMENT = ResourceLocation.withDefaultNamespace("default");
+    private static final ResourceLocation DEFAULT_STRUCTURE = ResourceLocation.fromNamespaceAndPath("fabric-gametest-api-v1", "empty");
     private static final List<Entry> ENTRIES = new ArrayList<>();
     private static boolean registered = false;
 
     /**
      * Describes one generated test, mirrors the values of {@code net.fabricmc.fabric.api.gametest.v1.GameTest}
      */
-    public record Entry(Identifier id, Identifier structure, int maxTicks, int setupTicks, boolean required, Consumer<GameTestHelper> function)
+    public record Entry(ResourceLocation id, ResourceLocation structure, int maxTicks, int setupTicks, boolean required, Consumer<GameTestHelper> function)
     {
-        public Entry(Identifier id, Identifier structure, int maxTicks, boolean required, Consumer<GameTestHelper> function)
+        public Entry(ResourceLocation id, ResourceLocation structure, int maxTicks, boolean required, Consumer<GameTestHelper> function)
         {
             this(id, structure, maxTicks, 0, required, function);
         }
 
-        public Entry(Identifier id, int maxTicks, boolean required, Consumer<GameTestHelper> function)
+        public Entry(ResourceLocation id, int maxTicks, boolean required, Consumer<GameTestHelper> function)
         {
             this(id, DEFAULT_STRUCTURE, maxTicks, 0, required, function);
         }
@@ -63,9 +63,9 @@ public final class GeneratedTests
     /**
      * Creates the id of a generated test in the namespace of the test mod
      */
-    public static Identifier id(String modId, String testName)
+    public static ResourceLocation id(String modId, String testName)
     {
-        return Identifier.fromNamespaceAndPath(modId, testName.toLowerCase(Locale.ROOT));
+        return ResourceLocation.fromNamespaceAndPath(modId, testName.toLowerCase(Locale.ROOT));
     }
 
     /**

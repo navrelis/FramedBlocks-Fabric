@@ -1,5 +1,6 @@
 package io.github.xfacthd.framedblocks.gametest;
 
+import net.minecraft.network.chat.Component;
 import com.mojang.logging.LogUtils;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.BlockPos;
@@ -35,22 +36,22 @@ public class AuxLightStoreTests
         ChunkPos chunkPos = new ChunkPos(helper.absolutePos(BlockPos.ZERO));
         LevelChunk chunk = new LevelChunk(level, chunkPos);
         List<BlockPos> positions = collectPositions(chunk);
-        helper.assertTrue(positions.getFirst().getY() < 0, "Positions do not cover negative Y");
+        helper.assertTrue(positions.getFirst().getY() < 0, Component.literal("Positions do not cover negative Y"));
 
         long setNanos = System.nanoTime();
         for (int i = 0; i < positions.size(); i++)
         {
-            helper.assertTrue(AuxLight.set(chunk, positions.get(i), initialLight(i)), "Initial set reported no change");
+            helper.assertTrue(AuxLight.set(chunk, positions.get(i), initialLight(i)), Component.literal("Initial set reported no change"));
         }
         setNanos = System.nanoTime() - setNanos;
         assertLights(helper, chunk, positions, false);
-        helper.assertFalse(AuxLight.set(chunk, positions.getFirst(), initialLight(0)), "Set with the same value reported a change");
-        helper.assertTrue(AuxLight.get(chunk, positions.getFirst().above()) == 0, "Unset position has a stored emission");
+        helper.assertFalse(AuxLight.set(chunk, positions.getFirst(), initialLight(0)), Component.literal("Set with the same value reported a change"));
+        helper.assertTrue(AuxLight.get(chunk, positions.getFirst().above()) == 0, Component.literal("Unset position has a stored emission"));
 
         long overwriteNanos = System.nanoTime();
         for (int i = 0; i < positions.size(); i++)
         {
-            helper.assertTrue(AuxLight.set(chunk, positions.get(i), overwriteLight(i)), "Overwrite reported no change");
+            helper.assertTrue(AuxLight.set(chunk, positions.get(i), overwriteLight(i)), Component.literal("Overwrite reported no change"));
         }
         overwriteNanos = System.nanoTime() - overwriteNanos;
         assertLights(helper, chunk, positions, true);
@@ -62,24 +63,24 @@ public class AuxLightStoreTests
         AuxLight.load(loaded, chunkTag);
         saveNanos = System.nanoTime() - saveNanos;
         CompoundTag lightTag = chunkTag.getCompoundOrEmpty(CHUNK_DATA_KEY);
-        helper.assertTrue(lightTag.getLongArray("pos").map(arr -> arr.length).orElse(-1) == POSITION_COUNT, "Saved position count mismatch");
-        helper.assertTrue(lightTag.getByteArray("light").map(arr -> arr.length).orElse(-1) == POSITION_COUNT, "Saved light count mismatch");
+        helper.assertTrue(lightTag.getLongArray("pos").map(arr -> arr.length).orElse(-1) == POSITION_COUNT, Component.literal("Saved position count mismatch"));
+        helper.assertTrue(lightTag.getByteArray("light").map(arr -> arr.length).orElse(-1) == POSITION_COUNT, Component.literal("Saved light count mismatch"));
         assertLights(helper, loaded, positions, true);
 
         long removeNanos = System.nanoTime();
         for (BlockPos pos : positions)
         {
-            helper.assertTrue(AuxLight.set(chunk, pos, 0), "Removal reported no change");
+            helper.assertTrue(AuxLight.set(chunk, pos, 0), Component.literal("Removal reported no change"));
         }
         removeNanos = System.nanoTime() - removeNanos;
         for (BlockPos pos : positions)
         {
-            helper.assertTrue(AuxLight.get(chunk, pos) == 0, "Removed position still has a stored emission at " + pos);
+            helper.assertTrue(AuxLight.get(chunk, pos) == 0, Component.literal("Removed position still has a stored emission at " + pos));
         }
-        helper.assertTrue(((AuxLightHolder) chunk).framedblocks$getAuxLight() == null, "Empty store was not released");
+        helper.assertTrue(((AuxLightHolder) chunk).framedblocks$getAuxLight() == null, Component.literal("Empty store was not released"));
         CompoundTag emptyTag = new CompoundTag();
         AuxLight.save(chunk, emptyTag);
-        helper.assertFalse(emptyTag.contains(CHUNK_DATA_KEY), "Empty store was saved");
+        helper.assertFalse(emptyTag.contains(CHUNK_DATA_KEY), Component.literal("Empty store was saved"));
 
         LOGGER.info(
                 "Aux light store with {} positions in one chunk: set {} ms, overwrite {} ms, save+load {} ms, remove {} ms",
@@ -110,14 +111,14 @@ public class AuxLightStoreTests
         {
             int expected = overwritten ? overwriteLight(i) : initialLight(i);
             int actual = AuxLight.get(chunk, positions.get(i));
-            helper.assertTrue(actual == expected, "Expected emission " + expected + " at " + positions.get(i) + ", got " + actual);
+            helper.assertTrue(actual == expected, Component.literal("Expected emission " + expected + " at " + positions.get(i) + ", got " + actual));
         }
     }
 
     private static void assertDuration(GameTestHelper helper, String phase, long nanos)
     {
         long millis = toMillis(nanos);
-        helper.assertTrue(millis < MAX_PHASE_MILLIS, "Phase '" + phase + "' took " + millis + " ms");
+        helper.assertTrue(millis < MAX_PHASE_MILLIS, Component.literal("Phase '" + phase + "' took " + millis + " ms"));
     }
 
     private static int initialLight(int idx)
