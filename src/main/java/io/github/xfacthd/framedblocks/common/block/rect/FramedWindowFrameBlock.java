@@ -55,7 +55,7 @@ public class FramedWindowFrameBlock extends FramedBlock
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder)
     {
         super.createBlockStateDefinition(builder);
-        builder.add(FACING, UP, DOWN, LEFT, RIGHT, BlockStateProperties.WATERLOGGED);
+        builder.add(FACING, UP, DOWN, LEFT, RIGHT);
     }
 
     @Nullable

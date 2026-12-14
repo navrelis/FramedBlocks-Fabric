@@ -1,6 +1,6 @@
 package io.github.xfacthd.framedblocks.client.model.geometry.pillar;
 
-import net.minecraft.client.renderer.block.model.BakedQuad;
+import net.minecraft.client.resources.model.geometry.BakedQuad;
 import net.minecraft.core.Direction;
 import org.jspecify.annotations.Nullable;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;

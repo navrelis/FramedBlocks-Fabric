@@ -19,7 +19,6 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.BlockHitResult;
 import org.jspecify.annotations.Nullable;
 import io.github.xfacthd.framedblocks.api.block.BlockUtils;
-import io.github.xfacthd.framedblocks.api.block.FramedProperties;
 import io.github.xfacthd.framedblocks.api.block.PlacementStateBuilder;
 import io.github.xfacthd.framedblocks.api.block.blockentity.FramedBlockEntity;
 import io.github.xfacthd.framedblocks.api.component.WrenchRotationMode;
@@ -44,7 +43,6 @@ public class FramedBarrelBlock extends FramedStorageBlock
     {
         super.createBlockStateDefinition(builder);
         builder.add(BlockStateProperties.FACING, BlockStateProperties.OPEN);
-        BlockUtils.removeProperty(builder, FramedProperties.SOLID);
     }
 
     @Override

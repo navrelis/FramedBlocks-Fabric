@@ -1,6 +1,6 @@
 package io.github.xfacthd.framedblocks.client.model.geometry.cube;
 
-import net.minecraft.client.renderer.block.model.BakedQuad;
+import net.minecraft.client.resources.model.geometry.BakedQuad;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import io.github.xfacthd.framedblocks.api.model.data.FramedBlockData;

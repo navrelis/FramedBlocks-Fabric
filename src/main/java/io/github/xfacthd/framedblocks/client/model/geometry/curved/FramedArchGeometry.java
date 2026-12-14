@@ -1,6 +1,6 @@
 package io.github.xfacthd.framedblocks.client.model.geometry.curved;
 
-import net.minecraft.client.renderer.block.model.BakedQuad;
+import net.minecraft.client.resources.model.geometry.BakedQuad;
 import net.minecraft.core.Direction;
 import org.jspecify.annotations.Nullable;
 import io.github.xfacthd.framedblocks.api.block.FramedProperties;

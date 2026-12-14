@@ -26,7 +26,7 @@ public class FramedOctagonalPillarBlock extends FramedBlock
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder)
     {
         super.createBlockStateDefinition(builder);
-        builder.add(BlockStateProperties.AXIS, BlockStateProperties.WATERLOGGED);
+        builder.add(BlockStateProperties.AXIS);
     }
 
     @Override

@@ -59,8 +59,7 @@ public class FramedTableBlock extends FramedBlock
                 BlockStateProperties.NORTH,
                 BlockStateProperties.EAST,
                 BlockStateProperties.SOUTH,
-                BlockStateProperties.WEST,
-                BlockStateProperties.WATERLOGGED
+                BlockStateProperties.WEST
         );
     }
 

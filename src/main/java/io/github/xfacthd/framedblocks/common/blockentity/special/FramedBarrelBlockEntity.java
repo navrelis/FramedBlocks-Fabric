@@ -94,7 +94,7 @@ public class FramedBarrelBlockEntity extends FramedStorageBlockEntity
         double x = (double) worldPosition.getX() + .5D + (double) normal.getX() / 2D;
         double y = (double) worldPosition.getY() + .5D + (double) normal.getY() / 2D;
         double z = (double) worldPosition.getZ() + .5D + (double) normal.getZ() / 2D;
-        level().playSound(null, x, y, z, sound, SoundSource.BLOCKS, .5F, level().random.nextFloat() * .1F + .9F);
+        level().playSound(null, x, y, z, sound, SoundSource.BLOCKS, .5F, level().getRandom().nextFloat() * .1F + .9F);
     }
 
     @Override

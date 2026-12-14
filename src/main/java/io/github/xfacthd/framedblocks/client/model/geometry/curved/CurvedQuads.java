@@ -1,11 +1,11 @@
 package io.github.xfacthd.framedblocks.client.model.geometry.curved;
 
-import net.minecraft.client.renderer.block.model.BakedQuad;
+import net.minecraft.client.resources.model.geometry.BakedQuad;
 import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
 import org.jspecify.annotations.Nullable;
 import org.joml.Vector3f;
-import io.github.xfacthd.framedblocks.api.model.quad.QuadData;
+import io.github.xfacthd.framedblocks.api.model.quad.ExtMutableQuad;
 import io.github.xfacthd.framedblocks.api.model.quad.QuadModifier;
 import io.github.xfacthd.framedblocks.common.data.shapes.curved.CurvedProfile;
 
@@ -154,15 +154,16 @@ public final class CurvedQuads
         float planeCoord = region[0].get(axisIdx);
 
         // Source quad outline and UVs
-        QuadData srcData = new QuadData(quad);
+        ExtMutableQuad srcData = new ExtMutableQuad();
+        srcData.setFrom(quad);
         float[][] src = new float[4][];
         float[][] srcUv = new float[4][];
         Vector3f tmp = new Vector3f();
         for (int i = 0; i < 4; i++)
         {
-            srcData.pos(i, tmp);
+            srcData.copyPosition(i, tmp);
             src[i] = new float[] { tmp.get(aIdx), tmp.get(bIdx) };
-            srcUv[i] = new float[] { srcData.uv(i, 0), srcData.uv(i, 1) };
+            srcUv[i] = new float[] { srcData.uvComponent(i, 0), srcData.uvComponent(i, 1) };
         }
         float srcArea = signedArea(src);
         if (Math.abs(srcArea) < EPS)
@@ -226,8 +227,8 @@ public final class CurvedQuads
                     {
                         pos = mapping.apply(pos);
                     }
-                    data.pos(vert, pos.x, pos.y, pos.z);
-                    data.uv(
+                    data.setPosition(vert, pos.x, pos.y, pos.z);
+                    data.setUv(
                             vert,
                             uvMap[0] + uvMap[2] * pt[0] + uvMap[3] * pt[1],
                             uvMap[1] + uvMap[4] * pt[0] + uvMap[5] * pt[1]
