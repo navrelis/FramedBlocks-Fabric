@@ -1,5 +1,6 @@
 package io.github.xfacthd.framedblocks.client.model.item;
 
+import net.minecraft.client.renderer.RenderType;
 import com.google.common.base.Preconditions;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.MapCodec;

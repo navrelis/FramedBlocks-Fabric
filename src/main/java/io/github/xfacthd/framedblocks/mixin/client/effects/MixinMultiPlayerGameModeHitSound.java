@@ -8,7 +8,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.multiplayer.MultiPlayerGameMode;
 import net.minecraft.client.resources.sounds.SoundInstance;
-import net.minecraft.client.sounds.SoundEngine;
 import net.minecraft.client.sounds.SoundManager;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -27,13 +26,13 @@ public abstract class MixinMultiPlayerGameModeHitSound
             method = "continueDestroyBlock",
             at = @At(
                     value = "INVOKE",
-                    target = "Lnet/minecraft/client/sounds/SoundManager;play(Lnet/minecraft/client/resources/sounds/SoundInstance;)Lnet/minecraft/client/sounds/SoundEngine$PlayResult;"
+                    target = "Lnet/minecraft/client/sounds/SoundManager;play(Lnet/minecraft/client/resources/sounds/SoundInstance;)V"
             )
     )
-    private SoundEngine.PlayResult framedblocks$handleHitSound(
+    private void framedblocks$handleHitSound(
             SoundManager soundManager,
             SoundInstance sound,
-            Operation<SoundEngine.PlayResult> original,
+            Operation<Void> original,
             @Local(argsOnly = true) BlockPos pos,
             @Local(argsOnly = true) Direction face
     )
@@ -44,9 +43,9 @@ public abstract class MixinMultiPlayerGameModeHitSound
             BlockState state = level.getBlockState(pos);
             if (ClientBlockEffects.of(state).playHitSound(state, level, pos, face, soundManager))
             {
-                return SoundEngine.PlayResult.NOT_STARTED;
+                return;
             }
         }
-        return original.call(soundManager, sound);
+        original.call(soundManager, sound);
     }
 }

@@ -1,5 +1,8 @@
 package io.github.xfacthd.framedblocks.client.screen;
 
+import net.minecraft.util.RandomSource;
+import io.github.xfacthd.framedblocks.api.render.RenderUtils;
+import io.github.xfacthd.framedblocks.api.util.SingleBlockFakeLevel;
 import com.mojang.blaze3d.platform.Lighting;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
@@ -17,7 +20,6 @@ import net.minecraft.client.renderer.blockentity.SignRenderer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.ARGB;
 import net.minecraft.network.protocol.game.ServerboundSignUpdatePacket;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SignBlock;
@@ -205,26 +207,20 @@ public class FramedSignScreen extends Screen
 
         //noinspection ConstantConditions
         BlockRenderDispatcher renderer = minecraft.getBlockRenderer();
-        graphics.drawSpecial(buffer ->
-        {
-            int color = minecraft.getBlockColors().getColor(state, minecraft.level, sign.getBlockPos(), 0);
-            float red = ARGB.red(color) / 255F;
-            float green = ARGB.green(color) / 255F;
-            float blue = ARGB.blue(color) / 255F;
-
-            renderer.getModelRenderer().renderModel(
-                    poseStack.last(),
-                    buffer,
-                    renderer.getBlockModel(state),
-                    red, green, blue,
-                    LightTexture.FULL_BRIGHT,
-                    OverlayTexture.NO_OVERLAY,
-                    Objects.requireNonNull(sign.getLevel()),
-                    sign.getBlockPos(),
-                    state
-            );
-
-        });
+        SingleBlockFakeLevel fakeLevel = SingleBlockFakeLevel.atPos(
+                Objects.requireNonNull(sign.getLevel()), sign.getBlockPos(), state, sign.getModelData(false, state)
+        );
+        graphics.drawSpecial(buffer -> RenderUtils.renderModel(
+                state,
+                fakeLevel,
+                sign.getBlockPos(),
+                poseStack.last(),
+                buffer,
+                renderer.getBlockModel(state),
+                RandomSource.create(42),
+                LightTexture.FULL_BRIGHT,
+                OverlayTexture.NO_OVERLAY
+        ));
     }
 
     private void drawText(GuiGraphics graphics)

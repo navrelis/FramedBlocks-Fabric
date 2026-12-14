@@ -7,7 +7,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.block.model.BlockModelPart;
-import net.minecraft.client.renderer.block.model.BlockStateModel;
 import net.minecraft.client.renderer.block.model.ItemTransform;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
@@ -45,17 +44,15 @@ final class FramedBlockElement extends Element
 
     private final BlockState state;
     private final SingleBlockFakeLevel fakeLevel;
-    private final BlockStateModel model;
     private final float scale;
 
     FramedBlockElement(BlockState state, IFramedBlockEntity blockEntity)
     {
         IFramedBlock block = (IFramedBlock) state.getBlock();
         this.state = block.getJadeRenderState(state);
-        this.model = Minecraft.getInstance().getBlockRenderer().getBlockModel(this.state);
         boolean renderCamo = ClientConfig.VIEW.shouldRenderCamoInJade();
-        ModelData modelData = renderCamo ? blockEntity.getModelData(false) : ModelData.EMPTY;
-        this.fakeLevel = new SingleBlockFakeLevel(Objects.requireNonNull(blockEntity.getLevel()), blockEntity.getBlockPos(), this.state, blockEntity, modelData);
+        ModelData modelData = renderCamo ? blockEntity.getModelData(false, this.state) : ModelData.EMPTY;
+        this.fakeLevel = SingleBlockFakeLevel.atPos(Objects.requireNonNull(blockEntity.getLevel()), blockEntity.getBlockPos(), state, modelData);
         this.scale = block.getJadeRenderScale(this.state);
     }
 
@@ -81,7 +78,7 @@ final class FramedBlockElement extends Element
             long seed = state.getSeed(BlockPos.ZERO);
             RANDOM.setSeed(seed);
             MultiBufferSource.BufferSource buffer = Minecraft.getInstance().renderBuffers().bufferSource();
-            List<BlockModelPart> modelParts = ModelHelper.collectParts(model, fakeLevel, BlockPos.ZERO, state, RANDOM);
+            List<BlockModelPart> modelParts = ModelHelper.collectParts(Minecraft.getInstance().getBlockRenderer().getBlockModel(state), fakeLevel, BlockPos.ZERO, state, RANDOM);
             Minecraft.getInstance().getBlockRenderer().getModelRenderer().tesselateBlock(
                     fakeLevel,
                     modelParts,

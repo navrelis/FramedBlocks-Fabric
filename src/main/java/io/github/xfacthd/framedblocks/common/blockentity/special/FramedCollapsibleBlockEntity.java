@@ -1,5 +1,6 @@
 package io.github.xfacthd.framedblocks.common.blockentity.special;
 
+import io.github.xfacthd.framedblocks.common.data.property.NullableDirection;
 import io.github.xfacthd.framedblocks.api.block.blockentity.FramedBlockEntity;
 import io.github.xfacthd.framedblocks.api.blueprint.BlueprintData;
 import io.github.xfacthd.framedblocks.api.util.DirUtils;
