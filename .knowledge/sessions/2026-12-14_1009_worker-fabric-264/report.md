@@ -17,3 +17,11 @@
 - Screenshots not looked at; ghost preview after particles and block preview transparency (dropped force_solid) not checked visually.
 - AccessorWrapperBlockStateModel was listed as stale by fabric-262 but unchanged: the client starts and passes with it.
 - Server and server gametests: fabric-262's part, not run here. No background tasks running.
+## Task 2: all of 26.1
+- fe0c1ade4 (incl. d255d2c75) already merged; version 1.1.6+mc26.1 and range >=26.1 <=26.1.2 already set.
+- `assemble compileGametestJava` exit 0 (build/libs/FramedBlocksFabric-1.1.6+mc26.1.jar).
+- runGameTest (F:/wt/f264-gametest.log, exit 0): "712 GAME TESTS COMPLETE", "All 712 required tests passed", "27 optional tests failed" (26 occlusion light level, 1 sign dye).
+- Client smoke test PASS with Indigo and Sodium (above; no source change since).
+- There is no `quickTest` Gradle task on this branch; ran runGameTest + runClientTest instead.
+## Open points
+- Optional failures not compared against mc/1.21.1.
