@@ -52,7 +52,7 @@ public class FramedBarrelBlockEntity extends FramedStorageBlockEntity
 
     public FramedBarrelBlockEntity(BlockPos pos, BlockState state)
     {
-        super(FBContent.BE_TYPE_FRAMED_BARREL.get(), pos, state);
+        super(FBContent.BE_TYPE_FRAMED_BARREL.get(), pos, state, 9 * 3);
     }
 
     @Override
