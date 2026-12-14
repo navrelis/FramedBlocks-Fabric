@@ -53,3 +53,6 @@
 
 ## Update
 - Banner renderer/BE adapted to 1.20.1 (ffccce328). NOT verified: compile still running.
+
+## Update
+- Removed the Jade override from the banner block (be9a7eeed). NOT verified: compile bf18ir5vt still running.
