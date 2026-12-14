@@ -345,5 +345,15 @@
   "tooltip.framedblocks_fabric.y_slope": "Block uses %s faces for vertical sloped faces.",
   "tooltip.framedblocks_fabric.y_slope.horizontal": "horizontal",
   "tooltip.framedblocks_fabric.y_slope.toggle": "Hit with a Framed Wrench to switch to %s faces",
-  "tooltip.framedblocks_fabric.y_slope.vertical": "vertical"
+  "tooltip.framedblocks_fabric.y_slope.vertical": "vertical",
+  "block.framedblocks_fabric.framed_large_inner_prism_corner_slope_panel": "Framed Large Inner Prism Corner Slope Panel",
+  "block.framedblocks_fabric.framed_large_inner_prism_corner_slope_panel_w": "Framed Large Inner Prism Corner Slope Panel",
+  "block.framedblocks_fabric.framed_large_prism_corner_slope_panel": "Framed Large Prism Corner Slope Panel",
+  "block.framedblocks_fabric.framed_large_prism_corner_slope_panel_w": "Framed Large Prism Corner Slope Panel",
+  "block.framedblocks_fabric.framed_slope_edge_panel": "Framed Slope Edge Panel",
+  "block.framedblocks_fabric.framed_slope_edge_slab": "Framed Slope Edge Slab",
+  "block.framedblocks_fabric.framed_small_inner_prism_corner_slope_panel": "Framed Small Inner Prism Corner Slope Panel",
+  "block.framedblocks_fabric.framed_small_inner_prism_corner_slope_panel_w": "Framed Small Inner Prism Corner Slope Panel",
+  "block.framedblocks_fabric.framed_small_prism_corner_slope_panel": "Framed Small Prism Corner Slope Panel",
+  "block.framedblocks_fabric.framed_small_prism_corner_slope_panel_w": "Framed Small Prism Corner Slope Panel"
 }

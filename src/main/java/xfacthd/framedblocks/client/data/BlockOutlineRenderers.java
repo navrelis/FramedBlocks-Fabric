@@ -2,10 +2,21 @@ package xfacthd.framedblocks.client.data;
 
 import xfacthd.framedblocks.api.render.OutlineRenderer;
 import xfacthd.framedblocks.client.data.outline.*;
+import xfacthd.framedblocks.client.model.slopepanelcorner.*;
 import xfacthd.framedblocks.client.render.special.BlockOutlineRenderer;
 import xfacthd.framedblocks.common.data.BlockType;
 
 public final class BlockOutlineRenderers
+        event.register(BlockType.FRAMED_SLOPE_EDGE_SLAB, new SlopeEdgeSlabOutlineRenderer());
+        event.register(BlockType.FRAMED_SLOPE_EDGE_PANEL, new SlopeEdgePanelOutlineRenderer());
+        event.register(BlockType.FRAMED_SMALL_PRISM_CORNER_SLOPE_PANEL, new GeometryOutlineRenderer(FramedSmallPrismSlopePanelCornerGeometry::new));
+        event.register(BlockType.FRAMED_SMALL_PRISM_CORNER_SLOPE_PANEL_W, new GeometryOutlineRenderer(FramedSmallPrismSlopePanelCornerWallGeometry::new));
+        event.register(BlockType.FRAMED_LARGE_PRISM_CORNER_SLOPE_PANEL, new GeometryOutlineRenderer(FramedLargePrismSlopePanelCornerGeometry::new));
+        event.register(BlockType.FRAMED_LARGE_PRISM_CORNER_SLOPE_PANEL_W, new GeometryOutlineRenderer(FramedLargePrismSlopePanelCornerWallGeometry::new));
+        event.register(BlockType.FRAMED_SMALL_INNER_PRISM_CORNER_SLOPE_PANEL, new GeometryOutlineRenderer(FramedSmallInnerPrismSlopePanelCornerGeometry::new));
+        event.register(BlockType.FRAMED_SMALL_INNER_PRISM_CORNER_SLOPE_PANEL_W, new GeometryOutlineRenderer(FramedSmallInnerPrismSlopePanelCornerWallGeometry::new));
+        event.register(BlockType.FRAMED_LARGE_INNER_PRISM_CORNER_SLOPE_PANEL, new GeometryOutlineRenderer(FramedLargeInnerPrismSlopePanelCornerGeometry::new));
+        event.register(BlockType.FRAMED_LARGE_INNER_PRISM_CORNER_SLOPE_PANEL_W, new GeometryOutlineRenderer(FramedLargeInnerPrismSlopePanelCornerWallGeometry::new));
 {
     public static void register()
     {

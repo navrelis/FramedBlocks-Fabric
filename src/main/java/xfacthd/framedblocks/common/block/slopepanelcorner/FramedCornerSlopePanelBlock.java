@@ -23,8 +23,8 @@ import xfacthd.framedblocks.common.item.VerticalAndWallBlockItem;
 @SuppressWarnings("deprecation")
 public class FramedCornerSlopePanelBlock extends FramedBlock
 {
-    private final boolean inner;
-    private final boolean frontEdge;
+    private final boolean invertFacing;
+    private final boolean invertFracDir;
 
     public FramedCornerSlopePanelBlock(BlockType type)
     {
@@ -33,10 +33,10 @@ public class FramedCornerSlopePanelBlock extends FramedBlock
                 .setValue(FramedProperties.TOP, false)
                 .setValue(FramedProperties.Y_SLOPE, false)
         );
-        this.inner = type == BlockType.FRAMED_SMALL_INNER_CORNER_SLOPE_PANEL ||
-                     type == BlockType.FRAMED_LARGE_INNER_CORNER_SLOPE_PANEL;
-        this.frontEdge = type == BlockType.FRAMED_LARGE_CORNER_SLOPE_PANEL ||
-                         type == BlockType.FRAMED_SMALL_INNER_CORNER_SLOPE_PANEL;
+        this.invertFacing = type == BlockType.FRAMED_SMALL_INNER_CORNER_SLOPE_PANEL ||
+                            type == BlockType.FRAMED_LARGE_INNER_CORNER_SLOPE_PANEL;
+        this.invertFracDir = type == BlockType.FRAMED_LARGE_CORNER_SLOPE_PANEL ||
+                             type == BlockType.FRAMED_SMALL_INNER_CORNER_SLOPE_PANEL;
     }
 
     @Override
@@ -52,7 +52,7 @@ public class FramedCornerSlopePanelBlock extends FramedBlock
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext ctx)
     {
-        return getStateForPlacement(this, ctx, inner, frontEdge);
+        return getStateForPlacement(this, ctx, invertFacing, invertFracDir);
     }
 
     public static BlockState getStateForPlacement(
@@ -96,14 +96,16 @@ public class FramedCornerSlopePanelBlock extends FramedBlock
         Direction dir = state.getValue(FramedProperties.FACING_HOR);
         switch ((BlockType) getBlockType())
         {
-            case FRAMED_SMALL_CORNER_SLOPE_PANEL, FRAMED_LARGE_CORNER_SLOPE_PANEL ->
+            case FRAMED_SMALL_CORNER_SLOPE_PANEL, FRAMED_LARGE_CORNER_SLOPE_PANEL,
+                 FRAMED_SMALL_PRISM_CORNER_SLOPE_PANEL, FRAMED_LARGE_PRISM_CORNER_SLOPE_PANEL ->
             {
                 if (side == dir.getOpposite() || side == dir.getClockWise())
                 {
                     side = Direction.UP;
                 }
             }
-            case FRAMED_SMALL_INNER_CORNER_SLOPE_PANEL, FRAMED_LARGE_INNER_CORNER_SLOPE_PANEL ->
+            case FRAMED_SMALL_INNER_CORNER_SLOPE_PANEL, FRAMED_LARGE_INNER_CORNER_SLOPE_PANEL,
+                 FRAMED_SMALL_INNER_PRISM_CORNER_SLOPE_PANEL, FRAMED_LARGE_INNER_PRISM_CORNER_SLOPE_PANEL ->
             {
                 if (side == dir || side == dir.getCounterClockWise())
                 {
@@ -146,6 +148,10 @@ public class FramedCornerSlopePanelBlock extends FramedBlock
 
     @Override
     public BlockItem createBlockItem()
+            case FRAMED_SMALL_PRISM_CORNER_SLOPE_PANEL -> FBContent.BLOCK_FRAMED_SMALL_PRISM_SLOPE_PANEL_CORNER_WALL.get();
+            case FRAMED_LARGE_PRISM_CORNER_SLOPE_PANEL -> FBContent.BLOCK_FRAMED_LARGE_PRISM_SLOPE_PANEL_CORNER_WALL.get();
+            case FRAMED_SMALL_INNER_PRISM_CORNER_SLOPE_PANEL -> FBContent.BLOCK_FRAMED_SMALL_INNER_PRISM_SLOPE_PANEL_CORNER_WALL.get();
+            case FRAMED_LARGE_INNER_PRISM_CORNER_SLOPE_PANEL -> FBContent.BLOCK_FRAMED_LARGE_INNER_PRISM_SLOPE_PANEL_CORNER_WALL.get();
     {
         Block other = switch ((BlockType) getBlockType())
         {

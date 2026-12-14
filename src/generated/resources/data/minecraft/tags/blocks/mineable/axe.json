@@ -198,6 +198,16 @@
     "framedblocks_fabric:framed_checkered_slab",
     "framedblocks_fabric:framed_checkered_panel_segment",
     "framedblocks_fabric:framed_checkered_panel",
-    "framedblocks_fabric:framed_tube"
+    "framedblocks_fabric:framed_tube",
+    "framedblocks_fabric:framed_slope_edge_slab",
+    "framedblocks_fabric:framed_slope_edge_panel",
+    "framedblocks_fabric:framed_small_prism_corner_slope_panel",
+    "framedblocks_fabric:framed_small_prism_corner_slope_panel_w",
+    "framedblocks_fabric:framed_large_prism_corner_slope_panel",
+    "framedblocks_fabric:framed_large_prism_corner_slope_panel_w",
+    "framedblocks_fabric:framed_small_inner_prism_corner_slope_panel",
+    "framedblocks_fabric:framed_small_inner_prism_corner_slope_panel_w",
+    "framedblocks_fabric:framed_large_inner_prism_corner_slope_panel",
+    "framedblocks_fabric:framed_large_inner_prism_corner_slope_panel_w"
   ]
 }

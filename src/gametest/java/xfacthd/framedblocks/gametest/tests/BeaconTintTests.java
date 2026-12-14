@@ -77,6 +77,8 @@ public class BeaconTintTests implements FabricGameTest
             BlockType.FRAMED_SMALL_INNER_CORNER_SLOPE_PANEL_W,
             BlockType.FRAMED_SMALL_DOUBLE_CORNER_SLOPE_PANEL,
             BlockType.FRAMED_SMALL_DOUBLE_CORNER_SLOPE_PANEL_W,
+            BlockType.FRAMED_SMALL_PRISM_CORNER_SLOPE_PANEL,
+            BlockType.FRAMED_SMALL_PRISM_CORNER_SLOPE_PANEL_W,
             BlockType.FRAMED_WALL_BOARD,
             BlockType.FRAMED_CORNER_STRIP,
             BlockType.FRAMED_GATE,
@@ -92,7 +94,8 @@ public class BeaconTintTests implements FabricGameTest
             BlockType.FRAMED_CHECKERED_PANEL_SEGMENT,
             BlockType.FRAMED_CHECKERED_PANEL
     );
-
+,
+            BlockType.FRAMED_SLOPE_EDGE_PANEL,
     @GameTestGenerator
     public static Collection<TestFunction> generateBeaconTintTests()
     {

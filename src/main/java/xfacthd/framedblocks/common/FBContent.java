@@ -70,6 +70,16 @@ public final class FBContent
     private static final DeferredRegister<CamoContainer.Factory> CAMO_CONTAINER_FACTORIES = DeferredRegister.create(
             FramedConstants.CAMO_CONTAINER_FACTORY_REGISTRY_NAME,
             FramedConstants.MOD_ID
+    public static final RegistryObject<Block> BLOCK_FRAMED_SLOPE_EDGE_SLAB = registerBlock(FramedSlopeEdgeSlabBlock::new, BlockType.FRAMED_SLOPE_EDGE_SLAB);
+    public static final RegistryObject<Block> BLOCK_FRAMED_SLOPE_EDGE_PANEL = registerBlock(FramedSlopeEdgePanelBlock::new, BlockType.FRAMED_SLOPE_EDGE_PANEL);
+    public static final RegistryObject<Block> BLOCK_FRAMED_SMALL_PRISM_SLOPE_PANEL_CORNER = registerBlock(FramedPrismSlopePanelCornerBlock::new, BlockType.FRAMED_SMALL_PRISM_CORNER_SLOPE_PANEL);
+    public static final RegistryObject<Block> BLOCK_FRAMED_SMALL_PRISM_SLOPE_PANEL_CORNER_WALL = registerBlock(FramedPrismSlopePanelCornerWallBlock::new, BlockType.FRAMED_SMALL_PRISM_CORNER_SLOPE_PANEL_W);
+    public static final RegistryObject<Block> BLOCK_FRAMED_LARGE_PRISM_SLOPE_PANEL_CORNER = registerBlock(FramedSolidPrismSlopePanelCornerBlock::new, BlockType.FRAMED_LARGE_PRISM_CORNER_SLOPE_PANEL);
+    public static final RegistryObject<Block> BLOCK_FRAMED_LARGE_PRISM_SLOPE_PANEL_CORNER_WALL = registerBlock(FramedSolidPrismSlopePanelCornerWallBlock::new, BlockType.FRAMED_LARGE_PRISM_CORNER_SLOPE_PANEL_W);
+    public static final RegistryObject<Block> BLOCK_FRAMED_SMALL_INNER_PRISM_SLOPE_PANEL_CORNER = registerBlock(FramedSolidPrismSlopePanelCornerBlock::new, BlockType.FRAMED_SMALL_INNER_PRISM_CORNER_SLOPE_PANEL);
+    public static final RegistryObject<Block> BLOCK_FRAMED_SMALL_INNER_PRISM_SLOPE_PANEL_CORNER_WALL = registerBlock(FramedSolidPrismSlopePanelCornerWallBlock::new, BlockType.FRAMED_SMALL_INNER_PRISM_CORNER_SLOPE_PANEL_W);
+    public static final RegistryObject<Block> BLOCK_FRAMED_LARGE_INNER_PRISM_SLOPE_PANEL_CORNER = registerBlock(FramedSolidPrismSlopePanelCornerBlock::new, BlockType.FRAMED_LARGE_INNER_PRISM_CORNER_SLOPE_PANEL);
+    public static final RegistryObject<Block> BLOCK_FRAMED_LARGE_INNER_PRISM_SLOPE_PANEL_CORNER_WALL = registerBlock(FramedSolidPrismSlopePanelCornerWallBlock::new, BlockType.FRAMED_LARGE_INNER_PRISM_CORNER_SLOPE_PANEL_W);
     );
     // Created eagerly when this class is loaded (before any entries are registered), synced to clients,
     // unknown names/ids resolve to the empty factory (Forge: setDefaultKey, no overrides)
