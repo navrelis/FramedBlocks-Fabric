@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "framedblocks_fabric:block",
+    "block": "framedblocks_fabric:framed_wall"
+  }
+}

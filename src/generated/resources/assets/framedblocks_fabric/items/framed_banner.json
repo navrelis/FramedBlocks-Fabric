@@ -1,0 +1,9 @@
+{
+  "model": {
+    "type": "minecraft:special",
+    "base": "framedblocks_fabric:item/framed_banner",
+    "model": {
+      "type": "framedblocks_fabric:banner"
+    }
+  }
+}

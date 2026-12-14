@@ -1,0 +1,7 @@
+{
+  "model": {
+    "type": "framedblocks_fabric:block",
+    "block": "framedblocks_fabric:framed_target",
+    "tint_provider": "target"
+  }
+}

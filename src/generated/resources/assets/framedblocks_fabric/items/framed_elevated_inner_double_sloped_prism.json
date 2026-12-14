@@ -1,0 +1,7 @@
+{
+  "model": {
+    "type": "framedblocks_fabric:block",
+    "block": "framedblocks_fabric:framed_elevated_inner_double_sloped_prism",
+    "tint_provider": "double"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "model": {
+    "type": "framedblocks_fabric:block",
+    "block": "framedblocks_fabric:framed_elevated_double_slope_edge",
+    "tint_provider": "double"
+  }
+}

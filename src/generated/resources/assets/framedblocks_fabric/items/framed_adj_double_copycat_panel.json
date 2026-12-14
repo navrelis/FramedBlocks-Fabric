@@ -1,0 +1,7 @@
+{
+  "model": {
+    "type": "framedblocks_fabric:block",
+    "block": "framedblocks_fabric:framed_adj_double_copycat_panel",
+    "tint_provider": "double"
+  }
+}

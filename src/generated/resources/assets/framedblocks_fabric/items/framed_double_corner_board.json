@@ -1,0 +1,7 @@
+{
+  "model": {
+    "type": "framedblocks_fabric:block",
+    "block": "framedblocks_fabric:framed_double_corner_board",
+    "tint_provider": "double"
+  }
+}

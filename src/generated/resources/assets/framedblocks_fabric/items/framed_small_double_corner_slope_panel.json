@@ -1,0 +1,7 @@
+{
+  "model": {
+    "type": "framedblocks_fabric:block",
+    "block": "framedblocks_fabric:framed_small_double_corner_slope_panel",
+    "tint_provider": "double"
+  }
+}

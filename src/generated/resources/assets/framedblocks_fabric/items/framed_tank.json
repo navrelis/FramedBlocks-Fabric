@@ -1,0 +1,9 @@
+{
+  "model": {
+    "type": "framedblocks_fabric:tank",
+    "base": {
+      "type": "framedblocks_fabric:block",
+      "block": "framedblocks_fabric:framed_tank"
+    }
+  }
+}

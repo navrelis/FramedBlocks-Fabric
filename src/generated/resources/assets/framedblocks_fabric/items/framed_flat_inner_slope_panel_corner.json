@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "framedblocks_fabric:block",
+    "block": "framedblocks_fabric:framed_flat_inner_slope_panel_corner"
+  }
+}
