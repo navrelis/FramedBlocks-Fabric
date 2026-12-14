@@ -38,3 +38,6 @@
 
 ## Update
 - Arches compile had 11 errors (QuadData, Java 21 list methods); adapted (a953897ba). NOT verified: compile bpwlvv5y2 still running.
+
+## Update
+- Main sources compile after the curved-quad fix; one gametest syntax error fixed (dc20d6470). NOT verified: compile bwejs6siz still running.
