@@ -108,3 +108,7 @@
 S23: released 1.20.1 (1.0.1) before 1.21.1 because #2/#3 are 1.20.1-only and its gate was green; avoids waiting on U1b.
 S23: U4 (version bumps) started before the gates because it touches only metadata files, no overlap with U1b.
 S23: CurseForge 1.1.3 tags restricted to 1.21.1 (jar range ~1.21.1 expands to 1.21.1-1.21.11), same as 1.1.0.
+- S24: ports start from our nearest finished Fabric branch, with the diff between the upstream version branches as the guide; this keeps our platform layer, shapes and fixes. Anchors: 1.20.1 (back to 1.19, forward to 1.20.4), 1.21.1 (back to 1.20.6, forward to 1.21.4), 1.21.11 (back to 1.21.5, forward to 26.x).
+- S24: worker limit for this project 10, Opus 3 (user: "as many workers for sonnet and opus as you need").
+- S24: one Gradle at a time replaced by F:/wt/fb-gradle.sh (4 Gradle, 2 clients, still under 8 Java processes), because the user wants speed; the overload guard stays.
+- S24: Opus for fabric-12111 (unverified rendering core, anchor of 8 versions) and fabric-263 (new rendering API generation, 1600 changed upstream files); all others Sonnet.
