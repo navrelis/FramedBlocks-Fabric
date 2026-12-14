@@ -1,7 +1,7 @@
 package xfacthd.framedblocks.platform.transfer;
 
 import net.fabricmc.fabric.api.transfer.v1.item.ItemVariant;
-import net.fabricmc.fabric.api.transfer.v1.storage.SlottedStorage;
+import net.fabricmc.fabric.api.transfer.v1.storage.Storage;
 import net.fabricmc.fabric.api.transfer.v1.storage.StoragePreconditions;
 import net.fabricmc.fabric.api.transfer.v1.storage.StorageView;
 import net.fabricmc.fabric.api.transfer.v1.storage.base.SingleSlotStorage;
@@ -32,7 +32,7 @@ import java.util.function.BooleanSupplier;
  * The optional validity check allows to turn a retained adapter into an inert empty storage (zero slots) once the
  * owner of the handler is gone, preventing items from being moved into a removed block entity
  */
-public final class ItemHandlerStorage implements SlottedStorage<ItemVariant>
+public final class ItemHandlerStorage implements Storage<ItemVariant>
 {
     private final IItemHandlerModifiable handler;
     private final BooleanSupplier valid;
@@ -49,13 +49,11 @@ public final class ItemHandlerStorage implements SlottedStorage<ItemVariant>
         this.valid = valid;
     }
 
-    @Override
     public int getSlotCount()
     {
         return valid.getAsBoolean() ? handler.getSlots() : 0;
     }
 
-    @Override
     public SingleSlotStorage<ItemVariant> getSlot(int slot)
     {
         Objects.checkIndex(slot, getSlotCount());
@@ -136,7 +134,7 @@ public final class ItemHandlerStorage implements SlottedStorage<ItemVariant>
 
         private boolean isActive()
         {
-            // The slot storage is a SlottedStorage itself, so the outer method has to be qualified
+            // The slot storage is a Storage itself, so the outer method has to be qualified
             return slot < ItemHandlerStorage.this.getSlotCount();
         }
 

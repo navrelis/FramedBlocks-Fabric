@@ -1,7 +1,6 @@
 package xfacthd.framedblocks.client.model;
 
 import com.google.common.base.Preconditions;
-import net.fabricmc.fabric.api.client.model.loading.v1.FabricBakedModelManager;
 import net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderHandler;
 import net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderHandlerRegistry;
 import net.minecraft.client.Minecraft;
@@ -139,7 +138,7 @@ public final class FluidModel implements BakedModel, IBakedModelExtension
         boolean singleTexture = flowingSprite == stillSprite;
 
         ModelManager modelManager = Minecraft.getInstance().getModelManager();
-        BakedModel bareModel = ((FabricBakedModelManager) modelManager).getModel(singleTexture ? BARE_MODEL_SINGLE : BARE_MODEL);
+        BakedModel bareModel = ModelEventsBridge.getBakedModels().get(singleTexture ? BARE_MODEL_SINGLE : BARE_MODEL);
         Preconditions.checkState(
                 bareModel != null && bareModel != modelManager.getMissingModel(),
                 "Bare fluid model not loaded!"

@@ -9,7 +9,7 @@ import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.item.ItemDisplayContext;
+import net.minecraft.client.renderer.block.model.ItemTransforms;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.block.state.BlockState;
@@ -82,10 +82,10 @@ public interface IBakedModelExtension
 
     /**
      * Apply the full item transform of this model, consisting of the display transform and the additional
-     * transform applied in {@link #applyAdditionalTransform(ItemDisplayContext, PoseStack, boolean)}.
+     * transform applied in {@link #applyAdditionalTransform(ItemTransforms.TransformType, PoseStack, boolean)}.
      * @apiNote Only to be called by code which renders the model without going through the item renderer
      */
-    default BakedModel applyTransform(ItemDisplayContext ctx, PoseStack poseStack, boolean leftHand)
+    default BakedModel applyTransform(ItemTransforms.TransformType ctx, PoseStack poseStack, boolean leftHand)
     {
         self().getTransforms().getTransform(ctx).apply(leftHand, poseStack);
         applyAdditionalTransform(ctx, poseStack, leftHand);
@@ -96,5 +96,5 @@ public interface IBakedModelExtension
      * Apply additional transforms on top of the display transform of this model. Called by the item renderer
      * directly after it applied the display transform of this model
      */
-    default void applyAdditionalTransform(ItemDisplayContext ctx, PoseStack poseStack, boolean leftHand) { }
+    default void applyAdditionalTransform(ItemTransforms.TransformType ctx, PoseStack poseStack, boolean leftHand) { }
 }

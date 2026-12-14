@@ -15,7 +15,7 @@ import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.WeightedPressurePlateBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
-import net.minecraft.world.level.block.state.properties.BlockSetType;
+import xfacthd.framedblocks.platform.block.BlockSetType;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.MaterialColor;
@@ -45,7 +45,7 @@ public class FramedWeightedPressurePlateBlock extends WeightedPressurePlateBlock
 
     protected FramedWeightedPressurePlateBlock(BlockType type, int maxWeight, Properties props, BlockSetType blockSet)
     {
-        super(maxWeight, props, blockSet);
+        super(maxWeight, props, blockSet.pressurePlateClickOff(), blockSet.pressurePlateClickOn());
         this.type = type;
         registerDefaultState(defaultBlockState()
                 .setValue(FramedProperties.GLOWING, false)

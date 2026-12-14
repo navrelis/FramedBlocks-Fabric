@@ -1,26 +1,26 @@
 package xfacthd.framedblocks.platform.model;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.fabricmc.fabric.api.renderer.v1.Renderer;
-import net.fabricmc.fabric.api.renderer.v1.RendererAccess;
-import net.fabricmc.fabric.api.renderer.v1.material.*;
+import net.fabricmc.fabric.api.renderer.v1.material.BlendMode;
+import net.fabricmc.fabric.api.renderer.v1.material.RenderMaterial;
 import net.fabricmc.fabric.api.renderer.v1.mesh.QuadEmitter;
+import net.fabricmc.fabric.api.renderer.v1.model.FabricBakedModel;
 import net.fabricmc.fabric.api.renderer.v1.model.WrapperBakedModel;
 import net.fabricmc.fabric.api.renderer.v1.render.RenderContext;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.model.BakedQuad;
+import net.minecraft.client.renderer.block.model.ItemTransforms;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.block.state.BlockState;
-import org.jetbrains.annotations.Nullable;
 import xfacthd.framedblocks.platform.light.AuxLight;
+import org.jetbrains.annotations.Nullable;
 import xfacthd.framedblocks.platform.util.TriState;
 
 import java.util.Arrays;
@@ -31,26 +31,29 @@ import java.util.function.Supplier;
 
 /**
  * Static replacements for the model extension methods which are called on arbitrary {@link BakedModel}s, such as
- * the models of camo blocks, and helpers for emitting {@link BakedQuad}s through the Fabric Rendering API.
+ * the models of camo blocks, and helpers for emitting {@link BakedQuad}s through the Fabric Rendering API
+ * (renderer API 1.2.1 of Fabric API 0.77, Minecraft 1.19.2).
  * <p>
  * Three kinds of models are distinguished:
  * <ul>
  *     <li>models implementing {@link IBakedModelExtension}: the call is forwarded to the model</li>
- *     <li>vanilla adapters ({@link BakedModel#isVanillaAdapter()}): the vanilla behaviour is used</li>
+ *     <li>vanilla adapters ({@link FabricBakedModel#isVanillaAdapter()}): the vanilla behaviour is used</li>
  *     <li>any other model implementing the Fabric Rendering API: the quads are retrieved by letting the model emit
  *     them into a {@link QuadCapturer}. A capture made with level context is requested through
  *     {@link #getModelData(BakedModel, BlockAndTintGetter, BlockPos, BlockState, ModelData)} and travels in the
  *     returned {@link ModelData}, without such data a context-free capture cached per state is used</li>
  * </ul>
+ * On Minecraft 1.19.2, {@link BakedModel} only implements {@link FabricBakedModel} at runtime (mixin of the renderer
+ * API, no interface injection at compile time). Use {@link #fabric(BakedModel)} and {@link #isVanillaAdapter(BakedModel)}
+ * instead of calling the Fabric Rendering API methods on a {@link BakedModel}-typed receiver
  */
 public final class ModelBridge
 {
     static final ModelProperty<CapturedQuads> CAPTURED_QUADS = new ModelProperty<>();
     private static final long CONTEXT_FREE_SEED = 42L;
     private static final Direction[] DIRECTIONS = Direction.values();
-    static final int AO_FALSE = 0;
-    static final int AO_DEFAULT = 1;
-    private static final int AO_TRUE = 2;
+    static final int AO_FALSE = RendererMaterials.AO_FALSE;
+    static final int AO_DEFAULT = RendererMaterials.AO_DEFAULT;
     private static final Map<BlockState, CapturedQuads[]> CONTEXT_FREE_CAPTURES = new ConcurrentHashMap<>();
 
     public static List<BakedQuad> getQuads(
@@ -62,7 +65,7 @@ public final class ModelBridge
         {
             return extension.getQuads(state, side, rand, data, renderType);
         }
-        if (state == null || model.isVanillaAdapter())
+        if (state == null || isVanillaAdapter(model))
         {
             return model.getQuads(state, side, rand);
         }
@@ -76,7 +79,7 @@ public final class ModelBridge
         {
             return extension.getRenderTypes(state, rand, data);
         }
-        if (!model.isVanillaAdapter())
+        if (!isVanillaAdapter(model))
         {
             ChunkRenderTypeSet renderTypes = getCapturedQuads(model, state, data).renderTypes();
             if (!renderTypes.isEmpty())
@@ -99,7 +102,7 @@ public final class ModelBridge
         {
             return extension.getModelData(level, pos, state, data);
         }
-        if (model.isVanillaAdapter())
+        if (isVanillaAdapter(model))
         {
             return data;
         }
@@ -152,14 +155,31 @@ public final class ModelBridge
      * Apply the full item transform of the given model to the given {@link PoseStack}
      * @apiNote Only to be called by code which renders the model without going through the item renderer
      */
-    public static BakedModel applyTransform(BakedModel model, ItemDisplayContext ctx, PoseStack poseStack, boolean leftHand)
+    public static BakedModel applyTransform(BakedModel model, ItemTransforms.TransformType type, PoseStack poseStack, boolean leftHand)
     {
         if (model instanceof IBakedModelExtension extension)
         {
-            return extension.applyTransform(ctx, poseStack, leftHand);
+            return extension.applyTransform(type, poseStack, leftHand);
         }
-        model.getTransforms().getTransform(ctx).apply(leftHand, poseStack);
+        model.getTransforms().getTransform(type).apply(leftHand, poseStack);
         return model;
+    }
+
+    /**
+     * {@return the given model as a {@link FabricBakedModel}} Every {@link BakedModel} implements it at runtime
+     */
+    public static FabricBakedModel fabric(BakedModel model)
+    {
+        return (FabricBakedModel) model;
+    }
+
+    /**
+     * {@return true if the given model doesn't implement the Fabric Rendering API or if no renderer implementing that
+     * API is active} In the latter case the game renders every model through its vanilla methods
+     */
+    public static boolean isVanillaAdapter(BakedModel model)
+    {
+        return fabric(model).isVanillaAdapter() || !RendererMaterials.hasRenderer();
     }
 
     /**
@@ -173,7 +193,7 @@ public final class ModelBridge
     }
 
     /**
-     * Drop all quads captured from models implementing the Fabric Rendering API. To be called when models are reloaded
+     * Drop all quads captured from models implementing the Fabric Rendering API. Called when models are reloaded
      */
     public static void clearCaches()
     {
@@ -193,11 +213,11 @@ public final class ModelBridge
         CapturedQuads[] captures = CONTEXT_FREE_CAPTURES.get(state);
         if (captures != null)
         {
-            for (int i = 0; i < captures.length; i++)
+            for (CapturedQuads capture : captures)
             {
-                if (captures[i].model() == model)
+                if (capture.model() == model)
                 {
-                    return captures[i];
+                    return capture;
                 }
             }
         }
@@ -237,7 +257,11 @@ public final class ModelBridge
     }
 
     /**
-     * Emit the quads of the given model for all render types it reports to the given context
+     * Emit the quads of the given model for all render types it reports to the given context.
+     * <p>
+     * The quads of every side are emitted with that side as their cull face, the renderer drops them if the side is
+     * culled ({@code Block#shouldRenderFace()}). Renderer API 1.2.1 cannot tell the model which sides are culled
+     * ({@code RenderContext#isFaceCulled()} does not exist), the quads of culled sides are therefore still queried
      * @param model The model whose quads are to be emitted
      * @param state The state being rendered
      * @param data The fully resolved model data, see {@link IBakedModelExtension#getModelData(BlockAndTintGetter, BlockPos, BlockState, ModelData)}
@@ -258,9 +282,9 @@ public final class ModelBridge
             boolean noDefaultAo
     )
     {
-        int culledFaces = emitUncullable ? 0 : (1 << DIRECTIONS.length);
         QuadEmitter emitter = context.getEmitter();
         List<RenderType> renderTypes = model.getRenderTypes(state, randSupplier.get(), data).asList();
+        int sideCount = emitUncullable ? DIRECTIONS.length + 1 : DIRECTIONS.length;
         for (int i = 0; i < renderTypes.size(); i++)
         {
             RenderType renderType = renderTypes.get(i);
@@ -270,10 +294,8 @@ public final class ModelBridge
             {
                 ambientOcclusion = AO_FALSE;
             }
-            for (int j = 0; j <= DIRECTIONS.length; j++)
+            for (int j = 0; j < sideCount; j++)
             {
-                if ((culledFaces & (1 << j)) != 0) continue;
-
                 Direction side = j < DIRECTIONS.length ? DIRECTIONS[j] : null;
                 List<BakedQuad> quads = model.getQuads(state, side, randSupplier.get(), data, renderType);
                 emitQuads(emitter, quads, side, blendMode, ambientOcclusion, tintMapper);
@@ -327,7 +349,7 @@ public final class ModelBridge
      * returned by {@link #getRenderPasses(BakedModel, ItemStack, boolean)} is drawn once for every item render type
      * returned by {@link #getRenderTypes(BakedModel, ItemStack, boolean)}, using the context-free quads of
      * {@link BakedModel#getQuads(BlockState, Direction, RandomSource)} of the pass
-     * @apiNote Intended to be called from {@link BakedModel#emitItemQuads(ItemStack, Supplier, RenderContext)}
+     * @apiNote Intended to be called from {@link FabricBakedModel#emitItemQuads(ItemStack, Supplier, RenderContext)}
      * of models which don't customize their item rendering beyond these methods
      */
     @SuppressWarnings("ForLoopReplaceableByForEach")
@@ -378,6 +400,17 @@ public final class ModelBridge
         return inner instanceof IBakedModelExtension ? inner : model;
     }
 
+    /**
+     * Emit the given quads with the material resulting from the given blend mode and ambient occlusion mode
+     * <ul>
+     *     <li>quads flagged without ambient occlusion ({@link ExtendedBakedQuad#hasAmbientOcclusion(BakedQuad)})
+     *     always use a material with disabled ambient occlusion</li>
+     *     <li>quads whose vertices all carry the maximum light value use an emissive material</li>
+     *     <li>the emitter disables diffuse shading on its own for quads without shade</li>
+     *     <li>the tint index is passed through unchanged (the color index is never disabled), negative encoded
+     *     indices of the second half of a double block reach the block color handler like on Forge</li>
+     * </ul>
+     */
     static void emitQuads(
             QuadEmitter emitter, List<BakedQuad> quads, @Nullable Direction cullFace, int blendMode, int ambientOcclusion, @Nullable TintIndexMapper tintMapper
     )
@@ -385,19 +418,12 @@ public final class ModelBridge
         int count = quads.size();
         if (count == 0) return;
 
-        RenderMaterial[] materials = Materials.MATERIALS;
-        int baseIdx = Materials.index(blendMode, ambientOcclusion);
-        int baseIdxNoAo = Materials.index(blendMode, AO_FALSE);
         for (int i = 0; i < count; i++)
         {
             BakedQuad quad = quads.get(i);
-            int idx = ExtendedBakedQuad.hasAmbientOcclusion(quad) ? baseIdx : baseIdxNoAo;
-            if (ExtendedBakedQuad.isEmissive(quad))
-            {
-                idx++;
-            }
-            // The emitter disables diffuse shading on its own for quads without shade
-            emitter.fromVanilla(quad, materials[idx], cullFace);
+            int ao = ExtendedBakedQuad.hasAmbientOcclusion(quad) ? ambientOcclusion : AO_FALSE;
+            RenderMaterial material = RendererMaterials.get(blendMode, ao, ExtendedBakedQuad.isEmissive(quad));
+            emitter.fromVanilla(quad, material, cullFace);
             if (tintMapper != null && quad.isTinted())
             {
                 emitter.colorIndex(tintMapper.map(quad.getTintIndex()));
@@ -412,59 +438,13 @@ public final class ModelBridge
         int map(int tintIndex);
     }
 
+    /**
+     * {@link TriState#TRUE} cannot be expressed with renderer API 1.2.1 (ambient occlusion can only be disabled per
+     * quad), it falls back to the renderer's default decision like {@link TriState#DEFAULT}
+     */
     private static int aoIndex(TriState ambientOcclusion)
     {
-        return switch (ambientOcclusion)
-        {
-            case FALSE -> AO_FALSE;
-            case DEFAULT -> AO_DEFAULT;
-            case TRUE -> AO_TRUE;
-        };
-    }
-
-
-
-    /**
-     * Lazily built, immutable table of all materials used by the mod, indexed by blend mode, ambient occlusion
-     * mode and emissivity. Initialized on first use, at which point the active renderer is guaranteed to be set
-     */
-    private static final class Materials
-    {
-        private static final RenderMaterial[] MATERIALS = build();
-
-        static int index(int blendMode, int ambientOcclusion)
-        {
-            return (blendMode * 3 + ambientOcclusion) * 2;
-        }
-
-        private static RenderMaterial[] build()
-        {
-            Renderer renderer = RendererAccess.INSTANCE.getRenderer();
-            if (renderer == null)
-            {
-                throw new IllegalStateException("No renderer implementing the Fabric Rendering API is present");
-            }
-
-            net.fabricmc.fabric.api.util.TriState[] aoModes = new net.fabricmc.fabric.api.util.TriState[] {
-                    net.fabricmc.fabric.api.util.TriState.FALSE,
-                    net.fabricmc.fabric.api.util.TriState.DEFAULT,
-                    net.fabricmc.fabric.api.util.TriState.TRUE
-            };
-            BlendMode[] blendModes = BlendMode.values();
-            RenderMaterial[] materials = new RenderMaterial[blendModes.length * aoModes.length * 2];
-            MaterialFinder finder = renderer.materialFinder();
-            for (BlendMode blendMode : blendModes)
-            {
-                for (int ao = 0; ao < aoModes.length; ao++)
-                {
-                    int idx = index(blendMode.ordinal(), ao);
-                    finder.clear().disableDiffuse(false).blendMode(blendMode).ambientOcclusion(aoModes[ao]);
-                    materials[idx] = finder.emissive(false).find();
-                    materials[idx + 1] = finder.emissive(true).find();
-                }
-            }
-            return materials;
-        }
+        return ambientOcclusion == TriState.FALSE ? AO_FALSE : AO_DEFAULT;
     }
 
 

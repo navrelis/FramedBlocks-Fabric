@@ -2,35 +2,32 @@ package xfacthd.framedblocks.client.loader.overlay;
 
 import com.google.gson.*;
 import com.mojang.logging.LogUtils;
-import net.fabricmc.fabric.api.client.model.loading.v1.ModelResolver;
+import org.joml.Vector3f;
+import net.fabricmc.fabric.api.client.model.ModelResourceProvider;
 import net.minecraft.client.renderer.block.model.BlockModel;
-import net.minecraft.client.resources.model.UnbakedModel;
-import net.minecraft.resources.FileToIdConverter;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.util.Mth;
-import org.jetbrains.annotations.Nullable;
-import org.joml.Vector3f;
 import org.slf4j.Logger;
 import xfacthd.framedblocks.api.util.FramedConstants;
 import xfacthd.framedblocks.api.util.Utils;
 
 import java.io.IOException;
 import java.io.Reader;
-import java.util.*;
-import java.util.concurrent.CompletableFuture;
-import java.util.concurrent.Executor;
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * Replacement for the Forge geometry loader {@code framedblocks:overlay}.
  * <p>
- * Fabric has no custom JSON model loaders. Instead, {@link #load(ResourceManager, Executor)} finds all block model
- * JSONs in the mod's namespace which declare {@code "loader": "framedblocks_fabric:overlay"} on every resource
- * reload and parses them exactly like the Forge loader did. {@link #resolve(Map, ModelResolver.Context)} then serves
- * the parsed models to the model loader in place of the JSON files (see
- * {@link xfacthd.framedblocks.client.model.ModelEventsBridge})
+ * Fabric has no custom JSON model loaders. Instead, {@link #createProvider(ResourceManager)} is registered as a
+ * {@link ModelResourceProvider} supplier ({@code fabric-models-v0}): at the start of every model reload it finds all
+ * block model JSONs in the mod's namespace which declare {@code "loader": "framedblocks_fabric:overlay"} and parses
+ * them exactly like the Forge loader did. The returned provider serves the parsed models to the model loader in place
+ * of the JSON files (see {@link xfacthd.framedblocks.client.model.ModelEventsBridge#init()}). The overlay models are
+ * the 15 {@code *_frame} / {@code target_overlay} JSONs, which are registered as additional models by the leaf models
  * <p>
  * JSON format: {@code "model"} (required, a regular block model object, may use {@code "parent"}),
  * {@code "center"} (optional, array of three floats in pixels; the model is moved so that this point ends up at the
@@ -41,35 +38,30 @@ public final class OverlayLoader
     private static final Logger LOGGER = LogUtils.getLogger();
     public static final ResourceLocation ID = Utils.rl("overlay");
     private static final String LOADER_ID = ID.toString();
-    private static final FileToIdConverter MODEL_LISTER = FileToIdConverter.json("models");
+    private static final String MODEL_DIR = "models";
+    private static final String JSON_SUFFIX = ".json";
     private static final Vector3f CENTER = new Vector3f(.5F, .5F, .5F);
     private static final Vector3f DEFAULT_SCALE = new Vector3f(1.001F, 1.001F, 1.001F);
 
     /**
-     * Data loader of the model loading plugin, finds and parses all overlay models. Runs off-thread
-     * @return the overlay models by model location (i.e. {@code framedblocks_fabric:block/redstone_frame})
+     * Supplier of the model resource provider, called by the model loader at the start of every model reload on the
+     * model loading worker thread
      */
-    public static CompletableFuture<Map<ResourceLocation, OverlayGeometry>> load(ResourceManager resourceManager, Executor executor)
+    public static ModelResourceProvider createProvider(ResourceManager resourceManager)
     {
-        return CompletableFuture.supplyAsync(() -> loadOverlayModels(resourceManager), executor);
+        Map<ResourceLocation, OverlayGeometry> models = loadOverlayModels(resourceManager);
+        return (resourceId, context) -> models.get(resourceId);
     }
 
     /**
-     * {@return the overlay model for the model location requested by the given context or {@code null} if it is
-     * not an overlay model}
+     * {@return the overlay models by model location (i.e. {@code framedblocks_fabric:block/redstone_frame})}
      */
-    @Nullable
-    public static UnbakedModel resolve(Map<ResourceLocation, OverlayGeometry> overlayModels, ModelResolver.Context context)
-    {
-        return overlayModels.get(context.id());
-    }
-
     private static Map<ResourceLocation, OverlayGeometry> loadOverlayModels(ResourceManager resourceManager)
     {
         Map<ResourceLocation, OverlayGeometry> models = new HashMap<>();
         Map<ResourceLocation, Resource> resources = resourceManager.listResources(
-                "models",
-                file -> file.getNamespace().equals(FramedConstants.MOD_ID) && file.getPath().endsWith(".json")
+                MODEL_DIR,
+                file -> file.getNamespace().equals(FramedConstants.MOD_ID) && file.getPath().endsWith(JSON_SUFFIX)
         );
         for (Map.Entry<ResourceLocation, Resource> entry : resources.entrySet())
         {
@@ -82,7 +74,11 @@ public final class OverlayLoader
                     continue;
                 }
 
-                ResourceLocation modelId = MODEL_LISTER.fileToId(file);
+                String path = file.getPath();
+                ResourceLocation modelId = new ResourceLocation(
+                        file.getNamespace(),
+                        path.substring(MODEL_DIR.length() + 1, path.length() - JSON_SUFFIX.length())
+                );
                 OverlayGeometry geometry = read(obj);
                 geometry.wrapped().name = modelId.toString();
                 models.put(modelId, geometry);
@@ -95,7 +91,7 @@ public final class OverlayLoader
         return models;
     }
 
-    public static OverlayGeometry read(JsonObject obj) throws JsonParseException
+    static OverlayGeometry read(JsonObject obj) throws JsonParseException
     {
         BlockModel model = BlockModel.fromString(GsonHelper.getAsJsonObject(obj, "model").toString());
 

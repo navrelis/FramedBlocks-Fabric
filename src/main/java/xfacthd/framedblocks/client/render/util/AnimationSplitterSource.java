@@ -7,7 +7,6 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.client.renderer.texture.MissingTextureAtlasSprite;
 import net.minecraft.client.renderer.texture.SpriteContents;
 import net.minecraft.client.renderer.texture.atlas.*;
-import net.minecraft.client.renderer.texture.atlas.sources.LazyLoadedImage;
 import net.minecraft.client.resources.metadata.animation.*;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.Resource;
@@ -16,6 +15,9 @@ import net.minecraft.util.ExtraCodecs;
 import xfacthd.framedblocks.FramedBlocks;
 import xfacthd.framedblocks.api.util.FramedConstants;
 
+import java.io.IOException;
+import java.io.InputStream;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.List;
 import java.util.Optional;
 
@@ -39,7 +41,7 @@ public class AnimationSplitterSource implements SpriteSource
     @Override
     public void run(ResourceManager mgr, Output out)
     {
-        ResourceLocation texPath = TEXTURE_ID_CONVERTER.idToFile(resource);
+        ResourceLocation texPath = new ResourceLocation(resource.getNamespace(), "textures/" + resource.getPath() + ".png");
         Optional<Resource> optResource = mgr.getResource(texPath);
         if (optResource.isPresent())
         {
@@ -73,6 +75,49 @@ public class AnimationSplitterSource implements SpriteSource
                 Codec.intRange(0, Integer.MAX_VALUE).fieldOf("frame_idx").forGetter(Frame::frameIdx),
                 ResourceLocation.CODEC.fieldOf("sprite").forGetter(Frame::outLoc)
         ).apply(inst, Frame::new));
+    }
+
+    /**
+     * Stand-in for Minecraft 1.19.4's {@code LazyLoadedImage}
+     */
+    static final class LazyLoadedImage
+    {
+        private final ResourceLocation texPath;
+        private final Resource resource;
+        private final AtomicInteger references;
+        private NativeImage image;
+
+        LazyLoadedImage(ResourceLocation texPath, Resource resource, int references)
+        {
+            this.texPath = texPath;
+            this.resource = resource;
+            this.references = new AtomicInteger(references);
+        }
+
+        synchronized NativeImage get() throws IOException
+        {
+            if (image == null)
+            {
+                try (InputStream stream = resource.open())
+                {
+                    image = NativeImage.read(stream);
+                }
+                catch (IOException e)
+                {
+                    throw new IOException("Failed to load image " + texPath, e);
+                }
+            }
+            return image;
+        }
+
+        synchronized void release()
+        {
+            if (references.decrementAndGet() <= 0 && image != null)
+            {
+                image.close();
+                image = null;
+            }
+        }
     }
 
     static class FrameInstance implements SpriteSupplier

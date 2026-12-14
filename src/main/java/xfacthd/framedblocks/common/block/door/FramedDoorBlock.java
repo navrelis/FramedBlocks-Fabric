@@ -1,5 +1,6 @@
 package xfacthd.framedblocks.common.block.door;
 
+import xfacthd.framedblocks.platform.block.BlockSetType;
 import net.minecraft.world.level.material.Material;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -36,7 +37,7 @@ public class FramedDoorBlock extends DoorBlock implements IFramedBlock
 
     private FramedDoorBlock(BlockType type, Properties props, BlockSetType blockSet)
     {
-        super(props, blockSet);
+        super(props, blockSet.doorClose(), blockSet.doorOpen());
         this.type = type;
         registerDefaultState(defaultBlockState()
                 .setValue(FramedProperties.SOLID, false)

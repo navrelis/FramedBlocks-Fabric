@@ -19,7 +19,7 @@ import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.AttachFace;
-import net.minecraft.world.level.block.state.properties.BlockSetType;
+import xfacthd.framedblocks.platform.block.BlockSetType;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.MaterialColor;
 import net.minecraft.world.level.storage.loot.LootContext;
@@ -43,9 +43,10 @@ public class FramedButtonBlock extends ButtonBlock implements IFramedBlock
                 .strength(0.5F)
                 .sound(SoundType.WOOD)
                 .noOcclusion(),
-                blockSet,
                 pressTime,
-                arrowsCanPress
+                arrowsCanPress,
+                blockSet.buttonClickOff(),
+                blockSet.buttonClickOn()
         );
         this.type = type;
         registerDefaultState(defaultBlockState()

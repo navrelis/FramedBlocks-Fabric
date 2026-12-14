@@ -1,7 +1,7 @@
 package xfacthd.framedblocks.common.net;
 
-import net.fabricmc.fabric.api.networking.v1.FabricPacket;
-import net.fabricmc.fabric.api.networking.v1.PacketType;
+import xfacthd.framedblocks.platform.net.FabricPacket;
+import xfacthd.framedblocks.platform.net.PacketType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
 import xfacthd.framedblocks.api.util.Utils;

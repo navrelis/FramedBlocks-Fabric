@@ -4,7 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.core.Direction;
-import net.minecraft.world.item.ItemDisplayContext;
+import net.minecraft.client.renderer.block.model.ItemTransforms;
 import net.minecraft.world.level.block.state.BlockState;
 import org.joml.Vector3f;
 import xfacthd.framedblocks.api.block.FramedProperties;
@@ -82,7 +82,7 @@ public class FramedSmallCornerSlopePanelModel extends FramedBlockModel
     }
 
     @Override
-    protected void applyInHandTransformation(PoseStack poseStack, ItemDisplayContext ctx)
+    protected void applyInHandTransformation(PoseStack poseStack, ItemTransforms.TransformType ctx)
     {
         poseStack.translate(0, .5, -.5);
     }

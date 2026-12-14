@@ -3,6 +3,8 @@ package xfacthd.framedblocks.common.block.interactive;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -32,11 +34,13 @@ import xfacthd.framedblocks.common.data.PropertyHolder;
 @SuppressWarnings("deprecation")
 public class FramedItemFrameBlock extends FramedBlock
 {
+    // Minecraft 1.19.3 has no SoundEvents.EMPTY
+    private static final SoundEvent EMPTY_SOUND = SoundEvent.createVariableRangeEvent(new ResourceLocation("intentionally_empty"));
     private static final SoundType NORMAL_SOUND = new SoundType(
-            1F, 1F, SoundEvents.ITEM_FRAME_BREAK, SoundEvents.EMPTY, SoundEvents.ITEM_FRAME_PLACE, SoundEvents.SCAFFOLDING_HIT, SoundEvents.EMPTY
+            1F, 1F, SoundEvents.ITEM_FRAME_BREAK, EMPTY_SOUND, SoundEvents.ITEM_FRAME_PLACE, SoundEvents.SCAFFOLDING_HIT, EMPTY_SOUND
     );
     private static final SoundType GLOWING_SOUND = new SoundType(
-            1F, 1F, SoundEvents.GLOW_ITEM_FRAME_BREAK, SoundEvents.EMPTY, SoundEvents.GLOW_ITEM_FRAME_PLACE, SoundEvents.SCAFFOLDING_HIT, SoundEvents.EMPTY
+            1F, 1F, SoundEvents.GLOW_ITEM_FRAME_BREAK, EMPTY_SOUND, SoundEvents.GLOW_ITEM_FRAME_PLACE, SoundEvents.SCAFFOLDING_HIT, EMPTY_SOUND
     );
 
     public FramedItemFrameBlock(BlockType type)

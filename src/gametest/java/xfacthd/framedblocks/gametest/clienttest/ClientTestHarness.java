@@ -10,12 +10,12 @@ import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.SharedConstants;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
-import net.minecraft.client.gui.screens.AccessibilityOnboardingScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.client.tutorial.TutorialSteps;
+import xfacthd.framedblocks.platform.model.ModelBridge;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
@@ -385,13 +385,6 @@ public final class ClientTestHarness
     private void waitTitle()
     {
         Screen screen = mc.screen;
-        if (screen instanceof AccessibilityOnboardingScreen)
-        {
-            mc.options.onboardAccessibility = false;
-            mc.options.save();
-            mc.setScreen(new TitleScreen());
-            return;
-        }
         if (!(screen instanceof TitleScreen) || mc.getOverlay() != null)
         {
             return;
@@ -462,10 +455,10 @@ public final class ClientTestHarness
             return;
         }
         BakedModel model = mc.getBlockRenderer().getBlockModel(Blocks.RED_STAINED_GLASS.defaultBlockState());
-        String detail = model.getClass().getName() + ", isVanillaAdapter=" + model.isVanillaAdapter();
+        String detail = model.getClass().getName() + ", isVanillaAdapter=" + ModelBridge.isVanillaAdapter(model);
         report.environment("Continuity glass camo model", detail);
         LOGGER.info("Continuity camo model for red stained glass: {}", detail);
-        if (model.isVanillaAdapter())
+        if (ModelBridge.isVanillaAdapter(model))
         {
             fail("Continuity is loaded but did not wrap the red stained glass model: " + detail);
         }
@@ -474,7 +467,6 @@ public final class ClientTestHarness
     private void applyOptions()
     {
         mc.options.pauseOnLostFocus = false;
-        mc.options.onboardAccessibility = false;
         mc.options.tutorialStep = TutorialSteps.NONE;
         mc.options.enableVsync().set(false);
         mc.options.framerateLimit().set(260);

@@ -184,7 +184,7 @@ public class FramingSawMenu extends AbstractContainerMenu implements IFramingSaw
                         inputContainer, level.isClientSide()
                 );
 
-                ItemStack result = recipe.assemble(inputContainer, level.registryAccess());
+                ItemStack result = recipe.assemble(inputContainer);
                 result.setCount(calc.getOutputCount());
                 resultContainer.setRecipeUsed(recipe);
                 resultSlot.set(result);

@@ -3,7 +3,7 @@ package xfacthd.framedblocks.gametest.tests;
 import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
 import net.fabricmc.fabric.api.transfer.v1.item.ItemStorage;
 import net.fabricmc.fabric.api.transfer.v1.item.ItemVariant;
-import net.fabricmc.fabric.api.transfer.v1.storage.SlottedStorage;
+import xfacthd.framedblocks.platform.transfer.ItemHandlerStorage;
 import net.fabricmc.fabric.api.transfer.v1.storage.Storage;
 import net.fabricmc.fabric.api.transfer.v1.storage.StorageUtil;
 import net.fabricmc.fabric.api.transfer.v1.transaction.Transaction;
@@ -46,7 +46,7 @@ public class TransferTests implements FabricGameTest
         CountingItemHandler handler = new CountingItemHandler(3);
         ItemHandlerStorage storage = new ItemHandlerStorage(handler);
 
-        check(helper, StorageUtil.simulateInsert(storage, STONE, 100, null), 100L, "simulated insert amount");
+        check(helper, simulateInsert(storage, STONE, 100, null), 100L, "simulated insert amount");
         check(helper, handler.notifications, 0, "notifications after simulation");
 
         try (Transaction tx = Transaction.openOuter())
@@ -148,8 +148,8 @@ public class TransferTests implements FabricGameTest
 
         // A removed block entity must not accept items anymore
         helper.setBlock(pos, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
-        check(helper, StorageUtil.simulateInsert(storage, STONE, 1, null), 0L, "insert into removed storage");
-        check(helper, ((SlottedStorage<ItemVariant>) storage).getSlotCount(), 0, "slot count of removed storage");
+        check(helper, simulateInsert(storage, STONE, 1, null), 0L, "insert into removed storage");
+        check(helper, ((ItemHandlerStorage) storage).getSlotCount(), 0, "slot count of removed storage");
 
         helper.succeed();
     }
@@ -219,7 +219,7 @@ public class TransferTests implements FabricGameTest
 
         saw.getItemHandler().setStackInSlot(FramingSawMenu.SLOT_RESULT, new ItemStack(Items.DIAMOND, 5));
         saw.getItemHandler().setStackInSlot(FramingSawMenu.SLOT_ADDITIVE_FIRST, new ItemStack(Items.STONE, 7));
-        SlottedStorage<ItemVariant> slotted = (SlottedStorage<ItemVariant>) storage;
+        ItemHandlerStorage slotted = (ItemHandlerStorage) storage;
 
         try (Transaction tx = Transaction.openOuter())
         {
@@ -329,6 +329,15 @@ public class TransferTests implements FabricGameTest
                 total += getStackInSlot(i).getCount();
             }
             return total;
+        }
+    }
+
+    // Fabric API for 1.19.3 has no StorageUtil#simulateInsert
+    private static long simulateInsert(Storage<ItemVariant> storage, ItemVariant resource, long amount, Object ignored)
+    {
+        try (Transaction tx = Transaction.openOuter())
+        {
+            return storage.insert(resource, amount, tx);
         }
     }
 }

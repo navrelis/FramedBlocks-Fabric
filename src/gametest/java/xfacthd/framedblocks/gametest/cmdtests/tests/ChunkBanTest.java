@@ -2,7 +2,6 @@ package xfacthd.framedblocks.gametest.cmdtests.tests;
 
 import com.google.common.base.Preconditions;
 import com.mojang.brigadier.context.CommandContext;
-import net.fabricmc.fabric.api.entity.FakePlayer;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.arguments.blocks.BlockStateArgument;
 import net.minecraft.core.BlockPos;
@@ -97,7 +96,7 @@ public final class ChunkBanTest
             return 0;
         }
 
-        if (!(ctx.getSource().getEntity() instanceof ServerPlayer player) || player instanceof FakePlayer)
+        if (!(ctx.getSource().getEntity() instanceof ServerPlayer player))
         {
             ctx.getSource().sendFailure(MSG_NOT_A_PLAYER);
             return 0;

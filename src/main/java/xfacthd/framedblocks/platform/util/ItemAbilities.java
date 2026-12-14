@@ -1,6 +1,6 @@
 package xfacthd.framedblocks.platform.util;
 
-import net.minecraft.tags.ItemTags;
+import net.fabricmc.fabric.api.tag.convention.v1.ConventionalItemTags;
 import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.PickaxeItem;
@@ -22,11 +22,11 @@ public final class ItemAbilities
         }
         if (ability == AXE_WAX_OFF)
         {
-            return stack.getItem() instanceof AxeItem || stack.is(ItemTags.AXES);
+            return stack.getItem() instanceof AxeItem || stack.is(ConventionalItemTags.AXES);
         }
         if (ability == PICKAXE_DIG)
         {
-            return stack.getItem() instanceof PickaxeItem || stack.is(ItemTags.PICKAXES);
+            return stack.getItem() instanceof PickaxeItem || stack.is(ConventionalItemTags.PICKAXES);
         }
         return false;
     }

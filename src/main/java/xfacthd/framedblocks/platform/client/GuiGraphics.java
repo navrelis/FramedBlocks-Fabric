@@ -130,24 +130,36 @@ public final class GuiGraphics extends GuiComponent
         return Minecraft.getInstance().getItemRenderer();
     }
 
+    // Minecraft 1.19.3 renders items through the model view stack instead of a given pose stack
+    private void withPose(Runnable render)
+    {
+        PoseStack modelView = RenderSystem.getModelViewStack();
+        modelView.pushPose();
+        modelView.mulPoseMatrix(pose.last().pose());
+        RenderSystem.applyModelViewMatrix();
+        render.run();
+        modelView.popPose();
+        RenderSystem.applyModelViewMatrix();
+    }
+
     public void renderItem(ItemStack stack, int x, int y)
     {
-        items().renderAndDecorateItem(pose, stack, x, y);
+        withPose(() -> items().renderAndDecorateItem(stack, x, y));
     }
 
     public void renderItem(ItemStack stack, int x, int y, int seed)
     {
-        items().renderAndDecorateItem(pose, stack, x, y, seed);
+        withPose(() -> items().renderAndDecorateItem(stack, x, y, seed));
     }
 
     public void renderFakeItem(ItemStack stack, int x, int y)
     {
-        items().renderAndDecorateFakeItem(pose, stack, x, y);
+        withPose(() -> items().renderAndDecorateFakeItem(stack, x, y));
     }
 
     public void renderItemDecorations(Font font, ItemStack stack, int x, int y)
     {
-        items().renderGuiItemDecorations(pose, font, stack, x, y);
+        withPose(() -> items().renderGuiItemDecorations(font, stack, x, y));
     }
 
     public void renderTooltip(Font font, Component tooltip, int x, int y)

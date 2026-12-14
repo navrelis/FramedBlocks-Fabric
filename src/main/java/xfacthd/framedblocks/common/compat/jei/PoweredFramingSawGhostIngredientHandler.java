@@ -1,8 +1,6 @@
 package xfacthd.framedblocks.common.compat.jei;
 
-import mezz.jei.api.constants.VanillaTypes;
 import mezz.jei.api.gui.handlers.IGhostIngredientHandler;
-import mezz.jei.api.ingredients.ITypedIngredient;
 import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.world.item.ItemStack;
 import xfacthd.framedblocks.client.screen.PoweredFramingSawScreen;
@@ -14,11 +12,10 @@ public final class PoweredFramingSawGhostIngredientHandler implements IGhostIngr
 {
     @Override
     @SuppressWarnings("unchecked")
-    public <I> List<Target<I>> getTargetsTyped(PoweredFramingSawScreen screen, ITypedIngredient<I> ingredient, boolean doStart)
+    public <I> List<Target<I>> getTargets(PoweredFramingSawScreen screen, I ingredient, boolean doStart)
     {
-        if (ingredient.getType() == VanillaTypes.ITEM_STACK)
+        if (ingredient instanceof ItemStack stack)
         {
-            ItemStack stack = ingredient.getItemStack().orElseThrow();
             if (FramingSawRecipeCache.get(true).getMaterialValue(stack.getItem()) > 0)
             {
                 return List.of((Target<I>) new SawTarget(screen));

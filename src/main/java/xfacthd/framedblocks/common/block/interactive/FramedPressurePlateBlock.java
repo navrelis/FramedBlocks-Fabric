@@ -15,7 +15,7 @@ import net.minecraft.world.level.block.PressurePlateBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
-import net.minecraft.world.level.block.state.properties.BlockSetType;
+import xfacthd.framedblocks.platform.block.BlockSetType;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.MaterialColor;
 import net.minecraft.world.level.storage.loot.LootContext;
@@ -47,7 +47,7 @@ public class FramedPressurePlateBlock extends PressurePlateBlock implements IFra
     @SuppressWarnings("ConstantConditions")
     protected FramedPressurePlateBlock(BlockType type, Sensitivity sensitivity, Properties props, BlockSetType blockSet)
     {
-        super(sensitivity, props, blockSet);
+        super(sensitivity, props, blockSet.pressurePlateClickOff(), blockSet.pressurePlateClickOn());
         this.type = type;
         registerDefaultState(defaultBlockState()
                 .setValue(FramedProperties.GLOWING, false)

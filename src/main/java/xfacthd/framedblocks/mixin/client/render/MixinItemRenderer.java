@@ -4,7 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.ItemRenderer;
 import net.minecraft.client.resources.model.BakedModel;
-import net.minecraft.world.item.ItemDisplayContext;
+import net.minecraft.client.renderer.block.model.ItemTransforms;
 import net.minecraft.world.item.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -29,7 +29,7 @@ public class MixinItemRenderer
     )
     private void framedblocks$applyAdditionalItemTransform(
             ItemStack stack,
-            ItemDisplayContext ctx,
+            ItemTransforms.TransformType ctx,
             boolean leftHand,
             PoseStack poseStack,
             MultiBufferSource buffer,

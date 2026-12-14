@@ -6,7 +6,6 @@ import net.fabricmc.fabric.api.renderer.v1.material.BlendMode;
 import net.fabricmc.fabric.api.renderer.v1.material.RenderMaterial;
 import net.fabricmc.fabric.api.renderer.v1.mesh.*;
 import net.fabricmc.fabric.api.renderer.v1.render.RenderContext;
-import net.fabricmc.fabric.api.util.TriState;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
@@ -23,24 +22,29 @@ import org.slf4j.Logger;
 
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.Consumer;
 import java.util.function.Supplier;
 
 /**
  * {@link RenderContext} which records the quads a model implementing the Fabric Rendering API emits instead of
- * rendering them, in order to make them available as {@link BakedQuad}s.
+ * rendering them, in order to make them available as {@link BakedQuad}s (renderer API 1.2.1 of Fabric API 0.77).
  * <p>
  * The model writes into the emitter of a {@link MeshBuilder} of the active renderer, which is used as scratch
  * storage for a single quad only. When the model emits the quad, the transforms pushed by the model are applied,
  * the quad is copied into an int buffer in the vanilla vertex format together with the relevant material
- * properties and the scratch quad is reset by re-acquiring the emitter. Face culling is disabled as the quads
- * are processed and culled by the model requesting the capture.
+ * properties and the scratch quad is reset by re-acquiring the emitter. Meshes passed to the
+ * {@link #meshConsumer()} are copied quad by quad into the scratch quad and go through the same path.
+ * <p>
+ * Renderer API 1.2.1 has no material getters and no face culling query: the material properties are resolved
+ * through {@link RendererMaterials#flags(RenderMaterial)}, and as the capturing context cannot cull anything, the
+ * model emits all faces (with their cull faces) and the requesting model culls them itself. Only the first sprite
+ * layer of a material is captured (Indigo and Indium only support a sprite depth of 1).
  * <p>
  * All state is confined to the thread-local instance, captures may run on any thread
  * <p>
  * Models may rely on the context being the one of the active renderer, which can make them throw when they are
  * handed this one. If the emission of a model throws, the capture falls back to the plain vanilla quads of the model
  */
-@SuppressWarnings("removal")
 final class QuadCapturer implements RenderContext, RenderContext.BakedModelConsumer, Supplier<RandomSource>
 {
     static final int VERTEX_DATA_SIZE = QuadView.VANILLA_QUAD_STRIDE;
@@ -51,6 +55,7 @@ final class QuadCapturer implements RenderContext, RenderContext.BakedModelConsu
 
     private final MeshBuilder meshBuilder = RendererAccess.INSTANCE.getRenderer().meshBuilder();
     private final Emitter emitter = new Emitter();
+    private final Consumer<Mesh> meshConsumer = this::acceptMesh;
     private final ArrayList<QuadTransform> transforms = new ArrayList<>();
     private final RandomSource random = RandomSource.create();
     private final CapturedQuads.Key probeKey = new CapturedQuads.Key();
@@ -63,8 +68,8 @@ final class QuadCapturer implements RenderContext, RenderContext.BakedModelConsu
     private QuadCapturer() { }
 
     /**
-     * Run {@link BakedModel#emitBlockQuads(BlockAndTintGetter, BlockState, BlockPos, Supplier, RenderContext)} of
-     * the given model and return the interned snapshot of the emitted quads
+     * Run {@code FabricBakedModel#emitBlockQuads(BlockAndTintGetter, BlockState, BlockPos, Supplier, RenderContext)}
+     * of the given model and return the interned snapshot of the emitted quads
      */
     static CapturedQuads capture(BakedModel model, BlockAndTintGetter level, BlockState state, BlockPos pos, long seed)
     {
@@ -87,7 +92,7 @@ final class QuadCapturer implements RenderContext, RenderContext.BakedModelConsu
         {
             try
             {
-                model.emitBlockQuads(level, state, pos, this, this);
+                ModelBridge.fabric(model).emitBlockQuads(level, state, pos, this, this);
             }
             catch (RuntimeException | LinkageError e)
             {
@@ -120,10 +125,10 @@ final class QuadCapturer implements RenderContext, RenderContext.BakedModelConsu
             buffer = Arrays.copyOf(buffer, buffer.length * 2);
         }
 
-        quad.toVanilla(buffer, size);
+        quad.toVanilla(0, buffer, size, false);
 
-        RenderMaterial material = quad.material();
-        if (material.emissive())
+        int flags = RendererMaterials.flags(quad.material());
+        if ((flags & RendererMaterials.FLAG_EMISSIVE) != 0)
         {
             for (int vert = 0; vert < 4; vert++)
             {
@@ -134,17 +139,17 @@ final class QuadCapturer implements RenderContext, RenderContext.BakedModelConsu
         Direction cullFace = quad.cullFace();
         int meta = cullFace == null ? DIRECTIONS.length : cullFace.ordinal();
         meta |= quad.lightFace().ordinal() << CapturedQuads.META_FACE_SHIFT;
-        meta |= material.blendMode().ordinal() << CapturedQuads.META_BLEND_SHIFT;
-        if (material.ambientOcclusion() != TriState.FALSE)
+        meta |= RendererMaterials.blendMode(flags).ordinal() << CapturedQuads.META_BLEND_SHIFT;
+        if ((flags & RendererMaterials.FLAG_NO_AO) == 0)
         {
             meta |= CapturedQuads.META_FLAG_AO;
         }
-        if (!material.disableDiffuse())
+        if ((flags & RendererMaterials.FLAG_NO_DIFFUSE) == 0)
         {
             meta |= CapturedQuads.META_FLAG_SHADE;
         }
         buffer[size + CapturedQuads.META_OFFSET] = meta;
-        buffer[size + CapturedQuads.TINT_OFFSET] = material.disableColorIndex() ? -1 : quad.colorIndex();
+        buffer[size + CapturedQuads.TINT_OFFSET] = (flags & RendererMaterials.FLAG_NO_COLOR_INDEX) != 0 ? -1 : quad.colorIndex();
 
         size += CapturedQuads.QUAD_STRIDE;
     }
@@ -164,6 +169,27 @@ final class QuadCapturer implements RenderContext, RenderContext.BakedModelConsu
     }
 
     @Override
+    public Consumer<Mesh> meshConsumer()
+    {
+        return meshConsumer;
+    }
+
+    /**
+     * Mesh consumer: every quad of the mesh is copied into the scratch quad (the copy excludes the material) and
+     * emitted like a quad written by the model
+     */
+    private void acceptMesh(Mesh mesh)
+    {
+        mesh.forEach(quad ->
+        {
+            emitter.reset();
+            quad.copyTo(emitter.delegate);
+            emitter.delegate.material(quad.material());
+            emitter.emit();
+        });
+    }
+
+    @Override
     public void pushTransform(QuadTransform transform)
     {
         transforms.add(Objects.requireNonNull(transform));
@@ -177,6 +203,13 @@ final class QuadCapturer implements RenderContext, RenderContext.BakedModelConsu
 
     @Override
     public BakedModelConsumer bakedModelConsumer()
+    {
+        return this;
+    }
+
+    @Override
+    @Deprecated
+    public Consumer<BakedModel> fallbackConsumer()
     {
         return this;
     }
@@ -210,7 +243,7 @@ final class QuadCapturer implements RenderContext, RenderContext.BakedModelConsu
         private QuadEmitter delegate = meshBuilder.getEmitter();
 
         /**
-         * Acquiring the emitter of a mesh builder invalidates and thereby clears the previously written quad
+         * Acquiring the emitter of a mesh builder clears the previously written, not emitted quad
          */
         void reset()
         {
@@ -238,45 +271,12 @@ final class QuadCapturer implements RenderContext, RenderContext.BakedModelConsu
             return this;
         }
 
-        @Override
-        public QuadEmitter pos(int vertexIndex, float x, float y, float z)
-        {
-            delegate.pos(vertexIndex, x, y, z);
-            return this;
-        }
+        // MutableQuadView / QuadEmitter
 
         @Override
-        public QuadEmitter color(int vertexIndex, int color)
+        public QuadEmitter material(RenderMaterial material)
         {
-            delegate.color(vertexIndex, color);
-            return this;
-        }
-
-        @Override
-        public QuadEmitter uv(int vertexIndex, float u, float v)
-        {
-            delegate.uv(vertexIndex, u, v);
-            return this;
-        }
-
-        @Override
-        public QuadEmitter spriteBake(TextureAtlasSprite sprite, int bakeFlags)
-        {
-            delegate.spriteBake(sprite, bakeFlags);
-            return this;
-        }
-
-        @Override
-        public QuadEmitter lightmap(int vertexIndex, int lightmap)
-        {
-            delegate.lightmap(vertexIndex, lightmap);
-            return this;
-        }
-
-        @Override
-        public QuadEmitter normal(int vertexIndex, float x, float y, float z)
-        {
-            delegate.normal(vertexIndex, x, y, z);
+            delegate.material(material);
             return this;
         }
 
@@ -295,16 +295,24 @@ final class QuadCapturer implements RenderContext, RenderContext.BakedModelConsu
         }
 
         @Override
-        public QuadEmitter material(RenderMaterial material)
+        public QuadEmitter colorIndex(int colorIndex)
         {
-            delegate.material(material);
+            delegate.colorIndex(colorIndex);
             return this;
         }
 
         @Override
-        public QuadEmitter colorIndex(int colorIndex)
+        @Deprecated
+        public QuadEmitter fromVanilla(int[] quadData, int startIndex, boolean isItem)
         {
-            delegate.colorIndex(colorIndex);
+            delegate.fromVanilla(quadData, startIndex, isItem);
+            return this;
+        }
+
+        @Override
+        public MutableQuadView fromVanilla(BakedQuad quad, RenderMaterial material, @Nullable Direction cullFace)
+        {
+            delegate.fromVanilla(quad, material, cullFace);
             return this;
         }
 
@@ -316,24 +324,114 @@ final class QuadCapturer implements RenderContext, RenderContext.BakedModelConsu
         }
 
         @Override
-        public QuadEmitter copyFrom(QuadView quad)
+        public QuadEmitter pos(int vertexIndex, float x, float y, float z)
         {
-            delegate.copyFrom(quad);
+            delegate.pos(vertexIndex, x, y, z);
             return this;
         }
 
         @Override
-        public QuadEmitter fromVanilla(int[] quadData, int startIndex)
+        public MutableQuadView normal(int vertexIndex, float x, float y, float z)
         {
-            delegate.fromVanilla(quadData, startIndex);
+            delegate.normal(vertexIndex, x, y, z);
             return this;
         }
 
         @Override
-        public QuadEmitter fromVanilla(BakedQuad quad, RenderMaterial material, @Nullable Direction cullFace)
+        public QuadEmitter lightmap(int vertexIndex, int lightmap)
         {
-            delegate.fromVanilla(quad, material, cullFace);
+            delegate.lightmap(vertexIndex, lightmap);
             return this;
+        }
+
+        @Override
+        public QuadEmitter spriteColor(int vertexIndex, int spriteIndex, int color)
+        {
+            delegate.spriteColor(vertexIndex, spriteIndex, color);
+            return this;
+        }
+
+        @Override
+        public QuadEmitter sprite(int vertexIndex, int spriteIndex, float u, float v)
+        {
+            delegate.sprite(vertexIndex, spriteIndex, u, v);
+            return this;
+        }
+
+        @Override
+        public QuadEmitter spriteBake(int spriteIndex, TextureAtlasSprite sprite, int bakeFlags)
+        {
+            delegate.spriteBake(spriteIndex, sprite, bakeFlags);
+            return this;
+        }
+
+        // QuadView
+
+        @Override
+        public void toVanilla(int spriteIndex, int[] target, int targetIndex, boolean isItem)
+        {
+            delegate.toVanilla(spriteIndex, target, targetIndex, isItem);
+        }
+
+        @Override
+        public void copyTo(MutableQuadView target)
+        {
+            delegate.copyTo(target);
+        }
+
+        @Override
+        public RenderMaterial material()
+        {
+            return delegate.material();
+        }
+
+        @Override
+        public int colorIndex()
+        {
+            return delegate.colorIndex();
+        }
+
+        @Override
+        public Direction lightFace()
+        {
+            return delegate.lightFace();
+        }
+
+        @Nullable
+        @Override
+        public Direction cullFace()
+        {
+            return delegate.cullFace();
+        }
+
+        @Override
+        public Direction nominalFace()
+        {
+            return delegate.nominalFace();
+        }
+
+        @Override
+        public Vector3f faceNormal()
+        {
+            return delegate.faceNormal();
+        }
+
+        @Override
+        public int tag()
+        {
+            return delegate.tag();
+        }
+
+        @Override
+        public Vector3f copyPos(int vertexIndex, @Nullable Vector3f target)
+        {
+            return delegate.copyPos(vertexIndex, target);
+        }
+
+        @Override
+        public float posByIndex(int vertexIndex, int coordinateIndex)
+        {
+            return delegate.posByIndex(vertexIndex, coordinateIndex);
         }
 
         @Override
@@ -355,51 +453,16 @@ final class QuadCapturer implements RenderContext, RenderContext.BakedModelConsu
         }
 
         @Override
-        public float posByIndex(int vertexIndex, int coordinateIndex)
-        {
-            return delegate.posByIndex(vertexIndex, coordinateIndex);
-        }
-
-        @Override
-        public Vector3f copyPos(int vertexIndex, @Nullable Vector3f target)
-        {
-            return delegate.copyPos(vertexIndex, target);
-        }
-
-        @Override
-        public int color(int vertexIndex)
-        {
-            return delegate.color(vertexIndex);
-        }
-
-        @Override
-        public float u(int vertexIndex)
-        {
-            return delegate.u(vertexIndex);
-        }
-
-        @Override
-        public float v(int vertexIndex)
-        {
-            return delegate.v(vertexIndex);
-        }
-
-        @Override
-        public Vector2f copyUv(int vertexIndex, @Nullable Vector2f target)
-        {
-            return delegate.copyUv(vertexIndex, target);
-        }
-
-        @Override
-        public int lightmap(int vertexIndex)
-        {
-            return delegate.lightmap(vertexIndex);
-        }
-
-        @Override
         public boolean hasNormal(int vertexIndex)
         {
             return delegate.hasNormal(vertexIndex);
+        }
+
+        @Nullable
+        @Override
+        public Vector3f copyNormal(int vertexIndex, @Nullable Vector3f target)
+        {
+            return delegate.copyNormal(vertexIndex, target);
         }
 
         @Override
@@ -420,61 +483,28 @@ final class QuadCapturer implements RenderContext, RenderContext.BakedModelConsu
             return delegate.normalZ(vertexIndex);
         }
 
-        @Nullable
         @Override
-        public Vector3f copyNormal(int vertexIndex, @Nullable Vector3f target)
+        public int lightmap(int vertexIndex)
         {
-            return delegate.copyNormal(vertexIndex, target);
-        }
-
-        @Nullable
-        @Override
-        public Direction cullFace()
-        {
-            return delegate.cullFace();
+            return delegate.lightmap(vertexIndex);
         }
 
         @Override
-        public Direction lightFace()
+        public int spriteColor(int vertexIndex, int spriteIndex)
         {
-            return delegate.lightFace();
-        }
-
-        @Nullable
-        @Override
-        public Direction nominalFace()
-        {
-            return delegate.nominalFace();
+            return delegate.spriteColor(vertexIndex, spriteIndex);
         }
 
         @Override
-        public Vector3f faceNormal()
+        public float spriteU(int vertexIndex, int spriteIndex)
         {
-            return delegate.faceNormal();
+            return delegate.spriteU(vertexIndex, spriteIndex);
         }
 
         @Override
-        public RenderMaterial material()
+        public float spriteV(int vertexIndex, int spriteIndex)
         {
-            return delegate.material();
-        }
-
-        @Override
-        public int colorIndex()
-        {
-            return delegate.colorIndex();
-        }
-
-        @Override
-        public int tag()
-        {
-            return delegate.tag();
-        }
-
-        @Override
-        public void toVanilla(int[] target, int targetIndex)
-        {
-            delegate.toVanilla(target, targetIndex);
+            return delegate.spriteV(vertexIndex, spriteIndex);
         }
     }
 }

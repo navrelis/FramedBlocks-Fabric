@@ -1,5 +1,6 @@
 package xfacthd.framedblocks.client.render.block;
 
+import net.minecraft.client.renderer.block.model.ItemTransforms;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.Camera;
@@ -88,7 +89,7 @@ public class FramedItemFrameRenderer implements BlockEntityRenderer<FramedItemFr
             poseStack.scale(0.5F, 0.5F, 0.5F);
 
             int itemLight = be.isGlowingFrame() ? 0x00F000F0 : packedLight;
-            itemRenderer.renderStatic(item, ItemDisplayContext.FIXED, itemLight, OverlayTexture.NO_OVERLAY, poseStack, buffer, be.getLevel(), 0);
+            itemRenderer.renderStatic(item, ItemTransforms.TransformType.FIXED, itemLight, OverlayTexture.NO_OVERLAY, poseStack, buffer, 0);
         }
 
         poseStack.popPose();
@@ -124,8 +125,8 @@ public class FramedItemFrameRenderer implements BlockEntityRenderer<FramedItemFr
         int alpha = (int)(Minecraft.getInstance().options.getBackgroundOpacity(0.25F) * 255.0F) << 24;
         float x = -font.width(name) / 2F;
 
-        font.drawInBatch(name, x, 0F, 553648127, false, pose, buffer, Font.DisplayMode.SEE_THROUGH, alpha, packedLight);
-        font.drawInBatch(name, x, 0F, -1, false, pose, buffer, Font.DisplayMode.NORMAL, 0, packedLight);
+        font.drawInBatch(name, x, 0F, 553648127, false, pose, buffer, true, alpha, packedLight);
+        font.drawInBatch(name, x, 0F, -1, false, pose, buffer, false, 0, packedLight);
 
         poseStack.popPose();
     }

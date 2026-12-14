@@ -1,14 +1,10 @@
 package xfacthd.framedblocks.client.model;
 
-import com.mojang.logging.LogUtils;
-import net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin;
-import net.fabricmc.fabric.api.client.model.loading.v1.PreparableModelLoadingPlugin;
+import net.fabricmc.fabric.api.client.model.ModelLoadingRegistry;
 import net.minecraft.client.resources.model.*;
 import net.minecraft.resources.ResourceLocation;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.Nullable;
-import org.slf4j.Logger;
-import xfacthd.framedblocks.client.loader.overlay.OverlayGeometry;
 import xfacthd.framedblocks.client.loader.overlay.OverlayLoader;
 import xfacthd.framedblocks.platform.model.ModelBridge;
 
@@ -17,34 +13,33 @@ import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.function.Consumer;
 
 /**
- * Bridges the Forge model events the mod relies on onto Fabric:
+ * Bridges the Forge 43 model events the mod relies on onto Fabric API 0.77 ({@code fabric-models-v0}):
  * <ul>
- *     <li>{@link ModelEvent.RegisterAdditional}: fired from a {@link PreparableModelLoadingPlugin} at the start of
- *     every model reload, the registered models are added through {@link ModelLoadingPlugin.Context#addModels}.
- *     The same plugin serves the {@code framedblocks_fabric:overlay} models (see {@link OverlayLoader})</li>
- *     <li>{@link ModelEvent.ModifyBakingResult}: fired by {@code MixinModelManager} with the mutable map of baked
- *     top-level models before the block state to model cache is built</li>
- *     <li>{@link ModelEvent.BakingCompleted}: fired by {@code MixinModelManager} at the end of
- *     {@code ModelManager#apply()} on the render thread</li>
+ *     <li>{@link ModelEvent.RegisterAdditional}: fired from an {@code ExtraModelProvider} at the start of every
+ *     model reload (model loading worker thread, inside the {@code ModelBakery} constructor), the registered models
+ *     are added as top-level models. A {@code ModelResourceProvider} serves the {@code framedblocks_fabric:overlay}
+ *     models (see {@link OverlayLoader})</li>
+ *     <li>{@link ModelEvent.ModifyBakingResult} and {@link ModelEvent.BakingCompleted}: fired by
+ *     {@code MixinModelManager} on the render thread in {@code ModelManager#apply()}, after the models were baked
+ *     and stored as the model registry and before {@code BlockModelShaper#rebuildCache()} (the position of Forge's
+ *     {@code ForgeHooksClient.onModelBake()}), with the mutable model registry</li>
  * </ul>
  * {@link #init()} must be called once from the client initializer, listeners must be registered before the first
  * resource reload (i.e. in the client initializer as well)
  */
 public final class ModelEventsBridge
 {
-    private static final Logger LOGGER = LogUtils.getLogger();
     private static final List<Consumer<ModelEvent.RegisterAdditional>> REGISTER_ADDITIONAL_LISTENERS = new CopyOnWriteArrayList<>();
     private static final List<Consumer<ModelEvent.ModifyBakingResult>> MODIFY_BAKING_RESULT_LISTENERS = new CopyOnWriteArrayList<>();
     private static final List<Consumer<ModelEvent.BakingCompleted>> BAKING_COMPLETED_LISTENERS = new CopyOnWriteArrayList<>();
     private static boolean initialized = false;
     @Nullable
-    private static volatile ModelBakery pendingModelBakery = null;
-    @Nullable
     private static volatile ModelBakery modelBakery = null;
     private static volatile Map<ResourceLocation, BakedModel> bakedModels = Map.of();
 
     /**
-     * Register the model loading plugin, to be called once from the client initializer
+     * Register the extra model provider and the overlay model resource provider, to be called once from the client
+     * initializer
      */
     public static synchronized void init()
     {
@@ -53,7 +48,8 @@ public final class ModelEventsBridge
             return;
         }
         initialized = true;
-        PreparableModelLoadingPlugin.register(OverlayLoader::load, ModelEventsBridge::onInitializeModelLoader);
+        ModelLoadingRegistry.INSTANCE.registerModelProvider((resourceManager, out) -> fireRegisterAdditional(out));
+        ModelLoadingRegistry.INSTANCE.registerResourceProvider(OverlayLoader::createProvider);
     }
 
     public static void addRegisterAdditionalListener(Consumer<ModelEvent.RegisterAdditional> listener)
@@ -92,55 +88,45 @@ public final class ModelEventsBridge
 
 
 
-    private static void onInitializeModelLoader(Map<ResourceLocation, OverlayGeometry> overlayModels, ModelLoadingPlugin.Context context)
+    private static void fireRegisterAdditional(Consumer<ResourceLocation> out)
     {
-        // Quads captured from models implementing the Fabric Rendering API refer to the models being replaced
-        ModelBridge.clearCaches();
-
-        context.resolveModel().register(ctx -> OverlayLoader.resolve(overlayModels, ctx));
-
         Set<ResourceLocation> additionalModels = new LinkedHashSet<>();
         ModelEvent.RegisterAdditional event = new ModelEvent.RegisterAdditional(additionalModels::add);
         for (Consumer<ModelEvent.RegisterAdditional> listener : REGISTER_ADDITIONAL_LISTENERS)
         {
             listener.accept(event);
         }
-        context.addModels(additionalModels);
+        additionalModels.forEach(out);
     }
 
     /**
-     * Called by {@code MixinModelManager} on the model loading thread with the mutable map of baked top-level models
+     * Called by {@code MixinModelManager} on the render thread in {@code ModelManager#apply()} directly before the
+     * block state to model cache is rebuilt from the given mutable model registry
      */
     @ApiStatus.Internal
-    public static void onModifyBakingResult(Map<ResourceLocation, BakedModel> models, ModelBakery modelBakery)
+    public static void onModifyBakingResult(Map<ResourceLocation, BakedModel> models, ModelBakery bakery)
     {
-        pendingModelBakery = modelBakery;
-        ModelEvent.ModifyBakingResult event = new ModelEvent.ModifyBakingResult(models, modelBakery);
-        for (Consumer<ModelEvent.ModifyBakingResult> listener : MODIFY_BAKING_RESULT_LISTENERS)
-        {
-            listener.accept(event);
-        }
-    }
+        // Quads captured from models implementing the Fabric Rendering API refer to the models being replaced
+        ModelBridge.clearCaches();
 
-    /**
-     * Called by {@code MixinModelManager} on the render thread after the reloaded models were applied
-     */
-    @ApiStatus.Internal
-    public static void onBakingCompleted(ModelManager modelManager, Map<ResourceLocation, BakedModel> models)
-    {
-        ModelBakery bakery = pendingModelBakery;
-        pendingModelBakery = null;
-        if (bakery == null)
-        {
-            LOGGER.warn("Model baking completed without the baking result being modified, framed models may be missing");
-        }
         modelBakery = bakery;
         bakedModels = Collections.unmodifiableMap(models);
 
-        ModelEvent.BakingCompleted event = new ModelEvent.BakingCompleted(modelManager, bakedModels, bakery);
+        ModelEvent.ModifyBakingResult modifyEvent = new ModelEvent.ModifyBakingResult(models, bakery);
+        for (Consumer<ModelEvent.ModifyBakingResult> listener : MODIFY_BAKING_RESULT_LISTENERS)
+        {
+            listener.accept(modifyEvent);
+        }
+    }
+
+    @ApiStatus.Internal
+    public static void onBakingCompleted(ModelManager modelManager, Map<ResourceLocation, BakedModel> models)
+    {
+        ModelBakery bakery = Objects.requireNonNull(modelBakery);
+        ModelEvent.BakingCompleted completedEvent = new ModelEvent.BakingCompleted(modelManager, models, bakery);
         for (Consumer<ModelEvent.BakingCompleted> listener : BAKING_COMPLETED_LISTENERS)
         {
-            listener.accept(event);
+            listener.accept(completedEvent);
         }
     }
 

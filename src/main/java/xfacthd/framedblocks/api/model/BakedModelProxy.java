@@ -1,6 +1,7 @@
 package xfacthd.framedblocks.api.model;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import net.fabricmc.fabric.api.renderer.v1.model.FabricBakedModel;
 import net.fabricmc.fabric.api.renderer.v1.render.RenderContext;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.model.*;
@@ -9,7 +10,7 @@ import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.item.ItemDisplayContext;
+import net.minecraft.client.renderer.block.model.ItemTransforms;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.block.state.BlockState;
@@ -34,7 +35,7 @@ import java.util.function.Supplier;
  * </ul>
  */
 @SuppressWarnings("deprecation")
-public abstract class BakedModelProxy implements BakedModel, IBakedModelExtension
+public abstract class BakedModelProxy implements BakedModel, FabricBakedModel, IBakedModelExtension
 {
     protected final BakedModel baseModel;
 
@@ -153,9 +154,9 @@ public abstract class BakedModelProxy implements BakedModel, IBakedModelExtensio
      * Forge's {@code applyTransform()} applied the in-hand transformation
      */
     @Override
-    public void applyAdditionalTransform(ItemDisplayContext type, PoseStack poseStack, boolean applyLeftHandTransform)
+    public void applyAdditionalTransform(ItemTransforms.TransformType type, PoseStack poseStack, boolean applyLeftHandTransform)
     {
-        if (type.firstPerson() || type == ItemDisplayContext.THIRD_PERSON_LEFT_HAND || type == ItemDisplayContext.THIRD_PERSON_RIGHT_HAND)
+        if (type.firstPerson() || type == ItemTransforms.TransformType.THIRD_PERSON_LEFT_HAND || type == ItemTransforms.TransformType.THIRD_PERSON_RIGHT_HAND)
         {
             applyInHandTransformation(poseStack, type);
         }
@@ -164,7 +165,7 @@ public abstract class BakedModelProxy implements BakedModel, IBakedModelExtensio
     /**
      * Apply transformations to the item model when it is rendered in hand
      */
-    protected void applyInHandTransformation(PoseStack poseStack, ItemDisplayContext ctx) { }
+    protected void applyInHandTransformation(PoseStack poseStack, ItemTransforms.TransformType ctx) { }
 
     public final BakedModel getBaseModel()
     {

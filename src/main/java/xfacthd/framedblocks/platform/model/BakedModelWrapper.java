@@ -1,6 +1,7 @@
 package xfacthd.framedblocks.platform.model;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import net.fabricmc.fabric.api.renderer.v1.model.FabricBakedModel;
 import net.fabricmc.fabric.api.renderer.v1.render.RenderContext;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.model.*;
@@ -9,7 +10,7 @@ import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.item.ItemDisplayContext;
+import net.minecraft.client.renderer.block.model.ItemTransforms;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.block.state.BlockState;
@@ -23,7 +24,7 @@ import java.util.function.Supplier;
  * {@link BakedModel} which forwards all calls, including the ones of {@link IBakedModelExtension} and the
  * Fabric Rendering API, to the wrapped model
  */
-public abstract class BakedModelWrapper<T extends BakedModel> implements BakedModel, IBakedModelExtension
+public abstract class BakedModelWrapper<T extends BakedModel> implements BakedModel, FabricBakedModel, IBakedModelExtension
 {
     protected final T originalModel;
 
@@ -129,13 +130,13 @@ public abstract class BakedModelWrapper<T extends BakedModel> implements BakedMo
     }
 
     @Override
-    public BakedModel applyTransform(ItemDisplayContext ctx, PoseStack poseStack, boolean leftHand)
+    public BakedModel applyTransform(ItemTransforms.TransformType ctx, PoseStack poseStack, boolean leftHand)
     {
         return ModelBridge.applyTransform(originalModel, ctx, poseStack, leftHand);
     }
 
     @Override
-    public void applyAdditionalTransform(ItemDisplayContext ctx, PoseStack poseStack, boolean leftHand)
+    public void applyAdditionalTransform(ItemTransforms.TransformType ctx, PoseStack poseStack, boolean leftHand)
     {
         if (originalModel instanceof IBakedModelExtension extension)
         {
@@ -146,18 +147,18 @@ public abstract class BakedModelWrapper<T extends BakedModel> implements BakedMo
     @Override
     public boolean isVanillaAdapter()
     {
-        return originalModel.isVanillaAdapter();
+        return ModelBridge.isVanillaAdapter(originalModel);
     }
 
     @Override
     public void emitBlockQuads(BlockAndTintGetter level, BlockState state, BlockPos pos, Supplier<RandomSource> randSupplier, RenderContext context)
     {
-        originalModel.emitBlockQuads(level, state, pos, randSupplier, context);
+        ModelBridge.fabric(originalModel).emitBlockQuads(level, state, pos, randSupplier, context);
     }
 
     @Override
     public void emitItemQuads(ItemStack stack, Supplier<RandomSource> randSupplier, RenderContext context)
     {
-        originalModel.emitItemQuads(stack, randSupplier, context);
+        ModelBridge.fabric(originalModel).emitItemQuads(stack, randSupplier, context);
     }
 }

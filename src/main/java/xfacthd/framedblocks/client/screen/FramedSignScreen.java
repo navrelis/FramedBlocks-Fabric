@@ -237,7 +237,7 @@ public class FramedSignScreen extends Screen
                 if (font.isBidirectional()) { text = font.bidirectionalShaping(text); }
 
                 float textX = -font.width(text) / 2F;
-                font.drawInBatch(text, textX, line * 10 - 20, color, false, matrix, buffer, Font.DisplayMode.NORMAL, 0, 0xF000F0);
+                font.drawInBatch(text, textX, line * 10 - 20, color, false, matrix, buffer, false, 0, 0xF000F0);
             }
         }
 
@@ -269,7 +269,7 @@ public class FramedSignScreen extends Screen
                     }
                     else
                     {
-                        font.drawInBatch("_", cursorX, y, color, false, matrix, buffer, Font.DisplayMode.NORMAL, 0, 0xF000F0);
+                        font.drawInBatch("_", cursorX, y, color, false, matrix, buffer, false, 0, 0xF000F0);
                         buffer.endBatch();
                     }
                 }

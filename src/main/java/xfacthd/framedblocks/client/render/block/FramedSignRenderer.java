@@ -150,7 +150,7 @@ public class FramedSignRenderer implements BlockEntityRenderer<FramedSignBlockEn
             }
             else
             {
-                font.drawInBatch(line, textX, textY, textColor, false, pose, buffer, Font.DisplayMode.POLYGON_OFFSET, 0, textLight);
+                font.drawInBatch(line, textX, textY, textColor, false, pose, buffer, false, 0, textLight);
             }
         }
 

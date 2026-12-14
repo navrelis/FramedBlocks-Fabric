@@ -55,7 +55,7 @@ public final class RecipePresent
                 .filter(CraftingRecipe.class::isInstance)
                 .map(CraftingRecipe.class::cast)
                 .peek(r -> craftCount.increment())
-                .map(r -> r.getResultItem(level.registryAccess()))
+                .map(r -> r.getResultItem())
                 .map(ItemStack::getItem)
                 .map(ItemLike.class::cast)
                 .collect(Collectors.toSet());

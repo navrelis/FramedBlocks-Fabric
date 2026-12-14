@@ -1,6 +1,5 @@
 package xfacthd.framedblocks.common.crafting;
 
-import net.minecraft.core.RegistryAccess;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.Container;
 import net.minecraft.world.item.ItemStack;
@@ -106,7 +105,7 @@ public final class FramingSawRecipe implements Recipe<Container>
     }
 
     @Override
-    public ItemStack assemble(Container container, RegistryAccess access)
+    public ItemStack assemble(Container container)
     {
         return result.copy();
     }
@@ -133,7 +132,7 @@ public final class FramingSawRecipe implements Recipe<Container>
     }
 
     @Override
-    public ItemStack getResultItem(RegistryAccess access)
+    public ItemStack getResultItem()
     {
         return result;
     }

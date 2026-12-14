@@ -43,7 +43,7 @@ public class MixinLivingEntity
         if (state.getBlock() instanceof IFramedBlock block)
         {
             LivingEntity self = (LivingEntity) (Object) this;
-            BlockPos pos = BlockPos.containing(self.getX(), self.getY() - 0.2, self.getZ());
+            BlockPos pos = new BlockPos(self.getX(), self.getY() - 0.2, self.getZ());
             return block.getSoundType(state, self.getLevel(), pos, self);
         }
         return original.call(state);

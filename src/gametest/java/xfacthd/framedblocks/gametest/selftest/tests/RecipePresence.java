@@ -46,7 +46,7 @@ public final class RecipePresence
                 .filter(CraftingRecipe.class::isInstance)
                 .map(CraftingRecipe.class::cast)
                 .peek(r -> craftCount.increment())
-                .map(r -> r.getResultItem(registryAccess))
+                .map(r -> r.getResultItem())
                 .map(ItemStack::getItem)
                 .map(ItemLike.class::cast)
                 .collect(Collectors.toSet());

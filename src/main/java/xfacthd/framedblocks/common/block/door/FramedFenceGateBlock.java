@@ -15,7 +15,7 @@ import net.minecraft.world.level.block.FenceGateBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
-import net.minecraft.world.level.block.state.properties.WoodType;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.MaterialColor;
 import net.minecraft.world.level.storage.loot.LootContext;
@@ -33,7 +33,7 @@ public class FramedFenceGateBlock extends FenceGateBlock implements IFramedBlock
 {
     public FramedFenceGateBlock()
     {
-        super(IFramedBlock.createProperties(BlockType.FRAMED_FENCE_GATE), WoodType.OAK);
+        super(IFramedBlock.createProperties(BlockType.FRAMED_FENCE_GATE), SoundEvents.FENCE_GATE_CLOSE, SoundEvents.FENCE_GATE_OPEN);
         registerDefaultState(defaultBlockState()
                 .setValue(FramedProperties.GLOWING, false)
                 .setValue(FramedProperties.PROPAGATES_SKYLIGHT, false)

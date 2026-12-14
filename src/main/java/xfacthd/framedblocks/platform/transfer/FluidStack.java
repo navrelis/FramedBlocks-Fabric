@@ -130,7 +130,7 @@ public final class FluidStack
 
     private static DataResult<Fluid> validateFluid(Fluid fluid)
     {
-        return fluid == Fluids.EMPTY ? DataResult.error(() -> "Fluid must not be minecraft:empty") : DataResult.success(fluid);
+        return fluid == Fluids.EMPTY ? DataResult.error("Fluid must not be minecraft:empty") : DataResult.success(fluid);
     }
 
     public static boolean isSameFluidSameTag(FluidStack a, FluidStack b)

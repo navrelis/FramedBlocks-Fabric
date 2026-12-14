@@ -1,8 +1,8 @@
 package xfacthd.framedblocks.api.block.update;
 
 import it.unimi.dsi.fastutil.longs.*;
-import net.fabricmc.fabric.api.networking.v1.FabricPacket;
-import net.fabricmc.fabric.api.networking.v1.PacketType;
+import xfacthd.framedblocks.platform.net.FabricPacket;
+import xfacthd.framedblocks.platform.net.PacketType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.SectionPos;
 import net.minecraft.network.FriendlyByteBuf;

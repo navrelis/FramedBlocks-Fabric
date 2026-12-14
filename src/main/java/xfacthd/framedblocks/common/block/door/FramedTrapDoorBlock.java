@@ -1,5 +1,6 @@
 package xfacthd.framedblocks.common.block.door;
 
+import xfacthd.framedblocks.platform.block.BlockSetType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -36,7 +37,7 @@ public class FramedTrapDoorBlock extends TrapDoorBlock implements IFramedBlock
 
     private FramedTrapDoorBlock(BlockType type, Properties props, BlockSetType blockSet)
     {
-        super(props, blockSet);
+        super(props, blockSet.trapdoorClose(), blockSet.trapdoorOpen());
         this.type = type;
         registerDefaultState(defaultBlockState()
                 .setValue(FramedProperties.SOLID, false)
