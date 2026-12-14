@@ -16,3 +16,7 @@
 - OPEN, needs lead decision: 1.21.9 NOT supported. Fabric API 1.21.9 (max 0.134.1) has no recipe sync (server crashes NoClassDefFoundError RecipeSynchronization, FramingSawRecipeCache.java:137) and no client.rendering.v1.world events (WorldRenderBridge); compileJava against it: 23 errors. Also forgeconfigapiport is per version (21.10.1 is >=1.21.10 only): needs 21.9.8 nested too via remapJar nestedJars.from(<extra configuration>) (worked).
 - Unverified: shared-code saw screen fix is 1.21.10 only concern (1.21.11 worker had its own saw fix 115d5a6aa); block set compared by blockstate files against mc/1.21.1, see commit message.
 - All background processes and servers stopped.
+
+# fabric-12110: merge of mc/1.21.11 5445a389d
+- Merge 8e0f2640b (one comment conflict in ClientTestReport.java). quickTest: exit 0, 712 required pass (27 optional fail), client PASS. quickTest -Pcompat_runtime=sodium: second run exit 0, PASS; first run FAILED only "beacon_beam_through_framed_glass: the client beacon has no beam sections" (BehaviorChecks.java:446, 60 tick wait), looks flaky.
+- All background processes stopped.
