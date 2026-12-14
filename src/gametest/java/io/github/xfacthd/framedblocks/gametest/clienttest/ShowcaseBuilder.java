@@ -9,7 +9,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.Property;
-import io.github.xfacthd.framedblocks.api.block.blockentity.FramedBlockEntity;
+import io.github.xfacthd.framedblocks.api.block.blockentity.IFramedBlockEntity;
 import io.github.xfacthd.framedblocks.api.block.blockentity.FramedDoubleBlockEntity;
 import io.github.xfacthd.framedblocks.api.camo.CamoContainer;
 import io.github.xfacthd.framedblocks.common.FBContent;
@@ -133,17 +133,17 @@ public final class ShowcaseBuilder
     // endregion
 
     // region framed
-    public FramedBlockEntity framed(int x, int k, int z, BlockType type, Block camo, String... props)
+    public IFramedBlockEntity framed(int x, int k, int z, BlockType type, Block camo, String... props)
     {
         return framed(x, k, z, type, GridBuilder.blockCamo(camo), props);
     }
 
-    public FramedBlockEntity framed(int x, int k, int z, BlockType type, CamoContainer<?, ?> camo, String... props)
+    public IFramedBlockEntity framed(int x, int k, int z, BlockType type, CamoContainer<?, ?> camo, String... props)
     {
         return framed(x, k, z, type, camo, null, props);
     }
 
-    public FramedBlockEntity framed(int x, int k, int z, BlockType type, Block camo, Block camoSecondary, String... props)
+    public IFramedBlockEntity framed(int x, int k, int z, BlockType type, Block camo, Block camoSecondary, String... props)
     {
         return framed(x, k, z, type, GridBuilder.blockCamo(camo), GridBuilder.blockCamo(camoSecondary), props);
     }
@@ -152,7 +152,7 @@ public final class ShowcaseBuilder
      * Places a framed block and applies the camo through the same path as the test grid. A null camo leaves the block
      * as an empty frame, a secondary camo is only applied to double blocks
      */
-    public FramedBlockEntity framed(
+    public IFramedBlockEntity framed(
             int x, int k, int z, BlockType type, CamoContainer<?, ?> camo, CamoContainer<?, ?> camoSecondary, String... props
     )
     {
@@ -165,7 +165,7 @@ public final class ShowcaseBuilder
 
             BlockState actual = level.getBlockState(pos);
             BlockEntity be = level.getBlockEntity(pos);
-            if (!(be instanceof FramedBlockEntity framedBe))
+            if (!(be instanceof IFramedBlockEntity framedBe))
             {
                 errors.add(type + " at " + pos.toShortString() + ": no framed block entity (" + be + "), state " + actual);
                 return null;
@@ -204,7 +204,7 @@ public final class ShowcaseBuilder
             BlockState state = state(block, props);
             level.setBlock(pos, state, PLACE_FLAGS);
             BlockEntity be = level.getBlockEntity(pos);
-            if (camo != null && be instanceof FramedBlockEntity framedBe)
+            if (camo != null && be instanceof IFramedBlockEntity framedBe)
             {
                 framedBe.setCamo(camo, false);
                 if (be instanceof FramedDoubleBlockEntity)
@@ -212,7 +212,7 @@ public final class ShowcaseBuilder
                     framedBe.setCamo(camo, true);
                 }
             }
-            expectations.add(new Expectation(pos, level.getBlockState(pos), camo != null && be instanceof FramedBlockEntity));
+            expectations.add(new Expectation(pos, level.getBlockState(pos), camo != null && be instanceof IFramedBlockEntity));
             return be;
         }
         catch (Throwable t)
@@ -235,7 +235,7 @@ public final class ShowcaseBuilder
     public void glow(int x, int k, int z)
     {
         BlockPos pos = pos(x, k, z);
-        if (level.getBlockEntity(pos) instanceof FramedBlockEntity be)
+        if (level.getBlockEntity(pos) instanceof IFramedBlockEntity be)
         {
             be.setGlowing(true);
             expectations.add(new Expectation(pos, level.getBlockState(pos), true));
@@ -252,7 +252,7 @@ public final class ShowcaseBuilder
     public void recamo(int x, int k, int z, CamoContainer<?, ?> camo, CamoContainer<?, ?> camoSecondary)
     {
         BlockPos pos = pos(x, k, z);
-        if (level.getBlockEntity(pos) instanceof FramedBlockEntity be)
+        if (level.getBlockEntity(pos) instanceof IFramedBlockEntity be)
         {
             be.setCamo(camo, false);
             if (be instanceof FramedDoubleBlockEntity)

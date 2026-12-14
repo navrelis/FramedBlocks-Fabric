@@ -16,6 +16,7 @@ import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
 import net.minecraft.client.tutorial.TutorialSteps;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.sounds.SoundSource;
@@ -30,8 +31,10 @@ import net.minecraft.world.level.WorldDataConfiguration;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.level.gamerules.GameRuleMap;
 import net.minecraft.world.level.gamerules.GameRules;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.WorldOptions;
 import net.minecraft.world.level.levelgen.presets.WorldPresets;
@@ -39,9 +42,11 @@ import net.minecraft.world.phys.Vec3;
 import org.apache.logging.log4j.LogManager;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import io.github.xfacthd.framedblocks.api.block.blockentity.FramedBlockEntity;
+import io.github.xfacthd.framedblocks.api.block.IFramedBlock;
+import io.github.xfacthd.framedblocks.api.block.blockentity.IFramedBlockEntity;
 import io.github.xfacthd.framedblocks.client.util.CacheCleaner;
 import io.github.xfacthd.framedblocks.common.FBContent;
+import io.github.xfacthd.framedblocks.platform.model.FaceCullingHooks;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -68,6 +73,7 @@ import java.util.stream.Stream;
 public final class ClientTestHarness
 {
     private static final Logger LOGGER = LoggerFactory.getLogger(LogCapture.HARNESS_LOGGER);
+    private static final String JEI_ID = "jei";
     private static final long SECOND = 1_000_000_000L;
     private static final long STABLE_TIME = SECOND;
     private static final long DEFAULT_PHASE_TIMEOUT = 120 * SECOND;
@@ -134,6 +140,9 @@ public final class ClientTestHarness
     private boolean modelCommandsSent = false;
 
     private ShowcaseDirector showcase = null;
+    private BehaviorChecks behavior = null;
+    private SawChecks saw = null;
+    private JeiSearchCheck jeiSearch = null;
 
     public static void init()
     {
@@ -396,6 +405,9 @@ public final class ClientTestHarness
             case VIEWPOINTS -> runViewpoints(fromTick);
             case ITEMS -> items(fromTick);
             case CREATIVE -> creative(fromTick);
+            case BEHAVIOR -> behavior(fromTick);
+            case SAW -> saw(fromTick);
+            case JEI_SEARCH -> jeiSearch(fromTick);
             case MODEL_COMMANDS -> modelCommands();
             case SHOWCASE -> showcase.step(fromTick);
         }
@@ -623,6 +635,7 @@ public final class ClientTestHarness
             if (next == Phase.VIEWPOINTS)
             {
                 reportMeshRatios();
+                checkExternalFaceHiding();
             }
             if (next == Phase.BASELINE_FRAMES || next == Phase.FRAMED_FRAMES)
             {
@@ -749,7 +762,7 @@ public final class ClientTestHarness
             if (placed.state().getBlock() instanceof EntityBlock)
             {
                 BlockEntity be = mc.level.getBlockEntity(placed.cell().pos());
-                if (!(be instanceof FramedBlockEntity framedBe))
+                if (!(be instanceof IFramedBlockEntity framedBe))
                 {
                     waitDetail = describe(placed) + ": client block entity is " + be;
                     return false;
@@ -762,6 +775,47 @@ public final class ClientTestHarness
             }
         }
         return true;
+    }
+
+    /**
+     * Runs the face hiding hook for a non-solid block (glass) next to every placed framed block. That is the only path
+     * on which the render mixins call IFramedBlock.hidesNeighborFace(). The grid itself has no such neighbours
+     */
+    private void checkExternalFaceHiding()
+    {
+        if (mc.level == null)
+        {
+            return;
+        }
+        BlockState glass = Blocks.GLASS.defaultBlockState();
+        int checked = 0;
+        for (GridBuilder.Placed placed : meshExpected)
+        {
+            BlockPos framedPos = placed.cell().pos();
+            if (!(mc.level.getBlockState(framedPos).getBlock() instanceof IFramedBlock))
+            {
+                continue;
+            }
+            for (Direction dir : Direction.values())
+            {
+                try
+                {
+                    FaceCullingHooks.hidesNeighborFace(mc.level, glass, mc.level.getBlockState(framedPos), framedPos, dir.getOpposite());
+                    checked++;
+                }
+                catch (Throwable t)
+                {
+                    LOGGER.error("External face hiding check failed for {}", describe(placed), t);
+                    fail("Face hiding check with glass next to " + describe(placed) + " threw " + t);
+                    return;
+                }
+            }
+        }
+        LOGGER.info("External face hiding check: {} glass faces next to framed blocks evaluated without error", checked);
+        if (checked == 0)
+        {
+            fail("External face hiding check found no framed blocks in the client level");
+        }
     }
 
     private static String describe(GridBuilder.Placed placed)
@@ -1029,7 +1083,7 @@ public final class ClientTestHarness
         {
             screenshot("creative_framedblocks_tab");
             mc.setScreen(null);
-            enter(Phase.MODEL_COMMANDS);
+            enter(Phase.BEHAVIOR);
         }
     }
 
@@ -1041,6 +1095,46 @@ public final class ClientTestHarness
         }
     }
     // endregion
+
+    // region behaviour
+    private void behavior(boolean fromTick)
+    {
+        if (behavior == null)
+        {
+            behavior = new BehaviorChecks(report, this::fail, this::screenshot, this::afterBehavior);
+        }
+        behavior.step(fromTick);
+    }
+
+    private void afterBehavior()
+    {
+        enter(Phase.SAW);
+    }
+
+    private void saw(boolean fromTick)
+    {
+        if (saw == null)
+        {
+            saw = new SawChecks(report, this::fail, this::screenshot, this::afterSaw);
+        }
+        saw.step(fromTick);
+    }
+
+    private void afterSaw()
+    {
+        enter(FabricLoader.getInstance().isModLoaded(JEI_ID) ? Phase.JEI_SEARCH : Phase.MODEL_COMMANDS);
+    }
+
+    private void jeiSearch(boolean fromTick)
+    {
+        if (jeiSearch == null)
+        {
+            jeiSearch = new JeiSearchCheck(report, this::fail, this::screenshot, () -> enter(Phase.MODEL_COMMANDS));
+        }
+        jeiSearch.step(fromTick);
+    }
+    // endregion
+
 
     // region model commands
     private void modelCommands()
@@ -1239,6 +1333,9 @@ public final class ClientTestHarness
         VIEWPOINTS(300),
         ITEMS(120),
         CREATIVE(60),
+        BEHAVIOR(300),
+        SAW(420),
+        JEI_SEARCH(300),
         MODEL_COMMANDS(MODEL_COMMAND_TIMEOUT / SECOND),
         SHOWCASE(1500);
 

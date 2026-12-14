@@ -52,6 +52,8 @@ public final class TankItemModel<T> extends AbstractFramedBlockItemModel
         if (!fluid.isEmpty())
         {
             state.setAnimated(); // Assume that all fluids use animated textures
+            // The GUI caches the rendered item per model identity
+            state.appendModelIdentityElement(fluid);
 
             ItemStackRenderState.LayerRenderState specialLayer = state.newLayer();
             if (stack.hasFoil())

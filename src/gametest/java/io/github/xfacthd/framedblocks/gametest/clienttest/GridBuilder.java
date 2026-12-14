@@ -8,7 +8,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluids;
-import io.github.xfacthd.framedblocks.api.block.blockentity.FramedBlockEntity;
+import io.github.xfacthd.framedblocks.api.block.blockentity.IFramedBlockEntity;
 import io.github.xfacthd.framedblocks.api.block.blockentity.FramedDoubleBlockEntity;
 import io.github.xfacthd.framedblocks.api.camo.CamoContainer;
 import io.github.xfacthd.framedblocks.api.camo.block.SimpleBlockCamoContainer;
@@ -60,7 +60,7 @@ public final class GridBuilder
                 }
 
                 BlockEntity be = level.getBlockEntity(cell.pos());
-                if (!(be instanceof FramedBlockEntity framedBe))
+                if (!(be instanceof IFramedBlockEntity framedBe))
                 {
                     skipped.add(new Skipped(cell, "no framed block entity (" + be + ")"));
                     continue;
@@ -114,7 +114,7 @@ public final class GridBuilder
         }
     }
 
-    private static void applyCamos(FramedBlockEntity be, TestGrid.Variant variant, boolean doubleBe)
+    private static void applyCamos(IFramedBlockEntity be, TestGrid.Variant variant, boolean doubleBe)
     {
         switch (variant)
         {
@@ -131,7 +131,7 @@ public final class GridBuilder
         }
     }
 
-    private static void applyBoth(FramedBlockEntity be, CamoContainer<?, ?> camo, boolean doubleBe)
+    private static void applyBoth(IFramedBlockEntity be, CamoContainer<?, ?> camo, boolean doubleBe)
     {
         be.setCamo(camo, false);
         if (doubleBe)

@@ -22,7 +22,7 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.Vec3;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import io.github.xfacthd.framedblocks.api.block.blockentity.FramedBlockEntity;
+import io.github.xfacthd.framedblocks.api.block.blockentity.IFramedBlockEntity;
 
 import java.io.IOException;
 import java.lang.reflect.Field;
@@ -626,7 +626,7 @@ public final class ShowcaseDirector
             if (expectation.camo())
             {
                 BlockEntity be = mc.level.getBlockEntity(expectation.pos());
-                if (!(be instanceof FramedBlockEntity framedBe) || framedBe.getCamo().isEmpty())
+                if (!(be instanceof IFramedBlockEntity framedBe) || framedBe.getCamo().isEmpty())
                 {
                     waitDetail = expectation.pos().toShortString() + ": client block entity " + be + " has no camo yet";
                     return false;

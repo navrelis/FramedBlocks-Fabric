@@ -139,6 +139,9 @@ dependencies {
 
     modCompileOnly "teamreborn:energy:${team_reborn_energy_version}"
 
+    // Only for the JEI search check of the client test, which is only run when JEI is loaded at runtime
+    modGametestCompileOnly "mezz.jei:jei-${jei_mc_version}-fabric-api:${jei_version}"
+
     // Only for the game tests of the Team Reborn Energy integration, never bundled or part of the main runtime
     modGametestImplementation "teamreborn:energy:${team_reborn_energy_version}"
 
