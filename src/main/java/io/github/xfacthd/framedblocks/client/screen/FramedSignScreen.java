@@ -18,17 +18,19 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.ARGB;
+import net.minecraft.network.protocol.game.ServerboundSignUpdatePacket;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SignBlock;
 import net.minecraft.world.level.block.entity.SignText;
+import io.github.xfacthd.framedblocks.common.block.sign.FramedCeilingHangingSignBlock;
+import io.github.xfacthd.framedblocks.common.block.sign.FramedStandingSignBlock;
+import io.github.xfacthd.framedblocks.common.block.sign.FramedWallHangingSignBlock;
+import io.github.xfacthd.framedblocks.common.block.sign.FramedWallSignBlock;
 import net.minecraft.world.level.block.state.BlockState;
-import io.github.xfacthd.framedblocks.platform.net.ClientPacketDistributor;
 import org.jetbrains.annotations.UnknownNullability;
 import org.joml.Matrix4f;
 import org.lwjgl.glfw.GLFW;
 import io.github.xfacthd.framedblocks.api.render.Quaternions;
-import io.github.xfacthd.framedblocks.common.block.sign.AbstractFramedHangingSignBlock;
-import io.github.xfacthd.framedblocks.common.block.sign.AbstractFramedSignBlock;
-import io.github.xfacthd.framedblocks.common.data.BlockType;
-import io.github.xfacthd.framedblocks.common.net.payload.serverbound.ServerboundSignUpdatePayload;
 import io.github.xfacthd.framedblocks.common.blockentity.special.FramedSignBlockEntity;
 
 import java.util.Arrays;
@@ -43,7 +45,7 @@ public class FramedSignScreen extends Screen
     private static final SignConfig CFG_WALL = new SignConfig(90F, 56F, 95F, 30F, 1F, 10);
     private static final SignConfig CFG_HANGING = new SignConfig(100F, 30F, 75F, 27F, 1F, 9);
 
-    private final AbstractFramedSignBlock signBlock;
+    private final SignBlock signBlock;
     private final FramedSignBlockEntity sign;
     private final boolean front;
     private final SignConfig signConfig;
@@ -57,7 +59,7 @@ public class FramedSignScreen extends Screen
     public FramedSignScreen(FramedSignBlockEntity sign, boolean front)
     {
         super(getTitle(sign));
-        this.signBlock = (AbstractFramedSignBlock) sign.getBlockState().getBlock();
+        this.signBlock = (SignBlock) sign.getBlockState().getBlock();
         this.sign = sign;
         this.front = front;
         this.text = sign.getText(front);
@@ -66,18 +68,18 @@ public class FramedSignScreen extends Screen
                 .mapToObj(idx -> text.getMessage(idx, filtered))
                 .map(Component::getString)
                 .toArray(String[]::new);
-        this.signConfig = switch ((BlockType) sign.getBlockType())
+        this.signConfig = switch (signBlock)
         {
-            case FRAMED_SIGN -> CFG_STANDING;
-            case FRAMED_WALL_SIGN -> CFG_WALL;
-            case FRAMED_HANGING_SIGN, FRAMED_WALL_HANGING_SIGN -> CFG_HANGING;
-            default -> throw new IllegalArgumentException("Invalid block type: " + sign.getBlockType());
+            case FramedStandingSignBlock ignored -> CFG_STANDING;
+            case FramedWallSignBlock ignored -> CFG_WALL;
+            default -> CFG_HANGING;
         };
     }
 
     private static Component getTitle(FramedSignBlockEntity be)
     {
-        boolean hanging = be.getBlockState().getBlock() instanceof AbstractFramedHangingSignBlock;
+        Block block = be.getBlockState().getBlock();
+        boolean hanging = block instanceof FramedCeilingHangingSignBlock || block instanceof FramedWallHangingSignBlock;
         return hanging ? TITLE_HANGING : TITLE_NORMAL;
     }
 
@@ -95,7 +97,7 @@ public class FramedSignScreen extends Screen
                 () -> lines[currLine],
                 this::setLine,
                 TextFieldHelper.createClipboardGetter(minecraft), TextFieldHelper.createClipboardSetter(minecraft),
-                (line) -> minecraft.font.width(line) <= signBlock.getMaxTextLineWidth()
+                (line) -> minecraft.font.width(line) <= sign.getMaxTextLineWidth()
         );
     }
 
@@ -109,7 +111,10 @@ public class FramedSignScreen extends Screen
     @Override
     public void removed()
     {
-        ClientPacketDistributor.sendToServer(new ServerboundSignUpdatePayload(sign.getBlockPos(), front, Arrays.copyOf(lines, lines.length)));
+        if (minecraft != null && minecraft.getConnection() != null)
+        {
+            minecraft.getConnection().send(new ServerboundSignUpdatePacket(sign.getBlockPos(), front, lines[0], lines[1], lines[2], lines[3]));
+        }
     }
 
     @Override
@@ -117,7 +122,7 @@ public class FramedSignScreen extends Screen
     {
         blinkCounter++;
 
-        if (minecraft != null && minecraft.player != null && (sign.isRemoved() || sign.isTooFarAwayToEdit(minecraft.player)))
+        if (minecraft != null && minecraft.player != null && (sign.isRemoved() || sign.playerIsTooFarAwayToEdit(minecraft.player.getUUID())))
         {
             Minecraft.getInstance().setScreen(null);
         }

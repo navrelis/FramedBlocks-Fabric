@@ -8,7 +8,9 @@ import net.fabricmc.fabric.api.renderer.v1.Renderer;
 import net.fabricmc.fabric.api.renderer.v1.mesh.MutableMesh;
 import net.fabricmc.fabric.api.renderer.v1.mesh.QuadEmitter;
 import net.fabricmc.fabric.api.renderer.v1.mesh.QuadView;
-import net.fabricmc.fabric.api.renderer.v1.mesh.ShadeMode;
+import net.fabricmc.fabric.api.renderer.v1.material.BlendMode;
+import net.fabricmc.fabric.api.renderer.v1.material.RenderMaterial;
+import net.fabricmc.fabric.api.renderer.v1.material.ShadeMode;
 import net.fabricmc.fabric.api.renderer.v1.model.FabricBlockModelPart;
 import net.fabricmc.fabric.api.renderer.v1.model.FabricBlockStateModel;
 import net.fabricmc.fabric.api.renderer.v1.model.MeshBakedGeometry;
@@ -309,14 +311,18 @@ public final class ModelHelper
     {
         // Sets positions, UVs, white colors, tint index, nominal face, diffuse shade, atlas, light emission (as
         // lightmap) and the emissive flag (light emission 15)
-        emitter.fromBakedQuad(quad);
+        RenderMaterial baseMaterial = Renderer.get().materialFinder()
+                .blendMode(layer == null ? BlendMode.DEFAULT : BlendMode.fromRenderLayer(layer))
+                .disableDiffuse(!quad.shade())
+                .ambientOcclusion(BakedQuadHelper.hasAmbientOcclusion(quad) ? ao : net.fabricmc.fabric.api.util.TriState.FALSE)
+                .find();
+        emitter.fromVanilla(quad, baseMaterial, cullFace);
         BakedQuadHelper.applyExtras(emitter, quad);
         emitter.cullFace(cullFace);
-        emitter.renderLayer(layer);
-        emitter.ambientOcclusion(BakedQuadHelper.hasAmbientOcclusion(quad) ? ao : net.fabricmc.fabric.api.util.TriState.FALSE);
         // Axis-aligned quads use vanilla shading to match neighboring vanilla blocks, everything else (slopes etc.)
         // uses the normal-based enhanced shading (equivalent of NeoForge's "enhanced lighting" pipeline)
-        emitter.shadeMode(isAxisAligned(emitter.faceNormal()) ? ShadeMode.VANILLA : ShadeMode.ENHANCED);
+        ShadeMode shadeMode = isAxisAligned(emitter.faceNormal()) ? ShadeMode.VANILLA : ShadeMode.ENHANCED;
+        emitter.material(Renderer.get().materialFinder().copyFrom(emitter.material()).shadeMode(shadeMode).find());
         emitter.emit();
     }
 
@@ -426,7 +432,7 @@ public final class ModelHelper
         SpriteFinder[] finders = new SpriteFinder[1];
         mesh.forEach(quad ->
         {
-            CaptureGroup group = new CaptureGroup(quad.renderLayer(), quad.ambientOcclusion(), quad.emissive());
+            CaptureGroup group = new CaptureGroup(quad.material().blendMode().blockRenderLayer, quad.material().ambientOcclusion(), quad.material().emissive());
             List<BakedQuad>[] quads = groups.computeIfAbsent(group, $ -> new List[7]);
             Direction cullFace = quad.cullFace();
             int idx = cullFace == null ? 6 : cullFace.ordinal();

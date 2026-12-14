@@ -7,9 +7,9 @@ import snownee.jade.api.BlockAccessor;
 import snownee.jade.api.IBlockComponentProvider;
 import snownee.jade.api.ITooltip;
 import snownee.jade.api.config.IPluginConfig;
-import snownee.jade.api.ui.Element;
+import snownee.jade.api.ui.IElement;
+import snownee.jade.api.ui.IElementHelper;
 import snownee.jade.api.ui.IDisplayHelper;
-import snownee.jade.api.ui.JadeUI;
 
 final class FramedItemFrameComponentProvider implements IBlockComponentProvider
 {
@@ -19,11 +19,11 @@ final class FramedItemFrameComponentProvider implements IBlockComponentProvider
 
     @Override
     @Nullable
-    public Element getIcon(BlockAccessor accessor, IPluginConfig config, @Nullable Element currentIcon)
+    public IElement getIcon(BlockAccessor accessor, IPluginConfig config, IElement currentIcon)
     {
         if (accessor.getBlockEntity() instanceof FramedItemFrameBlockEntity be && be.hasItem())
         {
-            return JadeUI.item(be.getItem());
+            return IElementHelper.get().item(be.getItem());
         }
         return null;
     }

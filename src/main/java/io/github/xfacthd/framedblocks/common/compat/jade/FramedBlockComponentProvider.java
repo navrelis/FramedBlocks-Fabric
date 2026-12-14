@@ -14,7 +14,8 @@ import snownee.jade.api.BlockAccessor;
 import snownee.jade.api.IBlockComponentProvider;
 import snownee.jade.api.ITooltip;
 import snownee.jade.api.config.IPluginConfig;
-import snownee.jade.api.ui.Element;
+import snownee.jade.api.ui.IElement;
+import snownee.jade.api.ui.IElementHelper;
 
 final class FramedBlockComponentProvider implements IBlockComponentProvider
 {
@@ -24,7 +25,7 @@ final class FramedBlockComponentProvider implements IBlockComponentProvider
 
     @Override
     @Nullable
-    public Element getIcon(BlockAccessor accessor, IPluginConfig config, @Nullable Element currentIcon)
+    public IElement getIcon(BlockAccessor accessor, IPluginConfig config, IElement currentIcon)
     {
         if (!(accessor.getBlockState().getBlock() instanceof IFramedBlock block)) return null;
         if (!block.shouldRenderAsBlockInJadeTooltip()) return null;

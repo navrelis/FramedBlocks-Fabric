@@ -130,8 +130,8 @@ public final class ModelUtils
 
     public static ExtendedBlockModelPart makeModelPart(BlockModelPart srcPart, QuadMapBuilder quadMap, BlockState state, DefaultAO defaultAO, @Nullable BlockState shaderState)
     {
-        TriState partAO = defaultAO.apply(srcPart.ambientOcclusion());
-        RenderType renderType = srcPart.getRenderType(state);
+        TriState partAO = defaultAO.apply(ModelHelper.ambientOcclusion(srcPart));
+        RenderType renderType = ModelHelper.getRenderType(srcPart, state);
         return makeModelPart(quadMap, partAO, srcPart.particleIcon(), renderType, shaderState);
     }
 

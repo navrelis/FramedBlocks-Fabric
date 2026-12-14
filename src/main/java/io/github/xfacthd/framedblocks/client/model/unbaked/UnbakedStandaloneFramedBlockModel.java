@@ -17,7 +17,7 @@ import net.minecraft.resources.FileToIdConverter;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.server.packs.resources.ResourceManager;
-import net.minecraft.util.StrictJsonParser;
+import com.google.gson.JsonParser;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -93,7 +93,7 @@ public final class UnbakedStandaloneFramedBlockModel<T extends CachingModel> imp
             try (Reader reader = resource.openAsReader())
             {
                 BlockModelDefinition definition = BlockModelDefinition.CODEC
-                        .parse(JsonOps.INSTANCE, StrictJsonParser.parse(reader))
+                        .parse(JsonOps.INSTANCE, JsonParser.parseReader(reader))
                         .getOrThrow(JsonParseException::new);
                 definitions.add(new LoadedDefinition(resource.sourcePackId(), definition));
             }

@@ -1,7 +1,7 @@
 package io.github.xfacthd.framedblocks.api.block.blockentity;
 
 import com.mojang.logging.LogUtils;
-import io.github.xfacthd.framedblocks.api.util.FramedCodecs;
+import io.github.xfacthd.framedblocks.api.util.serdes.FramedCodecs;
 import io.github.xfacthd.framedblocks.api.FramedBlocksAPI;
 import io.github.xfacthd.framedblocks.api.block.FramedProperties;
 import io.github.xfacthd.framedblocks.api.block.IBlockType;
@@ -31,6 +31,7 @@ import io.github.xfacthd.framedblocks.platform.transfer.ItemResource;
 import io.github.xfacthd.framedblocks.platform.util.BlockEntitySyncExtension;
 import io.github.xfacthd.framedblocks.platform.util.BlockHooks;
 import io.github.xfacthd.framedblocks.platform.util.ItemAbilities;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
@@ -379,7 +380,7 @@ public non-sealed class FramedBlockEntity extends BlockEntity implements IFramed
 
             if (!player.isCreative())
             {
-                stack.hurtAndBreak(1, player, hand);
+                stack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(hand));
             }
 
             Utils.giveToPlayer(player, FrameModifier.REINFORCED.getDefaultStack(), true);

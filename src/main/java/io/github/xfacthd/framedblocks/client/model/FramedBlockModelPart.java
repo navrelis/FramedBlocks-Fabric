@@ -59,7 +59,7 @@ public record FramedBlockModelPart(
     @Override
     public RenderType fixedRenderLayer()
     {
-        return chunkLayer;
+        return renderType;
     }
 
     /**
@@ -69,6 +69,6 @@ public record FramedBlockModelPart(
     @Override
     public void emitQuads(QuadEmitter emitter, Predicate<@Nullable Direction> cullTest)
     {
-        ModelHelper.emitQuads(this, chunkLayer, ModelHelper.toFabricTriState(ambientOcclusion), emitter, cullTest);
+        ModelHelper.emitQuads(this, renderType, ModelHelper.toFabricTriState(ambientOcclusion), emitter, cullTest);
     }
 }

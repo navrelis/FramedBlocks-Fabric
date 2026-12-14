@@ -12,7 +12,7 @@ import io.github.xfacthd.framedblocks.platform.client.event.WorldRenderBridge;
 import io.github.xfacthd.framedblocks.platform.model.CustomBlockModelDefinitions;
 import io.github.xfacthd.framedblocks.platform.model.FramedModelLoadingPlugin;
 import net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin;
-import net.fabricmc.fabric.api.client.rendering.v1.BlockRenderLayerMap;
+import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.item.ItemModels;
 import net.minecraft.client.renderer.item.properties.conditional.ConditionalItemModelProperties;
@@ -87,11 +87,11 @@ public final class RenderingSetup
         {
             if (block.value() instanceof IFramedBlock)
             {
-                BlockRenderLayerMap.putBlock(block.value(), RenderType.cutout());
+                BlockRenderLayerMap.INSTANCE.putBlock(block.value(), RenderType.cutout());
             }
         }
-        BlockRenderLayerMap.putBlock(FBContent.BLOCK_FRAMING_SAW.value(), RenderType.cutout());
-        BlockRenderLayerMap.putBlock(FBContent.BLOCK_POWERED_FRAMING_SAW.value(), RenderType.cutout());
+        BlockRenderLayerMap.INSTANCE.putBlock(FBContent.BLOCK_FRAMING_SAW.value(), RenderType.cutout());
+        BlockRenderLayerMap.INSTANCE.putBlock(FBContent.BLOCK_POWERED_FRAMING_SAW.value(), RenderType.cutout());
     }
 
     private RenderingSetup() { }

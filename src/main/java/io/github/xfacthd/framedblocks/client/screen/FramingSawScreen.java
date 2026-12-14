@@ -69,6 +69,7 @@ public class FramingSawScreen extends AbstractContainerScreen<FramingSawMenu> im
             .withStyle(style -> style.withShadowColor(ARGB.scaleRGB(0xFFFFFFFF, .25F)));
     private static final ResourceLocation BACKGROUND = Utils.id("textures/gui/framing_saw.png");
     public static final ResourceLocation WARNING_ICON = Utils.id("neoforge", "textures/gui/experimental_warning.png");
+    private static final ItemStackRenderState SCRATCH_RENDER_STATE = new ItemStackRenderState();
     private static final int IMAGE_WIDTH = 256;
     private static final int IMAGE_HEIGHT = 233;
     private static final int RECIPES_X = 48;
@@ -314,7 +315,7 @@ public class FramingSawScreen extends AbstractContainerScreen<FramingSawMenu> im
             }
         }
 
-        graphics.renderTooltip(font, components, tooltip, stack, mouseX, mouseY);
+        graphics.renderTooltip(font, components, tooltip, mouseX, mouseY);
 
         if (recipeHolder != null)
         {

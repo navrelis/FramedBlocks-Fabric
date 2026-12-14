@@ -133,23 +133,6 @@ public final class FramedBlockItemModel extends AbstractFramedBlockItemModel
             return;
         }
 
-        renderState.appendModelIdentityElement(this);
-        if (!modelSet.camos.isEmpty())
-        {
-            renderState.appendModelIdentityElement(modelSet.camos);
-        }
-        if (modelSet.overlay != null)
-        {
-            renderState.appendModelIdentityElement(modelSet.overlay);
-        }
-        if (modelSet.userData != null)
-        {
-            renderState.appendModelIdentityElement(modelSet.userData);
-        }
-        if (modelSet.animated)
-        {
-            renderState.setAnimated();
-        }
 
         // All parts go through a single layer: the quads are emitted into the FRAPI emitter of the layer (which keeps
         // the explicit colors and normals of the quads, the vanilla quad list would drop them), the render type of
