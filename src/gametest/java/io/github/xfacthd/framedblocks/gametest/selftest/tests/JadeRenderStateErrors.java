@@ -1,9 +1,9 @@
 package io.github.xfacthd.framedblocks.gametest.selftest.tests;
 
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.state.StateDefinition;
 import io.github.xfacthd.framedblocks.api.block.IFramedBlock;
 import io.github.xfacthd.framedblocks.gametest.selftest.SelfTestReporter;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.StateDefinition;
 
 import java.util.List;
 

@@ -1,6 +1,12 @@
 package io.github.xfacthd.framedblocks.gametest.cmdtests.tests;
 
 import com.mojang.brigadier.context.CommandContext;
+import io.github.xfacthd.framedblocks.api.predicate.cull.SideSkipPredicate;
+import io.github.xfacthd.framedblocks.gametest.cmdtests.SpecialTestCommand;
+import io.github.xfacthd.framedblocks.common.FBContent;
+import io.github.xfacthd.framedblocks.common.data.BlockType;
+import io.github.xfacthd.framedblocks.gametest.selftest.tests.SkipPredicatePresenceConsistency;
+import io.github.xfacthd.framedblocks.gametest.util.AsyncTypeTest;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.core.BlockPos;
@@ -10,15 +16,14 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.level.EmptyBlockGetter;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
-import io.github.xfacthd.framedblocks.api.predicate.cull.SideSkipPredicate;
-import io.github.xfacthd.framedblocks.gametest.cmdtests.SpecialTestCommand;
-import io.github.xfacthd.framedblocks.common.FBContent;
-import io.github.xfacthd.framedblocks.common.data.BlockType;
-import io.github.xfacthd.framedblocks.gametest.selftest.tests.SkipPredicatePresenceConsistency;
-import io.github.xfacthd.framedblocks.gametest.util.AsyncTypeTest;
 
-import java.util.*;
-import java.util.function.*;
+import java.util.ArrayList;
+import java.util.EnumSet;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+import java.util.function.Consumer;
+import java.util.function.LongConsumer;
 
 public final class SkipPredicateRedundancy
 {

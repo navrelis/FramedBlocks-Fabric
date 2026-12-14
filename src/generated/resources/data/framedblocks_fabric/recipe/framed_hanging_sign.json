@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "key": {
-    "C": "minecraft:iron_chain",
+    "C": "minecraft:chain",
     "F": "framedblocks_fabric:framed_cube"
   },
   "pattern": [

@@ -6,21 +6,24 @@ import com.google.common.collect.Multimap;
 import com.mojang.brigadier.context.CommandContext;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
-import net.minecraft.core.NonNullList;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.minecraft.world.inventory.TransientCraftingContainer;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.*;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.item.crafting.CraftingInput;
+import net.minecraft.world.item.crafting.CraftingRecipe;
+import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.item.crafting.RecipeManager;
+import net.minecraft.world.item.crafting.ShapedRecipe;
 import org.apache.commons.lang3.mutable.MutableInt;
 import io.github.xfacthd.framedblocks.api.util.FramedConstants;
 import io.github.xfacthd.framedblocks.gametest.cmdtests.SpecialTestCommand;
-import io.github.xfacthd.framedblocks.mixin.AccessorTransientCraftingContainer;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Optional;
 import java.util.concurrent.TimeUnit;
 import java.util.function.Consumer;
 
@@ -34,30 +37,25 @@ public final class RecipeCollisions
     @SuppressWarnings("unchecked")
     public static void checkForRecipeCollisions(CommandContext<CommandSourceStack> ctx, Consumer<Component> msgQueueAppender)
     {
-        Level level = ctx.getSource().getLevel();
-        Player player = ctx.getSource().getPlayer();
+        ServerLevel level = ctx.getSource().getLevel();
 
         Stopwatch watch = Stopwatch.createStarted();
 
-        RecipeManager recipeManager = level.getRecipeManager();
-        List<RecipeHolder<CraftingRecipe>> recipes = recipeManager.getRecipeIds()
-                .filter(id -> id.getNamespace().equals(FramedConstants.MOD_ID))
-                .map(recipeManager::byKey)
-                .filter(Optional::isPresent)
-                .map(Optional::get)
+        RecipeManager recipeManager = level.recipeAccess();
+        List<RecipeHolder<CraftingRecipe>> recipes = recipeManager.getRecipes()
+                .stream()
+                .filter(h -> h.id().location().getNamespace().equals(FramedConstants.MOD_ID))
                 .filter(h -> h.value() instanceof CraftingRecipe)
                 .map(h -> (RecipeHolder<CraftingRecipe>) h)
                 .toList();
-
-        TransientCraftingContainer container = new TransientCraftingContainer(player != null ? player.containerMenu : new DummyMenu(), 3, 3);
-        NonNullList<ItemStack> items = ((AccessorTransientCraftingContainer) container).framedblocks$getItems();
 
         Multimap<ResourceLocation, ResourceLocation> collisions = ArrayListMultimap.create();
         MutableInt combinations = new MutableInt(0);
         recipes.forEach(holder ->
         {
             CraftingRecipe recipe = holder.value();
-            List<Ingredient> ingredients = recipe.getIngredients();
+            List<Optional<Ingredient>> ingredients = getIngredients(recipe);
+            List<ItemStack> items = new ArrayList<>(Collections.nCopies(9, ItemStack.EMPTY));
 
             for (int x = 0; x < 3; x++)
             {
@@ -76,9 +74,10 @@ public final class RecipeCollisions
                         srcIdx = x + (y * shaped.getWidth());
                     }
 
-                    if (srcIdx < ingredients.size() && !ingredients.get(srcIdx).isEmpty())
+                    Optional<Ingredient> ingredient = srcIdx < ingredients.size() ? ingredients.get(srcIdx) : Optional.empty();
+                    if (ingredient.isPresent() && !ingredient.get().isEmpty())
                     {
-                        items.set(destIdx, ingredients.get(srcIdx).getItems()[0]);
+                        items.set(destIdx, new ItemStack(ingredient.get().items().findFirst().orElseThrow()));
                     }
                     else
                     {
@@ -86,14 +85,15 @@ public final class RecipeCollisions
                     }
                 }
             }
+            CraftingInput input = CraftingInput.of(3, 3, items);
 
             recipes.stream()
                     .filter(other -> other.value() != recipe)
                     .forEach(other ->
                     {
-                        if (other.value().matches(container.asCraftInput(), level))
+                        if (other.value().matches(input, level))
                         {
-                            collisions.put(holder.id(), other.id());
+                            collisions.put(holder.id().location(), other.id().location());
                         }
 
                         int value = combinations.incrementAndGet();
@@ -114,7 +114,7 @@ public final class RecipeCollisions
         {
             StringBuilder testResult = new StringBuilder("Found the following recipe collisions:");
             collisions.forEach((r1, r2) ->
-                    testResult.append(String.format("\n\t%s collides with %s", r1, r2))
+                    testResult.append("\n\t%s collides with %s".formatted(r1, r2))
             );
 
             Component exportMsg = SpecialTestCommand.writeResultToFile("recipecollisions", testResult.toString());
@@ -128,26 +128,17 @@ public final class RecipeCollisions
         msgQueueAppender.accept(resultMsg);
     }
 
-
-
-    private static final class DummyMenu extends AbstractContainerMenu
+    /**
+     * Shaped recipes keep the positions of their ingredients (including the empty slots), all other recipes only offer
+     * the flat list of their ingredients
+     */
+    private static List<Optional<Ingredient>> getIngredients(CraftingRecipe recipe)
     {
-        private DummyMenu()
+        if (recipe instanceof ShapedRecipe shaped)
         {
-            super(null, -1);
+            return shaped.getIngredients();
         }
-
-        @Override
-        public ItemStack quickMoveStack(Player player, int index)
-        {
-            return ItemStack.EMPTY;
-        }
-
-        @Override
-        public boolean stillValid(Player player)
-        {
-            return true;
-        }
+        return recipe.placementInfo().ingredients().stream().map(Optional::of).toList();
     }
 
 

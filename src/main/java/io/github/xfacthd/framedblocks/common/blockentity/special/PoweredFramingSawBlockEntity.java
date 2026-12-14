@@ -74,7 +74,6 @@ public class PoweredFramingSawBlockEntity extends BlockEntity
     private final int energyConsumption;
     private final int craftingDuration;
     @UnknownNullability
-    private FramingSawRecipeCache cache = null;
     @Nullable
     private ResourceKey<Recipe<?>> selectedRecipeId = null;
     @Nullable
@@ -225,7 +224,8 @@ public class PoweredFramingSawBlockEntity extends BlockEntity
     {
         if (slot == FramingSawMenu.SLOT_INPUT)
         {
-            return cache.getMaterialValue(resource.getItem()) > 0;
+            // Not cached, onLoad() only runs on the next level tick and items may be inserted before that
+            return FramingSawRecipeCache.get(level().isClientSide()).getMaterialValue(resource.getItem()) > 0;
         }
         else if (slot < FramingSawMenu.SLOT_RESULT)
         {
@@ -327,7 +327,6 @@ public class PoweredFramingSawBlockEntity extends BlockEntity
     @SuppressWarnings("unchecked")
     public void onLoad()
     {
-        cache = FramingSawRecipeCache.get(level().isClientSide());
         if (level() instanceof ServerLevel serverLevel && selectedRecipeId != null)
         {
             //noinspection NullableProblems - IDEA's nullability analysis is broken

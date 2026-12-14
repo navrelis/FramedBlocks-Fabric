@@ -12,6 +12,7 @@ import io.github.xfacthd.framedblocks.common.menu.PoweredFramingSawMenu;
 import io.github.xfacthd.framedblocks.common.net.payload.serverbound.ServerboundSelectFramingSawRecipePayload;
 import io.github.xfacthd.framedblocks.common.util.CachingIngredientResolver;
 import io.github.xfacthd.framedblocks.platform.net.ClientPacketDistributor;
+import net.minecraft.client.Minecraft;
 import net.minecraft.Optionull;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -84,7 +85,7 @@ public class PoweredFramingSawScreen extends AbstractContainerScreen<PoweredFram
         super(menu, inv, title);
         this.imageHeight = 182;
         this.inventoryLabelY = imageHeight - 94;
-        Level level = Objects.requireNonNull(minecraft.level);
+        Level level = Objects.requireNonNull(Minecraft.getInstance().level);
         this.additiveResolver = new CachingIngredientResolver.Multi(level, FramingSawRecipe.MAX_ADDITIVE_COUNT);
     }
 

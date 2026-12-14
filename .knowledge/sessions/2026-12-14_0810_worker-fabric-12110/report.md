@@ -10,12 +10,13 @@
 - Comments in gradle.properties may still name 1.21.11-era details.
 - run/server.properties (untracked) uses port 25610.
 
-# fabric-12110: 1.21.8 port (branch fabric-1218, from mc/1.21.8)
-- Step 1 done: 801a84280 build setup (fapi 0.136.1+1.21.8, fcap 21.8.2, Parchment 2025.09.14, JEI 24.2.0.6 Fabric exists on the maven, Jade 19.3.2, DiagBlocks 21.8.1, AtlasViewer 13.0.1, AP 3Z0vcjeE, range >=1.21.6 <=1.21.8). compileJava resolves all deps; 273 errors left.
-- Stopped before step 2 (context); steps 2-4 open. Working tree clean.
-## Recipe for step 2/3 (tried, then reset)
-1. `git diff --binary c54f072f4 339ee2bac~1 -- src/main/java > p` (c54f072f4 = upstream 1.21.10, matches our names), then `git -c core.autocrlf=false apply --3way p`.
-2. apply is atomic: collect the `error:` paths (files we don't have: outline renderers and others), add each as `:(exclude)path` to the diff, apply again.
-3. Result: 30 clean, 12 added, 5 deleted, 83 conflicted; 71 conflict hunks are imports only, 115 real hunks in 58 files.
-- Helpers in this folder: javac-errors.js <compile log> (German javac output -> one line per file), hunks.js (conflict hunk parser).
-- Likely from the 1.21.10 work to keep or revisit: BakedQuadHelper int[] layout, FluidModel without PartCache, AccessWidener ModelBakerImpl.
+# fabric-12110: 1.21.10 after merging mc/1.21.11
+- Changed: merge 28d03d20f; 9e0e46695 (gametest sources to 1.21.10); 4deb87355 (saw screen NPE: Screen.minecraft is null in constructor, FramingSawScreen/PoweredFramingSawScreen; Sodium ghost-vertex perf hint marked benign in ClientTestReport.java); range set to "1.21.10".
+- Evidence: runClientTest Indigo PASS, -Pcompat_runtime=sodium PASS; runGameTest "All 712 required tests passed", 27 optional failed (26 occlusion light, 1 interaction_tests_test_sign_dying "Sign should not be waxed"); assemble exit 0; production 1.21.10 server with the built jar "Done", 0 ERROR.
+- OPEN, needs lead decision: 1.21.9 NOT supported. Fabric API 1.21.9 (max 0.134.1) has no recipe sync (server crashes NoClassDefFoundError RecipeSynchronization, FramingSawRecipeCache.java:137) and no client.rendering.v1.world events (WorldRenderBridge); compileJava against it: 23 errors. Also forgeconfigapiport is per version (21.10.1 is >=1.21.10 only): needs 21.9.8 nested too via remapJar nestedJars.from(<extra configuration>) (worked).
+- Unverified: shared-code saw screen fix is 1.21.10 only concern (1.21.11 worker had its own saw fix 115d5a6aa); block set compared by blockstate files against mc/1.21.1, see commit message.
+- All background processes and servers stopped.
+
+# fabric-12110: merge of mc/1.21.11 5445a389d
+- Merge 8e0f2640b (one comment conflict in ClientTestReport.java). quickTest: exit 0, 712 required pass (27 optional fail), client PASS. quickTest -Pcompat_runtime=sodium: second run exit 0, PASS; first run FAILED only "beacon_beam_through_framed_glass: the client beacon has no beam sections" (BehaviorChecks.java:446, 60 tick wait), looks flaky.
+- All background processes stopped.

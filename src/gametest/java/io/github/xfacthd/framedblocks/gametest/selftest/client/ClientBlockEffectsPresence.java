@@ -3,9 +3,9 @@ package io.github.xfacthd.framedblocks.gametest.selftest.client;
 import com.mojang.logging.LogUtils;
 import net.minecraft.world.level.block.Block;
 import org.slf4j.Logger;
-import io.github.xfacthd.framedblocks.api.block.render.FramedBlockRenderProperties;
-import io.github.xfacthd.framedblocks.api.block.render.IClientBlockEffects;
-import io.github.xfacthd.framedblocks.client.render.particle.ClientBlockEffects;
+import io.github.xfacthd.framedblocks.api.block.render.FramedClientBlockExtensions;
+import io.github.xfacthd.framedblocks.platform.client.ClientBlockEffects;
+import io.github.xfacthd.framedblocks.platform.client.IClientBlockEffects;
 import io.github.xfacthd.framedblocks.gametest.selftest.SelfTestReporter;
 
 import java.lang.reflect.Field;
@@ -27,9 +27,9 @@ public final class ClientBlockEffectsPresence
         blocks.forEach(block ->
         {
             IClientBlockEffects effects = ClientBlockEffects.of(block.defaultBlockState());
-            if (!(effects instanceof FramedBlockRenderProperties))
+            if (!(effects instanceof FramedClientBlockExtensions))
             {
-                reporter.warn("Block '{}' does not provide FramedBlockRenderProperties", block);
+                reporter.warn("Block '{}' does not provide FramedClientBlockExtensions", block);
             }
             if (registered != null && !registered.containsKey(block))
             {

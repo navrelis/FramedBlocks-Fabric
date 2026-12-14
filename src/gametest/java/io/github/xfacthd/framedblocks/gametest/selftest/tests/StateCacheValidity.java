@@ -1,15 +1,13 @@
 package io.github.xfacthd.framedblocks.gametest.selftest.tests;
 
 import com.mojang.datafixers.util.Pair;
-import net.minecraft.core.Direction;
-import net.minecraft.util.Tuple;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.StateDefinition;
-import io.github.xfacthd.framedblocks.api.block.IFramedBlock;
+import io.github.xfacthd.framedblocks.api.block.cache.DoubleBlockStateCache;
 import io.github.xfacthd.framedblocks.api.block.cache.StateCache;
-import io.github.xfacthd.framedblocks.common.data.doubleblock.DoubleBlockStateCache;
+import io.github.xfacthd.framedblocks.api.block.doubleblock.DoubleBlockParts;
 import io.github.xfacthd.framedblocks.gametest.selftest.SelfTestReporter;
+import net.minecraft.core.Direction;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.StateDefinition;
 
 import java.util.Arrays;
 import java.util.List;
@@ -18,6 +16,7 @@ public final class StateCacheValidity
 {
     private static final Direction[] DIRECTIONS = Direction.values();
 
+    @SuppressWarnings("ConstantValue") // Technically redundant null-checks are intentional
     public static void checkStateCacheValid(SelfTestReporter reporter, List<Block> blocks)
     {
         reporter.startTest("state caches validity");
@@ -27,7 +26,7 @@ public final class StateCacheValidity
                 .map(StateDefinition::getPossibleStates)
                 .flatMap(List::stream).forEach(state ->
                 {
-                    StateCache cache = ((IFramedBlock) state.getBlock()).getCache(state);
+                    StateCache cache = state.framedblocks$getCache();
 
                     boolean anyFullFace = Arrays.stream(DIRECTIONS).anyMatch(cache::isFullFace);
                     if (anyFullFace != cache.hasAnyFullFace())
@@ -50,9 +49,9 @@ public final class StateCacheValidity
                             reporter.error("DoubleBlockStateCache of BlockState '{}' has invalid top interaction mode", state);
                         }
 
-                        Tuple<BlockState, BlockState> states = doubleCache.getBlockPair();
+                        DoubleBlockParts parts = doubleCache.getParts();
                         //noinspection ConstantConditions
-                        if (states == null || states.getA() == null || states.getB() == null)
+                        if (parts == null || parts.stateOne() == null || parts.stateTwo() == null)
                         {
                             reporter.error("DoubleBlockStateCache of BlockState '{}' has invalid block pair", state);
                         }

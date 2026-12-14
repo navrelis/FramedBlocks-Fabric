@@ -7,7 +7,7 @@ import net.minecraft.client.CloudStatus;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.MouseHandler;
 import net.minecraft.client.Options;
-import net.minecraft.client.ParticleStatus;
+import net.minecraft.server.level.ParticleStatus;
 import net.minecraft.client.Screenshot;
 import net.minecraft.client.GraphicsStatus;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -22,7 +22,7 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.Vec3;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import io.github.xfacthd.framedblocks.api.block.blockentity.FramedBlockEntity;
+import io.github.xfacthd.framedblocks.api.block.blockentity.IFramedBlockEntity;
 
 import java.io.IOException;
 import java.lang.reflect.Field;
@@ -32,6 +32,7 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
@@ -77,6 +78,7 @@ public final class ShowcaseDirector
     private int sceneIndex = 0;
     private int shotIndex = 0;
     private int camIndex = 0;
+    private CompletableFuture<int[]> shotFuture = null;
     private BlockPos groundSpawn = BlockPos.ZERO;
     private int surfaceY;
     private BlockPos origin = BlockPos.ZERO;
@@ -127,7 +129,7 @@ public final class ShowcaseDirector
             pending = onServer(() ->
             {
                 ServerLevel level = mc.getSingleplayerServer().overworld();
-                BlockPos spawn = level.getSharedSpawnPos();
+                BlockPos spawn = level.getRespawnData().pos();
                 int surface = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, spawn.getX(), spawn.getZ());
                 return new BlockPos(spawn.getX(), surface, spawn.getZ());
             });
@@ -435,12 +437,22 @@ public final class ShowcaseDirector
         ShowcaseScenes.Shot shot = shotsOfScene().get(shotIndex);
         boolean variant = camIndex > 0;
 
-        mc.gui.getChat().clearMessages(true);
-        mc.getToasts().clear();
+        if (shotFuture == null)
+        {
+            mc.gui.getChat().clearMessages(true);
+            mc.getToastManager().clear();
 
-        String name = stripExtension(shot.file());
-        Path target = variant ? outDir.resolve("debug").resolve(name + "_v" + camIndex + ".png") : outDir.resolve(shot.file());
-        int[] size = save(target);
+            String name = stripExtension(shot.file());
+            Path target = variant ? outDir.resolve("debug").resolve(name + "_v" + camIndex + ".png") : outDir.resolve(shot.file());
+            shotFuture = save(target);
+            return;
+        }
+        if (!shotFuture.isDone())
+        {
+            return;
+        }
+        int[] size = shotFuture.getNow(null);
+        shotFuture = null;
         if (size == null)
         {
             return;
@@ -565,7 +577,7 @@ public final class ShowcaseDirector
         ServerPlayer player = mc.getSingleplayerServer().getPlayerList().getPlayers().get(0);
         player.getAbilities().flying = true;
         player.onUpdateAbilities();
-        player.teleportTo(mc.getSingleplayerServer().overworld(), view.pos.x, view.pos.y, view.pos.z, view.yaw, view.pitch);
+        player.teleportTo(mc.getSingleplayerServer().overworld(), view.pos.x, view.pos.y, view.pos.z, Set.of(), view.yaw, view.pitch, true);
         player.setDeltaMovement(Vec3.ZERO);
     }
 
@@ -614,7 +626,7 @@ public final class ShowcaseDirector
             if (expectation.camo())
             {
                 BlockEntity be = mc.level.getBlockEntity(expectation.pos());
-                if (!(be instanceof FramedBlockEntity framedBe) || framedBe.getCamo().isEmpty())
+                if (!(be instanceof IFramedBlockEntity framedBe) || framedBe.getCamo().isEmpty())
                 {
                     waitDetail = expectation.pos().toShortString() + ": client block entity " + be + " has no camo yet";
                     return false;
@@ -672,7 +684,6 @@ public final class ShowcaseDirector
         options.mipmapLevels().set(4);
         options.biomeBlendRadius().set(5);
         options.guiScale().set(DEFAULT_GUI_SCALE);
-        mc.gameRenderer.setRenderHand(false);
     }
 
     private void moveMouseAway()
@@ -700,23 +711,38 @@ public final class ShowcaseDirector
         }
     }
 
-    private int[] save(Path target)
+    /**
+     * The screenshot is read back from the GPU asynchronously, the returned future completes with the size of the
+     * image once the file was written, or with null if the screenshot failed
+     */
+    private CompletableFuture<int[]> save(Path target)
     {
+        CompletableFuture<int[]> future = new CompletableFuture<>();
         try
         {
             Files.createDirectories(target.getParent());
-            try (NativeImage image = Screenshot.takeScreenshot(mc.getMainRenderTarget()))
+            Screenshot.takeScreenshot(mc.getMainRenderTarget(), image ->
             {
-                image.writeToFile(target);
-                return new int[] { image.getWidth(), image.getHeight() };
-            }
+                try (image)
+                {
+                    image.writeToFile(target);
+                    future.complete(new int[] { image.getWidth(), image.getHeight() });
+                }
+                catch (Exception e)
+                {
+                    LOGGER.error("Failed to take showcase screenshot {}", target, e);
+                    failHandler.accept("Failed to take showcase screenshot " + target.getFileName() + ": " + e);
+                    future.complete(null);
+                }
+            });
         }
         catch (Exception e)
         {
             LOGGER.error("Failed to take showcase screenshot {}", target, e);
             failHandler.accept("Failed to take showcase screenshot " + target.getFileName() + ": " + e);
-            return null;
+            future.complete(null);
         }
+        return future;
     }
 
     private void addManifestEntry(ShowcaseScenes.Scene scene, ShowcaseScenes.Shot shot, int[] size)
