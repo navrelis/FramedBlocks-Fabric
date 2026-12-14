@@ -375,5 +375,7 @@
   "block.framedblocks_fabric.framed_crown_molding": "Framed Crown Molding",
   "block.framedblocks_fabric.framed_inner_arch": "Framed Inner Arch",
   "block.framedblocks_fabric.framed_inner_crown_molding_corner": "Framed Inner Crown Molding Corner",
-  "block.framedblocks_fabric.framed_outer_crown_molding_corner": "Framed Outer Crown Molding Corner"
+  "block.framedblocks_fabric.framed_outer_crown_molding_corner": "Framed Outer Crown Molding Corner",
+  "block.framedblocks_fabric.framed_banner": "Framed Banner",
+  "block.framedblocks_fabric.framed_wall_banner": "Framed Banner"
 }

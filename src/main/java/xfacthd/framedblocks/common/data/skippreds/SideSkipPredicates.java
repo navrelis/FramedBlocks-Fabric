@@ -263,5 +263,7 @@ public final class SideSkipPredicates extends BlockTypeMap<SideSkipPredicate>
         put(BlockType.FRAMED_CHECKERED_PANEL_SEGMENT, new CheckeredPanelSegmentSkipPredicate());
         put(BlockType.FRAMED_CHECKERED_PANEL, SideSkipPredicate.FALSE);
         put(BlockType.FRAMED_TUBE, new TubeSkipPredicate());
+        put(BlockType.FRAMED_BANNER, SideSkipPredicate.FALSE);
+        put(BlockType.FRAMED_WALL_BANNER, SideSkipPredicate.FALSE);
     }
 }

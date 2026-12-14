@@ -227,6 +227,8 @@
     "framedblocks_fabric:framed_inner_crown_molding_corner",
     "framedblocks_fabric:framed_outer_crown_molding_corner",
     "framedblocks_fabric:framed_arch",
-    "framedblocks_fabric:framed_inner_arch"
+    "framedblocks_fabric:framed_inner_arch",
+    "framedblocks_fabric:framed_banner",
+    "framedblocks_fabric:framed_wall_banner"
   ]
 }

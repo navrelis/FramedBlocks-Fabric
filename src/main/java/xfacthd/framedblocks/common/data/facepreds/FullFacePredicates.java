@@ -261,5 +261,7 @@ public final class FullFacePredicates extends BlockTypeMap<FullFacePredicate>
         put(BlockType.FRAMED_CHECKERED_PANEL_SEGMENT, FullFacePredicate.FALSE);
         put(BlockType.FRAMED_CHECKERED_PANEL, FullFacePredicate.FALSE);
         put(BlockType.FRAMED_TUBE, FullFacePredicate.NOT_AXIS);
+        put(BlockType.FRAMED_BANNER, FullFacePredicate.FALSE);
+        put(BlockType.FRAMED_WALL_BANNER, FullFacePredicate.FALSE);
     }
 }

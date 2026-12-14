@@ -72,6 +72,7 @@ import xfacthd.framedblocks.client.model.torch.*;
 import xfacthd.framedblocks.client.render.block.*;
 import xfacthd.framedblocks.client.net.ClientNetworkHandler;
 import xfacthd.framedblocks.client.render.item.BlueprintPropertyOverride;
+import xfacthd.framedblocks.client.render.item.BannerItemRenderer;
 import xfacthd.framedblocks.client.render.particle.ClientBlockEffects;
 import xfacthd.framedblocks.client.render.special.*;
 import xfacthd.framedblocks.client.render.util.AnimationSplitterSource;
@@ -127,6 +128,7 @@ public final class FBClient implements ClientModInitializer
 
         BlockOutlineRenderers.register();
         GhostBlockRenderer.init();
+        FramedBannerRenderer.onModelsLoaded(mc.getModelManager());
         GhostRenderBehaviours.register();
 
         registerKeyMappings();
@@ -156,6 +158,7 @@ public final class FBClient implements ClientModInitializer
     }
 
     private static void registerBlockEntityRenderers()
+        BlockEntityRenderers.register(FBContent.BE_TYPE_FRAMED_BANNER.get(), FramedBannerRenderer::new);
     {
         BlockEntityRenderers.register(FBContent.BE_TYPE_FRAMED_SIGN.get(), FramedSignRenderer::new);
         BlockEntityRenderers.register(FBContent.BE_TYPE_FRAMED_HANGING_SIGN.get(), FramedHangingSignRenderer::new);
@@ -228,6 +231,7 @@ public final class FBClient implements ClientModInitializer
                         effects = FramedBlockRenderProperties.INSTANCE;
                     }
                     ClientBlockEffects.register(effects, block);
+        BuiltinItemRendererRegistry.INSTANCE.register(FBContent.BLOCK_FRAMED_BANNER.get().asItem(), new BannerItemRenderer());
                 });
     }
 
@@ -496,6 +500,8 @@ public final class FBClient implements ClientModInitializer
         wrapGeometry(FBContent.BLOCK_FRAMED_OUTER_CROWN_MOLDING_CORNER, registry, FramedCrownMoldingCornerGeometry::outer, ClientUtils.IGNORE_WATERLOGGED);
         wrapGeometry(FBContent.BLOCK_FRAMED_ARCH, registry, FramedArchGeometry::arch, ClientUtils.IGNORE_WATERLOGGED);
         wrapGeometry(FBContent.BLOCK_FRAMED_INNER_ARCH, registry, FramedArchGeometry::innerArch, ClientUtils.IGNORE_WATERLOGGED);
+        wrapGeometry(FBContent.BLOCK_FRAMED_BANNER, registry, FramedBannerGeometry::new, ClientUtils.IGNORE_ALL);
+        wrapGeometry(FBContent.BLOCK_FRAMED_WALL_BANNER, registry, FramedBannerGeometry::new, ClientUtils.IGNORE_ALL);
         ClientUtils.replaceModels(FBContent.BLOCK_FRAMED_CRAFTING_TABLE, registry, FramedCubeModel::new, ClientUtils.IGNORE_SOLID);
         ClientUtils.replaceModels(FBContent.BLOCK_FRAMED_REDSTONE_LAMP, registry, FramedRedstoneLampModel::new, ClientUtils.IGNORE_SOLID);
         replaceDoubleBlockModels(FBContent.BLOCK_FRAMED_DOUBLE_STAIRS, registry, FramedDoubleStairsBlock.itemSource(), ClientUtils.IGNORE_SOLID);

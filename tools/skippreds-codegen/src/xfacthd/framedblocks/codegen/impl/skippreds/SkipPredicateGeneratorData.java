@@ -750,7 +750,9 @@ final class SkipPredicateGeneratorData
                             new TestDir("DiagCornerDir", "DiagCorner", null, "checker_xz"),
                             new TestDir("CornerDir", "Corner", null, "corner_xz", "corner_y")
                     ),
-            entry("FRAMED_TUBE", "cube")
+            entry("FRAMED_TUBE", "cube"),
+            entry("FRAMED_BANNER", IGNORED_PKG),
+            entry("FRAMED_WALL_BANNER", IGNORED_PKG)
     );
 
     private static EntryBuilder entry(String type, String subPackage)

@@ -28,6 +28,7 @@ import xfacthd.framedblocks.common.block.cube.*;
 import xfacthd.framedblocks.common.block.curved.*;
 import xfacthd.framedblocks.common.block.door.*;
 import xfacthd.framedblocks.common.block.interactive.*;
+import xfacthd.framedblocks.common.block.interactive.banner.*;
 import xfacthd.framedblocks.common.block.pane.*;
 import xfacthd.framedblocks.common.block.pillar.*;
 import xfacthd.framedblocks.common.block.prism.*;
@@ -323,6 +324,8 @@ public final class FBContent
     public static final RegistryObject<Block> BLOCK_FRAMED_OUTER_CROWN_MOLDING_CORNER = registerBlock(FramedCrownMoldingCornerBlock::new, BlockType.FRAMED_OUTER_CROWN_MOLDING_CORNER);
     public static final RegistryObject<Block> BLOCK_FRAMED_ARCH = registerBlock(FramedCurvedBlock::new, BlockType.FRAMED_ARCH);
     public static final RegistryObject<Block> BLOCK_FRAMED_INNER_ARCH = registerBlock(FramedCurvedBlock::new, BlockType.FRAMED_INNER_ARCH);
+    public static final RegistryObject<Block> BLOCK_FRAMED_BANNER = registerBlock(FramedBannerBlock::new, BlockType.FRAMED_BANNER);
+    public static final RegistryObject<Block> BLOCK_FRAMED_WALL_BANNER = registerBlock(FramedWallBannerBlock::new, BlockType.FRAMED_WALL_BANNER);
     // endregion
 
     // region Items
@@ -621,6 +624,10 @@ public final class FBContent
     public static final RegisteredBE<FramedChiseledBookshelfBlockEntity> BE_TYPE_FRAMED_CHISELED_BOOKSHELF = createBlockEntityType(
             FramedChiseledBookshelfBlockEntity::new,
             BlockType.FRAMED_CHISELED_BOOKSHELF
+    public static final DeferredBlockEntity<FramedBannerBlockEntity> BE_TYPE_FRAMED_BANNER = registerBlockEntity(
+            FramedBannerBlockEntity::new,
+            BlockType.FRAMED_BANNER, BlockType.FRAMED_WALL_BANNER
+    );
     );
     public static final RegisteredBE<FramedCheckeredCubeBlockEntity> BE_TYPE_FRAMED_CHECKERED_CUBE = createBlockEntityType(
             FramedCheckeredCubeBlockEntity::new,

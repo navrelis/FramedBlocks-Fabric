@@ -275,6 +275,8 @@ public enum BlockType implements IBlockType
     FRAMED_CHECKERED_PANEL_SEGMENT                  (false, false, false,  true, false,  true, false, false, ConTexMode.DETAILED, CheckeredPanelSegmentShapes::generate),
     FRAMED_CHECKERED_PANEL                          ( true, false,  true,  true,  true,  true,  true, false, ConTexMode.DETAILED, CommonShapes.PANEL_GENERATOR),
     FRAMED_TUBE                                     ( true, false, false, true, true, false, false, false, ConTexMode.FULL_FACE, TubeShapes::generate),
+    FRAMED_BANNER                                   (false, false,  true, false,  true, false, false, false, null, Block.box(4, 0, 4, 12, 16, 12)),
+    FRAMED_WALL_BANNER                              (false, false,  true, false, false, false, false, false, null, WallBannerShapes::generate),
     ;
 
     public static final int COUNT = values().length;
