@@ -43,7 +43,7 @@ public final class FramedWallSignBlock extends WallSignBlock implements IFramedB
     {
         super(WoodType.OAK, IFramedBlock.applyDefaultProperties(properties, BlockType.FRAMED_WALL_SIGN)
                 .forceSolidOn()
-                .noCollision()
+                .noCollission()
                 .strength(1F)
         );
         BlockUtils.configureStandardProperties(this);

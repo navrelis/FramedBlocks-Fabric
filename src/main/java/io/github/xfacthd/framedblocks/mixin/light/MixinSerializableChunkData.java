@@ -7,7 +7,7 @@ import net.minecraft.world.entity.ai.village.poi.PoiManager;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.LevelHeightAccessor;
 import net.minecraft.world.level.chunk.ChunkAccess;
-import net.minecraft.world.level.chunk.PalettedContainerFactory;
+import net.minecraft.core.RegistryAccess;
 import net.minecraft.world.level.chunk.ProtoChunk;
 import net.minecraft.world.level.chunk.storage.RegionStorageInfo;
 import net.minecraft.world.level.chunk.storage.SerializableChunkData;
@@ -49,7 +49,7 @@ public abstract class MixinSerializableChunkData
     @Inject(method = "parse", at = @At("RETURN"))
     private static void framedblocks$parseAuxLight(
             LevelHeightAccessor heightAccessor,
-            PalettedContainerFactory containerFactory,
+            RegistryAccess registries,
             CompoundTag tag,
             CallbackInfoReturnable<SerializableChunkData> cir
     )

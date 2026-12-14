@@ -24,13 +24,13 @@ import mezz.jei.api.registration.IRecipeRegistration;
 import mezz.jei.api.registration.IRecipeTransferRegistration;
 import mezz.jei.api.registration.IVanillaCategoryExtensionRegistration;
 import mezz.jei.api.runtime.IIngredientManager;
-import net.fabricmc.fabric.api.recipe.v1.sync.SynchronizedRecipes;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeType;
 import org.jspecify.annotations.Nullable;
 
+import java.util.List;
 import java.util.Optional;
 
 @JeiPlugin
@@ -162,12 +162,11 @@ public final class FramedJeiPlugin implements IModPlugin
         return ID;
     }
 
-    static void onRecipesReceived(SynchronizedRecipes recipes)
+    static void onRecipesReceived(List<RecipeHolder<?>> recipes)
     {
         if (!isCamoCraftingDisplayEnabled()) return;
 
         Optional<CamoApplicationRecipe> camoRecipe = recipes
-                .getAllOfType(RecipeType.CRAFTING)
                 .stream()
                 .map(RecipeHolder::value)
                 .filter(CamoApplicationRecipe.class::isInstance)

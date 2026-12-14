@@ -1,6 +1,0 @@
-{
-  "neoforge:definition_type": "framedblocks_fabric:wrapper",
-  "base_model": {
-    "model": "framedblocks_fabric:block/framed_copper_torch"
-  }
-}

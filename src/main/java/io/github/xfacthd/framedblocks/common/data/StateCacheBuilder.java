@@ -6,6 +6,10 @@ import io.github.xfacthd.framedblocks.api.block.IFramedBlock;
 import io.github.xfacthd.framedblocks.api.block.cache.StateCache;
 import io.github.xfacthd.framedblocks.api.util.Utils;
 import it.unimi.dsi.fastutil.objects.ObjectOpenHashSet;
+import net.fabricmc.fabric.api.resource.IdentifiableResourceReloadListener;
+import java.util.Collection;
+import java.util.List;
+import io.github.xfacthd.framedblocks.common.data.shapes.ShapeReloader;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
@@ -62,12 +66,24 @@ public final class StateCacheBuilder
         FramedBlocks.LOGGER.debug("Initialized {} unique caches for {} states in {}", cacheDedup.size(), stateCount[0], watch);
     }
 
-    public static final class CacheReloader implements ResourceManagerReloadListener
+    public static final class CacheReloader implements ResourceManagerReloadListener, IdentifiableResourceReloadListener
     {
         public static final CacheReloader INSTANCE = new CacheReloader();
         public static final ResourceLocation LISTENER_ID = Utils.id("state_caches");
 
         private CacheReloader() { }
+
+        @Override
+        public ResourceLocation getFabricId()
+        {
+            return LISTENER_ID;
+        }
+
+        @Override
+        public Collection<ResourceLocation> getFabricDependencies()
+        {
+            return List.of(ShapeReloader.LISTENER_ID);
+        }
 
         @Override
         public void onResourceManagerReload(ResourceManager mgr)

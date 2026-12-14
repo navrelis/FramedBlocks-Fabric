@@ -89,12 +89,6 @@ public final class FramedDiagonalFenceBlock extends DiagonalFenceBlock implement
     }
 
     @Override
-    protected boolean shouldChangedStateKeepBlockEntity(BlockState state)
-    {
-        return DiagonalBlocksCompat.isFramedFence(state);
-    }
-
-    @Override
     public boolean connectsTo(BlockState adjState, boolean sideSolid, Direction adjSide)
     {
         if (!DirUtils.isY(adjSide) && DiagonalBlocksCompat.isFramedFence(adjState) && adjState.getValue(FramedProperties.STATE_LOCKED))

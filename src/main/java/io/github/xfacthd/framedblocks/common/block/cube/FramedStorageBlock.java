@@ -73,7 +73,7 @@ public class FramedStorageBlock extends FramedBlock
     }
 
     @Override
-    protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos, Direction side)
+    protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos)
     {
         if (level.getBlockEntity(pos) instanceof FramedStorageBlockEntity be)
         {

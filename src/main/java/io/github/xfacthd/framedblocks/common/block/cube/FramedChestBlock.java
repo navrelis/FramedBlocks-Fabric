@@ -291,13 +291,13 @@ public class FramedChestBlock extends FramedStorageBlock
     }
 
     @Override
-    protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos, Direction side)
+    protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos)
     {
         if (ChestBlock.isChestBlockedAt(level, pos))
         {
             return 0;
         }
-        return super.getAnalogOutputSignal(state, level, pos, side);
+        return super.getAnalogOutputSignal(state, level, pos);
     }
 
     @Override

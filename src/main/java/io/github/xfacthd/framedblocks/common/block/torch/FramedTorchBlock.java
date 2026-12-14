@@ -40,7 +40,7 @@ public class FramedTorchBlock extends TorchBlock implements IFramedBlockInternal
     {
         super(particle, props
                 .pushReaction(PushReaction.DESTROY)
-                .noCollision()
+                .noCollission()
                 .strength(0.5F)
                 .sound(SoundType.WOOD)
                 .lightLevel(state -> 14)
@@ -111,7 +111,6 @@ public class FramedTorchBlock extends TorchBlock implements IFramedBlockInternal
         {
             case FRAMED_TORCH -> new BlockPair(FBContent.BLOCK_FRAMED_TORCH, FBContent.BLOCK_FRAMED_WALL_TORCH);
             case FRAMED_SOUL_TORCH -> new BlockPair(FBContent.BLOCK_FRAMED_SOUL_TORCH, FBContent.BLOCK_FRAMED_SOUL_WALL_TORCH);
-            case FRAMED_COPPER_TORCH -> new BlockPair(FBContent.BLOCK_FRAMED_COPPER_TORCH, FBContent.BLOCK_FRAMED_COPPER_WALL_TORCH);
             default -> throw new IllegalArgumentException("Invalid BlockType for FramedTorchBlock: " + type);
         };
         return new FramedStandingAndWallBlockItem(blocks.standing.value(), blocks.wall.value(), Direction.DOWN, props);
@@ -157,10 +156,5 @@ public class FramedTorchBlock extends TorchBlock implements IFramedBlockInternal
     public static FramedTorchBlock soul(Properties props)
     {
         return new FramedTorchBlock(BlockType.FRAMED_SOUL_TORCH, ParticleTypes.SOUL_FIRE_FLAME, props);
-    }
-
-    public static FramedTorchBlock copper(Properties props)
-    {
-        return new FramedTorchBlock(BlockType.FRAMED_COPPER_TORCH, ParticleTypes.COPPER_FIRE_FLAME, props);
     }
 }

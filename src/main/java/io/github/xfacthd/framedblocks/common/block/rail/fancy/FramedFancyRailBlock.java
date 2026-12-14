@@ -36,7 +36,7 @@ public class FramedFancyRailBlock extends RailBlock implements IFramedBlockInter
 {
     public FramedFancyRailBlock(Properties props)
     {
-        super(IFramedBlock.applyDefaultProperties(props, BlockType.FRAMED_FANCY_RAIL).noCollision());
+        super(IFramedBlock.applyDefaultProperties(props, BlockType.FRAMED_FANCY_RAIL).noCollission());
         BlockUtils.configureStandardProperties(this);
     }
 

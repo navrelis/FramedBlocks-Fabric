@@ -5,6 +5,7 @@ import com.mojang.logging.LogUtils;
 import io.github.xfacthd.framedblocks.api.shapes.ReloadableShapeLookup;
 import io.github.xfacthd.framedblocks.api.shapes.ShapeCache;
 import io.github.xfacthd.framedblocks.api.util.Utils;
+import net.fabricmc.fabric.api.resource.IdentifiableResourceReloadListener;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
@@ -15,7 +16,7 @@ import org.slf4j.Logger;
 import java.util.ArrayList;
 import java.util.List;
 
-public final class ShapeReloader implements ResourceManagerReloadListener
+public final class ShapeReloader implements ResourceManagerReloadListener, IdentifiableResourceReloadListener
 {
     public static final ShapeReloader INSTANCE = new ShapeReloader();
     public static final ResourceLocation LISTENER_ID = Utils.id("voxel_shapes");
@@ -33,6 +34,12 @@ public final class ShapeReloader implements ResourceManagerReloadListener
     public static synchronized void addLookup(ReloadableShapeLookup provider)
     {
         LOOKUPS.add(provider);
+    }
+
+    @Override
+    public ResourceLocation getFabricId()
+    {
+        return LISTENER_ID;
     }
 
     @Override

@@ -173,7 +173,6 @@ public final class BlockOverlayPredicates extends BlockTypeMap<BlockOverlayPredi
         put(BlockType.FRAMED_CORNER_TUBE, BlockOverlayPredicate.ALWAYS);
         put(BlockType.FRAMED_LANTERN, BlockOverlayPredicate.ALWAYS);
         put(BlockType.FRAMED_SOUL_LANTERN, BlockOverlayPredicate.ALWAYS);
-        put(BlockType.FRAMED_COPPER_LANTERN, BlockOverlayPredicate.ALWAYS);
         put(BlockType.FRAMED_HOPPER, BlockOverlayPredicate.ALWAYS);
         put(BlockType.FRAMED_LAYERED_CUBE, BlockOverlayPredicate.ALWAYS);
         put(BlockType.FRAMED_LIGHTNING_ROD, BlockOverlayPredicate.ALWAYS);

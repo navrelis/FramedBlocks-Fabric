@@ -47,7 +47,7 @@ public class FramedButtonBlock extends ButtonBlock implements IFramedBlockIntern
     {
         super(blockSet, pressTime, props
                 .pushReaction(PushReaction.DESTROY)
-                .noCollision()
+                .noCollission()
                 .strength(0.5F)
                 .sound(SoundType.WOOD)
                 .noOcclusion()

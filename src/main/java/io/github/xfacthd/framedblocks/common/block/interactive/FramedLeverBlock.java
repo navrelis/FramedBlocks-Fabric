@@ -33,7 +33,7 @@ public class FramedLeverBlock extends LeverBlock implements IFramedBlockInternal
     public FramedLeverBlock(Properties props)
     {
         super(props.pushReaction(PushReaction.DESTROY)
-                .noCollision()
+                .noCollission()
                 .strength(.5F)
                 .noOcclusion()
                 .sound(SoundType.WOOD)

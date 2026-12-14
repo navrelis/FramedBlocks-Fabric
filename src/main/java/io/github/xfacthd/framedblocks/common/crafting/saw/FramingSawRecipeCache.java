@@ -6,9 +6,11 @@ import io.github.xfacthd.framedblocks.common.FBContent;
 import io.github.xfacthd.framedblocks.platform.Platform;
 import it.unimi.dsi.fastutil.objects.Reference2IntMap;
 import it.unimi.dsi.fastutil.objects.Reference2IntOpenHashMap;
-import net.fabricmc.fabric.api.client.recipe.v1.sync.ClientRecipeSynchronizedEvent;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import io.github.xfacthd.framedblocks.common.net.payload.clientbound.ClientboundSawRecipesPayload;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.fabricmc.fabric.api.recipe.v1.sync.RecipeSynchronization;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.packs.resources.CloseableResourceManager;
@@ -18,6 +20,7 @@ import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeType;
 import org.jspecify.annotations.Nullable;
 
+import java.util.function.Consumer;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
@@ -131,10 +134,20 @@ public final class FramingSawRecipeCache
         return client ? CLIENT_INSTANCE : SERVER_INSTANCE;
     }
 
+    /** Receives all synchronized recipes before the client cache is updated */
+    public static final List<Consumer<List<RecipeHolder<?>>>> CLIENT_LISTENERS = new ArrayList<>();
+
     public static void init()
     {
-        // Replaces OnDatapackSyncEvent#sendRecipes(), Fabric synchronizes all recipes of a serializer to remote clients
-        RecipeSynchronization.synchronizeRecipeSerializer(FBContent.RECIPE_SERIALIZER_FRAMING_SAW_RECIPE.value());
+        // Replaces OnDatapackSyncEvent#sendRecipes(), vanilla does not synchronize recipes to clients
+        PayloadTypeRegistry.playS2C().register(ClientboundSawRecipesPayload.TYPE, ClientboundSawRecipesPayload.CODEC);
+        ServerLifecycleEvents.SYNC_DATA_PACK_CONTENTS.register((player, joined) ->
+        {
+            if (ServerPlayNetworking.canSend(player, ClientboundSawRecipesPayload.TYPE))
+            {
+                ServerPlayNetworking.send(player, ClientboundSawRecipesPayload.of(player.level().getServer()));
+            }
+        });
         // Replaces AddServerReloadListenersEvent, the recipes are only available once the server and its resources exist
         ServerLifecycleEvents.SERVER_STARTING.register(FramingSawRecipeCache::onServerStarting);
         ServerLifecycleEvents.END_DATA_PACK_RELOAD.register(FramingSawRecipeCache::onDataPackReloaded);
@@ -209,9 +222,11 @@ public final class FramingSawRecipeCache
         private static void init()
         {
             // Replaces RecipesReceivedEvent
-            ClientRecipeSynchronizedEvent.EVENT.register((client, recipes) ->
-                    CLIENT_INSTANCE.update(recipes.getAllOfType(FBContent.RECIPE_TYPE_FRAMING_SAW_RECIPE.value()))
-            );
+            ClientPlayNetworking.registerGlobalReceiver(ClientboundSawRecipesPayload.TYPE, (payload, context) ->
+            {
+                CLIENT_LISTENERS.forEach(listener -> listener.accept(payload.recipes()));
+                CLIENT_INSTANCE.update(payload.sawRecipes());
+            });
         }
     }
 }

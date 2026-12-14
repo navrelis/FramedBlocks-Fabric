@@ -39,7 +39,7 @@ public class FramedWallTorchBlock extends WallTorchBlock implements IFramedBlock
     {
         super(particle, props
                 .pushReaction(PushReaction.DESTROY)
-                .noCollision()
+                .noCollission()
                 .strength(0.5F)
                 .sound(SoundType.WOOD)
                 .lightLevel(state -> 14)
@@ -147,10 +147,5 @@ public class FramedWallTorchBlock extends WallTorchBlock implements IFramedBlock
     public static FramedWallTorchBlock soul(Properties props)
     {
         return new FramedWallTorchBlock(BlockType.FRAMED_SOUL_WALL_TORCH, ParticleTypes.SOUL_FIRE_FLAME, props);
-    }
-
-    public static FramedWallTorchBlock copper(Properties props)
-    {
-        return new FramedWallTorchBlock(BlockType.FRAMED_COPPER_WALL_TORCH, ParticleTypes.COPPER_FIRE_FLAME, props);
     }
 }

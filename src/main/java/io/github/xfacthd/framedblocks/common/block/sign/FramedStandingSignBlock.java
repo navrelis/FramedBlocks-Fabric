@@ -53,7 +53,7 @@ public final class FramedStandingSignBlock extends StandingSignBlock implements 
     {
         super(WoodType.OAK, IFramedBlock.applyDefaultProperties(properties, BlockType.FRAMED_SIGN)
                 .forceSolidOn()
-                .noCollision()
+                .noCollission()
                 .strength(1F)
         );
         BlockUtils.configureStandardProperties(this);

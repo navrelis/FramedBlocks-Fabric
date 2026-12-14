@@ -99,8 +99,6 @@
     "framedblocks_fabric:framed_wall_torch",
     "framedblocks_fabric:framed_soul_torch",
     "framedblocks_fabric:framed_soul_wall_torch",
-    "framedblocks_fabric:framed_copper_torch",
-    "framedblocks_fabric:framed_copper_wall_torch",
     "framedblocks_fabric:framed_redstone_torch",
     "framedblocks_fabric:framed_redstone_wall_torch",
     "framedblocks_fabric:framed_board",
@@ -235,7 +233,6 @@
     "framedblocks_fabric:framed_chain",
     "framedblocks_fabric:framed_lantern",
     "framedblocks_fabric:framed_soul_lantern",
-    "framedblocks_fabric:framed_copper_lantern",
     "framedblocks_fabric:framed_hopper",
     "framedblocks_fabric:framed_layered_cube",
     "framedblocks_fabric:framed_path"

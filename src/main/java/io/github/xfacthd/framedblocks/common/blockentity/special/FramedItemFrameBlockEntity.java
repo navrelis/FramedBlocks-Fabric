@@ -18,7 +18,6 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.ItemOwner;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.MapItem;
@@ -34,7 +33,7 @@ import net.minecraft.world.phys.Vec3;
 import java.util.Objects;
 import java.util.function.Consumer;
 
-public class FramedItemFrameBlockEntity extends FramedBlockEntity implements ItemOwner
+public class FramedItemFrameBlockEntity extends FramedBlockEntity
 {
     public static final int ROTATION_STEPS = 8;
     private static final int MAP_UPDATE_INTERVAL = 10;
@@ -218,13 +217,11 @@ public class FramedItemFrameBlockEntity extends FramedBlockEntity implements Ite
         }
     }
 
-    @Override
     public Vec3 position()
     {
         return new Vec3(worldPosition);
     }
 
-    @Override
     public float getVisualRotationYInDegrees()
     {
         Direction facing = getBlockState().getValue(BlockStateProperties.FACING).getOpposite();

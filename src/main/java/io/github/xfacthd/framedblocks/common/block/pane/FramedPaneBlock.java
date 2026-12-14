@@ -89,12 +89,6 @@ public class FramedPaneBlock extends IronBarsBlock implements IFramedBlockIntern
         return newState;
     }
 
-    @Override
-    protected boolean shouldChangedStateKeepBlockEntity(BlockState state)
-    {
-        return DiagonalBlocksCompat.isFramedPane(state);
-    }
-
     /*@Override // TODO: Missing side context
     public boolean attachsTo(BlockState adjState, boolean sideSolid)
     {

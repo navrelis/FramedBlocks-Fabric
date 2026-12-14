@@ -185,9 +185,4 @@ public class FramedLanternGeometry extends Geometry
     {
         return new FramedLanternGeometry(ctx, true, Blocks.SOUL_LANTERN.defaultBlockState());
     }
-
-    public static FramedLanternGeometry copper(GeometryFactory.Context ctx)
-    {
-        return new FramedLanternGeometry(ctx, true, Blocks.COPPER_LANTERN.unaffected().defaultBlockState());
-    }
 }

@@ -10,14 +10,15 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.CommonLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
-import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
+import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
+import net.fabricmc.fabric.api.resource.SimpleSynchronousResourceReloadListener;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.packs.PackType;
-import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
+import net.minecraft.server.packs.resources.ResourceManager;
 import org.slf4j.Logger;
 
 import java.util.LinkedHashSet;
@@ -51,7 +52,20 @@ public final class DataMapSetup
         DataMapManager.registerTypes(event.getTypes());
 
         PayloadTypeRegistry.playS2C().register(DataMapSyncPayload.TYPE, DataMapSyncPayload.CODEC);
-        ResourceLoader.get(PackType.SERVER_DATA).registerReloader(LOADER_ID, (ResourceManagerReloadListener) DataMapManager::load);
+        ResourceManagerHelper.get(PackType.SERVER_DATA).registerReloadListener(new SimpleSynchronousResourceReloadListener()
+        {
+            @Override
+            public ResourceLocation getFabricId()
+            {
+                return LOADER_ID;
+            }
+
+            @Override
+            public void onResourceManagerReload(ResourceManager manager)
+            {
+                DataMapManager.load(manager);
+            }
+        });
 
         // Must run after the default phase which runs the common setup, the camo container factories have to be
         // registered before the listeners of DataMapsUpdatedEvent rebuild the camo rotators
@@ -91,7 +105,7 @@ public final class DataMapSetup
     private static void onSyncDataPackContents(ServerPlayer player, boolean joined)
     {
         // The host of an integrated server shares the resolved maps with the server in-JVM
-        if (player.level().getServer().isSingleplayerOwner(player.nameAndId())) return;
+        if (player.level().getServer().isSingleplayerOwner(player.getGameProfile())) return;
 
         if (ServerPlayNetworking.canSend(player, DataMapSyncPayload.TYPE))
         {

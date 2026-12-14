@@ -231,8 +231,6 @@ public final class FBContent
     public static final Holder<Block> BLOCK_FRAMED_WALL_TORCH = registerBlock(FramedWallTorchBlock::normal, BlockType.FRAMED_WALL_TORCH);
     public static final Holder<Block> BLOCK_FRAMED_SOUL_TORCH = registerBlock(FramedTorchBlock::soul, BlockType.FRAMED_SOUL_TORCH);
     public static final Holder<Block> BLOCK_FRAMED_SOUL_WALL_TORCH = registerBlock(FramedWallTorchBlock::soul, BlockType.FRAMED_SOUL_WALL_TORCH);
-    public static final Holder<Block> BLOCK_FRAMED_COPPER_TORCH = registerBlock(FramedTorchBlock::copper, BlockType.FRAMED_COPPER_TORCH);
-    public static final Holder<Block> BLOCK_FRAMED_COPPER_WALL_TORCH = registerBlock(FramedWallTorchBlock::copper, BlockType.FRAMED_COPPER_WALL_TORCH);
     public static final Holder<Block> BLOCK_FRAMED_REDSTONE_TORCH = registerBlock(FramedRedstoneTorchBlock::new, BlockType.FRAMED_REDSTONE_TORCH);
     public static final Holder<Block> BLOCK_FRAMED_REDSTONE_WALL_TORCH = registerBlock(FramedRedstoneWallTorchBlock::new, BlockType.FRAMED_REDSTONE_WALL_TORCH);
     public static final Holder<Block> BLOCK_FRAMED_BOARD = registerBlock(FramedBoardBlock::new, BlockType.FRAMED_BOARD);
@@ -370,7 +368,6 @@ public final class FBContent
     public static final Holder<Block> BLOCK_FRAMED_CHAIN = registerBlock(FramedChainBlock::new, BlockType.FRAMED_CHAIN);
     public static final Holder<Block> BLOCK_FRAMED_LANTERN = registerBlock(FramedLanternBlock::new, BlockType.FRAMED_LANTERN);
     public static final Holder<Block> BLOCK_FRAMED_SOUL_LANTERN = registerBlock(FramedLanternBlock::new, BlockType.FRAMED_SOUL_LANTERN);
-    public static final Holder<Block> BLOCK_FRAMED_COPPER_LANTERN = registerBlock(FramedLanternBlock::new, BlockType.FRAMED_COPPER_LANTERN);
     public static final Holder<Block> BLOCK_FRAMED_HOPPER = registerBlock(FramedHopperBlock::new, BlockType.FRAMED_HOPPER);
     public static final Holder<Block> BLOCK_FRAMED_LAYERED_CUBE = registerBlock(FramedLayeredCubeBlock::new, BlockType.FRAMED_LAYERED_CUBE);
     public static final Holder<Block> BLOCK_FRAMED_LIGHTNING_ROD = registerBlock(FramedLightningRodBlock::new, BlockType.FRAMED_LIGHTNING_ROD);

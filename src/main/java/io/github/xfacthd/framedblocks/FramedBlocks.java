@@ -46,7 +46,7 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerBlockEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.player.AttackBlockCallback;
-import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
+import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.packs.PackType;
@@ -111,11 +111,9 @@ public final class FramedBlocks implements ModInitializer
 
         if (!Utils.PRODUCTION)
         {
-            ResourceLoader loader = ResourceLoader.get(PackType.SERVER_DATA);
-            loader.registerReloader(ShapeReloader.LISTENER_ID, ShapeReloader.INSTANCE);
-            loader.registerReloader(StateCacheBuilder.CacheReloader.LISTENER_ID, StateCacheBuilder.CacheReloader.INSTANCE);
-            // The state caches are derived from the shapes, keep the order of the NeoForge listener registration
-            loader.addReloaderOrdering(ShapeReloader.LISTENER_ID, StateCacheBuilder.CacheReloader.LISTENER_ID);
+            ResourceManagerHelper loader = ResourceManagerHelper.get(PackType.SERVER_DATA);
+            loader.registerReloadListener(ShapeReloader.INSTANCE);
+            loader.registerReloadListener(StateCacheBuilder.CacheReloader.INSTANCE);
         }
 
         FullFacePredicates.PREDICATES.initialize();

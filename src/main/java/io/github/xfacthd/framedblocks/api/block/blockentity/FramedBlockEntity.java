@@ -383,7 +383,7 @@ public non-sealed class FramedBlockEntity extends BlockEntity implements IFramed
 
             if (!player.isCreative())
             {
-                stack.hurtAndBreak(1, player, hand.asEquipmentSlot());
+                stack.hurtAndBreak(1, player, hand);
             }
 
             Utils.giveToPlayer(player, FrameModifier.REINFORCED.getDefaultStack(), true);

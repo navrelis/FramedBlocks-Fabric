@@ -80,11 +80,6 @@ public class FramedTorchGeometry extends Geometry
         return new FramedTorchGeometry(ctx, Blocks.SOUL_TORCH.defaultBlockState(), HEIGHT);
     }
 
-    public static FramedTorchGeometry copper(GeometryFactory.Context ctx)
-    {
-        return new FramedTorchGeometry(ctx, Blocks.COPPER_TORCH.defaultBlockState(), HEIGHT);
-    }
-
     public static FramedTorchGeometry redstone(GeometryFactory.Context ctx)
     {
         float topHeight = ctx.state().getValue(BlockStateProperties.LIT) ? HEIGHT_REDSTONE_LIT : HEIGHT;

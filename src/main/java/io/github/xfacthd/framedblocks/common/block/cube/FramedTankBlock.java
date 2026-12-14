@@ -58,7 +58,7 @@ public class FramedTankBlock extends FramedBlock
     }
 
     @Override
-    protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos, Direction side)
+    protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos)
     {
         if (level.getBlockEntity(pos) instanceof FramedTankBlockEntity be)
         {

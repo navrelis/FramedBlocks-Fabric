@@ -47,7 +47,7 @@ public final class FramedCeilingHangingSignBlock extends CeilingHangingSignBlock
     {
         super(WoodType.OAK, IFramedBlock.applyDefaultProperties(properties, BlockType.FRAMED_HANGING_SIGN)
                 .forceSolidOn()
-                .noCollision()
+                .noCollission()
                 .strength(1F)
         );
         BlockUtils.configureStandardProperties(this);

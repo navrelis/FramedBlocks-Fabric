@@ -43,7 +43,7 @@ public final class FramedWallHangingSignBlock extends WallHangingSignBlock imple
     {
         super(WoodType.OAK, IFramedBlock.applyDefaultProperties(properties, BlockType.FRAMED_WALL_HANGING_SIGN)
                 .forceSolidOn()
-                .noCollision()
+                .noCollission()
                 .strength(1F)
         );
         BlockUtils.configureStandardProperties(this);
