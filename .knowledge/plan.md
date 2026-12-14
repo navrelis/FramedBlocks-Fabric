@@ -253,21 +253,21 @@ Done for a port = `assemble` green, gametests green, dedicated server "Done", cl
 | # | Task | Definition of done | Depends | Model | Size | Files | Wave | Status |
 |---|---|---|---|---|---|---|---|---|
 | T1 | Fast test setup (1.21.1, then 1.20.1) | gametest < 60 s, client smoke < 90 s warm, `build` runs no game | - | Sonnet | long | `build.gradle`, `src/gametest` | 1 | done |
-| V1201S | Shapes of 1.1.0 and later fixes into 1.20.1 | port gate | - | Sonnet | long | branch mc/1.20.1 | 1 | in progress, second worker |
+| V1201S | Shapes of 1.1.0 and later fixes into 1.20.1 | port gate | - | Sonnet | long | branch mc/1.20.1 | 1 | barrel, boards, arches ported; banners, pillar/brace, fixes open (shapes-1201b), then shapes-1201c |
 | V12111 | Finish 1.21.11: shapes, gametests, client | port gate | - | Opus | long | branch mc/1.21.11 | 1 | tests green with Indigo and Sodium (5445a389d, pushed), 14 shapes in progress |
 | V261 | 26.1 (26.1 to 26.1.2), adapted from our 1.21.11 code | port gate | V12111 for fixes | Opus | long | branch mc/26.1 | 1 | client half compiles (1f5414807, fabric-264); 318 common errors left, split between fabric-262 and fabric-264 |
-| V1213 | 1.21.3 (1.21.2 to 1.21.3) | port gate | - | Sonnet | long | branch mc/1.21.3 | 1 | in progress, second worker |
+| V1213 | 1.21.3 (1.21.2 to 1.21.3) | port gate | - | Sonnet | long | branch mc/1.21.3 | 1 | server and 1002 gametests green (120146fe7, fabric-1213b), client test running |
 | V1206 | 1.20.6 (1.20.5 to 1.20.6) | port gate | - | Sonnet | long | branch mc/1.20.6 | 1 | done, pushed (0395a2403) |
 | V1202 | 1.20.2 | port gate | V1201S for shapes | Sonnet | long | branch mc/1.20.2 | 1 | green and pushed, 1.1.0 shapes follow from V1201S |
 | V1194 | 1.19.4 | port gate | V1201S for shapes | Sonnet | long | branch mc/1.19.4 | 1 | green and pushed, quickTest and 1.1.0 shapes follow from V1201S |
 | V12110 | 1.21.10 (1.21.9 to 1.21.10) | port gate | V12111 for fixes | Sonnet | long | branch mc/1.21.10 | 1 | steps 1-4 done, waits for V12111 |
-| V1214 | 1.21.4 | port gate | V1213 | Sonnet | long | branch mc/1.21.4 | 2 | in progress |
+| V1214 | 1.21.4 | port gate | V1213 | Sonnet | long | branch mc/1.21.4 | 2 | compiles (30599edcb, fabric-1214); successor fabric-1214b waits for 1.21.3 |
 | V1204 | 1.20.4 (1.20.3 to 1.20.4) | port gate | V1202 | Sonnet | long | branch mc/1.20.4 | 2 | in progress |
-| V1193 | 1.19.3 | port gate | V1194 | Sonnet | long | branch mc/1.19.3 | 2 | compiles (c8f651b56), runs next |
+| V1193 | 1.19.3 | port gate | V1194 | Sonnet | long | branch mc/1.19.3 | 2 | server starts (4b54bc8b3), client test running (fabric-1193); spare-old can take over |
 | V1218 | 1.21.8 (1.21.6 to 1.21.8) | port gate | V12110 | Sonnet | long | branch mc/1.21.8 | 2 | in progress |
-| V264 | 26.4 (guide 20ec9e6b1) | port gate | V263 | Sonnet | long | branch mc/26.4 | 4 | worker started, waits for its base version |
-| V262 | 26.2 (guide 46200d175) | port gate | V261 | Sonnet | long | branch mc/26.2 | 2 | worker started, waits for its base version |
+| V264 | 26.4 (guide 20ec9e6b1) | port gate | V263 | Sonnet | long | branch mc/26.4 | 4 | worker port-264 waits for 26.3 |
+| V262 | 26.2 (guide 46200d175) | port gate | V261 | Sonnet | long | branch mc/26.2 | 2 | worker port-262 waits for 26.1 |
 | V1192 | 1.19.2 (1.19 to 1.19.2) | port gate | V1193 | Sonnet | long | branch mc/1.19.2 | 3 | in progress from c8f651b56 |
 | V1215 | 1.21.5 | port gate | V1218 | Sonnet | long | branch mc/1.21.5 | 3 | worker started, waits for its base version |
-| V263 | 26.3 (guide 1f18a0e39) | port gate | V262 | Sonnet | long | branch mc/26.3 | 3 | worker started, waits for its base version |
+| V263 | 26.3 (guide 1f18a0e39) | port gate | V262 | Sonnet | long | branch mc/26.3 | 3 | worker port-263 waits for 26.2 |
 | REL | Listing text, README, versions table, final report | all ports merged | all | Haiku + lead | short | `docs`, `README.md` | 4 | open |
