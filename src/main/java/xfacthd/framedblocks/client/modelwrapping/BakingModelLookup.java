@@ -1,10 +1,13 @@
 package xfacthd.framedblocks.client.modelwrapping;
 
+import java.util.function.BiFunction;
 import net.fabricmc.fabric.api.client.model.loading.v1.ModelModifier;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.client.resources.model.Material;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.client.resources.model.*;
 import xfacthd.framedblocks.api.model.wrapping.ModelLookup;
 import xfacthd.framedblocks.mixin.client.render.AccessorModelBakery;
-import xfacthd.framedblocks.mixin.client.render.InvokerModelBakerImpl;
 import xfacthd.framedblocks.platform.model.ModelBridge;
 
 /**
@@ -28,7 +31,7 @@ final class BakingModelLookup implements ModelLookup
     {
         if (ModelBridge.isStandalone(id))
         {
-            return context.baker().bake(id.id(), BlockModelRotation.X0_Y0);
+            return context.baker().bake(ModelBridge.id(id), BlockModelRotation.X0_Y0);
         }
 
         ModelBakery bakery = context.loader();
@@ -38,9 +41,9 @@ final class BakingModelLookup implements ModelLookup
             UnbakedModel unbakedModel = ((AccessorModelBakery) bakery).framedblocks$getTopLevelModels().get(id);
             if (unbakedModel != null)
             {
-                ModelBakery.TextureGetter textureGetter = (location, material) -> context.textureGetter().apply(material);
+                BiFunction<ResourceLocation, Material, TextureAtlasSprite> textureGetter = (location, material) -> context.textureGetter().apply(material);
                 ModelBakery.ModelBakerImpl baker = bakery.new ModelBakerImpl(textureGetter, id);
-                model = ((InvokerModelBakerImpl) baker).framedblocks$bakeUncached(unbakedModel, BlockModelRotation.X0_Y0);
+                model = baker.bake(id, BlockModelRotation.X0_Y0);
             }
         }
         return model;

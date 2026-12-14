@@ -1,6 +1,5 @@
 package xfacthd.framedblocks.client;
 
-import fuzs.forgeconfigapiport.fabric.api.neoforge.v4.client.ConfigScreenFactoryRegistry;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
@@ -31,7 +30,6 @@ import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.Property;
-import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import org.jetbrains.annotations.Nullable;
 import xfacthd.framedblocks.api.block.IFramedBlock;
 import xfacthd.framedblocks.api.block.render.FramedBlockColor;
@@ -145,10 +143,6 @@ public final class FBClient implements ClientModInitializer
         registerTooltipComponents();
         registerReloadListeners();
         registerEventHandlers();
-
-        // Config screen provided by Forge Config API Port, shown through Mod Menu
-        ConfigScreenFactoryRegistry.INSTANCE.register(FramedConstants.MOD_ID, ConfigurationScreen::new);
-
         BlueprintPropertyOverride.register();
 
         // Hooks the "framedblocks_fabric:overlay" model type into model loading

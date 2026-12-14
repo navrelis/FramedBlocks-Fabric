@@ -9,8 +9,8 @@ import dev.emi.emi.api.stack.EmiStack;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.RecipeInput;
-import net.minecraft.world.item.crafting.SingleRecipeInput;
+import xfacthd.framedblocks.common.util.ArrayBackedRecipeInput;
+import xfacthd.framedblocks.platform.crafting.RecipeInput;
 import xfacthd.framedblocks.FramedBlocks;
 import xfacthd.framedblocks.api.util.Utils;
 import xfacthd.framedblocks.client.screen.*;
@@ -61,7 +61,7 @@ public final class FramedEmiPlugin implements EmiPlugin
                 }
 
                 ItemStack inputStack = new ItemStack(item);
-                RecipeInput dummyInput = new SingleRecipeInput(inputStack);
+                RecipeInput dummyInput = new ArrayBackedRecipeInput(new ItemStack[] { inputStack });
                 FramingSawRecipeCalculation calc = recipe.makeCraftingCalculation(dummyInput, true);
                 int outputCount = calc.getOutputCount();
 

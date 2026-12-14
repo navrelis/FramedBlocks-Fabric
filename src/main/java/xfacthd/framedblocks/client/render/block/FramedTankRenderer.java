@@ -69,28 +69,28 @@ public class FramedTankRenderer implements BlockEntityRenderer<FramedTankBlockEn
         float maxV = sameTex ? sprite.getV(MAX_XZ) : sprite.getV(8F / 16F - OFFSET);
 
         // West
-        consumer.addVertex(pose, MIN_XZ, height, MIN_XZ).setColor(tint).setUv(minU, minV).setOverlay(OverlayTexture.NO_OVERLAY).setLight(light).setNormal(pose, -1F, 0F, 0F);
-        consumer.addVertex(pose, MIN_XZ, OFFSET, MIN_XZ).setColor(tint).setUv(minU, maxV).setOverlay(OverlayTexture.NO_OVERLAY).setLight(light).setNormal(pose, -1F, 0F, 0F);
-        consumer.addVertex(pose, MIN_XZ, OFFSET, MAX_XZ).setColor(tint).setUv(maxU, maxV).setOverlay(OverlayTexture.NO_OVERLAY).setLight(light).setNormal(pose, -1F, 0F, 0F);
-        consumer.addVertex(pose, MIN_XZ, height, MAX_XZ).setColor(tint).setUv(maxU, minV).setOverlay(OverlayTexture.NO_OVERLAY).setLight(light).setNormal(pose, -1F, 0F, 0F);
+        consumer.vertex(pose.pose(), MIN_XZ, height, MIN_XZ).color(tint).uv(minU, minV).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(pose, -1F, 0F, 0F).endVertex();
+        consumer.vertex(pose.pose(), MIN_XZ, OFFSET, MIN_XZ).color(tint).uv(minU, maxV).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(pose, -1F, 0F, 0F).endVertex();
+        consumer.vertex(pose.pose(), MIN_XZ, OFFSET, MAX_XZ).color(tint).uv(maxU, maxV).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(pose, -1F, 0F, 0F).endVertex();
+        consumer.vertex(pose.pose(), MIN_XZ, height, MAX_XZ).color(tint).uv(maxU, minV).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(pose, -1F, 0F, 0F).endVertex();
 
         // East
-        consumer.addVertex(pose, MAX_XZ, height, MAX_XZ).setColor(tint).setUv(maxU, minV).setOverlay(OverlayTexture.NO_OVERLAY).setLight(light).setNormal(pose, 1F, 0F, 0F);
-        consumer.addVertex(pose, MAX_XZ, OFFSET, MAX_XZ).setColor(tint).setUv(maxU, maxV).setOverlay(OverlayTexture.NO_OVERLAY).setLight(light).setNormal(pose, 1F, 0F, 0F);
-        consumer.addVertex(pose, MAX_XZ, OFFSET, MIN_XZ).setColor(tint).setUv(minU, maxV).setOverlay(OverlayTexture.NO_OVERLAY).setLight(light).setNormal(pose, 1F, 0F, 0F);
-        consumer.addVertex(pose, MAX_XZ, height, MIN_XZ).setColor(tint).setUv(minU, minV).setOverlay(OverlayTexture.NO_OVERLAY).setLight(light).setNormal(pose, 1F, 0F, 0F);
+        consumer.vertex(pose.pose(), MAX_XZ, height, MAX_XZ).color(tint).uv(maxU, minV).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(pose, 1F, 0F, 0F).endVertex();
+        consumer.vertex(pose.pose(), MAX_XZ, OFFSET, MAX_XZ).color(tint).uv(maxU, maxV).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(pose, 1F, 0F, 0F).endVertex();
+        consumer.vertex(pose.pose(), MAX_XZ, OFFSET, MIN_XZ).color(tint).uv(minU, maxV).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(pose, 1F, 0F, 0F).endVertex();
+        consumer.vertex(pose.pose(), MAX_XZ, height, MIN_XZ).color(tint).uv(minU, minV).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(pose, 1F, 0F, 0F).endVertex();
 
         // North
-        consumer.addVertex(pose, MAX_XZ, height, MIN_XZ).setColor(tint).setUv(maxU, minV).setOverlay(OverlayTexture.NO_OVERLAY).setLight(light).setNormal(pose, 0F, 0F, -1F);
-        consumer.addVertex(pose, MAX_XZ, OFFSET, MIN_XZ).setColor(tint).setUv(maxU, maxV).setOverlay(OverlayTexture.NO_OVERLAY).setLight(light).setNormal(pose, 0F, 0F, -1F);
-        consumer.addVertex(pose, MIN_XZ, OFFSET, MIN_XZ).setColor(tint).setUv(minU, maxV).setOverlay(OverlayTexture.NO_OVERLAY).setLight(light).setNormal(pose, 0F, 0F, -1F);
-        consumer.addVertex(pose, MIN_XZ, height, MIN_XZ).setColor(tint).setUv(minU, minV).setOverlay(OverlayTexture.NO_OVERLAY).setLight(light).setNormal(pose, 0F, 0F, -1F);
+        consumer.vertex(pose.pose(), MAX_XZ, height, MIN_XZ).color(tint).uv(maxU, minV).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(pose, 0F, 0F, -1F).endVertex();
+        consumer.vertex(pose.pose(), MAX_XZ, OFFSET, MIN_XZ).color(tint).uv(maxU, maxV).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(pose, 0F, 0F, -1F).endVertex();
+        consumer.vertex(pose.pose(), MIN_XZ, OFFSET, MIN_XZ).color(tint).uv(minU, maxV).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(pose, 0F, 0F, -1F).endVertex();
+        consumer.vertex(pose.pose(), MIN_XZ, height, MIN_XZ).color(tint).uv(minU, minV).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(pose, 0F, 0F, -1F).endVertex();
 
         // South
-        consumer.addVertex(pose, MIN_XZ, height, MAX_XZ).setColor(tint).setUv(minU, minV).setOverlay(OverlayTexture.NO_OVERLAY).setLight(light).setNormal(pose, 0F, 0F, 1F);
-        consumer.addVertex(pose, MIN_XZ, OFFSET, MAX_XZ).setColor(tint).setUv(minU, maxV).setOverlay(OverlayTexture.NO_OVERLAY).setLight(light).setNormal(pose, 0F, 0F, 1F);
-        consumer.addVertex(pose, MAX_XZ, OFFSET, MAX_XZ).setColor(tint).setUv(maxU, maxV).setOverlay(OverlayTexture.NO_OVERLAY).setLight(light).setNormal(pose, 0F, 0F, 1F);
-        consumer.addVertex(pose, MAX_XZ, height, MAX_XZ).setColor(tint).setUv(maxU, minV).setOverlay(OverlayTexture.NO_OVERLAY).setLight(light).setNormal(pose, 0F, 0F, 1F);
+        consumer.vertex(pose.pose(), MIN_XZ, height, MAX_XZ).color(tint).uv(minU, minV).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(pose, 0F, 0F, 1F).endVertex();
+        consumer.vertex(pose.pose(), MIN_XZ, OFFSET, MAX_XZ).color(tint).uv(minU, maxV).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(pose, 0F, 0F, 1F).endVertex();
+        consumer.vertex(pose.pose(), MAX_XZ, OFFSET, MAX_XZ).color(tint).uv(maxU, maxV).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(pose, 0F, 0F, 1F).endVertex();
+        consumer.vertex(pose.pose(), MAX_XZ, height, MAX_XZ).color(tint).uv(maxU, minV).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(pose, 0F, 0F, 1F).endVertex();
 
         if (!sameTex)
         {
@@ -102,16 +102,16 @@ public class FramedTankRenderer implements BlockEntityRenderer<FramedTankBlockEn
         maxV = sprite.getV(MAX_XZ);
 
         // Up
-        consumer.addVertex(pose, MAX_XZ, height, MAX_XZ).setColor(tint).setUv(maxU, maxV).setOverlay(OverlayTexture.NO_OVERLAY).setLight(light).setNormal(pose, 0F, 1F, 0F);
-        consumer.addVertex(pose, MAX_XZ, height, MIN_XZ).setColor(tint).setUv(maxU, minV).setOverlay(OverlayTexture.NO_OVERLAY).setLight(light).setNormal(pose, 0F, 1F, 0F);
-        consumer.addVertex(pose, MIN_XZ, height, MIN_XZ).setColor(tint).setUv(minU, minV).setOverlay(OverlayTexture.NO_OVERLAY).setLight(light).setNormal(pose, 0F, 1F, 0F);
-        consumer.addVertex(pose, MIN_XZ, height, MAX_XZ).setColor(tint).setUv(minU, maxV).setOverlay(OverlayTexture.NO_OVERLAY).setLight(light).setNormal(pose, 0F, 1F, 0F);
+        consumer.vertex(pose.pose(), MAX_XZ, height, MAX_XZ).color(tint).uv(maxU, maxV).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(pose, 0F, 1F, 0F).endVertex();
+        consumer.vertex(pose.pose(), MAX_XZ, height, MIN_XZ).color(tint).uv(maxU, minV).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(pose, 0F, 1F, 0F).endVertex();
+        consumer.vertex(pose.pose(), MIN_XZ, height, MIN_XZ).color(tint).uv(minU, minV).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(pose, 0F, 1F, 0F).endVertex();
+        consumer.vertex(pose.pose(), MIN_XZ, height, MAX_XZ).color(tint).uv(minU, maxV).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(pose, 0F, 1F, 0F).endVertex();
 
         // Down
-        consumer.addVertex(pose, MIN_XZ, OFFSET, MAX_XZ).setColor(tint).setUv(minU, maxV).setOverlay(OverlayTexture.NO_OVERLAY).setLight(light).setNormal(pose, 0F, -1F, 0F);
-        consumer.addVertex(pose, MIN_XZ, OFFSET, MIN_XZ).setColor(tint).setUv(minU, minV).setOverlay(OverlayTexture.NO_OVERLAY).setLight(light).setNormal(pose, 0F, -1F, 0F);
-        consumer.addVertex(pose, MAX_XZ, OFFSET, MIN_XZ).setColor(tint).setUv(maxU, minV).setOverlay(OverlayTexture.NO_OVERLAY).setLight(light).setNormal(pose, 0F, -1F, 0F);
-        consumer.addVertex(pose, MAX_XZ, OFFSET, MAX_XZ).setColor(tint).setUv(maxU, maxV).setOverlay(OverlayTexture.NO_OVERLAY).setLight(light).setNormal(pose, 0F, -1F, 0F);
+        consumer.vertex(pose.pose(), MIN_XZ, OFFSET, MAX_XZ).color(tint).uv(minU, maxV).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(pose, 0F, -1F, 0F).endVertex();
+        consumer.vertex(pose.pose(), MIN_XZ, OFFSET, MIN_XZ).color(tint).uv(minU, minV).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(pose, 0F, -1F, 0F).endVertex();
+        consumer.vertex(pose.pose(), MAX_XZ, OFFSET, MIN_XZ).color(tint).uv(maxU, minV).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(pose, 0F, -1F, 0F).endVertex();
+        consumer.vertex(pose.pose(), MAX_XZ, OFFSET, MAX_XZ).color(tint).uv(maxU, maxV).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(pose, 0F, -1F, 0F).endVertex();
     }
 
     @Override

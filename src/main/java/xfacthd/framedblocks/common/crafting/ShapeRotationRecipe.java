@@ -9,7 +9,7 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.CraftingBookCategory;
-import net.minecraft.world.item.crafting.CraftingInput;
+import net.minecraft.world.inventory.CraftingContainer;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.ShapelessRecipe;
@@ -47,10 +47,10 @@ public final class ShapeRotationRecipe extends ShapelessRecipe
     }
 
     @Override
-    public NonNullList<ItemStack> getRemainingItems(CraftingInput input)
+    public NonNullList<ItemStack> getRemainingItems(CraftingContainer input)
     {
-        NonNullList<ItemStack> remainders = NonNullList.withSize(input.size(), ItemStack.EMPTY);
-        for (int i = 0; i < input.size(); i++)
+        NonNullList<ItemStack> remainders = NonNullList.withSize(input.getContainerSize(), ItemStack.EMPTY);
+        for (int i = 0; i < input.getContainerSize(); i++)
         {
             ItemStack stack = input.getItem(i);
             if (tool.test(stack))

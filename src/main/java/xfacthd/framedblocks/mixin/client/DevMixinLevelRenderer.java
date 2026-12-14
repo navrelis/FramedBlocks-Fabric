@@ -3,7 +3,6 @@ package xfacthd.framedblocks.mixin.client;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Camera;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.*;
 import org.joml.Matrix4f;
@@ -34,7 +33,8 @@ public class DevMixinLevelRenderer
             )
     )
     private void framedblocks$renderAfterBlockEntitiesBeforeBatchEnd(
-            DeltaTracker delta,
+            float partialTick,
+            long finishNanoTime,
             boolean blockOutline,
             Camera camera,
             GameRenderer gameRenderer,
@@ -45,7 +45,7 @@ public class DevMixinLevelRenderer
             @Local PoseStack poseStack
     )
     {
-        FramedBlockDebugRenderer.render(delta, camera, poseStack);
+        FramedBlockDebugRenderer.render(partialTick, camera, poseStack);
     }
 
     @Inject(
@@ -57,7 +57,8 @@ public class DevMixinLevelRenderer
             )
     )
     private void framedblocks$processRequestedOutlineEffect(
-            DeltaTracker delta,
+            float partialTick,
+            long finishNanoTime,
             boolean blockOutline,
             Camera camera,
             GameRenderer gameRenderer,
@@ -70,7 +71,7 @@ public class DevMixinLevelRenderer
         // Vanilla only runs the outline effect if an entity is glowing, the effect is also needed for the debug renderers
         if (FramedBlockDebugRenderer.consumeOutlineEffectRequest() && entityEffect != null)
         {
-            entityEffect.process(delta.getGameTimeDeltaTicks());
+            entityEffect.process(partialTick);
             minecraft.getMainRenderTarget().bindWrite(false);
         }
     }

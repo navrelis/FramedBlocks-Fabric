@@ -11,7 +11,7 @@ import org.jetbrains.annotations.Nullable;
  */
 public final class JeiTestPlugin implements IModPlugin
 {
-    private static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath("framedblocks_fabric_gametest", "jei_search_check");
+    private static final ResourceLocation ID = new ResourceLocation("framedblocks_fabric_gametest", "jei_search_check");
     @Nullable
     private static volatile IJeiRuntime runtime = null;
 

@@ -47,8 +47,8 @@ public final class TestUtils
     private static final BlockPos INTANGIBILITY_BLOCK = new BlockPos(0, 2, 0);
     private static final BlockPos BEACON_TINT_BLOCK = new BlockPos(0, 2, 0);
     private static final BlockPos BEACON_TINT_BEACON = new BlockPos(0, 0, 0);
-    private static final Predicate<Integer> BEACON_PREDICATE_RED = color -> Objects.equals(color, DyeColor.RED.getTextureDiffuseColor());
-    private static final String BEACON_COLOR_TEXT_RED = Objects.toString(DyeColor.RED.getTextureDiffuseColor());
+    private static final Predicate<Integer> BEACON_PREDICATE_RED = color -> Objects.equals(color, BlockHooks.getDyeColor(DyeColor.RED));
+    private static final String BEACON_COLOR_TEXT_RED = Objects.toString(BlockHooks.getDyeColor(DyeColor.RED));
 
     public static boolean assertFramedBlock(GameTestHelper helper, Block block)
     {

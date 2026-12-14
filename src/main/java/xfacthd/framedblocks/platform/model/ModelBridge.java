@@ -48,6 +48,7 @@ import java.util.function.Supplier;
 public final class ModelBridge
 {
     static final ModelProperty<CapturedQuads> CAPTURED_QUADS = new ModelProperty<>();
+    public static final String INVENTORY_VARIANT = "inventory";
     private static final String STANDALONE_VARIANT = "fabric_resource";
     private static final long CONTEXT_FREE_SEED = 42L;
     private static final Direction[] DIRECTIONS = Direction.values();
@@ -186,7 +187,13 @@ public final class ModelBridge
 
     public static boolean isStandalone(ModelResourceLocation id)
     {
-        return id.variant().equals(STANDALONE_VARIANT);
+        return id.getVariant().equals(STANDALONE_VARIANT);
+    }
+
+    /** The id of the model without the variant, ModelResourceLocation is a ResourceLocation before 1.21 */
+    public static ResourceLocation id(ModelResourceLocation location)
+    {
+        return new ResourceLocation(location.getNamespace(), location.getPath());
     }
 
     /**
@@ -462,7 +469,7 @@ public final class ModelBridge
                 for (int ao = 0; ao < aoModes.length; ao++)
                 {
                     int idx = index(blendMode.ordinal(), ao);
-                    finder.clear().shadeMode(ShadeMode.VANILLA).blendMode(blendMode).ambientOcclusion(aoModes[ao]);
+                    finder.clear().blendMode(blendMode).ambientOcclusion(aoModes[ao]);
                     materials[idx] = finder.emissive(false).find();
                     materials[idx + 1] = finder.emissive(true).find();
                 }

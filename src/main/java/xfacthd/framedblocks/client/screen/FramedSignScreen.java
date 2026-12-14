@@ -4,7 +4,6 @@ import com.mojang.blaze3d.platform.GlStateManager;
 import com.mojang.blaze3d.platform.Lighting;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.BufferBuilder;
-import com.mojang.blaze3d.vertex.BufferUploader;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.Tesselator;
@@ -313,12 +312,14 @@ public class FramedSignScreen extends Screen
                     RenderSystem.enableColorLogicOp();
                     RenderSystem.logicOp(GlStateManager.LogicOp.OR_REVERSE);
 
-                    BufferBuilder tessBuffer = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);
-                    tessBuffer.addVertex(matrix, xStart, y + 9F, 0.0F).setColor(0, 0, 255, 255);
-                    tessBuffer.addVertex(matrix,   xEnd, y + 9F, 0.0F).setColor(0, 0, 255, 255);
-                    tessBuffer.addVertex(matrix,   xEnd, y - 1F, 0.0F).setColor(0, 0, 255, 255);
-                    tessBuffer.addVertex(matrix, xStart, y - 1F, 0.0F).setColor(0, 0, 255, 255);
-                    BufferUploader.drawWithShader(tessBuffer.buildOrThrow());
+                    Tesselator tesselator = Tesselator.getInstance();
+                    BufferBuilder tessBuffer = tesselator.getBuilder();
+                    tessBuffer.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);
+                    tessBuffer.vertex(matrix, xStart, y + 9F, 0.0F).color(0, 0, 255, 255).endVertex();
+                    tessBuffer.vertex(matrix,   xEnd, y + 9F, 0.0F).color(0, 0, 255, 255).endVertex();
+                    tessBuffer.vertex(matrix,   xEnd, y - 1F, 0.0F).color(0, 0, 255, 255).endVertex();
+                    tessBuffer.vertex(matrix, xStart, y - 1F, 0.0F).color(0, 0, 255, 255).endVertex();
+                    tesselator.end();
 
                     RenderSystem.disableColorLogicOp();
                 }

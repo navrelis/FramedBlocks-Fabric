@@ -195,8 +195,7 @@ public final class ClientConfig
         CON_TEX_DISABLE_LIST_VALUE = builder
                 .comment("Disable connected textures support for the listed mod IDs of connected textures mods")
                 .translation(TRANSLATION_CON_TEX_DISABLE_LIST)
-                .gameRestart()
-                .defineListAllowEmpty(KEY_CON_TEX_DISABLE_LIST, new ArrayList<>(), () -> "", ClientConfig::validateModId);
+                .defineListAllowEmpty(KEY_CON_TEX_DISABLE_LIST, new ArrayList<>(), ClientConfig::validateModId);
         CAMO_MESSAGE_VERBOSITY_VALUE = builder
                 .comment(
                         "Configures the verbosity of messages displayed when a block cannot be used as a camo",

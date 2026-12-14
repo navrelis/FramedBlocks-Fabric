@@ -57,7 +57,7 @@ public final class TestUtils
     private static final BlockPos INTANGIBILITY_BLOCK = new BlockPos(0, 2, 0);
     private static final BlockPos BEACON_TINT_BLOCK = new BlockPos(0, 2, 0);
     private static final BlockPos BEACON_TINT_BEACON = new BlockPos(0, 0, 0);
-    private static final int BEACON_COLOR_RED = DyeColor.RED.getTextureDiffuseColor();
+    private static final int BEACON_COLOR_RED = BlockHooks.getDyeColor(DyeColor.RED);
     // Double blocks multiply the tints of both of their components
     private static final int BEACON_COLOR_RED_DOUBLE = FastColor.ARGB32.multiply(BEACON_COLOR_RED, BEACON_COLOR_RED);
     private static final long LIGHT_TIMEOUT_SECONDS = 10;

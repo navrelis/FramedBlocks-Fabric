@@ -61,14 +61,6 @@ public abstract sealed class FramingSawTransferHandler<C extends AbstractContain
 
     @Override
     @Nullable
-    public IRecipeTransferError transferRecipe(IRecipeTransferContext<FramingSawRecipe, C> context, boolean doTransfer)
-    {
-        return handleTransfer(context.getContainer(), context.getRecipe(), context.getPlayer(), doTransfer);
-    }
-
-    @Override
-    @Nullable
-    @SuppressWarnings("removal")
     public IRecipeTransferError transferRecipe(C menu, FramingSawRecipe recipe, IRecipeSlotsView recipeSlots, Player player, boolean maxTransfer, boolean doTransfer)
     {
         return handleTransfer(menu, recipe, player, doTransfer);

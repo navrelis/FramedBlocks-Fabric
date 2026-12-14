@@ -187,8 +187,8 @@ public final class CollapsibleBlockIndicatorRenderer
         nZ = nZ / nLen;
 
         PoseStack.Pose pose = poseStack.last();
-        builder.addVertex(pose, x1, y1, z1).setColor(255, 0, 0, 153).setNormal(pose, nX, nY, nZ);
-        builder.addVertex(pose, x2, y2, z2).setColor(255, 0, 0, 153).setNormal(pose, nX, nY, nZ);
+        builder.vertex(pose.pose(), x1, y1, z1).color(255, 0, 0, 153).normal(pose, nX, nY, nZ).endVertex();
+        builder.vertex(pose.pose(), x2, y2, z2).color(255, 0, 0, 153).normal(pose, nX, nY, nZ).endVertex();
     }
 
 

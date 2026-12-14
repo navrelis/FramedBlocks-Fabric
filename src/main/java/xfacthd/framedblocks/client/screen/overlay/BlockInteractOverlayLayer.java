@@ -1,6 +1,5 @@
 package xfacthd.framedblocks.client.screen.overlay;
 
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.LayeredDraw;
 import net.minecraft.server.packs.resources.ResourceManager;
@@ -25,7 +24,7 @@ public final class BlockInteractOverlayLayer implements LayeredDraw.Layer
     );
 
     @Override
-    public void render(GuiGraphics graphics, DeltaTracker delta)
+    public void render(GuiGraphics graphics, float partialTick)
     {
         String renderedOverlay = null;
         for (BlockInteractOverlay overlay : OVERLAYS)

@@ -43,7 +43,7 @@ public class DeferredRegister<T>
             throw new IllegalStateException("Cannot register new entries to DeferredRegister after registration has been performed");
         }
 
-        ResourceLocation id = ResourceLocation.fromNamespaceAndPath(namespace, name);
+        ResourceLocation id = new ResourceLocation(namespace, name);
         DeferredHolder<T, I> holder = createHolder(registryKey, id);
         if (entries.putIfAbsent(holder, supplier) != null)
         {

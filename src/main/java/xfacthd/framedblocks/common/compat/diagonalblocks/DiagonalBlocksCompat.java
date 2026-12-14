@@ -1,9 +1,12 @@
 package xfacthd.framedblocks.common.compat.diagonalblocks;
 
+import java.util.HashSet;
+import java.util.Set;
 import fuzs.diagonalblocks.api.v2.DiagonalBlockType;
 import fuzs.diagonalblocks.api.v2.DiagonalBlockTypes;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.fabric.api.event.registry.RegistryEntryAddedCallback;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.client.color.block.BlockColors;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -114,7 +117,10 @@ public final class DiagonalBlocksCompat
         {
             // Diagonal Blocks may register its blocks before or after this mod, so handle both already registered
             // and future entries
-            RegistryEntryAddedCallback.allEntries(BuiltInRegistries.BLOCK, GuardedAccess::onBlockAdded);
+            BuiltInRegistries.BLOCK.holders().toList().forEach(GuardedAccess::onBlockAdded);
+            RegistryEntryAddedCallback.event(BuiltInRegistries.BLOCK).register(
+                    (rawId, id, block) -> onBlockAdded(block.builtInRegistryHolder())
+            );
         }
 
         private static void onBlockAdded(Holder.Reference<Block> holder)
@@ -123,7 +129,10 @@ public final class DiagonalBlocksCompat
             if (isDiagonalVariant(DiagonalBlockTypes.FENCE, FBContent.BLOCK_FRAMED_FENCE, id) ||
                 isDiagonalVariant(DiagonalBlockTypes.WINDOW, FBContent.BLOCK_FRAMED_PANE, id))
             {
-                FBContent.BE_TYPE_FRAMED_BLOCK.value().addSupportedBlock(holder.value());
+                BlockEntityType<?> type = FBContent.BE_TYPE_FRAMED_BLOCK.value();
+                Set<Block> validBlocks = new HashSet<>(type.validBlocks);
+                validBlocks.add(holder.value());
+                type.validBlocks = validBlocks;
             }
         }
 

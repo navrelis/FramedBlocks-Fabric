@@ -3,7 +3,6 @@ package xfacthd.framedblocks.common.compat.jei;
 import com.google.common.collect.Lists;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.builder.IRecipeSlotBuilder;
-import mezz.jei.api.gui.builder.ITooltipBuilder;
 import mezz.jei.api.gui.drawable.IDrawable;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
 import mezz.jei.api.helpers.IGuiHelper;
@@ -14,8 +13,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.SingleRecipeInput;
 import org.jetbrains.annotations.Nullable;
+import xfacthd.framedblocks.common.util.ArrayBackedRecipeInput;
 import xfacthd.framedblocks.api.util.Utils;
 import xfacthd.framedblocks.client.screen.FramingSawScreen;
 import xfacthd.framedblocks.common.FBContent;
@@ -58,6 +57,12 @@ public final class FramingSawRecipeCategory implements IRecipeCategory<FramingSa
     public Component getTitle()
     {
         return FramingSawBlock.SAW_MENU_TITLE;
+    }
+
+    @Override
+    public IDrawable getBackground()
+    {
+        return background;
     }
 
     @Override
@@ -144,7 +149,7 @@ public final class FramingSawRecipeCategory implements IRecipeCategory<FramingSa
     )
     {
         FramingSawRecipeCalculation calc = recipe.makeCraftingCalculation(
-                new SingleRecipeInput(new ItemStack(input)), true
+                new ArrayBackedRecipeInput(new ItemStack[] { new ItemStack(input) }), true
         );
 
         ItemStack inputStack = new ItemStack(input, calc.getInputCount());
@@ -181,7 +186,6 @@ public final class FramingSawRecipeCategory implements IRecipeCategory<FramingSa
     @Override
     public void draw(FramingSawRecipe recipe, IRecipeSlotsView slots, GuiGraphics graphics, double mouseX, double mouseY)
     {
-        background.draw(graphics);
 
         ItemStack input = slots.findSlotByName("input")
                 .orElseThrow()
@@ -198,14 +202,6 @@ public final class FramingSawRecipeCategory implements IRecipeCategory<FramingSa
         }
     }
 
-    @Override
-    public void getTooltip(ITooltipBuilder tooltip, FramingSawRecipe recipe, IRecipeSlotsView slots, double mouseX, double mouseY)
-    {
-        List<Component> tooltipStrings = getTooltipStrings(recipe, slots, mouseX, mouseY);
-        tooltip.addAll(tooltipStrings);
-    }
-
-    @SuppressWarnings("removal")
     @Override
     public List<Component> getTooltipStrings(FramingSawRecipe recipe, IRecipeSlotsView slots, double mouseX, double mouseY)
     {

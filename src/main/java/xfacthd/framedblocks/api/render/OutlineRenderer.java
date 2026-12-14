@@ -90,8 +90,8 @@ public interface OutlineRenderer
         nZ = nZ / nLen;
 
         var pose = poseStack.last();
-        builder.addVertex(pose, x1, y1, z1).setColor(0, 0, 0, 102).setNormal(pose, nX, nY, nZ);
-        builder.addVertex(pose, x2, y2, z2).setColor(0, 0, 0, 102).setNormal(pose, nX, nY, nZ);
+        builder.vertex(pose.pose(), x1, y1, z1).color(0, 0, 0, 102).normal(pose, nX, nY, nZ).endVertex();
+        builder.vertex(pose.pose(), x2, y2, z2).color(0, 0, 0, 102).normal(pose, nX, nY, nZ).endVertex();
     }
 
 

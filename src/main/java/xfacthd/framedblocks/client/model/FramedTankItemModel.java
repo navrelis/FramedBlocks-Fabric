@@ -5,6 +5,7 @@ import net.minecraft.client.renderer.block.model.ItemTransforms;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.world.item.ItemDisplayContext;
+import xfacthd.framedblocks.platform.model.ModelBridge;
 import xfacthd.framedblocks.platform.model.BakedModelWrapper;
 import xfacthd.framedblocks.api.util.Utils;
 import xfacthd.framedblocks.common.FBContent;
@@ -60,8 +61,8 @@ public final class FramedTankItemModel extends BakedModelWrapper<BakedModel>
 
     public static boolean isTankItemModel(ModelResourceLocation location)
     {
-        return location.variant().equals(ModelResourceLocation.INVENTORY_VARIANT) &&
-               location.id().equals(Utils.getKeyOrThrow(FBContent.BLOCK_FRAMED_TANK).location());
+        return location.getVariant().equals(ModelBridge.INVENTORY_VARIANT) &&
+               ModelBridge.id(location).equals(Utils.getKeyOrThrow(FBContent.BLOCK_FRAMED_TANK).location());
     }
 
     public static BakedModel wrap(BakedModel model)

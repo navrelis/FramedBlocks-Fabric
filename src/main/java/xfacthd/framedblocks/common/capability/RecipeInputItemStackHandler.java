@@ -1,7 +1,7 @@
 package xfacthd.framedblocks.common.capability;
 
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.RecipeInput;
+import xfacthd.framedblocks.platform.crafting.RecipeInput;
 import xfacthd.framedblocks.platform.transfer.ItemStackHandler;
 
 public class RecipeInputItemStackHandler extends ItemStackHandler implements RecipeInput

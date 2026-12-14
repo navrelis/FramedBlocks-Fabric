@@ -77,7 +77,7 @@ public final class ModelWrappingManager
         {
             throw new IllegalArgumentException("'" + location + "' is not the location of a standalone model");
         }
-        ADDITIONAL_MODELS.add(location.id());
+        ADDITIONAL_MODELS.add(ModelBridge.id(location));
     }
 
     private static synchronized void onInitializeModelLoader(ModelLoadingPlugin.Context context)
@@ -95,17 +95,16 @@ public final class ModelWrappingManager
 
     private static BakedModel modifyModelAfterBake(@Nullable BakedModel model, ModelModifier.AfterBake.Context context)
     {
-        ModelResourceLocation location = context.topLevelId();
-        if (location == null)
+        if (!(context.id() instanceof ModelResourceLocation location))
         {
             if (model != null && context.settings() == BlockModelRotation.X0_Y0)
             {
-                ResourceLocation id = context.resourceId();
-                if (id.equals(ReinforcementModel.LOCATION.id()))
+                ResourceLocation id = context.id();
+                if (id.equals(ModelBridge.id(ReinforcementModel.LOCATION)))
                 {
                     ReinforcementModel.reload(model);
                 }
-                else if (id.equals(ErrorModel.LOCATION.id()))
+                else if (id.equals(ModelBridge.id(ErrorModel.LOCATION)))
                 {
                     ErrorModel.reload(model);
                 }
@@ -113,7 +112,7 @@ public final class ModelWrappingManager
             return model;
         }
 
-        ModelWrappingHandler handler = HANDLERS_BY_ID.get(location.id());
+        ModelWrappingHandler handler = HANDLERS_BY_ID.get(ModelBridge.id(location));
         if (handler == null)
         {
             return model;
@@ -132,7 +131,7 @@ public final class ModelWrappingManager
 
     public static BakedModel handle(ModelResourceLocation id, BakedModel model, ModelLookup modelLookup, TextureLookup textureLookup)
     {
-        ModelWrappingHandler handler = HANDLERS_BY_ID.get(id.id());
+        ModelWrappingHandler handler = HANDLERS_BY_ID.get(ModelBridge.id(id));
         if (handler == null)
         {
             return model;
@@ -149,9 +148,9 @@ public final class ModelWrappingManager
             @Nullable ModelCounter counter
     )
     {
-        if (!id.getVariant().equals(ModelResourceLocation.INVENTORY_VARIANT))
+        if (!id.getVariant().equals(ModelBridge.INVENTORY_VARIANT))
         {
-            BlockState state = StateLocationCache.getStateFromLocation(id.id(), handler.getBlock(), id);
+            BlockState state = StateLocationCache.getStateFromLocation(ModelBridge.id(id), handler.getBlock(), id);
             if (state == null)
             {
                 return model;

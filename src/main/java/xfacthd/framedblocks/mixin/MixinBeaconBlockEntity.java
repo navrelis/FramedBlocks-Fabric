@@ -4,6 +4,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Share;
 import com.llamalad7.mixinextras.sugar.ref.LocalRef;
+import net.minecraft.util.FastColor;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.Level;
@@ -53,16 +54,18 @@ public class MixinBeaconBlockEntity
 
     @WrapOperation(
             method = "tick",
-            at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/DyeColor;getTextureDiffuseColor()I")
+            at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/DyeColor;getTextureDiffuseColors()[F")
     )
-    private static int framedblocks$substituteBeamTint(
-            DyeColor color, Operation<Integer> original, @Share("framedblocks$beamTint") LocalRef<Integer> tint
+    private static float[] framedblocks$substituteBeamTint(
+            DyeColor color, Operation<float[]> original, @Share("framedblocks$beamTint") LocalRef<Integer> tint
     )
     {
         Integer override = tint.get();
         if (override != null)
         {
-            return override;
+            return new float[] {
+                    FastColor.ARGB32.red(override) / 255F, FastColor.ARGB32.green(override) / 255F, FastColor.ARGB32.blue(override) / 255F
+            };
         }
         return original.call(color);
     }

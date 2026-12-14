@@ -3,14 +3,17 @@ package xfacthd.framedblocks.common.compat.jei.camo;
 import com.mojang.datafixers.util.Pair;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.builder.IRecipeSlotBuilder;
-import mezz.jei.api.gui.builder.ITooltipBuilder;
 import mezz.jei.api.gui.ingredient.ICraftingGridHelper;
-import mezz.jei.api.gui.ingredient.IRecipeSlotRichTooltipCallback;
+import mezz.jei.api.gui.ingredient.IRecipeSlotTooltipCallback;
 import mezz.jei.api.gui.ingredient.IRecipeSlotView;
 import mezz.jei.api.runtime.IIngredientManager;
+import net.minecraft.core.NonNullList;
+import net.minecraft.network.chat.Component;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.RegistryAccess;
+import net.minecraft.world.inventory.CraftingContainer;
+import net.minecraft.world.inventory.TransientCraftingContainer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.*;
@@ -115,7 +118,8 @@ public final class CamoCraftingHelper
         Ingredient copyTool = helperRecipe.getCopyTool();
         ItemStack copyToolItem = copyTool.getItems()[0];
         List<ItemStack> inputs = List.of(frame, copyToolItem, inputOne, inputTwo);
-        CraftingInput craftingInput = CraftingInput.of(2, 2, inputs);
+        // The menu is only needed for setItem(), which is never called here
+        CraftingContainer craftingInput = new TransientCraftingContainer(null, 2, 2, NonNullList.of(ItemStack.EMPTY, inputs.toArray(ItemStack[]::new)));
         return helperRecipe.assemble(craftingInput, registryAccess);
     }
 
@@ -182,12 +186,20 @@ public final class CamoCraftingHelper
                 // pick a lower number so that the blank ingredient is shown more often
                 Pair.of("camoTwo", getDoubleCamoExampleStacks(recipe.getCamoTwo(), 11))
         );
-        List<IRecipeSlotBuilder> inputSlots = craftingGridHelper.createAndSetNamedInputs(builder, namedInputs, 2, 2);
+        List<IRecipeSlotBuilder> inputSlots = craftingGridHelper.createAndSetInputs(
+                builder, namedInputs.stream().map(Pair::getSecond).toList(), 2, 2
+        );
+        // The 2x2 inputs occupy these slots of the 3x3 grid
+        int[] gridSlots = { 0, 1, 3, 4 };
+        for (int i = 0; i < gridSlots.length; i++)
+        {
+            inputSlots.get(gridSlots[i]).setSlotName(namedInputs.get(i).getFirst());
+        }
 
-        IRecipeSlotRichTooltipCallback tooltipCallback = new InputSlotTooltipCallback();
+        IRecipeSlotTooltipCallback tooltipCallback = new InputSlotTooltipCallback();
         for (IRecipeSlotBuilder slotBuilder : inputSlots)
         {
-            slotBuilder.addRichTooltipCallback(tooltipCallback);
+            slotBuilder.addTooltipCallback(tooltipCallback);
         }
 
         List<ItemStack> results = recipe.getResults();
@@ -209,10 +221,10 @@ public final class CamoCraftingHelper
         craftingGridHelper.createAndSetOutputs(builder, results);
     }
 
-    private static class InputSlotTooltipCallback implements IRecipeSlotRichTooltipCallback
+    private static class InputSlotTooltipCallback implements IRecipeSlotTooltipCallback
     {
         @Override
-        public void onRichTooltip(IRecipeSlotView recipeSlotView, ITooltipBuilder tooltip)
+        public void onTooltip(IRecipeSlotView recipeSlotView, List<Component> tooltip)
         {
             recipeSlotView.getSlotName().ifPresent(name ->
             {

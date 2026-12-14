@@ -6,7 +6,7 @@ accessible	method	net/minecraft/client/gui/GuiGraphics	innerBlit	(Lnet/minecraft
 accessible	method	net/minecraft/nbt/NbtUtils	setValueHelper	(Lnet/minecraft/world/level/block/state/StateHolder;Lnet/minecraft/world/level/block/state/properties/Property;Ljava/lang/String;Lnet/minecraft/nbt/CompoundTag;Lnet/minecraft/nbt/CompoundTag;)Lnet/minecraft/world/level/block/state/StateHolder;
 accessible	method	net/minecraft/client/resources/model/ModelBakery	getModel	(Lnet/minecraft/resources/ResourceLocation;)Lnet/minecraft/client/resources/model/UnbakedModel;
 accessible	class	net/minecraft/client/resources/model/ModelBakery$ModelBakerImpl
-accessible	method	net/minecraft/client/resources/model/ModelBakery$ModelBakerImpl	<init>	(Lnet/minecraft/client/resources/model/ModelBakery;Lnet/minecraft/client/resources/model/ModelBakery$TextureGetter;Lnet/minecraft/client/resources/model/ModelResourceLocation;)V
+accessible	method	net/minecraft/client/resources/model/ModelBakery$ModelBakerImpl	<init>	(Lnet/minecraft/client/resources/model/ModelBakery;Ljava/util/function/BiFunction;Lnet/minecraft/resources/ResourceLocation;)V
 accessible	method	net/minecraft/data/recipes/RecipeProvider	getName	()Ljava/lang/String;
 extendable	method	net/minecraft/data/recipes/RecipeProvider	getName	()Ljava/lang/String;
 accessible	field	net/minecraft/client/particle/ParticleEngine	random	Lnet/minecraft/util/RandomSource;
@@ -43,3 +43,8 @@ extendable	method	net/minecraft/world/level/block/WallBlock	makeShapes	(FFFFFF)L
 extendable	method	net/minecraft/world/level/block/WallBlock	connectsTo	(Lnet/minecraft/world/level/block/state/BlockState;ZLnet/minecraft/core/Direction;)Z
 accessible	method	net/minecraft/world/level/block/state/properties/BlockSetType	register	(Lnet/minecraft/world/level/block/state/properties/BlockSetType;)Lnet/minecraft/world/level/block/state/properties/BlockSetType;
 accessible	field	net/minecraft/world/level/block/RailState	pos	Lnet/minecraft/core/BlockPos;
+accessible	method	net/minecraft/world/entity/Entity	getBlockPosBelowThatAffectsMyMovement	()Lnet/minecraft/core/BlockPos;
+accessible	class	net/minecraft/client/renderer/RenderType$CompositeState
+accessible	class	net/minecraft/client/renderer/RenderStateShard$LineStateShard
+accessible	field	net/minecraft/world/level/block/entity/BlockEntityType	validBlocks	Ljava/util/Set;
+mutable	field	net/minecraft/world/level/block/entity/BlockEntityType	validBlocks	Ljava/util/Set;

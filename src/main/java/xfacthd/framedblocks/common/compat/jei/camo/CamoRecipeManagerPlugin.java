@@ -2,8 +2,13 @@ package xfacthd.framedblocks.common.compat.jei.camo;
 
 import com.mojang.datafixers.util.Either;
 import com.mojang.datafixers.util.Pair;
+import mezz.jei.api.constants.RecipeTypes;
+import mezz.jei.api.recipe.IFocus;
+import mezz.jei.api.recipe.RecipeIngredientRole;
+import mezz.jei.api.recipe.RecipeType;
+import mezz.jei.api.recipe.advanced.IRecipeManagerPlugin;
+import mezz.jei.api.recipe.category.IRecipeCategory;
 import mezz.jei.api.ingredients.ITypedIngredient;
-import mezz.jei.api.recipe.advanced.ISimpleRecipeManagerPlugin;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
@@ -20,7 +25,7 @@ import xfacthd.framedblocks.common.compat.jei.JeiConstants;
 import java.util.ArrayList;
 import java.util.List;
 
-public final class CamoRecipeManagerPlugin implements ISimpleRecipeManagerPlugin<RecipeHolder<CraftingRecipe>>
+public final class CamoRecipeManagerPlugin implements IRecipeManagerPlugin
 {
     private final CamoCraftingHelper camoCraftingHelper;
 
@@ -30,7 +35,35 @@ public final class CamoRecipeManagerPlugin implements ISimpleRecipeManagerPlugin
     }
 
     @Override
-    public boolean isHandledInput(ITypedIngredient<?> ingredient)
+    public <V> List<RecipeType<?>> getRecipeTypes(IFocus<V> focus)
+    {
+        boolean handled = focus.getRole() == RecipeIngredientRole.OUTPUT
+                ? isHandledOutput(focus.getTypedValue())
+                : isHandledInput(focus.getTypedValue());
+        return handled ? List.of(RecipeTypes.CRAFTING) : List.of();
+    }
+
+    @Override
+    @SuppressWarnings("unchecked")
+    public <T, V> List<T> getRecipes(IRecipeCategory<T> category, IFocus<V> focus)
+    {
+        if (!category.getRecipeType().equals(RecipeTypes.CRAFTING) || getRecipeTypes(focus).isEmpty())
+        {
+            return List.of();
+        }
+        return (List<T>) (focus.getRole() == RecipeIngredientRole.OUTPUT
+                ? getRecipesForOutput(focus.getTypedValue())
+                : getRecipesForInput(focus.getTypedValue()));
+    }
+
+    @Override
+    @SuppressWarnings("unchecked")
+    public <T> List<T> getRecipes(IRecipeCategory<T> category)
+    {
+        return category.getRecipeType().equals(RecipeTypes.CRAFTING) ? (List<T>) getAllRecipes() : List.of();
+    }
+
+    private boolean isHandledInput(ITypedIngredient<?> ingredient)
     {
         ItemStack itemStack = ingredient.getItemStack().orElse(ItemStack.EMPTY);
         if (CamoItemStackHelper.isEmptyFramedBlock(itemStack))
@@ -44,8 +77,7 @@ public final class CamoRecipeManagerPlugin implements ISimpleRecipeManagerPlugin
         return CamoItemStackHelper.getCamoContainerFactory(itemStack) != null;
     }
 
-    @Override
-    public boolean isHandledOutput(ITypedIngredient<?> ingredient)
+    private boolean isHandledOutput(ITypedIngredient<?> ingredient)
     {
         ItemStack itemStack = ingredient.getItemStack().orElse(ItemStack.EMPTY);
         IFramedBlock framedBlock = CamoItemStackHelper.getFramedBlock(itemStack);
@@ -57,8 +89,7 @@ public final class CamoRecipeManagerPlugin implements ISimpleRecipeManagerPlugin
         return false;
     }
 
-    @Override
-    public List<RecipeHolder<CraftingRecipe>> getRecipesForInput(ITypedIngredient<?> ingredient)
+    private List<RecipeHolder<CraftingRecipe>> getRecipesForInput(ITypedIngredient<?> ingredient)
     {
         ItemStack itemStack = ingredient.getItemStack().orElse(ItemStack.EMPTY);
         if (CamoItemStackHelper.isEmptyFramedBlock(itemStack))
@@ -98,8 +129,7 @@ public final class CamoRecipeManagerPlugin implements ISimpleRecipeManagerPlugin
         return List.of();
     }
 
-    @Override
-    public List<RecipeHolder<CraftingRecipe>> getRecipesForOutput(ITypedIngredient<?> ingredient)
+    private List<RecipeHolder<CraftingRecipe>> getRecipesForOutput(ITypedIngredient<?> ingredient)
     {
         ItemStack itemStack = ingredient.getItemStack().orElse(ItemStack.EMPTY);
 
@@ -133,8 +163,7 @@ public final class CamoRecipeManagerPlugin implements ISimpleRecipeManagerPlugin
         return List.of();
     }
 
-    @Override
-    public List<RecipeHolder<CraftingRecipe>> getAllRecipes()
+    private List<RecipeHolder<CraftingRecipe>> getAllRecipes()
     {
         return createRecipesForEachFrame(
                 camoCraftingHelper.getEmptyFramedBlocks(),

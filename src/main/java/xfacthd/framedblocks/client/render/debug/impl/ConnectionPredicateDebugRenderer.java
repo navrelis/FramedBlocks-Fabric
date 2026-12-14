@@ -144,7 +144,7 @@ public class ConnectionPredicateDebugRenderer implements BlockDebugRenderer<Fram
 
     private static void vertex(VertexConsumer buffer, PoseStack.Pose pose, float x, float y, float z, int color, float u, float v)
     {
-        buffer.addVertex(pose, x, y, z).setColor(color).setUv(u, v).setOverlay(OverlayTexture.NO_OVERLAY).setLight(LightTexture.FULL_BRIGHT).setNormal(pose, 0F, 0F, 1F);
+        buffer.vertex(pose.pose(), x, y, z).color(color).uv(u, v).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(LightTexture.FULL_BRIGHT).normal(pose, 0F, 0F, 1F).endVertex();
     }
 
     public static void captureDummySprite(TextureAtlas atlas)

@@ -114,7 +114,7 @@ public final class FramedJeiPlugin implements IModPlugin
         IIngredientManager ingredientManager = registration.getJeiHelpers().getIngredientManager();
         registration.addGuiContainerHandler(
                 FramingSawScreen.class,
-                new FramingSawGuiContainerHandler()
+                new FramingSawGuiContainerHandler(ingredientManager)
         );
         registration.addGhostIngredientHandler(
                 PoweredFramingSawScreen.class,
@@ -131,10 +131,7 @@ public final class FramedJeiPlugin implements IModPlugin
     {
         if (isCamoCraftingDisplayEnabled())
         {
-            registration.addTypedRecipeManagerPlugin(
-                    RecipeTypes.CRAFTING,
-                    new CamoRecipeManagerPlugin(getCamoCraftingHelper())
-            );
+            registration.addRecipeManagerPlugin(new CamoRecipeManagerPlugin(getCamoCraftingHelper()));
         }
     }
 

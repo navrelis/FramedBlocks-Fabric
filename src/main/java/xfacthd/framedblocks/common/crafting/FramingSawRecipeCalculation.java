@@ -1,7 +1,7 @@
 package xfacthd.framedblocks.common.crafting;
 
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.RecipeInput;
+import xfacthd.framedblocks.platform.crafting.RecipeInput;
 import xfacthd.framedblocks.api.util.Utils;
 
 public final class FramingSawRecipeCalculation

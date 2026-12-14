@@ -29,7 +29,7 @@ public final class DeferredRecipeTypeRegister extends DeferredRegister<RecipeTyp
 
     public <R extends Recipe<?>> DeferredRecipeType<R> registerRecipeType(String name)
     {
-        ResourceLocation location = ResourceLocation.fromNamespaceAndPath(getNamespace(), name);
+        ResourceLocation location = new ResourceLocation(getNamespace(), name);
         Holder<RecipeType<?>> holder = register(name, () -> new RecipeType<R>()
         {
             @Override

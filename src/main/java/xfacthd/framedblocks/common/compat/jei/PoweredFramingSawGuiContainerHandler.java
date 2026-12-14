@@ -1,7 +1,6 @@
 package xfacthd.framedblocks.common.compat.jei;
 
 import mezz.jei.api.constants.VanillaTypes;
-import mezz.jei.api.gui.builder.IClickableIngredientFactory;
 import mezz.jei.api.gui.handlers.IGuiClickableArea;
 import mezz.jei.api.gui.handlers.IGuiContainerHandler;
 import mezz.jei.api.ingredients.ITypedIngredient;
@@ -44,15 +43,13 @@ public final class PoweredFramingSawGuiContainerHandler implements IGuiContainer
 
     @Override
     public Optional<IClickableIngredient<?>> getClickableIngredientUnderMouse(
-            IClickableIngredientFactory factory, PoweredFramingSawScreen screen, double mouseX, double mouseY
+            PoweredFramingSawScreen screen, double mouseX, double mouseY
     )
     {
         RecipeHolder<FramingSawRecipe> recipe = screen.getMenu().getSelectedRecipe();
         if (screen.isMouseOverRecipeSlot(mouseX, mouseY) && recipe != null)
         {
-            return factory.createBuilder(recipe.value().getResult())
-                    .buildWithArea(screen.getTargetStackArea())
-                    .map(ing -> ing);
+            return ClickableItemIngredient.of(ingredientManager, recipe.value().getResult(), screen.getTargetStackArea());
         }
         return Optional.empty();
     }
@@ -71,7 +68,7 @@ public final class PoweredFramingSawGuiContainerHandler implements IGuiContainer
         public void onClick(IFocusFactory focusFactory, IRecipesGui recipesGui)
         {
             Optional<ITypedIngredient<ItemStack>> optIng = ingredients.createTypedIngredient(
-                    VanillaTypes.ITEM_STACK, new ItemStack(FBContent.BLOCK_POWERED_FRAMING_SAW.value()), false
+                    VanillaTypes.ITEM_STACK, new ItemStack(FBContent.BLOCK_POWERED_FRAMING_SAW.value())
             );
             optIng.ifPresent(ing -> recipesGui.show(focusFactory.createFocus(RecipeIngredientRole.CATALYST, ing)));
         }

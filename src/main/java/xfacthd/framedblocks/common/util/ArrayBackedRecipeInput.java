@@ -1,7 +1,7 @@
 package xfacthd.framedblocks.common.util;
 
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.RecipeInput;
+import xfacthd.framedblocks.platform.crafting.RecipeInput;
 
 public record ArrayBackedRecipeInput(ItemStack[] stacks) implements RecipeInput
 {

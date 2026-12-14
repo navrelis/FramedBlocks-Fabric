@@ -1,5 +1,7 @@
 package xfacthd.framedblocks.platform.util;
 
+import net.minecraft.util.FastColor;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.tags.BlockTags;
@@ -136,6 +138,13 @@ public final class BlockHooks
     }
 
     @Nullable
+    /** The diffuse color of the dye as packed ARGB, DyeColor only provides float components before 1.21 */
+    public static int getDyeColor(DyeColor color)
+    {
+        float[] rgb = color.getTextureDiffuseColors();
+        return FastColor.ARGB32.color(255, Math.round(rgb[0] * 255F), Math.round(rgb[1] * 255F), Math.round(rgb[2] * 255F));
+    }
+
     public static Integer getBeaconColorMultiplier(BlockState state, LevelReader level, BlockPos pos, BlockPos beaconPos)
     {
         if (state.getBlock() instanceof IFramedBlock block)
@@ -144,7 +153,7 @@ public final class BlockHooks
         }
         if (state.getBlock() instanceof BeaconBeamBlock beamBlock)
         {
-            return beamBlock.getColor().getTextureDiffuseColor();
+            return getDyeColor(beamBlock.getColor());
         }
         return null;
     }

@@ -25,20 +25,20 @@ final class QuadBakingVertexConsumer implements VertexConsumer
     private boolean ambientOcclusion = true;
 
     @Override
-    public VertexConsumer addVertex(float x, float y, float z)
+    public VertexConsumer vertex(double x, double y, double z)
     {
         vertexIndex++;
         Preconditions.checkState(vertexIndex < VERTEX_COUNT, "Too many vertices for a quad");
 
         int offset = vertexIndex * IQuadTransformer.STRIDE + IQuadTransformer.POSITION;
-        quadData[offset] = Float.floatToRawIntBits(x);
-        quadData[offset + 1] = Float.floatToRawIntBits(y);
-        quadData[offset + 2] = Float.floatToRawIntBits(z);
+        quadData[offset] = Float.floatToRawIntBits((float) x);
+        quadData[offset + 1] = Float.floatToRawIntBits((float) y);
+        quadData[offset + 2] = Float.floatToRawIntBits((float) z);
         return this;
     }
 
     @Override
-    public VertexConsumer setColor(int red, int green, int blue, int alpha)
+    public VertexConsumer color(int red, int green, int blue, int alpha)
     {
         int offset = vertexIndex * IQuadTransformer.STRIDE + IQuadTransformer.COLOR;
         quadData[offset] = ((alpha & 0xFF) << 24) | ((blue & 0xFF) << 16) | ((green & 0xFF) << 8) | (red & 0xFF);
@@ -46,7 +46,7 @@ final class QuadBakingVertexConsumer implements VertexConsumer
     }
 
     @Override
-    public VertexConsumer setUv(float u, float v)
+    public VertexConsumer uv(float u, float v)
     {
         int offset = vertexIndex * IQuadTransformer.STRIDE + IQuadTransformer.UV0;
         quadData[offset] = Float.floatToRawIntBits(u);
@@ -55,13 +55,13 @@ final class QuadBakingVertexConsumer implements VertexConsumer
     }
 
     @Override
-    public VertexConsumer setUv1(int u, int v)
+    public VertexConsumer overlayCoords(int u, int v)
     {
         return this;
     }
 
     @Override
-    public VertexConsumer setUv2(int u, int v)
+    public VertexConsumer uv2(int u, int v)
     {
         int offset = vertexIndex * IQuadTransformer.STRIDE + IQuadTransformer.UV2;
         quadData[offset] = (u & 0xFFFF) | ((v & 0xFFFF) << 16);
@@ -69,11 +69,26 @@ final class QuadBakingVertexConsumer implements VertexConsumer
     }
 
     @Override
-    public VertexConsumer setNormal(float x, float y, float z)
+    public VertexConsumer normal(float x, float y, float z)
     {
         int offset = vertexIndex * IQuadTransformer.STRIDE + IQuadTransformer.NORMAL;
         quadData[offset] = packNormal(x) | (packNormal(y) << 8) | (packNormal(z) << 16);
         return this;
+    }
+
+    @Override
+    public void endVertex()
+    {
+    }
+
+    @Override
+    public void defaultColor(int red, int green, int blue, int alpha)
+    {
+    }
+
+    @Override
+    public void unsetDefaultColor()
+    {
     }
 
     void setDirection(Direction direction)

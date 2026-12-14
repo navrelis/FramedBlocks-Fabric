@@ -6,6 +6,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.world.inventory.CraftingContainer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.level.Level;
@@ -89,13 +90,13 @@ public final class JeiCamoApplicationRecipe implements CraftingRecipe
     }
 
     @Override
-    public boolean matches(CraftingInput craftingInput, Level level)
+    public boolean matches(CraftingContainer craftingInput, Level level)
     {
         return false;
     }
 
     @Override
-    public ItemStack assemble(CraftingInput craftingInput, HolderLookup.Provider provider)
+    public ItemStack assemble(CraftingContainer craftingInput, HolderLookup.Provider provider)
     {
         return ItemStack.EMPTY;
     }

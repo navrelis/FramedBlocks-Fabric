@@ -29,13 +29,13 @@ record OverlayGeometry(BlockModel wrapped, Vector3f offset, Vector3f scale) impl
 
     @Override
     public BakedModel bake(
-            ModelBaker baker, Function<Material, TextureAtlasSprite> spriteGetter, ModelState state
+            ModelBaker baker, Function<Material, TextureAtlasSprite> spriteGetter, ModelState state, ResourceLocation location
     )
     {
         Transformation transformation = state.getRotation().compose(new Transformation(offset, null, scale, null));
         state = new SimpleModelState(transformation, state.isUvLocked());
 
-        BakedModel model = wrapped.bake(baker, wrapped, spriteGetter, state, true);
+        BakedModel model = wrapped.bake(baker, wrapped, spriteGetter, state, location, true);
         return offset.equals(VEC_ZERO) ? model : new OverlayModel(model, offset, scale);
     }
 }

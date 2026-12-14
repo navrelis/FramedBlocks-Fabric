@@ -30,8 +30,8 @@ public final class FluidModel implements BakedModel, IBakedModelExtension
 {
     public static final ModelResourceLocation BARE_MODEL = ModelBridge.standalone(Utils.rl("fluid/bare"));
     public static final ModelResourceLocation BARE_MODEL_SINGLE = ModelBridge.standalone(Utils.rl("fluid/bare_single"));
-    private static final ResourceLocation WATER_STILL = ResourceLocation.withDefaultNamespace("block/water_still");
-    private static final ResourceLocation WATER_FLOWING = ResourceLocation.withDefaultNamespace("block/water_flow");
+    private static final ResourceLocation WATER_STILL = new ResourceLocation("block/water_still");
+    private static final ResourceLocation WATER_FLOWING = new ResourceLocation("block/water_flow");
     private final RenderType fluidLayer;
     private final ChunkRenderTypeSet fluidLayerSet;
     private final Map<Direction, List<BakedQuad>> quads;

@@ -1,6 +1,6 @@
 package xfacthd.framedblocks.common.compat.jei;
 
-import mezz.jei.api.gui.builder.IClickableIngredientFactory;
+import mezz.jei.api.runtime.IIngredientManager;
 import mezz.jei.api.gui.handlers.IGuiContainerHandler;
 import mezz.jei.api.runtime.IClickableIngredient;
 import xfacthd.framedblocks.client.screen.FramingSawScreen;
@@ -9,15 +9,22 @@ import java.util.Optional;
 
 public final class FramingSawGuiContainerHandler implements IGuiContainerHandler<FramingSawScreen>
 {
+    private final IIngredientManager ingredientManager;
+
+    public FramingSawGuiContainerHandler(IIngredientManager ingredientManager)
+    {
+        this.ingredientManager = ingredientManager;
+    }
+
     @Override
     public Optional<IClickableIngredient<?>> getClickableIngredientUnderMouse(
-            IClickableIngredientFactory factory, FramingSawScreen screen, double mouseX, double mouseY
+            FramingSawScreen screen, double mouseX, double mouseY
     )
     {
         FramingSawScreen.PointedRecipe recipe = screen.getRecipeAt(mouseX, mouseY);
         if (recipe != null)
         {
-            return factory.createBuilder(recipe.recipe().getResult()).buildWithArea(recipe.area()).map(ing -> ing);
+            return ClickableItemIngredient.of(ingredientManager, recipe.recipe().getResult(), recipe.area());
         }
         return Optional.empty();
     }

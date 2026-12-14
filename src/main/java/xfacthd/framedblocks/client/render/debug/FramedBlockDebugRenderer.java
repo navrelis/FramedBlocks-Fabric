@@ -26,7 +26,7 @@ public final class FramedBlockDebugRenderer
     private static boolean outlineEffectRequested = false;
 
     @SuppressWarnings("unchecked")
-    public static void render(DeltaTracker delta, Camera camera, PoseStack poseStack)
+    public static void render(float partialTick, Camera camera, PoseStack poseStack)
     {
         if (DevToolsConfig.VIEW.isDoubleBlockPartHitDebugRendererEnabled())
         {
@@ -46,8 +46,6 @@ public final class FramedBlockDebugRenderer
         Vec3 offset = Vec3.atLowerCornerOf(pos).subtract(camera.getPosition());
         poseStack.pushPose();
         poseStack.translate(offset.x, offset.y, offset.z);
-
-        float partialTick = delta.getGameTimeDeltaPartialTick(false);
         MultiBufferSource.BufferSource buffer = Minecraft.getInstance().renderBuffers().bufferSource();
         for (BlockDebugRenderer<? extends FramedBlockEntity> renderer : renderers)
         {

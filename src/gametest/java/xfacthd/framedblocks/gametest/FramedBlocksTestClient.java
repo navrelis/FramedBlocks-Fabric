@@ -9,7 +9,7 @@ import xfacthd.framedblocks.gametest.selftest.client.SelfTestClient;
 
 public final class FramedBlocksTestClient implements ClientModInitializer
 {
-    private static final ResourceLocation SELF_TEST_PHASE = ResourceLocation.fromNamespaceAndPath("framedblocks_fabric_gametest", "self_test");
+    private static final ResourceLocation SELF_TEST_PHASE = new ResourceLocation("framedblocks_fabric_gametest", "self_test");
 
     @Override
     public void onInitializeClient()

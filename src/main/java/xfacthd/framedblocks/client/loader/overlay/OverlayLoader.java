@@ -12,6 +12,7 @@ import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.util.Mth;
 import org.joml.Vector3f;
+import xfacthd.framedblocks.platform.model.ModelBridge;
 import xfacthd.framedblocks.FramedBlocks;
 import xfacthd.framedblocks.api.util.Utils;
 import xfacthd.framedblocks.client.model.cube.FramedMarkedCubeGeometry;
@@ -38,9 +39,9 @@ public final class OverlayLoader
     public static final ResourceLocation ID = Utils.rl("overlay");
     private static final FileToIdConverter MODEL_LISTER = FileToIdConverter.json("models");
     private static final List<ResourceLocation> OVERLAY_MODELS = List.of(
-            FramedMarkedCubeGeometry.SLIME_FRAME_LOCATION.id(),
-            FramedMarkedCubeGeometry.REDSTONE_FRAME_LOCATION.id(),
-            FramedTargetGeometry.OVERLAY_LOCATION.id()
+            ModelBridge.id(FramedMarkedCubeGeometry.SLIME_FRAME_LOCATION),
+            ModelBridge.id(FramedMarkedCubeGeometry.REDSTONE_FRAME_LOCATION),
+            ModelBridge.id(FramedTargetGeometry.OVERLAY_LOCATION)
     );
     private static final Vector3f CENTER = new Vector3f(.5F, .5F, .5F);
     private static final Vector3f DEFAULT_SCALE = new Vector3f(1.001F, 1.001F, 1.001F);

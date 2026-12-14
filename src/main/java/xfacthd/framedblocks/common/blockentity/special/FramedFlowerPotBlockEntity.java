@@ -79,7 +79,7 @@ public class FramedFlowerPotBlockEntity extends FramedBlockEntity
     @Override
     protected boolean readFromDataPacket(CompoundTag nbt, HolderLookup.Provider lookupProvider)
     {
-        Block flower = BuiltInRegistries.BLOCK.get(ResourceLocation.parse(nbt.getString("flower")));
+        Block flower = BuiltInRegistries.BLOCK.get(new ResourceLocation(nbt.getString("flower")));
 
         boolean update = flower != flowerBlock;
         if (update)
@@ -106,7 +106,7 @@ public class FramedFlowerPotBlockEntity extends FramedBlockEntity
     {
         super.handleUpdateTag(nbt, provider);
 
-        Block flower = BuiltInRegistries.BLOCK.get(ResourceLocation.parse(nbt.getString("flower")));
+        Block flower = BuiltInRegistries.BLOCK.get(new ResourceLocation(nbt.getString("flower")));
         if (flower != flowerBlock)
         {
             flowerBlock = flower;

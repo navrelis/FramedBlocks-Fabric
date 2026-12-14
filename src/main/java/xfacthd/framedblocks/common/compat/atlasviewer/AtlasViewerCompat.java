@@ -37,12 +37,8 @@ public final class AtlasViewerCompat
     {
         public static void init()
         {
-            RegisterSpriteSourceDetailsEvent.EVENT_V2.register((resourceGetters, stringifiers, spriteStringifiers, descriptions, tooltipAppenders) ->
+            RegisterSpriteSourceDetailsEvent.EVENT.register((stringifiers, spriteStringifiers, descriptions, tooltipAppenders) ->
             {
-                resourceGetters.register(
-                        AnimationSplitterSource.FrameInstance.class,
-                        AnimationSplitterSource.FrameInstance::resource
-                );
                 tooltipAppenders.register(AnimationSplitterSource.class, (src, consumer) ->
                 {
                     consumer.accept(AtlasViewerCompat.LABEL_TEXTURE, Component.literal(src.resource().toString()));

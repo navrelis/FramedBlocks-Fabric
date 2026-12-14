@@ -54,7 +54,7 @@ public final class OverlayQuadGenerator
         for (int i = 0; i < 4; i++)
         {
             key.pos(i, scratch);
-            baker.addVertex(scratch.x, scratch.y, scratch.z);
+            baker.vertex(scratch.x, scratch.y, scratch.z);
 
             float uSrc = scratch.get(uvInfo.uIdx());
             float vSrc = scratch.get(uvInfo.vIdx());
@@ -71,10 +71,10 @@ public final class OverlayQuadGenerator
                     v = Math.round(v * ModelUtils.UV_SUBSTEP_COUNT) / ModelUtils.UV_SUBSTEP_COUNT;
                 }
             }
-            baker.setUv(sprite.getU(u), sprite.getV(v));
+            baker.uv(sprite.getU(u), sprite.getV(v));
 
             key.normal(i, scratch);
-            baker.setNormal(scratch.x, scratch.y, scratch.z).setColor(-1);
+            baker.normal(scratch.x, scratch.y, scratch.z).color(-1);
         }
 
         return baker.bakeQuad();
