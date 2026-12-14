@@ -48,12 +48,12 @@ public class FramedOctagonalPillarBlock extends FramedBlock
     }
 
     @Override
-    protected BlockState rotate(BlockState state, Rotation rot)
+    public BlockState rotate(BlockState state, Rotation rot)
     {
         Direction.Axis axis = state.getValue(BlockStateProperties.AXIS);
         if (axis != Direction.Axis.Y && rot != Rotation.NONE && rot != Rotation.CLOCKWISE_180)
         {
-            axis = Utils.getPerpendicularAxis(axis, Direction.Axis.Y);
+            axis = Utils.nextAxisNotEqualTo(axis, Direction.Axis.Y);
             return state.setValue(BlockStateProperties.AXIS, axis);
         }
         return state;
@@ -61,12 +61,6 @@ public class FramedOctagonalPillarBlock extends FramedBlock
 
     @Override
     public BlockState getItemModelSource()
-    {
-        return defaultBlockState().setValue(BlockStateProperties.AXIS, Direction.Axis.Y);
-    }
-
-    @Override
-    public BlockState getJadeRenderState(BlockState state)
     {
         return defaultBlockState().setValue(BlockStateProperties.AXIS, Direction.Axis.Y);
     }

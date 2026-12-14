@@ -38,14 +38,14 @@ public class FramedDiagonalBraceBlock extends FramedBlock
     }
 
     @Override
-    protected BlockState rotate(BlockState state, Rotation rot)
+    public BlockState rotate(BlockState state, Rotation rot)
     {
         Direction dir = state.getValue(FramedProperties.FACING_HOR);
         return state.setValue(FramedProperties.FACING_HOR, rot.rotate(dir));
     }
 
     @Override
-    protected BlockState mirror(BlockState state, Mirror mirror)
+    public BlockState mirror(BlockState state, Mirror mirror)
     {
         return Utils.mirrorFaceBlock(state, mirror);
     }
@@ -54,11 +54,5 @@ public class FramedDiagonalBraceBlock extends FramedBlock
     public BlockState getItemModelSource()
     {
         return defaultBlockState();
-    }
-
-    @Override
-    public BlockState getJadeRenderState(BlockState state)
-    {
-        return defaultBlockState().setValue(FramedProperties.FACING_HOR, Direction.SOUTH);
     }
 }
