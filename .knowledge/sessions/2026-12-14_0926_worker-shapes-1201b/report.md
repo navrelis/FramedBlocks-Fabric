@@ -15,3 +15,8 @@
 ## Update
 - Previous compile: main sources OK, 6 errors in FunctionalBlockTests; fixed and committed (020a0d099).
 - NOT verified: recompile b9pqlxn2b still running.
+
+## Update
+- Step 1 (barrel/table/lamp) compiles: exit 0, 0 errors (task b9pqlxn2b).
+- Step 2 (boards) ported and committed (9153e3633); NOT verified: compile bvkg1tl5w still running.
+- Open: arches/moldings, banners, pillar/brace, 1.1.1-1.1.6 fixes, tests/lang/version.
