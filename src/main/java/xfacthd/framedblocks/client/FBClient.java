@@ -124,6 +124,8 @@ public final class FBClient implements ClientModInitializer
 
         BlockOutlineRenderers.register();
         GhostBlockRenderer.init();
+        wrapDoubleModel(FBContent.BLOCK_FRAMED_DIVIDED_BOARD, NullCullPredicate.NEVER, WrapHelper.IGNORE_DEFAULT);
+        wrapDoubleModel(FBContent.BLOCK_FRAMED_DOUBLE_CORNER_BOARD, NullCullPredicate.NEVER, WrapHelper.IGNORE_DEFAULT);
         GhostRenderBehaviours.register();
 
         registerKeyMappings();
@@ -482,6 +484,9 @@ public final class FBClient implements ClientModInitializer
         wrapGeometry(FBContent.BLOCK_FRAMED_STOOL, registry, FramedRectGeometry::stool, ClientUtils.IGNORE_WATERLOGGED);
         wrapGeometry(FBContent.BLOCK_FRAMED_CORBEL, registry, FramedRectGeometry::corbel, ClientUtils.IGNORE_WATERLOGGED);
         wrapGeometry(FBContent.BLOCK_FRAMED_BARREL, registry, FramedBarrelGeometry::new, Utils.concat(List.of(BlockStateProperties.OPEN), ClientUtils.IGNORE_ALWAYS));
+        wrapGeometry(FBContent.BLOCK_FRAMED_HALF_BOARD, registry, FramedHalfBoardGeometry::new, ClientUtils.IGNORE_DEFAULT);
+        wrapGeometry(FBContent.BLOCK_FRAMED_CORNER_BOARD, registry, FramedCornerBoardGeometry::new, ClientUtils.IGNORE_DEFAULT);
+        wrapGeometry(FBContent.BLOCK_FRAMED_INNER_CORNER_BOARD, registry, FramedInnerCornerBoardGeometry::new, ClientUtils.IGNORE_DEFAULT);
         ClientUtils.replaceModels(FBContent.BLOCK_FRAMED_CRAFTING_TABLE, registry, FramedCubeModel::new, ClientUtils.IGNORE_SOLID);
         ClientUtils.replaceModels(FBContent.BLOCK_FRAMED_REDSTONE_LAMP, registry, FramedRedstoneLampModel::new, ClientUtils.IGNORE_SOLID);
         replaceDoubleBlockModels(FBContent.BLOCK_FRAMED_DOUBLE_STAIRS, registry, FramedDoubleStairsBlock.itemSource(), ClientUtils.IGNORE_SOLID);

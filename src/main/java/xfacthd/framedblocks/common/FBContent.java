@@ -312,6 +312,11 @@ public final class FBContent
     public static final RegistryObject<Block> BLOCK_FRAMED_BARREL = registerBlock(FramedBarrelBlock::new, BlockType.FRAMED_BARREL);
     public static final RegistryObject<Block> BLOCK_FRAMED_CRAFTING_TABLE = registerBlock(FramedCraftingTableBlock::new, BlockType.FRAMED_CRAFTING_TABLE);
     public static final RegistryObject<Block> BLOCK_FRAMED_REDSTONE_LAMP = registerBlock(FramedRedstoneLampBlock::new, BlockType.FRAMED_REDSTONE_LAMP);
+    public static final RegistryObject<Block> BLOCK_FRAMED_HALF_BOARD = registerBlock(FramedPartialBoardBlock::new, BlockType.FRAMED_HALF_BOARD);
+    public static final RegistryObject<Block> BLOCK_FRAMED_DIVIDED_BOARD = registerBlock(FramedDividedBoardBlock::new, BlockType.FRAMED_DIVIDED_BOARD);
+    public static final RegistryObject<Block> BLOCK_FRAMED_CORNER_BOARD = registerBlock(FramedPartialBoardBlock::new, BlockType.FRAMED_CORNER_BOARD);
+    public static final RegistryObject<Block> BLOCK_FRAMED_INNER_CORNER_BOARD = registerBlock(FramedPartialBoardBlock::new, BlockType.FRAMED_INNER_CORNER_BOARD);
+    public static final RegistryObject<Block> BLOCK_FRAMED_DOUBLE_CORNER_BOARD = registerBlock(FramedDoubleCornerBoardBlock::new, BlockType.FRAMED_DOUBLE_CORNER_BOARD);
     // endregion
 
     // region Items

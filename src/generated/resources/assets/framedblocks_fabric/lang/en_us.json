@@ -365,5 +365,10 @@
   "block.framedblocks_fabric.framed_barrel": "Framed Barrel",
   "block.framedblocks_fabric.framed_crafting_table": "Framed Crafting Table",
   "block.framedblocks_fabric.framed_redstone_lamp": "Framed Redstone Lamp",
-  "title.framedblocks_fabric.framed_barrel": "Framed Barrel"
+  "title.framedblocks_fabric.framed_barrel": "Framed Barrel",
+  "block.framedblocks_fabric.framed_corner_board": "Framed Corner Board",
+  "block.framedblocks_fabric.framed_divided_board": "Framed Divided Board",
+  "block.framedblocks_fabric.framed_double_corner_board": "Framed Double Corner Board",
+  "block.framedblocks_fabric.framed_half_board": "Framed Half Board",
+  "block.framedblocks_fabric.framed_inner_corner_board": "Framed Inner Corner Board"
 }
