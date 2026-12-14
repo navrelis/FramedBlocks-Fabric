@@ -20,3 +20,7 @@
 - Step 1 (barrel/table/lamp) compiles: exit 0, 0 errors (task b9pqlxn2b).
 - Step 2 (boards) ported and committed (9153e3633); NOT verified: compile bvkg1tl5w still running.
 - Open: arches/moldings, banners, pillar/brace, 1.1.1-1.1.6 fixes, tests/lang/version.
+
+## Update
+- Boards compile had 14 errors (generic double BE missing on 1.20.1); added two BE classes and double models (03265c347).
+- NOT verified: recompile bcb7n2l7f still running.
