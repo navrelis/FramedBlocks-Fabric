@@ -206,7 +206,7 @@ public class FramingSawMenu extends AbstractContainerMenu implements IFramingSaw
                 FramingSawRecipe recipe = holder.getRecipe();
                 FramingSawRecipeCalculation calc = recipe.makeCraftingCalculation(recipeInput, level.isClientSide());
 
-                ItemStack result = recipe.assemble(recipeInput, level.registryAccess());
+                ItemStack result = recipe.assemble(inputContainer);
                 result.setCount(calc.getOutputCount());
                 resultContainer.setRecipeUsed(holder.vanillaHolder);
                 resultSlot.set(result);
@@ -239,7 +239,7 @@ public class FramingSawMenu extends AbstractContainerMenu implements IFramingSaw
     {
         super.removed(player);
         resultContainer.removeItemNoUpdate(1);
-        levelAccess.execute((level, pos) -> clearContainer(player, inputContainer));
+        levelAccess.execute((_, _) -> clearContainer(player, inputContainer));
     }
 
     @Override

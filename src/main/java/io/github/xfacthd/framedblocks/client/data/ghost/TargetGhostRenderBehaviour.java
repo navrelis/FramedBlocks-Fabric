@@ -16,8 +16,7 @@ public final class TargetGhostRenderBehaviour implements GhostRenderBehaviour
     @Override
     public ModelData appendModelData(ItemStack stack, @Nullable ItemStack proxiedStack, BlockPlaceContext ctx, BlockState renderState, int renderPass, ModelData data)
     {
-        TargetColor targetColor = stack.get(FBContent.DC_TYPE_TARGET_COLOR.value());
-        DyeColor overlayColor = targetColor != null ? targetColor.color() : DyeColor.RED;
-        return data.derive().with(FramedTargetBlockEntity.COLOR_PROPERTY, overlayColor).build();
+        DyeColor targetColor = stack.getOrDefault(FBContent.DC_TYPE_TARGET_COLOR.value(), FramedTargetBlockEntity.DEFAULT_COLOR);
+        return data.derive().with(FramedTargetBlockEntity.COLOR_PROPERTY, targetColor).build();
     }
 }

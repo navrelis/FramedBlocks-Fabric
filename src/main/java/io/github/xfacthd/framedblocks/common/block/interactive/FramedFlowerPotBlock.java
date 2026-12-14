@@ -121,8 +121,6 @@ public class FramedFlowerPotBlock extends FramedBlock
         return state;
     }
 
-
-
     public static BlockState getFlowerPotState(Block flower)
     {
         if (flower == Blocks.AIR)

@@ -30,9 +30,6 @@
     ],
     "jade": [
       "io.github.xfacthd.framedblocks.common.compat.jade.FramedJadePlugin"
-    ],
-    "additional-placements-generators": [
-      "io.github.xfacthd.framedblocks.common.compat.additionalplacements.AdditionalPlacementsCompat"
     ]
   },
   "mixins": [
@@ -44,8 +41,8 @@
   "accessWidener": "framedblocks_fabric.accesswidener",
   "depends": {
     "fabricloader": ">=0.19.5",
-    "minecraft": "1.21.11",
-    "java": ">=21",
+    "minecraft": ">=26.1 <=26.1.2",
+    "java": ">=25",
     "fabric-api": "*",
     "forgeconfigapiport": "*"
   },
@@ -54,27 +51,10 @@
     "jade": "*",
     "diagonalblocks": "*",
     "searchables": "*",
-    "additionalplacements": "*",
     "atlasviewer": "*",
     "team_reborn_energy": "*"
   },
   "custom": {
-    "loom:injected_interfaces": {
-      "net/minecraft/class_636": [
-        "io/github/xfacthd/framedblocks/client/util/duck/DefaultedAccessorMultiPlayerGameMode"
-      ],
-      "net/minecraft/class_773": [
-        "io/github/xfacthd/framedblocks/client/util/duck/DefaultedAccessorBlockModelShaper"
-      ],
-      "net/minecraft/class_1092": [
-        "io/github/xfacthd/framedblocks/client/util/duck/DefaultedAccessorModelManager"
-      ],
-      "net/minecraft/class_4970$class_4971": [
-        "io/github/xfacthd/framedblocks/api/internal/duck/StateCacheAccessor"
-      ],
-      "net/minecraft/class_2689$class_2690": [
-        "io/github/xfacthd/framedblocks/api/internal/duck/StateDefinitionBuilderAccessor"
-      ]
-    }
+    "loom:injected_interfaces": {}
   }
 }

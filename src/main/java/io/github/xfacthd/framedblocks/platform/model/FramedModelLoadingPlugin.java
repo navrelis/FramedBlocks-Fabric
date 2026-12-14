@@ -6,7 +6,7 @@ import io.github.xfacthd.framedblocks.common.data.StateCacheBuilder;
 import io.github.xfacthd.framedblocks.platform.event.ModEvents;
 import net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin;
 import net.fabricmc.fabric.api.client.model.loading.v1.ModelModifier;
-import net.minecraft.client.renderer.block.model.BlockStateModel;
+import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
 import net.minecraft.world.level.block.state.BlockState;
 import org.slf4j.Logger;
 

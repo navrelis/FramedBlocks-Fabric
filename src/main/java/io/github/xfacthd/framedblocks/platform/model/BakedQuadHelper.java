@@ -2,11 +2,11 @@ package io.github.xfacthd.framedblocks.platform.model;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import net.fabricmc.fabric.api.renderer.v1.mesh.MutableQuadView;
-import net.fabricmc.fabric.api.renderer.v1.mesh.QuadView;
+import net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableQuadView;
+import net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadView;
 import net.minecraft.client.model.geom.builders.UVPair;
-import net.minecraft.client.renderer.LightTexture;
-import net.minecraft.client.renderer.block.model.BakedQuad;
+import net.minecraft.util.LightCoordsUtil;
+import net.minecraft.client.resources.model.geometry.BakedQuad;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.Direction;
 import net.minecraft.util.ARGB;
@@ -90,17 +90,14 @@ public final class BakedQuadHelper
             long uv1,
             long uv2,
             long uv3,
-            int tintIndex,
             Direction direction,
-            TextureAtlasSprite sprite,
-            boolean shade,
-            int lightEmission,
-            BakedNormals normals,
-            BakedColors colors,
+            BakedQuad.MaterialInfo materialInfo,
+            @Nullable BakedNormals normals,
+            @Nullable BakedColors colors,
             boolean ambientOcclusion
     )
     {
-        BakedQuad quad = new BakedQuad(pos0, pos1, pos2, pos3, uv0, uv1, uv2, uv3, tintIndex, direction, sprite, shade, lightEmission);
+        BakedQuad quad = new BakedQuad(pos0, pos1, pos2, pos3, uv0, uv1, uv2, uv3, direction, materialInfo);
         setExtras(quad, normals, colors, ambientOcclusion);
         return quad;
     }
@@ -204,7 +201,7 @@ public final class BakedQuadHelper
         Vector3f faceNormal = pose.transformNormal(quad.direction().getUnitVec3f(), new Vector3f());
         Vector3f vertNormal = new Vector3f();
         Vector3f pos = new Vector3f();
-        int light = LightTexture.lightCoordsWithEmission(packedLight, quad.lightEmission());
+        int light = LightCoordsUtil.lightCoordsWithEmission(packedLight, quad.materialInfo().lightEmission());
 
         for (int i = 0; i < 4; i++)
         {

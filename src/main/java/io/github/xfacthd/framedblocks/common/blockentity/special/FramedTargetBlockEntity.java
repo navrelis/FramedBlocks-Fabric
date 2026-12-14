@@ -86,13 +86,13 @@ public class FramedTargetBlockEntity extends FramedBlockEntity
     @Override
     protected BlueprintData appendCustomBlueprintData(BlueprintData blueprintData)
     {
-        return blueprintData.withCustomData(FBContent.DC_TYPE_TARGET_COLOR, new TargetColor(overlayColor));
+        return blueprintData.withCustomData(FBContent.DC_TYPE_TARGET_COLOR, overlayColor);
     }
 
     @Override
     protected void applyCustomDataFromBlueprint(TypedDataComponent<?> auxData)
     {
-        if (auxData.value() instanceof TargetColor(DyeColor color))
+        if (auxData.value() instanceof DyeColor color)
         {
             overlayColor = color;
         }
@@ -108,14 +108,13 @@ public class FramedTargetBlockEntity extends FramedBlockEntity
     @Override
     protected void collectMiscComponents(DataComponentMap.Builder builder)
     {
-        builder.set(FBContent.DC_TYPE_TARGET_COLOR.value(), new TargetColor(overlayColor));
+        builder.set(FBContent.DC_TYPE_TARGET_COLOR.value(), overlayColor);
     }
 
     @Override
     protected void applyMiscComponents(DataComponentGetter input)
     {
-        TargetColor color = input.getOrDefault(FBContent.DC_TYPE_TARGET_COLOR.value(), TargetColor.DEFAULT);
-        overlayColor = color.color();
+        overlayColor = input.getOrDefault(FBContent.DC_TYPE_TARGET_COLOR.value(), DEFAULT_COLOR);
     }
 
     @Override

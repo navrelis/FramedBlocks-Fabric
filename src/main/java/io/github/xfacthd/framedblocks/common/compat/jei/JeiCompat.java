@@ -5,9 +5,18 @@ import io.github.xfacthd.framedblocks.platform.Platform;
 import net.fabricmc.fabric.api.client.recipe.v1.sync.ClientRecipeSynchronizedEvent;
 import net.fabricmc.fabric.api.event.Event;
 import net.minecraft.resources.Identifier;
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
+import net.neoforged.fml.ModList;
+import net.neoforged.neoforge.common.NeoForge;
 
 public final class JeiCompat
 {
+    public static final Component MSG_INVALID_RECIPE = Utils.translate("msg", "framing_saw.transfer.invalid_recipe");
+    public static final Component MSG_TRANSFER_NOT_IMPLEMENTED = Utils.translate("msg", "framing_saw.transfer.not_implemented");
+    public static final Component MSG_SUPPORTS_MOST_CAMOS = Utils.translate("msg", "camo_application.camo.most_supported")
+            .withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC);
+
     public static void init()
     {
         if (Platform.isModLoaded("jei"))

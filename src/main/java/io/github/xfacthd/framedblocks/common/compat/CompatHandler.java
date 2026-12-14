@@ -28,7 +28,5 @@ public final class CompatHandler
         DiagonalBlocksCompat.commonSetup();
     }
 
-
-
     private CompatHandler() { }
 }

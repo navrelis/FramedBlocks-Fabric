@@ -1,7 +1,7 @@
 package io.github.xfacthd.framedblocks.platform.client.event;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.minecraft.client.renderer.state.LevelRenderState;
+import net.minecraft.client.renderer.state.level.LevelRenderState;
 
 /**
  * Stand-in for NeoForge's {@code RenderLevelStageEvent} and the stages used by FramedBlocks.

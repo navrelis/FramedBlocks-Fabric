@@ -20,7 +20,7 @@ public final class FramedCreativeTab
         return FabricItemGroup.builder()
                 .title(Component.translatable("itemGroup.framed_blocks"))
                 .icon(() -> new ItemStack(FBContent.BLOCK_FRAMED_CUBE.value()))
-                .displayItems((params, output) ->
+                .displayItems((_, output) ->
                 {
                     for (BlockType type : BlockType.values())
                     {

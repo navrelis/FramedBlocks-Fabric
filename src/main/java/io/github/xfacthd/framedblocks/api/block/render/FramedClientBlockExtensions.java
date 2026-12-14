@@ -2,16 +2,26 @@ package io.github.xfacthd.framedblocks.api.block.render;
 
 import io.github.xfacthd.framedblocks.api.block.IFramedBlock;
 import io.github.xfacthd.framedblocks.api.block.blockentity.IFramedBlockEntity;
+import io.github.xfacthd.framedblocks.api.block.overlay.BlockOverlay;
+import io.github.xfacthd.framedblocks.api.block.overlay.TintSource;
+import io.github.xfacthd.framedblocks.api.camo.CamoContainerHelper;
+import io.github.xfacthd.framedblocks.api.model.data.AbstractFramedBlockData;
+import io.github.xfacthd.framedblocks.api.model.util.TintUtils;
 import io.github.xfacthd.framedblocks.api.util.sound.SoundUtils;
 import io.github.xfacthd.framedblocks.platform.client.IClientBlockEffects;
+import it.unimi.dsi.fastutil.ints.IntList;
 import net.minecraft.client.particle.ParticleEngine;
+import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.client.sounds.SoundManager;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.Holder;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
+import net.neoforged.neoforge.client.extensions.common.IClientBlockExtensions;
+import io.github.xfacthd.framedblocks.platform.model.ModelData;
 import org.jspecify.annotations.Nullable;
 
 import java.util.Objects;
@@ -83,8 +93,6 @@ public class FramedClientBlockExtensions implements IClientBlockEffects
         return false;
     }
 
-
-
     protected static boolean suppressParticles(BlockState state, Level level, BlockPos pos)
     {
         if (state.getBlock() instanceof IFramedBlock block && block.getBlockType().allowMakingIntangible())
@@ -93,4 +101,30 @@ public class FramedClientBlockExtensions implements IClientBlockEffects
         }
         return false;
     }
+
+    @Override
+    public final void collectDynamicTintValues(BlockState state, BlockAndTintGetter level, BlockPos pos, IntList tintValues)
+    {
+        ModelData modelData = level.getModelData(pos);
+        AbstractFramedBlockData data = modelData.get(AbstractFramedBlockData.PROPERTY);
+        if (data != null)
+        {
+            collectCamoTintValues(data, level, pos, tintValues);
+
+            Holder<BlockOverlay> overlay = data.getBlockOverlay();
+            TintSource tintSource;
+            if (overlay != null && (tintSource = overlay.value().tintSource()) != null)
+            {
+                tintValues.add(TintUtils.getOverlayTintSource(tintSource).colorInWorld(tintSource.defaultBlockState(), level, pos));
+            }
+        }
+        collectAdditionalTintValues(state, level, pos, modelData, tintValues);
+    }
+
+    void collectCamoTintValues(AbstractFramedBlockData data, BlockAndTintGetter level, BlockPos pos, IntList tintValues)
+    {
+        CamoContainerHelper.Client.collectTintValues(data.unwrap(false).getCamoContainer(), level, pos, tintValues);
+    }
+
+    protected void collectAdditionalTintValues(BlockState state, BlockAndTintGetter level, BlockPos pos, ModelData modelData, IntList tintValues) { }
 }

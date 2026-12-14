@@ -6,7 +6,7 @@
     "client": [
         "AccessorWrapperBlockStateModel",
         "MixinBakedQuad",
-        "MixinBlockModelDefinition",
+        "MixinBlockStateModelDispatcher",
         "MixinIndigoBlockRenderInfo",
         "MixinLevelRendererParticlePass",
         "MixinLiquidBlockRenderer",

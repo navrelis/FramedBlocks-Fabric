@@ -1,7 +1,7 @@
 plugins {
     id 'java-library'
     id 'maven-publish'
-    id 'net.fabricmc.fabric-loom-remap' version "${loom_version}"
+    id 'net.fabricmc.fabric-loom' version "${loom_version}"
 }
 
 version = mod_version
@@ -12,7 +12,7 @@ base {
 }
 
 java {
-    toolchain.languageVersion = JavaLanguageVersion.of(21)
+    toolchain.languageVersion = JavaLanguageVersion.of(25)
     withSourcesJar()
 }
 
@@ -79,10 +79,6 @@ sourceSets {
 
 repositories {
     maven {
-        name = 'ParchmentMC'
-        url = 'https://maven.parchmentmc.org'
-    }
-    maven {
         name = 'Fuzs Mod Resources'
         url = 'https://raw.githubusercontent.com/Fuzss/modresources/main/maven/'
         content {
@@ -113,77 +109,67 @@ repositories {
 
 dependencies {
     minecraft "com.mojang:minecraft:${minecraft_version}"
-    mappings loom.layered {
-        officialMojangMappings()
-        parchment("org.parchmentmc.data:parchment-${minecraft_version}:${parchment_version}@zip")
-    }
 
-    modImplementation "net.fabricmc:fabric-loader:${loader_version}"
-    modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+    implementation "net.fabricmc:fabric-loader:${loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
 
-    modImplementation "fuzs.forgeconfigapiport:forgeconfigapiport-fabric:${forgeconfigapiport_version}"
+    implementation "fuzs.forgeconfigapiport:forgeconfigapiport-fabric:${forgeconfigapiport_version}"
     include "fuzs.forgeconfigapiport:forgeconfigapiport-fabric:${forgeconfigapiport_version}"
 
     // Optional integrations, none of these are required at runtime
-    modCompileOnly "mezz.jei:jei-${jei_mc_version}-fabric-api:${jei_version}"
+    compileOnly "mezz.jei:jei-${jei_mc_version}-fabric-api:${jei_version}"
 
-    modCompileOnly "maven.modrinth:jade:${jade_version}"
+    compileOnly "maven.modrinth:jade:${jade_version}"
 
-    modCompileOnly("fuzs.diagonalblocks:diagonalblocks-fabric:${diag_blocks_version}") { transitive = false }
+    compileOnly("fuzs.diagonalblocks:diagonalblocks-fabric:${diag_blocks_version}") { transitive = false }
 
-    modCompileOnly "com.blamejared.searchables:Searchables-fabric-${searchables_mc_version}:${searchables_version}"
+    compileOnly "com.blamejared.searchables:Searchables-fabric-${searchables_mc_version}:${searchables_version}"
 
-    modCompileOnly "maven.modrinth:additional-placements-fabric:${additionalplacements_version}"
+    compileOnly "maven.modrinth:atlasviewer:${atlasviewer_version}"
 
-    modCompileOnly "maven.modrinth:atlasviewer:${atlasviewer_version}"
-
-    modCompileOnly "teamreborn:energy:${team_reborn_energy_version}"
+    compileOnly "teamreborn:energy:${team_reborn_energy_version}"
 
     // Only for the JEI search check of the client test, which is only run when JEI is loaded at runtime
-    modGametestCompileOnly "mezz.jei:jei-${jei_mc_version}-fabric-api:${jei_version}"
+    gametestCompileOnly "mezz.jei:jei-${jei_mc_version}-fabric-api:${jei_version}"
 
     // Only for the game tests of the Team Reborn Energy integration, never bundled or part of the main runtime
-    modGametestImplementation "teamreborn:energy:${team_reborn_energy_version}"
+    gametestImplementation "teamreborn:energy:${team_reborn_energy_version}"
 
     // Set compat_runtime=true to run all optional integrations in the dev client/server, or a comma-separated subset of
-    // jei, jade, diagonalblocks, additionalplacements, atlasviewer, searchables (e.g. jei,jade).
+    // jei, jade, diagonalblocks, atlasviewer, searchables (e.g. jei,jade).
     // Sodium is not part of "true" and has to be requested explicitly (e.g. sodium or jei,sodium)
     var compatRuntime = findProperty('compat_runtime')?.toString()?.toLowerCase() ?: 'false'
     var compatRuntimeAll = compatRuntime == 'true'
     var compatRuntimeSet = compatRuntime.split(',').collect { it.trim() }
     if (compatRuntimeAll || compatRuntimeSet.contains('jei'))
     {
-        modLocalRuntime "mezz.jei:jei-${jei_mc_version}-fabric:${jei_version}"
+        localRuntime "mezz.jei:jei-${jei_mc_version}-fabric:${jei_version}"
         // JEI needs mezz_config at runtime, it is a separate artifact on the same maven
-        modLocalRuntime "net.mezzdev.config:mezz_config-${jei_mc_version}-fabric:${mezz_config_version}"
+        localRuntime "net.mezzdev.config:mezz_config-${jei_mc_version}-fabric:${mezz_config_version}"
     }
     if (compatRuntimeAll || compatRuntimeSet.contains('jade'))
     {
-        modLocalRuntime "maven.modrinth:jade:${jade_version}"
+        localRuntime "maven.modrinth:jade:${jade_version}"
     }
     if (compatRuntimeAll || compatRuntimeSet.contains('diagonalblocks'))
     {
         // The core library does nothing on its own, the block types are registered by the Diagonal Fences/Windows mods
-        modLocalRuntime("fuzs.diagonalblocks:diagonalblocks-fabric:${diag_blocks_version}") { transitive = false }
-        modLocalRuntime "fuzs.puzzleslib:puzzleslib-fabric:${puzzleslib_version}"
-        modLocalRuntime "maven.modrinth:diagonal-fences:${diag_fences_version}"
-        modLocalRuntime "maven.modrinth:diagonal-windows:${diag_windows_version}"
-    }
-    if (compatRuntimeAll || compatRuntimeSet.contains('additionalplacements'))
-    {
-        modLocalRuntime "maven.modrinth:additional-placements-fabric:${additionalplacements_version}"
+        localRuntime("fuzs.diagonalblocks:diagonalblocks-fabric:${diag_blocks_version}") { transitive = false }
+        localRuntime "fuzs.puzzleslib:puzzleslib-fabric:${puzzleslib_version}"
+        localRuntime "maven.modrinth:diagonal-fences:${diag_fences_version}"
+        localRuntime "maven.modrinth:diagonal-windows:${diag_windows_version}"
     }
     if (compatRuntimeAll || compatRuntimeSet.contains('atlasviewer'))
     {
-        modLocalRuntime "maven.modrinth:atlasviewer:${atlasviewer_version}"
+        localRuntime "maven.modrinth:atlasviewer:${atlasviewer_version}"
     }
     if (compatRuntimeAll || compatRuntimeSet.contains('searchables'))
     {
-        modLocalRuntime "com.blamejared.searchables:Searchables-fabric-${searchables_mc_version}:${searchables_version}"
+        localRuntime "com.blamejared.searchables:Searchables-fabric-${searchables_mc_version}:${searchables_version}"
     }
     if (compatRuntimeSet.contains('sodium'))
     {
-        modLocalRuntime "maven.modrinth:sodium:${sodium_version}"
+        localRuntime "maven.modrinth:sodium:${sodium_version}"
     }
 }
 
@@ -201,7 +187,7 @@ tasks.withType(ProcessResources).configureEach {
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
-    options.release = 21
+    options.release = 25
     options.compilerArgs << '-Xmaxerrs' << '10000'
 }
 

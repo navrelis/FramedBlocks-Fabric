@@ -19,6 +19,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.ItemOwner;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
+import org.joml.Matrix4fc;
 import org.jspecify.annotations.Nullable;
 
 public final class TankItemModel<T> extends AbstractFramedBlockItemModel
@@ -61,8 +62,10 @@ public final class TankItemModel<T> extends AbstractFramedBlockItemModel
                 specialLayer.setFoilType(ItemStackRenderState.FoilType.STANDARD);
             }
             specialLayer.setUsesBlockLight(true);
-            specialLayer.setTransform(baseModel.getItemTransforms().getTransform(ctx));
+            specialLayer.setItemTransform(baseModel.getItemTransforms().getTransform(ctx));
             specialLayer.setupSpecialModel(renderer, renderer.extractArgument(stack));
+
+            state.appendModelIdentityElement(fluid);
         }
     }
 
@@ -72,7 +75,7 @@ public final class TankItemModel<T> extends AbstractFramedBlockItemModel
         baseModel.clearCache();
     }
 
-    public record Unbaked(FramedBlockItemModel.Unbaked base, SpecialModelRenderer.Unbaked specialModel) implements ItemModel.Unbaked
+    public record Unbaked(FramedBlockItemModel.Unbaked base, SpecialModelRenderer.Unbaked<?> specialModel) implements ItemModel.Unbaked
     {
         public static final Identifier ID = Utils.id("tank");
         public static final MapCodec<TankItemModel.Unbaked> CODEC = RecordCodecBuilder.mapCodec(inst -> inst.group(
@@ -81,12 +84,12 @@ public final class TankItemModel<T> extends AbstractFramedBlockItemModel
         ).apply(inst, TankItemModel.Unbaked::new));
 
         @Override
-        public ItemModel bake(BakingContext ctx)
+        public ItemModel bake(BakingContext ctx, Matrix4fc transformation)
         {
             SpecialModelRenderer<?> renderer = specialModel.bake(ctx);
             if (renderer != null)
             {
-                return new TankItemModel<>(base.bake(ctx), renderer);
+                return new TankItemModel<>(base.bake(ctx, transformation), renderer);
             }
             return ctx.missingItemModel();
         }

@@ -18,8 +18,8 @@ import io.github.xfacthd.framedblocks.api.camo.CamoList;
 import io.github.xfacthd.framedblocks.api.ghost.GhostRenderBehaviour;
 import io.github.xfacthd.framedblocks.api.ghost.RegisterGhostRenderBehavioursEvent;
 import io.github.xfacthd.framedblocks.api.model.util.ModelUtils;
+import io.github.xfacthd.framedblocks.api.render.fakelevel.DelegatingBlockRenderFakeLevel;
 import io.github.xfacthd.framedblocks.api.util.FramedConstants;
-import io.github.xfacthd.framedblocks.api.util.SingleBlockFakeLevel;
 import io.github.xfacthd.framedblocks.api.util.Utils;
 import io.github.xfacthd.framedblocks.client.render.util.GhostVertexConsumer;
 import io.github.xfacthd.framedblocks.common.config.ClientConfig;
@@ -33,11 +33,15 @@ import net.minecraft.CrashReport;
 import net.minecraft.CrashReportCategory;
 import net.minecraft.ReportedException;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.block.model.BlockStateModel;
+import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
 import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 import net.minecraft.client.renderer.rendertype.RenderType;
-import net.minecraft.client.renderer.state.LevelRenderState;
+import net.minecraft.client.renderer.state.level.LevelRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.renderer.block.BlockQuadOutput;
+import net.minecraft.client.renderer.block.ModelBlockRenderer;
+import net.minecraft.client.renderer.block.dispatch.BlockStateModelPart;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.util.context.ContextKey;
@@ -49,7 +53,6 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
-import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
@@ -74,19 +77,8 @@ public final class GhostBlockRenderer
     private static final GhostRenderBehaviour DEFAULT_BEHAVIOUR = new GhostRenderBehaviour() {};
     private static final String DEBUG_NAME = FramedConstants.MOD_ID + "_ghost_block";
     private static final float SCALE = 1.0001F;
-    // Opaque, cutout and translucent parts are buffered and drawn separately (in this order, only the translucent part
-    // is sorted), the render layer of each quad is decided by the model through the Fabric Renderer API
-    private static final int SLOT_SOLID = 0;
-    private static final int SLOT_CUTOUT = 1;
-    private static final int SLOT_TRANSLUCENT = 2;
-    private static final int SLOT_COUNT = 3;
-    private static final ByteBufferBuilder[] BUFFER_BUILDERS = Util.make(new ByteBufferBuilder[SLOT_COUNT], builders ->
-    {
-        for (int i = 0; i < builders.length; i++)
-        {
-            builders[i] = new ByteBufferBuilder(RenderType.TRANSIENT_BUFFER_SIZE);
-        }
-    });
+    private static final List<BlockStateModelPart> PART_SCRATCH_LIST = new ObjectArrayList<>();
+    private static final ByteBufferBuilder BUFFER_BUILDER = new ByteBufferBuilder(RenderType.TRANSIENT_BUFFER_SIZE);
     private static final ContextKey<List<GhostRenderState>> DATA_KEY = new ContextKey<>(Utils.id("placement_preview"));
 
     private static void onExtractRenderState(ExtractLevelRenderStateEvent event)
@@ -222,12 +214,12 @@ public final class GhostBlockRenderer
         Vector3fc renderOffset = behaviour.getRenderOffset(stack, proxiedStack, context, renderState, renderPass, modelData);
         profiler.pop(); //get_render_offset
 
-        renderStates.add(new GhostRenderState(renderPos, renderState, renderOffset, modelData));
+        renderStates.add(new GhostRenderState(mc().level, renderPos, renderState, renderOffset, modelData));
 
         return true;
     }
 
-    private static void onRenderLevelStage(RenderLevelStageEvent.AfterParticles event)
+    private static void onRenderLevelStage(RenderLevelStageEvent.AfterTranslucentParticles event)
     {
         ProfilerFiller profiler = Profiler.get();
         profiler.push(DEBUG_NAME);
@@ -244,11 +236,16 @@ public final class GhostBlockRenderer
         LayerBuffers buffers = new LayerBuffers(config.getPipeline(), ClientConfig.VIEW.getGhostRenderOpacity());
         profiler.pop(); //setup_buffer
 
+        profiler.push("get_renderer");
+        boolean ao = mc().options.ambientOcclusion().get();
+        ModelBlockRenderer blockRenderer = new ModelBlockRenderer(ao, false, mc().getBlockColors());
+        profiler.pop(); // get_renderer
+
         profiler.push("render_all");
         PoseStack poseStack = event.getPoseStack();
         for (GhostRenderState renderState : renderStates)
         {
-            doRenderGhostBlock(buffers, poseStack, profiler, renderState);
+            doRenderGhostBlock(blockRenderer, ghostBuffer, poseStack, profiler, renderState);
         }
         profiler.pop(); // render_all
 
@@ -272,13 +269,14 @@ public final class GhostBlockRenderer
         profiler.pop();
     }
 
-    private static void doRenderGhostBlock(BlockVertexConsumerProvider buffers, PoseStack poseStack, ProfilerFiller profiler, GhostRenderState renderState)
+    private static void doRenderGhostBlock(ModelBlockRenderer blockRenderer, VertexConsumer builder, PoseStack poseStack, ProfilerFiller profiler, GhostRenderState renderState)
     {
         profiler.push("prepare");
         BlockPos pos = renderState.pos;
         BlockState state = renderState.state;
         Vec3 offset = Vec3.atLowerCornerOf(pos).subtract(mc().gameRenderer.getMainCamera().position());
-        BlockAndTintGetter level = SingleBlockFakeLevel.atPos(mc().level, pos, state, renderState.modelData);
+        BlockQuadOutput output = (_, _, _, quad, instance) ->
+                builder.putBakedQuad(poseStack.last(), quad, instance);
         profiler.pop(); //prepare
 
         profiler.push("render");
@@ -289,11 +287,9 @@ public final class GhostBlockRenderer
         poseStack.translate(offset.x + .5, offset.y + .5, offset.z + .5);
         poseStack.scale(SCALE, SCALE, SCALE); // Scale up very slightly to avoid z-fighting with replaceable blocks like snow layers
         poseStack.translate(-.5F, -.5F, -.5F);
-        // Fabric Renderer API path: the model emits its quads with the level context (camo from the fake level's render data)
-        // and every quad is buffered in the buffer of its own render layer
-        mc().getBlockRenderer().getModelRenderer().render(
-                level, model, state, pos, poseStack, buffers, false, state.getSeed(pos), OverlayTexture.NO_OVERLAY
-        );
+        model.collectParts(renderState, pos, state, RANDOM, PART_SCRATCH_LIST);
+        blockRenderer.tesselateBlock(output, 0, 0, 0, renderState, pos, state, model, 0);
+        PART_SCRATCH_LIST.clear();
         poseStack.popPose();
         profiler.pop(); //render
     }
@@ -394,41 +390,13 @@ public final class GhostBlockRenderer
         return Minecraft.getInstance();
     }
 
-    private static final class LayerBuffers implements BlockVertexConsumerProvider
-    {
-        private final RenderPipeline pipeline;
-        private final int alpha;
-        private final BufferBuilder[] builders = new BufferBuilder[SLOT_COUNT];
-        private final VertexConsumer[] consumers = new VertexConsumer[SLOT_COUNT];
-
-        private LayerBuffers(RenderPipeline pipeline, int alpha)
-        {
-            this.pipeline = pipeline;
-            this.alpha = alpha;
-        }
-
-        @Override
-        public VertexConsumer getBuffer(ChunkSectionLayer layer)
-        {
-            int slot = switch (layer)
-            {
-                case SOLID -> SLOT_SOLID;
-                case CUTOUT -> SLOT_CUTOUT;
-                case TRANSLUCENT, TRIPWIRE -> SLOT_TRANSLUCENT;
-            };
-            VertexConsumer consumer = consumers[slot];
-            if (consumer == null)
-            {
-                BufferBuilder builder = new BufferBuilder(BUFFER_BUILDERS[slot], pipeline.getVertexFormatMode(), pipeline.getVertexFormat());
-                builders[slot] = builder;
-                consumer = new GhostVertexConsumer(builder, alpha);
-                consumers[slot] = consumer;
-            }
-            return consumer;
-        }
-    }
-
-    private record GhostRenderState(BlockPos pos, BlockState state, Vector3fc offset, ModelData modelData) {}
+    private record GhostRenderState(
+            ClientLevel realLevel,
+            BlockPos pos,
+            BlockState state,
+            Vector3fc offset,
+            ModelData modelData
+    ) implements DelegatingBlockRenderFakeLevel { }
 
     private GhostBlockRenderer() { }
 }

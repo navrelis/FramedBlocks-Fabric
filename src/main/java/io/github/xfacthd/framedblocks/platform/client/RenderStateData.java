@@ -1,7 +1,7 @@
 package io.github.xfacthd.framedblocks.platform.client;
 
 import net.fabricmc.fabric.api.client.rendering.v1.RenderStateDataKey;
-import net.minecraft.client.renderer.state.LevelRenderState;
+import net.minecraft.client.renderer.state.level.LevelRenderState;
 import net.minecraft.util.context.ContextKey;
 import org.jspecify.annotations.Nullable;
 

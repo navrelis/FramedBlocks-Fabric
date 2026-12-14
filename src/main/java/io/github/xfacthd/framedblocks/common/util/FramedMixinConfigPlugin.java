@@ -52,8 +52,6 @@ public final class FramedMixinConfigPlugin implements IMixinConfigPlugin
     @Override
     public void postApply(String targetClassName, ClassNode targetClass, String mixinClassName, IMixinInfo mixinInfo) { }
 
-
-
     @SuppressWarnings({ "SameParameterValue", "unused" })
     private static boolean checkClassExists(String className)
     {

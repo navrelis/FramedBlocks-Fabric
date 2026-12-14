@@ -1,7 +1,7 @@
 package io.github.xfacthd.framedblocks.platform.client.event;
 
 import net.minecraft.client.DeltaTracker;
-import net.minecraft.client.renderer.state.LevelRenderState;
+import net.minecraft.client.renderer.state.level.LevelRenderState;
 
 /**
  * Stand-in for NeoForge's {@code ExtractLevelRenderStateEvent}: fired when the level render state is extracted.

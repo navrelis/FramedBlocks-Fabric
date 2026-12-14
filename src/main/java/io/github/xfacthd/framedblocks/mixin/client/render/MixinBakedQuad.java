@@ -3,7 +3,7 @@ package io.github.xfacthd.framedblocks.mixin.client.render;
 import io.github.xfacthd.framedblocks.platform.model.BakedColors;
 import io.github.xfacthd.framedblocks.platform.model.BakedNormals;
 import io.github.xfacthd.framedblocks.platform.model.BakedQuadExtension;
-import net.minecraft.client.renderer.block.model.BakedQuad;
+import net.minecraft.client.resources.model.geometry.BakedQuad;
 import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;

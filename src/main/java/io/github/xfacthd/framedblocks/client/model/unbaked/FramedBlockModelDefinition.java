@@ -12,9 +12,10 @@ import io.github.xfacthd.framedblocks.client.model.wrapping.StandaloneWrapperKey
 import io.github.xfacthd.framedblocks.platform.model.CustomBlockModelDefinition;
 import io.github.xfacthd.framedblocks.platform.model.CustomBlockModelDefinitions;
 import io.github.xfacthd.framedblocks.platform.model.FramedModelLoadingPlugin;
-import net.minecraft.client.renderer.block.model.BlockModelDefinition;
-import net.minecraft.client.renderer.block.model.BlockStateModel;
-import net.minecraft.client.renderer.block.model.SingleVariant;
+import net.minecraft.client.renderer.block.dispatch.BlockStateModelDispatcher;
+import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
+import net.minecraft.client.renderer.block.dispatch.SingleVariant;
+import io.github.xfacthd.framedblocks.common.data.StateCacheBuilder;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -26,14 +27,14 @@ import java.util.function.Function;
 import java.util.function.Supplier;
 
 public record FramedBlockModelDefinition(
-        Either<BlockModelDefinition, SingleVariant.Unbaked> baseModel,
+        Either<BlockStateModelDispatcher, SingleVariant.Unbaked> baseModel,
         Map<String, SingleVariant.Unbaked> auxModels,
         Optional<StandaloneWrapperKey<?>> wrapperKey
 ) implements CustomBlockModelDefinition
 {
     public static final MapCodec<FramedBlockModelDefinition> CODEC = RecordCodecBuilder.mapCodec(inst -> inst.group(
-            // Fabric: VANILLA_MAP_CODEC replaces NeoForge's BlockModelDefinition.VANILLA_CODEC (variants/multipart inline)
-            Codec.mapEither(CustomBlockModelDefinitions.VANILLA_MAP_CODEC, SingleVariant.Unbaked.CODEC.fieldOf("base_model"))
+            // Fabric: VANILLA_MAP_CODEC replaces NeoForge's BlockStateModelDispatcher.VANILLA_CODEC (variants/multipart inline)
+            Codec.mapEither(CustomBlockModelDefinitions.VANILLA_MAP_CODEC, SingleVariant.Unbaked.MAP_CODEC.fieldOf("base_model"))
                     .forGetter(FramedBlockModelDefinition::baseModel),
             Codec.unboundedMap(Codec.STRING, SingleVariant.Unbaked.CODEC)
                     .optionalFieldOf("aux_models", Map.of())
@@ -50,15 +51,14 @@ public record FramedBlockModelDefinition(
                 variant ->
                 {
                     BlockStateModel.UnbakedRoot variantRoot = variant.asRoot();
-                    return new IdentityHashMap<>(Maps.toMap(states.getPossibleStates(), state -> variantRoot));
+                    return new IdentityHashMap<>(Maps.toMap(states.getPossibleStates(), _ -> variantRoot));
                 }
         );
 
         // Fabric: initializes the state caches and fires the model wrapper registration if that didn't happen yet
         FramedModelLoadingPlugin.ensureWrappersRegistered();
         ModelWrappingHandler handler = getWrappingHandler(states.any().getBlock());
-        handler.reset();
-        models.replaceAll((state, model) -> handler.wrapBlockModel(state, model, auxModels));
+        handler.wrapAllBlockStateModels(models, auxModels);
 
         return models;
     }

@@ -1,7 +1,7 @@
 package io.github.xfacthd.framedblocks.platform.model;
 
 import com.mojang.serialization.MapCodec;
-import net.minecraft.client.renderer.block.model.BlockStateModel;
+import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;

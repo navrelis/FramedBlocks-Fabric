@@ -115,8 +115,9 @@ public final class ChunkBanTest
             state = FBContent.BLOCK_FRAMED_DOUBLE_SLAB.value().defaultBlockState();
         }
 
-        ChunkPos chunk = new ChunkPos(new BlockPos((int) player.getX(), (int) player.getY(), (int) player.getZ()));
-        int minY = player.level().getMinY();
+        ServerLevel level = ctx.getSource().getLevel();
+        ChunkPos chunk = ChunkPos.containing(new BlockPos((int) player.getX(), (int) player.getY(), (int) player.getZ()));
+        int minY = level.getMinY();
         startPos = placePos = SectionPos.of(chunk, SectionPos.blockToSectionCoord(minY)).origin().above();
         dimension = player.level().dimension();
         resultMsgConsumer = msg -> ctx.getSource().sendSuccess(() -> msg, true);
@@ -130,6 +131,10 @@ public final class ChunkBanTest
     {
         if (dimension != null && level.dimension() == dimension)
         {
+            Objects.requireNonNull(state);
+            Objects.requireNonNull(startPos);
+            Objects.requireNonNull(placePos);
+
             for (int i = 0; i < 16; i++)
             {
                 BlockPos pos = placePos.east(i);
@@ -168,8 +173,6 @@ public final class ChunkBanTest
             }
         }
     }
-
-
 
     private ChunkBanTest() { }
 }

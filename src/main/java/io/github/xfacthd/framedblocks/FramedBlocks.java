@@ -14,8 +14,10 @@ import io.github.xfacthd.framedblocks.common.crafting.saw.FramingSawRecipeCache;
 import io.github.xfacthd.framedblocks.common.data.BlueprintBehaviours;
 import io.github.xfacthd.framedblocks.common.data.DataMapsSetup;
 import io.github.xfacthd.framedblocks.common.data.FramedRegistries;
+import io.github.xfacthd.framedblocks.common.data.NullCullPredicates;
 import io.github.xfacthd.framedblocks.common.data.StateCacheBuilder;
 import io.github.xfacthd.framedblocks.common.data.camo.CamoContainerFactories;
+import io.github.xfacthd.framedblocks.common.data.camo.block.rotator.BlockCamoRotators;
 import io.github.xfacthd.framedblocks.common.data.conpreds.ConnectionPredicates;
 import io.github.xfacthd.framedblocks.common.data.cullupdate.CullingUpdateTracker;
 import io.github.xfacthd.framedblocks.common.data.dynreg.DynamicRegistrySetup;
@@ -96,7 +98,7 @@ public final class FramedBlocks implements ModInitializer
         extendPoiTypes();
 
         ServerBlockEntityEvents.BLOCK_ENTITY_LOAD.register(FramedBlocks::onBlockEntityLoad);
-        ServerTickEvents.START_WORLD_TICK.register(FreshBlockEntityQueue::drain);
+        ServerTickEvents.START_LEVEL_TICK.register(FreshBlockEntityQueue::drain);
         ServerLifecycleEvents.SERVER_STOPPED.register(server -> FreshBlockEntityQueue.clear(false));
         if (Platform.isClient())
         {
@@ -106,7 +108,7 @@ public final class FramedBlocks implements ModInitializer
         AttackBlockCallback.EVENT.register(EventHandler::onBlockLeftClick);
         ServerLifecycleEvents.SERVER_STOPPED.register(EventHandler::onServerShutdown);
         ServerLifecycleEvents.SERVER_STOPPED.register(CullingUpdateTracker::onServerShutdown);
-        ServerTickEvents.START_WORLD_TICK.register(CullingUpdateTracker::onServerLevelTick);
+        ServerTickEvents.START_LEVEL_TICK.register(CullingUpdateTracker::onServerLevelTick);
         FramingSawRecipeCache.init();
 
         if (!Utils.PRODUCTION)
@@ -122,6 +124,7 @@ public final class FramedBlocks implements ModInitializer
         SideSkipPredicates.PREDICATES.initialize();
         ConnectionPredicates.PREDICATES.initialize();
         BlockOverlayPredicates.PREDICATES.initialize();
+        NullCullPredicates.PREDICATES.initialize();
 
         CompatHandler.init();
 

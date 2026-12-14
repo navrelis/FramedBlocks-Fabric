@@ -152,12 +152,6 @@ final class CamoResolvingLevelReader implements LevelReader
     }
 
     @Override
-    public float getShade(Direction side, boolean shade)
-    {
-        return wrapped.getShade(side, shade);
-    }
-
-    @Override
     public LevelLightEngine getLightEngine()
     {
         return wrapped.getLightEngine();

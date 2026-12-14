@@ -1,8 +1,8 @@
 {
   "type": "framedblocks_fabric:rotate_shape",
   "block": "framedblocks_fabric:framed_vertical_double_stairs",
+  "category": "building",
   "result": {
-    "count": 1,
     "id": "framedblocks_fabric:framed_double_stairs"
   },
   "tool": "#c:tools/wrench"

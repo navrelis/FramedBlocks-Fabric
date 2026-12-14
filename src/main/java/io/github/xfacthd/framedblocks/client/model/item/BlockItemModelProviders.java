@@ -17,7 +17,5 @@ public final class BlockItemModelProviders
         ModEvents.post(new RegisterBlockItemModelProvidersEvent(MODEL_PROVIDERS::put));
     }
 
-
-
     private BlockItemModelProviders() { }
 }

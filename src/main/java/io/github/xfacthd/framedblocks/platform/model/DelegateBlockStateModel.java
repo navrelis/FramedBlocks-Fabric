@@ -1,14 +1,15 @@
 package io.github.xfacthd.framedblocks.platform.model;
 
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
-import net.fabricmc.fabric.api.renderer.v1.mesh.QuadEmitter;
-import net.minecraft.client.renderer.block.model.BlockModelPart;
-import net.minecraft.client.renderer.block.model.BlockStateModel;
-import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadEmitter;
+import net.minecraft.client.renderer.block.dispatch.BlockStateModelPart;
+import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
+import net.minecraft.client.resources.model.geometry.BakedQuad;
+import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.level.BlockAndTintGetter;
+import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jspecify.annotations.Nullable;
 
@@ -39,21 +40,21 @@ public abstract class DelegateBlockStateModel implements BlockStateModel
     }
 
     @Override
-    public void collectParts(RandomSource random, List<BlockModelPart> parts)
+    public void collectParts(RandomSource random, List<BlockStateModelPart> parts)
     {
         delegate.collectParts(random, parts);
     }
 
     @Override
-    public TextureAtlasSprite particleIcon()
+    public Material.Baked particleMaterial()
     {
-        return delegate.particleIcon();
+        return delegate.particleMaterial();
     }
 
     /**
      * Context-aware variant of {@link #collectParts(RandomSource, List)}
      */
-    public void collectParts(BlockAndTintGetter level, BlockPos pos, BlockState state, RandomSource random, List<BlockModelPart> parts)
+    public void collectParts(BlockAndTintGetter level, BlockPos pos, BlockState state, RandomSource random, List<BlockStateModelPart> parts)
     {
         ModelHelper.collectParts(delegate, level, pos, state, random, parts);
     }
@@ -61,14 +62,14 @@ public abstract class DelegateBlockStateModel implements BlockStateModel
     /**
      * Context-aware variant of {@link #particleIcon()}
      */
-    public TextureAtlasSprite particleIcon(BlockAndTintGetter level, BlockPos pos, BlockState state)
+    public Material.Baked particleMaterial(BlockAndTintGetter level, BlockPos pos, BlockState state)
     {
-        return ModelHelper.particleIcon(delegate, level, pos, state);
+        return ModelHelper.particleMaterial(delegate, level, pos, state);
     }
 
-    public List<BlockModelPart> collectParts(BlockAndTintGetter level, BlockPos pos, BlockState state, RandomSource random)
+    public List<BlockStateModelPart> collectParts(BlockAndTintGetter level, BlockPos pos, BlockState state, RandomSource random)
     {
-        List<BlockModelPart> parts = new ObjectArrayList<>();
+        List<BlockStateModelPart> parts = new ObjectArrayList<>();
         collectParts(level, pos, state, random, parts);
         return parts;
     }
@@ -87,9 +88,9 @@ public abstract class DelegateBlockStateModel implements BlockStateModel
             Predicate<@Nullable Direction> cullTest
     )
     {
-        List<BlockModelPart> parts = new ObjectArrayList<>();
+        List<BlockStateModelPart> parts = new ObjectArrayList<>();
         collectParts(level, pos, state, random, parts);
-        ModelHelper.emitParts(parts, state, emitter, cullTest);
+        ModelHelper.emitParts(parts, emitter, cullTest);
     }
 
     /**
@@ -104,9 +105,26 @@ public abstract class DelegateBlockStateModel implements BlockStateModel
         return null;
     }
 
-    @Override
-    public TextureAtlasSprite particleSprite(BlockAndTintGetter level, BlockPos pos, BlockState state)
+    /**
+     * Replacement for NeoForge's {@code BlockStateModel#materialFlags(BlockAndTintGetter, BlockPos, BlockState)}
+     */
+    @BakedQuad.MaterialFlags
+    public int materialFlags(BlockAndTintGetter level, BlockPos pos, BlockState state)
     {
-        return particleIcon(level, pos, state);
+        return ModelHelper.materialFlags(delegate, level, pos, state);
+    }
+
+    @Override
+    @BakedQuad.MaterialFlags
+    public int materialFlags()
+    {
+        return delegate.materialFlags();
+    }
+
+    @Override
+    @BakedQuad.MaterialFlags
+    public int materialFlags(BlockAndTintGetter level, BlockPos pos, BlockState state, RandomSource random)
+    {
+        return materialFlags(level, pos, state);
     }
 }

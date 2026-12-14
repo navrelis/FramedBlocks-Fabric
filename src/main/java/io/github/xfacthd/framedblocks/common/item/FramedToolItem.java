@@ -4,9 +4,12 @@ import io.github.xfacthd.framedblocks.common.data.FramedToolType;
 import io.github.xfacthd.framedblocks.platform.util.ItemAbility;
 import io.github.xfacthd.framedblocks.platform.util.ItemAbilityProvider;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemInstance;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.level.LevelReader;
 
 public class FramedToolItem extends Item implements ItemAbilityProvider
@@ -20,9 +23,16 @@ public class FramedToolItem extends Item implements ItemAbilityProvider
     }
 
     @Override
-    public ItemStack getRecipeRemainder(ItemStack stack)
+    public ItemStackTemplate getCraftingRemainder(ItemInstance inst)
     {
-        return stack.copyWithCount(1);
+        // TODO: this sucks, the parameter should probably just be a stack instead of the super-interface
+        DataComponentPatch patch = switch (inst)
+        {
+            case ItemStack stack -> stack.getComponentsPatch();
+            case ItemStackTemplate template -> template.components();
+            default -> DataComponentPatch.EMPTY;
+        };
+        return new ItemStackTemplate(inst.typeHolder(), 1, patch);
     }
 
     /**
@@ -51,7 +61,7 @@ public class FramedToolItem extends Item implements ItemAbilityProvider
     }
 
     @Override
-    public boolean canPerformAction(ItemStack stack, ItemAbility ability)
+    public boolean canPerformAction(ItemInstance stack, ItemAbility ability)
     {
         return type.hasAbility() && ability == type.getAbility();
     }

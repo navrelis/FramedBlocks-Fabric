@@ -11,7 +11,7 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.MapLike;
 import com.mojang.serialization.RecordBuilder;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.minecraft.client.renderer.block.model.BlockModelDefinition;
+import net.minecraft.client.renderer.block.dispatch.BlockStateModelDispatcher;
 import net.minecraft.resources.Identifier;
 import org.jspecify.annotations.Nullable;
 
@@ -22,10 +22,10 @@ import java.util.Optional;
  * <p>
  * A blockstate file whose root object contains {@link #TYPE_KEY} with a registered type id is decoded with that type's
  * codec instead of the vanilla one. The result is carried through the vanilla blockstate loader inside an otherwise
- * empty {@link BlockModelDefinition} (see {@link #wrap(CustomBlockModelDefinition)}), whose
- * {@link BlockModelDefinition#instantiate} is redirected to the custom definition by
+ * empty {@link BlockStateModelDispatcher} (see {@link #wrap(CustomBlockModelDefinition)}), whose
+ * {@link BlockStateModelDispatcher#instantiate} is redirected to the custom definition by
  * {@code mixin.client.render.MixinBlockModelDefinition}, which also installs {@link #wrapCodec(Codec)} as
- * {@link BlockModelDefinition#CODEC}.
+ * {@link BlockStateModelDispatcher#CODEC}.
  * <p>
  * Owner: N-B1
  */
@@ -37,12 +37,12 @@ public final class CustomBlockModelDefinitions
     public static final String TYPE_KEY = "neoforge:definition_type";
     /**
      * Map codec of the vanilla definition format ({@code variants} and/or {@code multipart} in the same object),
-     * equivalent of NeoForge's {@code BlockModelDefinition.VANILLA_CODEC}
+     * equivalent of NeoForge's {@code BlockStateModelDispatcher.VANILLA_CODEC}
      */
-    public static final MapCodec<BlockModelDefinition> VANILLA_MAP_CODEC = RecordCodecBuilder.<BlockModelDefinition>mapCodec(inst -> inst.group(
-            BlockModelDefinition.SimpleModelSelectors.CODEC.optionalFieldOf("variants").forGetter(BlockModelDefinition::simpleModels),
-            BlockModelDefinition.MultiPartDefinition.CODEC.optionalFieldOf("multipart").forGetter(BlockModelDefinition::multiPart)
-    ).apply(inst, BlockModelDefinition::new)).validate(def -> def.simpleModels().isEmpty() && def.multiPart().isEmpty()
+    public static final MapCodec<BlockStateModelDispatcher> VANILLA_MAP_CODEC = RecordCodecBuilder.<BlockStateModelDispatcher>mapCodec(inst -> inst.group(
+            BlockStateModelDispatcher.SimpleModelSelectors.CODEC.optionalFieldOf("variants").forGetter(BlockStateModelDispatcher::simpleModels),
+            BlockStateModelDispatcher.MultiPartDefinition.CODEC.optionalFieldOf("multipart").forGetter(BlockStateModelDispatcher::multiPart)
+    ).apply(inst, BlockStateModelDispatcher::new)).validate(def -> def.simpleModels().isEmpty() && def.multiPart().isEmpty()
             ? DataResult.error(() -> "Neither 'variants' nor 'multipart' found")
             : DataResult.success(def)
     );
@@ -61,13 +61,13 @@ public final class CustomBlockModelDefinitions
 
     /**
      * {@return a vanilla definition carrying the given custom definition} The vanilla definition instantiates the
-     * custom one, see {@link BlockModelDefinition#instantiate}. Replacement for NeoForge's
-     * {@code new BlockModelDefinition(CustomBlockModelDefinition)}
+     * custom one, see {@link BlockStateModelDispatcher#instantiate}. Replacement for NeoForge's
+     * {@code new BlockStateModelDispatcher(CustomBlockModelDefinition)}
      */
-    public static BlockModelDefinition wrap(CustomBlockModelDefinition custom)
+    public static BlockStateModelDispatcher wrap(CustomBlockModelDefinition custom)
     {
-        BlockModelDefinition definition = new BlockModelDefinition(Optional.empty(), Optional.empty());
-        ((BlockModelDefinitionExtension) (Object) definition).framedblocks$setCustomDefinition(custom);
+        BlockStateModelDispatcher definition = new BlockStateModelDispatcher(Optional.empty(), Optional.empty());
+        ((BlockStateModelDispatcherExtension) (Object) definition).framedblocks$setCustomDefinition(custom);
         return definition;
     }
 
@@ -75,21 +75,21 @@ public final class CustomBlockModelDefinitions
      * {@return the custom definition carried by the given vanilla definition or {@code null} if it is a plain vanilla one}
      */
     @Nullable
-    public static CustomBlockModelDefinition getCustom(BlockModelDefinition definition)
+    public static CustomBlockModelDefinition getCustom(BlockStateModelDispatcher definition)
     {
-        return ((BlockModelDefinitionExtension) (Object) definition).framedblocks$getCustomDefinition();
+        return ((BlockStateModelDispatcherExtension) (Object) definition).framedblocks$getCustomDefinition();
     }
 
     /**
      * Wraps the vanilla blockstate definition codec with a dispatch on {@link #TYPE_KEY}. Unknown types fall through
      * to the vanilla codec
      */
-    public static Codec<BlockModelDefinition> wrapCodec(Codec<BlockModelDefinition> vanillaCodec)
+    public static Codec<BlockStateModelDispatcher> wrapCodec(Codec<BlockStateModelDispatcher> vanillaCodec)
     {
         return new Codec<>()
         {
             @Override
-            public <T> DataResult<Pair<BlockModelDefinition, T>> decode(DynamicOps<T> ops, T input)
+            public <T> DataResult<Pair<BlockStateModelDispatcher, T>> decode(DynamicOps<T> ops, T input)
             {
                 DataResult<MapLike<T>> mapResult = ops.getMap(input);
                 if (mapResult.isSuccess())
@@ -110,7 +110,7 @@ public final class CustomBlockModelDefinitions
             }
 
             @Override
-            public <T> DataResult<T> encode(BlockModelDefinition definition, DynamicOps<T> ops, T prefix)
+            public <T> DataResult<T> encode(BlockStateModelDispatcher definition, DynamicOps<T> ops, T prefix)
             {
                 CustomBlockModelDefinition custom = getCustom(definition);
                 if (custom == null)

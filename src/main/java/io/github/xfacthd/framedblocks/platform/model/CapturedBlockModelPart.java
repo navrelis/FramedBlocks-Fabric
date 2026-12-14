@@ -1,10 +1,8 @@
 package io.github.xfacthd.framedblocks.platform.model;
 
-import io.github.xfacthd.framedblocks.api.model.ExtendedBlockModelPart;
-import net.minecraft.client.renderer.ItemBlockRenderTypes;
-import net.minecraft.client.renderer.block.model.BakedQuad;
-import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
-import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import io.github.xfacthd.framedblocks.api.model.ExtendedBlockStateModelPart;
+import net.minecraft.client.resources.model.geometry.BakedQuad;
+import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.core.Direction;
 import net.minecraft.util.TriState;
 import net.minecraft.world.level.block.state.BlockState;
@@ -16,7 +14,7 @@ import java.util.List;
  * Model part built from the quads a model or model part emitted through the Fabric Renderer API into a mesh (see
  * {@link ModelHelper#collectParts(net.minecraft.client.renderer.block.model.BlockStateModel, net.minecraft.world.level.BlockAndTintGetter, net.minecraft.core.BlockPos, BlockState, net.minecraft.util.RandomSource, List)}).
  * All quads of one part share the render layer, the ambient occlusion mode and the emissive flag they were emitted
- * with. FRAPI emission goes through {@link ExtendedBlockModelPart#emitQuads}
+ * with. FRAPI emission goes through {@link ExtendedBlockStateModelPart#emitQuads}
  * <p>
  * Owner: N-B1
  *
@@ -28,9 +26,8 @@ import java.util.List;
 public record CapturedBlockModelPart(
         List<BakedQuad>[] quads,
         TriState ambientOcclusion,
-        TextureAtlasSprite particleIcon,
-        @Nullable ChunkSectionLayer layer
-) implements ExtendedBlockModelPart, FixedLayerModelPart
+        Material.Baked particleMaterial
+) implements ExtendedBlockStateModelPart
 {
     @Override
     public List<BakedQuad> getQuads(@Nullable Direction side)
@@ -45,16 +42,18 @@ public record CapturedBlockModelPart(
     }
 
     @Override
-    public ChunkSectionLayer getRenderType(BlockState state)
+    @BakedQuad.MaterialFlags
+    public int materialFlags()
     {
-        return layer != null ? layer : ItemBlockRenderTypes.getChunkRenderType(state);
-    }
-
-    @Override
-    @Nullable
-    public ChunkSectionLayer fixedRenderLayer()
-    {
-        return layer;
+        int flags = 0;
+        for (List<BakedQuad> list : quads)
+        {
+            for (BakedQuad quad : list)
+            {
+                flags |= quad.materialInfo().flags();
+            }
+        }
+        return flags;
     }
 
     @Override

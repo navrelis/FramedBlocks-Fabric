@@ -3,7 +3,6 @@ package io.github.xfacthd.framedblocks.common.compat.diagonalblocks;
 import fuzs.diagonalblocks.api.v2.block.type.DiagonalBlockType;
 import fuzs.diagonalblocks.api.v2.block.type.DiagonalBlockTypes;
 import io.github.xfacthd.framedblocks.FramedBlocks;
-import io.github.xfacthd.framedblocks.api.block.render.FramedBlockColor;
 import io.github.xfacthd.framedblocks.api.block.render.FramedClientBlockExtensions;
 import io.github.xfacthd.framedblocks.api.model.wrapping.RegisterModelWrappersEvent;
 import io.github.xfacthd.framedblocks.api.model.wrapping.WrapHelper;
@@ -25,6 +24,10 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModList;
+import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
+import net.neoforged.neoforge.event.BlockEntityTypeAddBlocksEvent;
 
 import java.util.Optional;
 
@@ -102,12 +105,21 @@ public final class DiagonalBlocksCompat
         {
             // FBContent must not be touched here, its static initializer registers the blocks
             DiagonalBlockTypes.FENCE.registerBlockFactory(
+<<<<<<< HEAD
                     Utils.id(BlockType.FRAMED_FENCE.getName()),
                     block -> FramedDiagonalFenceBlock::new
             );
             DiagonalBlockTypes.WINDOW.registerBlockFactory(
                     Utils.id(BlockType.FRAMED_PANE.getName()),
                     block -> FramedDiagonalGlassPaneBlock::new
+=======
+                    Utils.getKeyOrThrow(FBContent.BLOCK_FRAMED_FENCE).identifier(),
+                    _ -> FramedDiagonalFenceBlock::new
+            );
+            DiagonalBlockTypes.WINDOW.registerBlockFactory(
+                    Utils.getKeyOrThrow(FBContent.BLOCK_FRAMED_PANE).identifier(),
+                    _ -> FramedDiagonalGlassPaneBlock::new
+>>>>>>> 6926a7b5a (Initial 26.1 update)
             );
             DiagonalBlockTypes.WINDOW.disableBlockFactory(Utils.id(BlockType.FRAMED_BARS.getName()));
             DiagonalBlockTypes.WALL.disableBlockFactory(Utils.id(BlockType.FRAMED_WALL.getName()));
@@ -165,16 +177,22 @@ public final class DiagonalBlocksCompat
     {
         public static void init()
         {
+<<<<<<< HEAD
             ModEvents.addListener(RegisterModelWrappersEvent.class, GuardedClientAccess::onRegisterModelWrappers);
             ClientLifecycleEvents.CLIENT_STARTED.register(client -> registerBlockColorsAndEffects());
+=======
+            modBus.addListener(GuardedClientAccess::onRegisterModelWrappers);
+            modBus.addListener(GuardedClientAccess::onRegisterClientExtensions);
+>>>>>>> 6926a7b5a (Initial 26.1 update)
         }
 
         private static void onRegisterModelWrappers(RegisterModelWrappersEvent event)
         {
             GuardedAccess.getBlock(DiagonalBlockTypes.FENCE, FBContent.BLOCK_FRAMED_FENCE).ifPresent(
-                    holder -> WrapHelper.wrap(holder, FramedDiagonalFenceGeometry::new, WrapHelper.IGNORE_WATERLOGGED_LOCK)
+                    holder -> WrapHelper.wrap(holder, FramedDiagonalFenceGeometry::new, WrapHelper.DEFAULT_MERGER)
             );
             GuardedAccess.getBlock(DiagonalBlockTypes.WINDOW, FBContent.BLOCK_FRAMED_PANE).ifPresent(
+<<<<<<< HEAD
                     holder -> WrapHelper.wrap(holder, FramedDiagonalPaneGeometry::new, WrapHelper.IGNORE_WATERLOGGED_LOCK)
             );
         }
@@ -191,6 +209,20 @@ public final class DiagonalBlocksCompat
                 ColorProviderRegistry.BLOCK.register(FramedBlockColor.INSTANCE, holder.value());
                 ClientBlockEffects.register(FramedClientBlockExtensions.INSTANCE, holder.value());
             });
+=======
+                    holder -> WrapHelper.wrap(holder, FramedDiagonalPaneGeometry::new, WrapHelper.DEFAULT_MERGER)
+            );
+        }
+
+        private static void onRegisterClientExtensions(RegisterClientExtensionsEvent event)
+        {
+            GuardedAccess.getBlock(DiagonalBlockTypes.FENCE, FBContent.BLOCK_FRAMED_FENCE).ifPresent(
+                    holder -> event.registerBlock(FramedClientBlockExtensions.INSTANCE, holder.value())
+            );
+            GuardedAccess.getBlock(DiagonalBlockTypes.WINDOW, FBContent.BLOCK_FRAMED_PANE).ifPresent(
+                    holder -> event.registerBlock(FramedClientBlockExtensions.INSTANCE, holder.value())
+            );
+>>>>>>> 6926a7b5a (Initial 26.1 update)
         }
     }
 

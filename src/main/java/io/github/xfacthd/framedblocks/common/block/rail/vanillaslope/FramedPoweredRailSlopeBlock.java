@@ -67,6 +67,7 @@ public class FramedPoweredRailSlopeBlock<BE extends FramedBlockEntity> extends P
         // the kind is stored here and queried through IPoweredRailBlock by the rail and minecart mixins
         super(IFramedBlock.applyDefaultProperties(props, type));
         this.type = type;
+        super(IFramedBlock.applyDefaultProperties(props, type), isPoweredRail);
         this.shapes = ShapeLookup.of(this);
         this.beFactory = beFactory;
         this.poweredRail = isPoweredRail;
@@ -77,11 +78,8 @@ public class FramedPoweredRailSlopeBlock<BE extends FramedBlockEntity> extends P
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder)
     {
-        BlockUtils.addRequiredProperties(builder);
-        builder.add(
-                PropertyHolder.ASCENDING_RAIL_SHAPE, BlockStateProperties.POWERED, BlockStateProperties.WATERLOGGED,
-                FramedProperties.SOLID, FramedProperties.ALT_SLOPE
-        );
+        BlockUtils.addStandardProperties(this, builder);
+        builder.add(PropertyHolder.ASCENDING_RAIL_SHAPE, BlockStateProperties.POWERED);
     }
 
     @Override
@@ -297,8 +295,6 @@ public class FramedPoweredRailSlopeBlock<BE extends FramedBlockEntity> extends P
     {
         return getItemModelSource();
     }
-
-
 
     public static FramedPoweredRailSlopeBlock<FramedBlockEntity> powered(Properties props)
     {

@@ -37,7 +37,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.BlockAndTintGetter;
+import net.minecraft.world.level.BlockAndLightGetter;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.EmptyBlockGetter;
 import net.minecraft.world.level.Explosion;
@@ -68,6 +68,9 @@ public interface IFramedBlock extends EntityBlock, FabricBlock
     String CAMO_LABEL_MULTI = Utils.translationKey("desc", "block.stored_camo_multi");
     Identifier DYNAMIC_DROPS = Utils.id("dynamic_drops");
 
+    /**
+     * @implNote The value returned by this method must either be constant or originate from a field that is initialized before super
+     */
     IBlockType getBlockType();
 
     static Block.Properties applyDefaultProperties(BlockBehaviour.Properties props, IBlockType type)
@@ -217,7 +220,7 @@ public interface IFramedBlock extends EntityBlock, FabricBlock
     @Override
     default BlockState getAppearance(
             BlockState state,
-            BlockAndTintGetter level,
+            BlockAndLightGetter level,
             BlockPos pos,
             Direction side,
             @Nullable BlockState queryState,
@@ -377,8 +380,7 @@ public interface IFramedBlock extends EntityBlock, FabricBlock
 
     default boolean useCamoOcclusionShapeForLightOcclusion(BlockState state)
     {
-        //noinspection ConstantValue
-        if (getBlockType() != null && !getBlockType().canOccludeWithSolidCamo())
+        if (!getBlockType().canOccludeWithSolidCamo())
         {
             return false;
         }
@@ -548,7 +550,8 @@ public interface IFramedBlock extends EntityBlock, FabricBlock
         return TriState.DEFAULT;
     }
 
-    default boolean shouldDisplayFluidOverlay(BlockState state, BlockAndTintGetter level, BlockPos pos, FluidState fluid)
+    @Override
+    default boolean shouldDisplayFluidOverlay(BlockState state, BlockAndLightGetter level, BlockPos pos, FluidState fluid)
     {
         if (!getBlockType().canOccludeWithSolidCamo())
         {
@@ -589,6 +592,7 @@ public interface IFramedBlock extends EntityBlock, FabricBlock
         return false;
     }
 
+    /// Create a new [BlockEntity] for this block. BEs returned from this method must implement [IFramedBlockEntity]
     @Override
     BlockEntity newBlockEntity(BlockPos pos, BlockState state);
 

@@ -1,37 +1,36 @@
 package io.github.xfacthd.framedblocks.platform.model;
 
-import io.github.xfacthd.framedblocks.api.model.ExtendedBlockModelPart;
+import io.github.xfacthd.framedblocks.api.model.ExtendedBlockStateModelPart;
 import io.github.xfacthd.framedblocks.mixin.client.render.AccessorWrapperBlockStateModel;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import net.fabricmc.fabric.api.client.model.loading.v1.wrapper.WrapperBlockStateModel;
-import net.fabricmc.fabric.api.renderer.v1.Renderer;
-import net.fabricmc.fabric.api.renderer.v1.mesh.MutableMesh;
-import net.fabricmc.fabric.api.renderer.v1.mesh.QuadAtlas;
-import net.fabricmc.fabric.api.renderer.v1.mesh.QuadEmitter;
-import net.fabricmc.fabric.api.renderer.v1.mesh.QuadView;
-import net.fabricmc.fabric.api.renderer.v1.mesh.ShadeMode;
-import net.fabricmc.fabric.api.renderer.v1.model.FabricBlockModelPart;
-import net.fabricmc.fabric.api.renderer.v1.model.FabricBlockStateModel;
-import net.fabricmc.fabric.api.renderer.v1.model.MeshBakedGeometry;
-import net.fabricmc.fabric.api.renderer.v1.model.SpriteFinder;
+import net.fabricmc.fabric.api.client.renderer.v1.Renderer;
+import net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableMesh;
+import net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadAtlas;
+import net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadEmitter;
+import net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadView;
+import net.fabricmc.fabric.api.client.renderer.v1.mesh.ShadeMode;
+import net.fabricmc.fabric.api.client.renderer.v1.model.FabricBlockStateModelPart;
+import net.fabricmc.fabric.api.client.renderer.v1.model.FabricBlockStateModel;
+import net.fabricmc.fabric.api.client.renderer.v1.model.MeshQuadCollection;
+import net.fabricmc.fabric.api.client.renderer.v1.sprite.SpriteFinder;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.ItemBlockRenderTypes;
-import net.minecraft.client.renderer.block.model.BakedQuad;
-import net.minecraft.client.renderer.block.model.BlockModelPart;
-import net.minecraft.client.renderer.block.model.BlockStateModel;
-import net.minecraft.client.renderer.block.model.SimpleModelWrapper;
-import net.minecraft.client.renderer.block.model.SingleVariant;
-import net.minecraft.client.renderer.block.model.multipart.MultiPartModel;
-import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
+import net.minecraft.client.resources.model.geometry.BakedQuad;
+import net.minecraft.client.renderer.block.dispatch.BlockStateModelPart;
+import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
+import net.minecraft.client.resources.model.SimpleModelWrapper;
+import net.minecraft.client.renderer.block.dispatch.SingleVariant;
+import net.minecraft.client.renderer.block.dispatch.multipart.MultiPartModel;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.ModelManager;
-import net.minecraft.client.resources.model.WeightedVariants;
+import net.minecraft.client.resources.model.sprite.Material;
+import net.minecraft.client.renderer.block.dispatch.WeightedVariants;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.data.AtlasIds;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.TriState;
-import net.minecraft.world.level.BlockAndTintGetter;
+import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.world.level.block.state.BlockState;
 import org.joml.Vector3fc;
 import org.jspecify.annotations.Nullable;
@@ -48,18 +47,18 @@ import java.util.function.Predicate;
 
 /**
  * Static replacements for the methods NeoForge added to the vanilla {@link BlockStateModel} and
- * {@link BlockModelPart} interfaces and the bridge between FramedBlocks' {@link BakedQuad} based model pipeline and the
+ * {@link BlockStateModelPart} interfaces and the bridge between FramedBlocks' {@link BakedQuad} based model pipeline and the
  * Fabric Renderer API (FRAPI).
  * <ul>
  *     <li>Part collection ({@link #collectParts(BlockStateModel, BlockAndTintGetter, BlockPos, BlockState, RandomSource, List)}):
  *     own models ({@link DelegateBlockStateModel}) get the level context, vanilla models are asked for their parts
  *     directly and models which only produce geometry through
  *     {@link FabricBlockStateModel#emitQuads(QuadEmitter, BlockAndTintGetter, BlockPos, BlockState, RandomSource, Predicate)}
- *     (connected textures mods, other FRAPI models, vanilla parts holding a {@link MeshBakedGeometry}) are captured
+ *     (connected textures mods, other FRAPI models, vanilla parts holding a {@link MeshQuadCollection}) are captured
  *     through a mesh and converted back to {@link BakedQuad}s, grouped into one {@link CapturedBlockModelPart} per
- *     (render layer, AO mode, emissive flag)</li>
- *     <li>Emission ({@link #emitPart(BlockModelPart, BlockState, QuadEmitter, Predicate)}): writes the quads of a part into
- *     a FRAPI emitter with the part's render layer and AO mode, the per-quad AO flag, tint, emissive flag, cull face
+ *     (AO mode, emissive flag)</li>
+ *     <li>Emission ({@link #emitPart(BlockStateModelPart, QuadEmitter, Predicate)}): writes the quads of a part into
+ *     a FRAPI emitter with the part's AO mode, the per-quad AO flag, tint, emissive flag, cull face
  *     and the explicit normals/colors carried by the quads</li>
  * </ul>
  * <p>
@@ -99,12 +98,12 @@ public final class ModelHelper
         @Override
         protected Boolean computeValue(Class<?> type)
         {
-            if (ExtendedBlockModelPart.class.isAssignableFrom(type) || type == SimpleModelWrapper.class)
+            if (ExtendedBlockStateModelPart.class.isAssignableFrom(type) || type == SimpleModelWrapper.class)
             {
                 return false;
             }
             Class<?> declaring = getDeclaringClass(type, "emitQuads", QuadEmitter.class, Predicate.class);
-            return declaring != null && declaring != FabricBlockModelPart.class;
+            return declaring != null && declaring != FabricBlockStateModelPart.class;
         }
     };
     private static final ThreadLocal<ArrayDeque<MutableMesh>> MESH_POOL = ThreadLocal.withInitial(ArrayDeque::new);
@@ -113,7 +112,7 @@ public final class ModelHelper
      * Replacement for NeoForge's {@code BlockStateModel#collectParts(BlockAndTintGetter, BlockPos, BlockState, RandomSource, List)}
      */
     public static void collectParts(
-            BlockStateModel model, BlockAndTintGetter level, BlockPos pos, BlockState state, RandomSource random, List<BlockModelPart> parts
+            BlockStateModel model, BlockAndTintGetter level, BlockPos pos, BlockState state, RandomSource random, List<BlockStateModelPart> parts
     )
     {
         model = unwrapPassthrough(model);
@@ -143,25 +142,34 @@ public final class ModelHelper
     /**
      * Replacement for NeoForge's {@code BlockStateModel#collectParts(BlockAndTintGetter, BlockPos, BlockState, RandomSource)}
      */
-    public static List<BlockModelPart> collectParts(
+    public static List<BlockStateModelPart> collectParts(
             BlockStateModel model, BlockAndTintGetter level, BlockPos pos, BlockState state, RandomSource random
     )
     {
-        List<BlockModelPart> parts = new ObjectArrayList<>();
+        List<BlockStateModelPart> parts = new ObjectArrayList<>();
         collectParts(model, level, pos, state, random, parts);
         return parts;
     }
 
     /**
-     * Replacement for NeoForge's {@code BlockStateModel#particleIcon(BlockAndTintGetter, BlockPos, BlockState)}
+     * Replacement for NeoForge's {@code BlockStateModel#particleMaterial(BlockAndTintGetter, BlockPos, BlockState)}
      */
-    public static TextureAtlasSprite particleIcon(BlockStateModel model, BlockAndTintGetter level, BlockPos pos, BlockState state)
+    public static Material.Baked particleMaterial(BlockStateModel model, BlockAndTintGetter level, BlockPos pos, BlockState state)
     {
         if (model instanceof DelegateBlockStateModel delegating)
         {
-            return delegating.particleIcon(level, pos, state);
+            return delegating.particleMaterial(level, pos, state);
         }
-        return model.particleSprite(level, pos, state);
+        return model.particleMaterial(level, pos, state);
+    }
+
+    /**
+     * Replacement for NeoForge's {@code BlockStateModel#materialFlags(BlockAndTintGetter, BlockPos, BlockState)}
+     */
+    @BakedQuad.MaterialFlags
+    public static int materialFlags(BlockStateModel model, BlockAndTintGetter level, BlockPos pos, BlockState state)
+    {
+        return model.materialFlags(level, pos, state, RandomSource.create(state.getSeed(pos)));
     }
 
     /**
@@ -174,23 +182,11 @@ public final class ModelHelper
     }
 
     /**
-     * Replacement for NeoForge's {@code BlockModelPart#getRenderType(BlockState)}
+     * Replacement for NeoForge's {@code BlockStateModelPart#ambientOcclusion()}
      */
-    public static ChunkSectionLayer getRenderType(BlockModelPart part, BlockState state)
+    public static TriState ambientOcclusion(BlockStateModelPart part)
     {
-        if (part instanceof ExtendedBlockModelPart extended)
-        {
-            return extended.getRenderType(state);
-        }
-        return ItemBlockRenderTypes.getChunkRenderType(state);
-    }
-
-    /**
-     * Replacement for NeoForge's {@code BlockModelPart#ambientOcclusion()}
-     */
-    public static TriState ambientOcclusion(BlockModelPart part)
-    {
-        if (part instanceof ExtendedBlockModelPart extended)
+        if (part instanceof ExtendedBlockStateModelPart extended)
         {
             return extended.ambientOcclusion();
         }
@@ -199,7 +195,7 @@ public final class ModelHelper
 
     /**
      * Unwraps all Fabric {@link WrapperBlockStateModel}s around the given model, for {@code instanceof} checks against
-     * own model classes (e.g. {@code AbstractFramedBlockModel}) when other mods wrap block models. Do not render the
+     * own model classes (e.g. {@code AbstractFramedBlockStateModel}) when other mods wrap block models. Do not render the
      * returned model instead of the given one, the wrappers may alter the geometry
      */
     public static BlockStateModel unwrap(BlockStateModel model)
@@ -234,33 +230,27 @@ public final class ModelHelper
      */
 
     /**
-     * Emits all given parts, see {@link #emitPart(BlockModelPart, BlockState, QuadEmitter, Predicate)}
+     * Emits all given parts, see {@link #emitPart(BlockStateModelPart, QuadEmitter, Predicate)}
      */
     @SuppressWarnings("ForLoopReplaceableByForEach")
-    public static void emitParts(List<BlockModelPart> parts, @Nullable BlockState state, QuadEmitter emitter, Predicate<@Nullable Direction> cullTest)
+    public static void emitParts(List<BlockStateModelPart> parts, QuadEmitter emitter, Predicate<@Nullable Direction> cullTest)
     {
         for (int i = 0; i < parts.size(); i++)
         {
-            emitPart(parts.get(i), state, emitter, cullTest);
+            emitPart(parts.get(i), emitter, cullTest);
         }
     }
 
     /**
-     * Emits the quads of the given part into the emitter. For {@link ExtendedBlockModelPart}s the render layer is taken
-     * from {@link ExtendedBlockModelPart#getRenderType(BlockState)} (or {@link FixedLayerModelPart#fixedRenderLayer()}
-     * if no state is given), the AO mode from {@link ExtendedBlockModelPart#ambientOcclusion()}. Any other part emits
-     * through its own {@link FabricBlockModelPart#emitQuads(QuadEmitter, Predicate)} with the default layer of the
-     * block being rendered
-     *
-     * @param state The state the part is rendered for, used to look up the render layer of the part, may be
-     *              {@code null} when it is unknown
+     * Emits the quads of the given part into the emitter. For {@link ExtendedBlockStateModelPart}s the AO mode is taken from
+     * {@link ExtendedBlockStateModelPart#ambientOcclusion()}. Any other part emits through its own
+     * {@link FabricBlockStateModelPart#emitQuads(QuadEmitter, Predicate)}. The render layer is carried by the quads
      */
-    public static void emitPart(BlockModelPart part, @Nullable BlockState state, QuadEmitter emitter, Predicate<@Nullable Direction> cullTest)
+    public static void emitPart(BlockStateModelPart part, QuadEmitter emitter, Predicate<@Nullable Direction> cullTest)
     {
-        if (part instanceof ExtendedBlockModelPart extended)
+        if (part instanceof ExtendedBlockStateModelPart extended)
         {
-            ChunkSectionLayer layer = state != null ? extended.getRenderType(state) : fixedRenderLayer(extended);
-            emitQuads(extended, layer, toFabricTriState(extended.ambientOcclusion()), emitter, cullTest);
+            emitQuads(extended, toFabricTriState(extended.ambientOcclusion()), emitter, cullTest);
         }
         else
         {
@@ -269,16 +259,14 @@ public final class ModelHelper
     }
 
     /**
-     * Emits the quads of the given part with the given render layer and AO mode
+     * Emits the quads of the given part with the given AO mode
      *
-     * @param layer The render layer of the quads, {@code null} for the default layer of the block being rendered
-     * @param ao    The AO mode of the part, quads with disabled AO (see {@link BakedQuadHelper#hasAmbientOcclusion(BakedQuad)})
+     * @param ao The AO mode of the part, quads with disabled AO (see {@link BakedQuadHelper#hasAmbientOcclusion(BakedQuad)})
      *              are emitted with {@link net.fabricmc.fabric.api.util.TriState#FALSE}
      */
     @SuppressWarnings("ForLoopReplaceableByForEach")
     public static void emitQuads(
-            BlockModelPart part,
-            @Nullable ChunkSectionLayer layer,
+            BlockStateModelPart part,
             net.fabricmc.fabric.api.util.TriState ao,
             QuadEmitter emitter,
             Predicate<@Nullable Direction> cullTest
@@ -292,19 +280,18 @@ public final class ModelHelper
             List<BakedQuad> quads = part.getQuads(side);
             for (int i = 0; i < quads.size(); i++)
             {
-                emitQuad(emitter, quads.get(i), side, layer, ao);
+                emitQuad(emitter, quads.get(i), side, ao);
             }
         }
     }
 
     /**
-     * Emits a single quad, see {@link #emitQuads(BlockModelPart, ChunkSectionLayer, net.fabricmc.fabric.api.util.TriState, QuadEmitter, Predicate)}
+     * Emits a single quad, see {@link #emitQuads(BlockStateModelPart, net.fabricmc.fabric.api.util.TriState, QuadEmitter, Predicate)}
      */
     public static void emitQuad(
             QuadEmitter emitter,
             BakedQuad quad,
             @Nullable Direction cullFace,
-            @Nullable ChunkSectionLayer layer,
             net.fabricmc.fabric.api.util.TriState ao
     )
     {
@@ -313,22 +300,11 @@ public final class ModelHelper
         emitter.fromBakedQuad(quad);
         BakedQuadHelper.applyExtras(emitter, quad);
         emitter.cullFace(cullFace);
-        emitter.renderLayer(layer);
         emitter.ambientOcclusion(BakedQuadHelper.hasAmbientOcclusion(quad) ? ao : net.fabricmc.fabric.api.util.TriState.FALSE);
         // Axis-aligned quads use vanilla shading to match neighboring vanilla blocks, everything else (slopes etc.)
         // uses the normal-based enhanced shading (equivalent of NeoForge's "enhanced lighting" pipeline)
         emitter.shadeMode(isAxisAligned(emitter.faceNormal()) ? ShadeMode.VANILLA : ShadeMode.ENHANCED);
         emitter.emit();
-    }
-
-    @Nullable
-    private static ChunkSectionLayer fixedRenderLayer(ExtendedBlockModelPart part)
-    {
-        if (part instanceof FixedLayerModelPart fixed)
-        {
-            return fixed.fixedRenderLayer();
-        }
-        return null;
     }
 
     private static boolean isAxisAligned(Vector3fc normal)
@@ -361,21 +337,21 @@ public final class ModelHelper
      * Mesh capture
      */
 
-    private static boolean partNeedsCapture(BlockModelPart part)
+    private static boolean partNeedsCapture(BlockStateModelPart part)
     {
         if (part instanceof SimpleModelWrapper wrapper)
         {
-            return wrapper.quads() instanceof MeshBakedGeometry;
+            return wrapper.quads() instanceof MeshQuadCollection;
         }
         return PART_EMITS_QUADS.get(part.getClass());
     }
 
-    private static void replaceFrapiParts(List<BlockModelPart> parts, int start)
+    private static void replaceFrapiParts(List<BlockStateModelPart> parts, int start)
     {
-        List<BlockModelPart> sub = parts.subList(start, parts.size());
-        List<BlockModelPart> collected = new ArrayList<>(sub);
+        List<BlockStateModelPart> sub = parts.subList(start, parts.size());
+        List<BlockStateModelPart> collected = new ArrayList<>(sub);
         sub.clear();
-        for (BlockModelPart part : collected)
+        for (BlockStateModelPart part : collected)
         {
             if (partNeedsCapture(part))
             {
@@ -389,14 +365,14 @@ public final class ModelHelper
     }
 
     private static void captureModel(
-            BlockStateModel model, BlockAndTintGetter level, BlockPos pos, BlockState state, RandomSource random, List<BlockModelPart> parts
+            BlockStateModel model, BlockAndTintGetter level, BlockPos pos, BlockState state, RandomSource random, List<BlockStateModelPart> parts
     )
     {
         MutableMesh mesh = acquireMesh();
         try
         {
             model.emitQuads(mesh.emitter(), level, pos, state, random, NO_CULL);
-            meshToParts(mesh, model.particleSprite(level, pos, state), parts);
+            meshToParts(mesh, model.particleMaterial(level, pos, state), parts);
         }
         finally
         {
@@ -404,13 +380,13 @@ public final class ModelHelper
         }
     }
 
-    private static void capturePart(BlockModelPart part, List<BlockModelPart> parts)
+    private static void capturePart(BlockStateModelPart part, List<BlockStateModelPart> parts)
     {
         MutableMesh mesh = acquireMesh();
         try
         {
             part.emitQuads(mesh.emitter(), NO_CULL);
-            meshToParts(mesh, part.particleIcon(), parts);
+            meshToParts(mesh, part.particleMaterial(), parts);
         }
         finally
         {
@@ -419,7 +395,7 @@ public final class ModelHelper
     }
 
     @SuppressWarnings("unchecked")
-    private static void meshToParts(MutableMesh mesh, TextureAtlasSprite particle, List<BlockModelPart> parts)
+    private static void meshToParts(MutableMesh mesh, Material.Baked particle, List<BlockStateModelPart> parts)
     {
         if (mesh.size() == 0) return;
 
@@ -427,7 +403,7 @@ public final class ModelHelper
         SpriteFinder[] finders = new SpriteFinder[QuadAtlas.values().length];
         mesh.forEach(quad ->
         {
-            CaptureGroup group = new CaptureGroup(quad.renderLayer(), quad.ambientOcclusion(), quad.emissive());
+            CaptureGroup group = new CaptureGroup(quad.ambientOcclusion(), quad.emissive());
             List<BakedQuad>[] quads = groups.computeIfAbsent(group, $ -> new List[7]);
             Direction cullFace = quad.cullFace();
             int idx = cullFace == null ? 6 : cullFace.ordinal();
@@ -448,7 +424,7 @@ public final class ModelHelper
                     quads[i] = List.of();
                 }
             }
-            parts.add(new CapturedBlockModelPart(quads, fromFabricTriState(group.ao), particle, group.layer));
+            parts.add(new CapturedBlockModelPart(quads, fromFabricTriState(group.ao), particle));
         });
     }
 
@@ -460,7 +436,7 @@ public final class ModelHelper
         {
             finder = Minecraft.getInstance()
                     .getAtlasManager()
-                    .getAtlasOrThrow(atlas == QuadAtlas.ITEM ? AtlasIds.ITEMS : AtlasIds.BLOCKS)
+                    .getAtlasOrThrow(atlas.getId())
                     .spriteFinder();
             finders[atlas.ordinal()] = finder;
         }
@@ -493,7 +469,7 @@ public final class ModelHelper
         }
     }
 
-    private record CaptureGroup(@Nullable ChunkSectionLayer layer, net.fabricmc.fabric.api.util.TriState ao, boolean emissive) { }
+    private record CaptureGroup(net.fabricmc.fabric.api.util.TriState ao, boolean emissive) { }
 
     private ModelHelper() { }
 }
