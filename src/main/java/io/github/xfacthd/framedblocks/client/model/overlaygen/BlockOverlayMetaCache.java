@@ -6,7 +6,6 @@ import io.github.xfacthd.framedblocks.api.model.wrapping.statemerger.StateMerger
 import io.github.xfacthd.framedblocks.client.model.RuntimeMaterialBaker;
 import io.github.xfacthd.framedblocks.client.model.wrapping.ModelWrappingManager;
 import io.github.xfacthd.framedblocks.client.util.CacheCleaner;
-import io.github.xfacthd.framedblocks.platform.client.FluidSpriteCache;
 import net.minecraft.client.renderer.texture.SpriteContents;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.sprite.Material;

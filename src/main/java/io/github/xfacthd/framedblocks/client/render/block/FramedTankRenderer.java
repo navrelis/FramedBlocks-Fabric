@@ -9,8 +9,6 @@ import io.github.xfacthd.framedblocks.api.util.ClientUtils;
 import io.github.xfacthd.framedblocks.client.render.block.state.FramedTankRenderState;
 import io.github.xfacthd.framedblocks.common.blockentity.special.FramedTankBlockEntity;
 import io.github.xfacthd.framedblocks.common.capability.fluid.TankFluidResourceHandler;
-import io.github.xfacthd.framedblocks.platform.client.FluidSpriteCache;
-import io.github.xfacthd.framedblocks.platform.client.IClientFluidTypeExtensions;
 import io.github.xfacthd.framedblocks.platform.transfer.FluidStack;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.Minecraft;

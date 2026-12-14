@@ -1,7 +1,6 @@
 package io.github.xfacthd.framedblocks.api.util;
 
 import io.github.xfacthd.framedblocks.api.internal.InternalClientAPI;
-import io.github.xfacthd.framedblocks.platform.client.IClientFluidTypeExtensions;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.Sheets;

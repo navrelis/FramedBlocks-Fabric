@@ -5,7 +5,7 @@ import io.github.xfacthd.framedblocks.api.block.blockentity.IFramedBlockEntity;
 import io.github.xfacthd.framedblocks.api.util.FramedConstants;
 import io.github.xfacthd.framedblocks.api.util.Utils;
 import io.github.xfacthd.framedblocks.platform.util.Lazy;
-import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
+import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
@@ -30,8 +30,8 @@ public final class KeyMappings
 
     public static void register()
     {
-        KeyBindingHelper.registerKeyBinding(KEYMAPPING_UPDATE_CULLING.get());
-        KeyBindingHelper.registerKeyBinding(KEYMAPPING_WIPE_CACHE.get());
+        KeyMappingHelper.registerKeyMapping(KEYMAPPING_UPDATE_CULLING.get());
+        KeyMappingHelper.registerKeyMapping(KEYMAPPING_WIPE_CACHE.get());
     }
 
     public static void onClientTick()

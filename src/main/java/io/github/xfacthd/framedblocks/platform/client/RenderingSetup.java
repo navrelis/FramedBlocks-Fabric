@@ -1,24 +1,18 @@
 package io.github.xfacthd.framedblocks.platform.client;
 
-import io.github.xfacthd.framedblocks.api.block.IFramedBlock;
 import io.github.xfacthd.framedblocks.api.util.Utils;
 import io.github.xfacthd.framedblocks.client.model.item.FramedBlockItemModel;
 import io.github.xfacthd.framedblocks.client.model.item.TankItemModel;
 import io.github.xfacthd.framedblocks.client.model.item.property.BlueprintProperty;
 import io.github.xfacthd.framedblocks.client.model.unbaked.FramedBlockModelDefinition;
 import io.github.xfacthd.framedblocks.client.render.item.TankItemRenderer;
-import io.github.xfacthd.framedblocks.common.FBContent;
 import io.github.xfacthd.framedblocks.platform.client.event.WorldRenderBridge;
 import io.github.xfacthd.framedblocks.platform.model.CustomBlockModelDefinitions;
 import io.github.xfacthd.framedblocks.platform.model.FramedModelLoadingPlugin;
 import net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin;
-import net.fabricmc.fabric.api.client.rendering.v1.BlockRenderLayerMap;
-import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 import net.minecraft.client.renderer.item.ItemModels;
 import net.minecraft.client.renderer.item.properties.conditional.ConditionalItemModelProperties;
 import net.minecraft.client.renderer.special.SpecialModelRenderers;
-import net.minecraft.core.Holder;
-import net.minecraft.world.level.block.Block;
 
 /**
  * Entry point of the rendering lanes (model loading and wrapping, block entity rendering, item models), called from
@@ -39,14 +33,12 @@ public final class RenderingSetup
     }
 
     /**
-     * N-B1: blockstate definition type, model loading plugin (wrapping, standalone models, baking-completed event),
-     * render layers of the no-camo models
+     * N-B1: blockstate definition type, model loading plugin (wrapping, standalone models, baking-completed event)
      */
     private static void initRenderingCore()
     {
         CustomBlockModelDefinitions.register(Utils.id("wrapper"), FramedBlockModelDefinition.CODEC);
         ModelLoadingPlugin.register(FramedModelLoadingPlugin.INSTANCE);
-        registerRenderLayers();
     }
 
     /**
@@ -75,23 +67,6 @@ public final class RenderingSetup
     private static void initWorldRendering()
     {
         WorldRenderBridge.init();
-    }
-
-    /**
-     * Replaces the {@code "render_type": "cutout"} key of the no-camo frame models (ignored outside NeoForge): parts
-     * without a camo take their layer from the framed block, the framing saws are not wrapped and render their own model
-     */
-    private static void registerRenderLayers()
-    {
-        for (Holder<Block> block : FBContent.getRegisteredBlocks())
-        {
-            if (block.value() instanceof IFramedBlock)
-            {
-                BlockRenderLayerMap.putBlock(block.value(), ChunkSectionLayer.CUTOUT);
-            }
-        }
-        BlockRenderLayerMap.putBlock(FBContent.BLOCK_FRAMING_SAW.value(), ChunkSectionLayer.CUTOUT);
-        BlockRenderLayerMap.putBlock(FBContent.BLOCK_POWERED_FRAMING_SAW.value(), ChunkSectionLayer.CUTOUT);
     }
 
     private RenderingSetup() { }
