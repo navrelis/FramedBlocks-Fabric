@@ -12,7 +12,7 @@ import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.material.FluidState;
-import net.neoforged.neoforge.client.fluid.FluidTintSource;
+import net.minecraft.client.color.block.BlockTintSource;
 
 public final class FluidCamoContentClientHandler extends CamoContentClientHandler<FluidCamoContent>
 {
@@ -37,7 +37,7 @@ public final class FluidCamoContentClientHandler extends CamoContentClientHandle
     @Override
     public int getTintCount(FluidCamoContent camo)
     {
-        FluidTintSource tintSource = ModelUtils.getFluidModel(camo.getFluid().defaultFluidState()).fluidTintSource();
+        BlockTintSource tintSource = ModelUtils.getFluidModel(camo.getFluid().defaultFluidState()).tintSource();
         return tintSource != null ? 1 : 0;
     }
 
@@ -45,10 +45,10 @@ public final class FluidCamoContentClientHandler extends CamoContentClientHandle
     public void collectTintValues(FluidCamoContent camo, BlockAndTintGetter level, BlockPos pos, IntList tintList)
     {
         FluidState fluidState = camo.getFluid().defaultFluidState();
-        FluidTintSource tintSource = ModelUtils.getFluidModel(fluidState).fluidTintSource();
+        BlockTintSource tintSource = ModelUtils.getFluidModel(fluidState).tintSource();
         if (tintSource != null)
         {
-            tintList.add(tintSource.colorInWorld(fluidState, fluidState.createLegacyBlock(), level, pos));
+            tintList.add(tintSource.colorInWorld(fluidState.createLegacyBlock(), level, pos));
         }
     }
 
@@ -56,10 +56,10 @@ public final class FluidCamoContentClientHandler extends CamoContentClientHandle
     public void collectTintValues(FluidCamoContent camo, ItemStack stack, IntList tintList)
     {
         FluidState fluidState = camo.getFluid().defaultFluidState();
-        FluidTintSource tintSource = ModelUtils.getFluidModel(fluidState).fluidTintSource();
+        BlockTintSource tintSource = ModelUtils.getFluidModel(fluidState).tintSource();
         if (tintSource != null)
         {
-            tintList.add(tintSource.color(fluidState));
+            tintList.add(tintSource.color(fluidState.createLegacyBlock()));
         }
     }
 }

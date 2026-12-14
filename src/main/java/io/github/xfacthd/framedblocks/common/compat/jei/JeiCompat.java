@@ -7,8 +7,6 @@ import net.fabricmc.fabric.api.event.Event;
 import net.minecraft.resources.Identifier;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
-import net.neoforged.fml.ModList;
-import net.neoforged.neoforge.common.NeoForge;
 
 public final class JeiCompat
 {

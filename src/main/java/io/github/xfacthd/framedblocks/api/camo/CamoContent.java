@@ -2,8 +2,6 @@ package io.github.xfacthd.framedblocks.api.camo;
 
 import io.github.xfacthd.framedblocks.api.camo.empty.EmptyCamoContent;
 import io.github.xfacthd.framedblocks.platform.util.BlockHooks;
-import net.minecraft.client.color.block.BlockColor;
-import net.minecraft.client.color.item.ItemTintSource;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleOptions;

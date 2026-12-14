@@ -50,8 +50,8 @@ public final class DataMapSetup
         RegisterDataMapTypesEvent event = ModEvents.post(new RegisterDataMapTypesEvent());
         DataMapManager.registerTypes(event.getTypes());
 
-        PayloadTypeRegistry.playS2C().register(DataMapSyncPayload.TYPE, DataMapSyncPayload.CODEC);
-        ResourceLoader.get(PackType.SERVER_DATA).registerReloader(LOADER_ID, (ResourceManagerReloadListener) DataMapManager::load);
+        PayloadTypeRegistry.clientboundPlay().register(DataMapSyncPayload.TYPE, DataMapSyncPayload.CODEC);
+        ResourceLoader.get(PackType.SERVER_DATA).registerReloadListener(LOADER_ID, (ResourceManagerReloadListener) DataMapManager::load);
 
         // Must run after the default phase which runs the common setup, the camo container factories have to be
         // registered before the listeners of DataMapsUpdatedEvent rebuild the camo rotators

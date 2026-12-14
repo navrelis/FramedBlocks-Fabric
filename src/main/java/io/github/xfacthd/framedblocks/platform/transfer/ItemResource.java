@@ -28,7 +28,7 @@ import java.util.Optional;
 public final class ItemResource implements Resource
 {
     public static final ItemResource EMPTY = new ItemResource(Items.AIR, DataComponentPatch.EMPTY);
-    public static final Codec<ItemResource> CODEC = ItemStack.SINGLE_ITEM_CODEC.xmap(ItemResource::of, resource -> resource.toStack());
+    public static final Codec<ItemResource> CODEC = ItemStack.CODEC.xmap(ItemResource::of, resource -> resource.toStack());
     public static final Codec<ItemResource> OPTIONAL_CODEC = ExtraCodecs.optionalEmptyMap(CODEC).xmap(
             opt -> opt.orElse(EMPTY), resource -> resource.isEmpty() ? Optional.empty() : Optional.of(resource)
     );
@@ -76,7 +76,7 @@ public final class ItemResource implements Resource
      */
     public static ItemResource of(ItemVariant variant)
     {
-        return variant.isBlank() ? EMPTY : new ItemResource(variant.getItem(), variant.getComponents());
+        return variant.isBlank() ? EMPTY : new ItemResource(variant.getItem(), variant.getComponentsPatch());
     }
 
     public static ItemResource of(ItemStack stack)

@@ -43,8 +43,8 @@ public final class AuxLightMap
 
     public AuxLightMap(LevelHeightAccessor heightAccessor, ChunkPos chunkPos)
     {
-        this.chunkX = chunkPos.x;
-        this.chunkZ = chunkPos.z;
+        this.chunkX = chunkPos.x();
+        this.chunkZ = chunkPos.z();
         this.minSection = heightAccessor.getMinSectionY();
         int sectionCount = Math.max(heightAccessor.getSectionsCount(), 0);
         this.sections = new AtomicReferenceArray<>(sectionCount);

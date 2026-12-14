@@ -8,6 +8,7 @@ import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.geometry.BakedQuad;
@@ -18,7 +19,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.BlockAndLightGetter;
-import net.neoforged.neoforge.client.NeoForgeRenderTypes;
 import org.jspecify.annotations.Nullable;
 
 public final class ClientUtils
@@ -69,7 +69,7 @@ public final class ClientUtils
     {
         return switch (chunkLayer)
         {
-            case SOLID -> NeoForgeRenderTypes.SOLID_BLOCK_SHEET;
+            case SOLID -> RenderTypes.entitySolid(TextureAtlas.LOCATION_BLOCKS);
             case CUTOUT -> Sheets.cutoutBlockSheet();
             case TRANSLUCENT -> Sheets.translucentBlockSheet();
         };

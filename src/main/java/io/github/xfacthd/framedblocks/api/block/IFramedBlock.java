@@ -550,7 +550,6 @@ public interface IFramedBlock extends EntityBlock, FabricBlock
         return TriState.DEFAULT;
     }
 
-    @Override
     default boolean shouldDisplayFluidOverlay(BlockState state, BlockAndLightGetter level, BlockPos pos, FluidState fluid)
     {
         if (!getBlockType().canOccludeWithSolidCamo())

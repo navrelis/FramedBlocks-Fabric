@@ -1,8 +1,8 @@
 package io.github.xfacthd.framedblocks.platform.net;
 
 import io.netty.buffer.Unpooled;
-import net.fabricmc.fabric.api.screenhandler.v1.ExtendedScreenHandlerFactory;
-import net.fabricmc.fabric.api.screenhandler.v1.ExtendedScreenHandlerType;
+import net.fabricmc.fabric.api.menu.v1.ExtendedMenuProvider;
+import net.fabricmc.fabric.api.menu.v1.ExtendedMenuType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
@@ -26,7 +26,7 @@ public final class MenuHelper
      */
     public static <T extends AbstractContainerMenu> MenuType<T> createPosMenuType(IContainerFactory<T> factory)
     {
-        return new ExtendedScreenHandlerType<T, BlockPos>(
+        return new ExtendedMenuType<T, BlockPos>(
                 (windowId, inv, pos) ->
                 {
                     FriendlyByteBuf buf = new FriendlyByteBuf(Unpooled.buffer());
@@ -43,7 +43,7 @@ public final class MenuHelper
      */
     public static void openMenu(Player player, MenuProvider provider, BlockPos pos)
     {
-        player.openMenu(new ExtendedScreenHandlerFactory<BlockPos>()
+        player.openMenu(new ExtendedMenuProvider<BlockPos>()
         {
             @Override
             public BlockPos getScreenOpeningData(ServerPlayer player)

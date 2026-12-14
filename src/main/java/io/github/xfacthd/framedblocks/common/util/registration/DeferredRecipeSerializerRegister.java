@@ -2,7 +2,6 @@ package io.github.xfacthd.framedblocks.common.util.registration;
 
 import com.mojang.serialization.MapCodec;
 import io.github.xfacthd.framedblocks.api.util.registration.DeferredRecipeSerializer;
-import io.github.xfacthd.framedblocks.common.util.SimpleRecipeSerializer;
 import io.github.xfacthd.framedblocks.platform.registry.DeferredHolder;
 import io.github.xfacthd.framedblocks.platform.registry.DeferredRegister;
 import net.minecraft.core.Holder;

@@ -104,7 +104,7 @@ public class DeferredRegister<T>
     @SuppressWarnings("unchecked")
     public Registry<T> makeRegistry(boolean sync)
     {
-        FabricRegistryBuilder<T, ?> builder = FabricRegistryBuilder.createSimple((ResourceKey<Registry<T>>) registryKey);
+        FabricRegistryBuilder<T, ?> builder = FabricRegistryBuilder.create((ResourceKey<Registry<T>>) registryKey);
         if (sync)
         {
             builder.attribute(RegistryAttribute.SYNCED);

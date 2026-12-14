@@ -20,8 +20,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
-import net.neoforged.neoforge.client.extensions.common.IClientBlockExtensions;
 import io.github.xfacthd.framedblocks.platform.model.ModelData;
+import io.github.xfacthd.framedblocks.platform.model.ModelDataHelper;
 import org.jspecify.annotations.Nullable;
 
 import java.util.Objects;
@@ -105,7 +105,7 @@ public class FramedClientBlockExtensions implements IClientBlockEffects
     @Override
     public final void collectDynamicTintValues(BlockState state, BlockAndTintGetter level, BlockPos pos, IntList tintValues)
     {
-        ModelData modelData = level.getModelData(pos);
+        ModelData modelData = ModelDataHelper.get(level, pos);
         AbstractFramedBlockData data = modelData.get(AbstractFramedBlockData.PROPERTY);
         if (data != null)
         {

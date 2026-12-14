@@ -114,10 +114,10 @@ public final class FramedBlocks implements ModInitializer
         if (!Utils.PRODUCTION)
         {
             ResourceLoader loader = ResourceLoader.get(PackType.SERVER_DATA);
-            loader.registerReloader(ShapeReloader.LISTENER_ID, ShapeReloader.INSTANCE);
-            loader.registerReloader(StateCacheBuilder.CacheReloader.LISTENER_ID, StateCacheBuilder.CacheReloader.INSTANCE);
+            loader.registerReloadListener(ShapeReloader.LISTENER_ID, ShapeReloader.INSTANCE);
+            loader.registerReloadListener(StateCacheBuilder.CacheReloader.LISTENER_ID, StateCacheBuilder.CacheReloader.INSTANCE);
             // The state caches are derived from the shapes, keep the order of the NeoForge listener registration
-            loader.addReloaderOrdering(ShapeReloader.LISTENER_ID, StateCacheBuilder.CacheReloader.LISTENER_ID);
+            loader.addListenerOrdering(ShapeReloader.LISTENER_ID, StateCacheBuilder.CacheReloader.LISTENER_ID);
         }
 
         FullFacePredicates.PREDICATES.initialize();
@@ -192,7 +192,7 @@ public final class FramedBlocks implements ModInitializer
         private static void init()
         {
             ClientBlockEntityEvents.BLOCK_ENTITY_LOAD.register(FramedBlocks::onBlockEntityLoad);
-            ClientTickEvents.START_WORLD_TICK.register(FreshBlockEntityQueue::drain);
+            ClientTickEvents.START_LEVEL_TICK.register(FreshBlockEntityQueue::drain);
             ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> FreshBlockEntityQueue.clear(true));
         }
     }
