@@ -119,7 +119,8 @@ public final class SawChecks
 
     public void step(boolean fromTick)
     {
-        if (!fromTick || state == State.DONE)
+        // The actions also run once per frame, every state still gets rendered and tooltips hovered
+        if (state == State.DONE || (!fromTick && state != State.RUN))
         {
             return;
         }
@@ -195,7 +196,7 @@ public final class SawChecks
         }
         boolean present = mc.level.getBlockState(origin).is(FBContent.BLOCK_FRAMING_SAW.value()) &&
                 mc.level.getBlockState(origin.east(2)).is(FBContent.BLOCK_POWERED_FRAMING_SAW.value());
-        if (present && stateTicks > 20)
+        if (present && stateTicks > 2)
         {
             enter(State.OPEN);
         }

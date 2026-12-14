@@ -202,7 +202,7 @@ public final class ClientTestReport
         {
             return true;
         }
-        // Performance hint only: the ghost block preview goes through Sodium's slower vertex path
+        // Sodium's performance hint for vertex consumer wrappers, ours only wraps the one ghost preview block
         if (message.contains("GhostVertexConsumer does not support optimized vertex writing"))
         {
             return true;
