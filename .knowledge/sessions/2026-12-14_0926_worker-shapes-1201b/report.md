@@ -56,3 +56,6 @@
 
 ## Update
 - Removed the Jade override from the banner block (be9a7eeed). NOT verified: compile bf18ir5vt still running.
+
+## Update
+- First quickTest: client crashed (banner item renderer registered per block), barrel had 36 slots; both fixed (3d9a5ddf2). 26 optional occlusion fails were the known list: "Skipped 0" (mod init order, pre-existing skip code). Rerun running, NOT verified.
