@@ -12,3 +12,6 @@ Open points:
 - `fabric-api` minimum left at >=0.91.1.
 - eula=true and server-port written into the ignored run/ and scratchpad server dirs for the server checks.
 Background tasks: none running; no client java process from this worktree.
+
+## Pause (lead request)
+State: done, port gate passed. Not verified: nothing left in the task. Next step: merge into mc/1.20.4.
