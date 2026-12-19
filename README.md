@@ -4,7 +4,7 @@
 
 # FramedBlocks Fabric (Unofficial)
 
-> **This is an unofficial, community port.** It is not affiliated with and not endorsed by the original author, XFactHD. Please report problems with this port in [this repository](https://github.com/navrelis/FramedBlocks-Fabric/issues), not to the upstream project.
+> **Unofficial port. Not affiliated with or endorsed by XFactHD. Do not report issues with this port to the original FramedBlocks project.** Report them in [this repository](https://github.com/navrelis/FramedBlocks-Fabric/issues).
 
 FramedBlocks Fabric is a port of [FramedBlocks](https://github.com/XFactHD/FramedBlocks) by XFactHD (upstream version 10.5.3, NeoForge) to the Fabric mod loader for Minecraft 1.21.1. FramedBlocks adds "framed" versions of many block shapes. A framed block starts out as an empty wooden frame and can be given the appearance of almost any other block, which makes it useful for building with shapes that vanilla Minecraft does not offer in every material.
 

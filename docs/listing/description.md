@@ -1,6 +1,8 @@
 ![FramedBlocks Fabric](https://raw.githubusercontent.com/navrelis/FramedBlocks-Fabric/mc/1.21.1/docs/images/banner.png)
 
-**Unofficial port.** This is a community port of [FramedBlocks](https://github.com/XFactHD/FramedBlocks) by XFactHD to Fabric. It is not affiliated with or endorsed by the original author. Report bugs of this port at the [port's issue tracker](https://github.com/navrelis/FramedBlocks-Fabric/issues), not to upstream.
+**Unofficial port. Not affiliated with or endorsed by XFactHD. Do not report issues with this port to the original FramedBlocks project.**
+
+A community port of [FramedBlocks](https://github.com/XFactHD/FramedBlocks) to Fabric. Original mod by XFactHD. Report bugs at the [port's issue tracker](https://github.com/navrelis/FramedBlocks-Fabric/issues).
 
 ## What it adds
 

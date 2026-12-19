@@ -1,5 +1,7 @@
 # Notice
 
+**Unofficial port. Not affiliated with or endorsed by XFactHD. Do not report issues with this port to the original FramedBlocks project.**
+
 **FramedBlocks Fabric (Unofficial)** is a modified version of [FramedBlocks](https://github.com/XFactHD/FramedBlocks) (upstream branch `1.21`, version 10.5.3, for NeoForge).
 
 ## Copyright and license
