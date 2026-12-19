@@ -1,5 +1,6 @@
 package xfacthd.framedblocks.api.model.geometry;
 
+import xfacthd.framedblocks.api.model.wrapping.itemmodel.ItemModelInfo;
 import xfacthd.framedblocks.platform.model.ChunkRenderTypeSet;
 import net.minecraft.util.RandomSource;
 import net.minecraft.client.renderer.RenderType;

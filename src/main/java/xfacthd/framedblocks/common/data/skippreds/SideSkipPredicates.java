@@ -149,6 +149,7 @@ public final class SideSkipPredicates extends BlockTypeMap<SideSkipPredicate>
         put(BlockType.FRAMED_LATTICE_BLOCK, new LatticeSkipPredicate());
         put(BlockType.FRAMED_THICK_LATTICE, new ThickLatticeSkipPredicate());
         put(BlockType.FRAMED_SECRET_STORAGE, SideSkipPredicate.FALSE);
+        put(BlockType.FRAMED_CHEST, SideSkipPredicate.FALSE);
         put(BlockType.FRAMED_BARREL, SideSkipPredicate.FALSE);
         put(BlockType.FRAMED_CRAFTING_TABLE, SideSkipPredicate.FALSE);
         put(BlockType.FRAMED_BARS, SideSkipPredicate.FALSE);

@@ -1,5 +1,7 @@
 package xfacthd.framedblocks.api.model.geometry;
 
+import com.mojang.blaze3d.vertex.PoseStack;
+import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.util.RandomSource;
 import xfacthd.framedblocks.platform.model.ChunkRenderTypeSet;
@@ -64,6 +66,6 @@ public final class GeometryModel extends FramedBlockModel
     @Override
     protected boolean useBaseModel()
     {
-        return geometry.useBaseModel() || super.useBaseModel();
+        return geometry != null && geometry.useBaseModel() || super.useBaseModel();
     }
 }
