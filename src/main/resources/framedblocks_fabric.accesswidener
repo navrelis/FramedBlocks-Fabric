@@ -22,8 +22,6 @@ accessible	method	net/minecraft/nbt/NbtUtils	setValueHelper	(Lnet/minecraft/worl
 accessible	field	net/minecraft/world/level/block/PressurePlateBlock	sensitivity	Lnet/minecraft/world/level/block/PressurePlateBlock$Sensitivity;
 accessible	field	net/minecraft/client/particle/ParticleEngine	random	Lnet/minecraft/util/RandomSource;
 accessible	method	net/minecraft/server/network/ServerGamePacketListenerImpl	filterTextPacket	(Ljava/util/List;)Ljava/util/concurrent/CompletableFuture;
-accessible	method	net/minecraft/world/level/block/ChiseledBookShelfBlock	getRelativeHitCoordinatesForBlockFace	(Lnet/minecraft/world/phys/BlockHitResult;Lnet/minecraft/core/Direction;)Ljava/util/Optional;
-accessible	method	net/minecraft/world/level/block/ChiseledBookShelfBlock	getHitSlot	(Lnet/minecraft/world/phys/Vec2;)I
 accessible	method	net/minecraft/client/renderer/texture/atlas/SpriteSources	register	(Ljava/lang/String;Lcom/mojang/serialization/Codec;)Lnet/minecraft/client/renderer/texture/atlas/SpriteSourceType;
 accessible	method	net/minecraft/world/level/block/WallBlock	makeShapes	(FFFFFF)Ljava/util/Map;
 accessible	method	net/minecraft/client/renderer/LevelRenderer	renderShape	(Lcom/mojang/blaze3d/vertex/PoseStack;Lcom/mojang/blaze3d/vertex/VertexConsumer;Lnet/minecraft/world/phys/shapes/VoxelShape;DDDFFFF)V
@@ -36,3 +34,4 @@ accessible	class	net/minecraft/world/item/crafting/Ingredient$ItemValue
 # O-C4a (hooks)
 # MixinRailState reads the position of the neighbouring RailState (replaces the Forge patch of RailState#connectTo)
 accessible	field	net/minecraft/world/level/block/RailState	pos	Lnet/minecraft/core/BlockPos;
+accessible	method	net/minecraft/client/renderer/RenderType	create	(Ljava/lang/String;Lcom/mojang/blaze3d/vertex/VertexFormat;Lcom/mojang/blaze3d/vertex/VertexFormat$Mode;IZZLnet/minecraft/client/renderer/RenderType$CompositeState;)Lnet/minecraft/client/renderer/RenderType$CompositeRenderType;

@@ -205,7 +205,7 @@ public interface IFramedBlock extends EntityBlock, FabricBlock
     {
         SoundType type = camoState.getSoundType();
         SoundEvent sound = type.getBreakSound();
-        level.playLocalSound(pos, sound, SoundSource.BLOCKS, (type.getVolume() + 1F) / 2F, type.getPitch() * 0.8F, false);
+        level.playLocalSound(pos.getX() + .5, pos.getY() + .5, pos.getZ() + .5, sound, SoundSource.BLOCKS, (type.getVolume() + 1F) / 2F, type.getPitch() * 0.8F, false);
     }
 
     default SoundType getSoundType(BlockState state, LevelReader level, BlockPos pos, @Nullable Entity entity)

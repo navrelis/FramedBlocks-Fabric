@@ -151,7 +151,7 @@ repositories {
         name = 'Fuzs Mod Resources'
         url = 'https://raw.githubusercontent.com/Fuzss/modresources/main/maven/'
         content {
-            includeGroupByRegex('fuzs.*')
+            includeModule('net.minecraftforge', 'forgeconfigapiport-fabric')
         }
     }
     maven {
@@ -205,9 +205,16 @@ dependencies {
     modImplementation "net.fabricmc:fabric-loader:${loader_version}"
     modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
 
-    // Its POM asks for an old fabric-loader, which would end up on the runtime classpath next to the used one
-    modApi("fuzs.forgeconfigapiport:forgeconfigapiport-fabric:${forgeconfigapiport_version}") { exclude group: 'net.fabricmc', module: 'fabric-loader' }
-    include "fuzs.forgeconfigapiport:forgeconfigapiport-fabric:${forgeconfigapiport_version}"
+    // Forge Config API Port 4.x (1.19.2) is published under the old net.minecraftforge group. Its POM asks for an old fabric-loader
+    // and fabric-api, a second loader on the classpath makes Knot refuse to start. night-config stays, the jar nests it for production
+    modApi("net.minecraftforge:forgeconfigapiport-fabric:${forgeconfigapiport_version}") {
+        exclude group: 'net.fabricmc'
+        exclude group: 'net.fabricmc.fabric-api'
+    }
+    include("net.minecraftforge:forgeconfigapiport-fabric:${forgeconfigapiport_version}") { transitive = false }
+
+    // Nested in the Forge Config API Port jar, its POM does not put it on the compile classpath
+    compileOnly "com.electronwill.night-config:core:3.6.5"
 
     // Upstream uses javax.annotation.Nullable in 35 files, Forge provided jsr305 transitively, Minecraft 1.19.2 does not. Compile time only
     compileOnly "com.google.code.findbugs:jsr305:3.0.2"

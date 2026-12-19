@@ -1,8 +1,9 @@
 package xfacthd.framedblocks.client.render.block;
 
+import com.mojang.math.Vector3f;
 import net.minecraft.client.renderer.block.model.ItemTransforms;
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.math.Axis;
+
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -18,7 +19,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.saveddata.maps.MapItemSavedData;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
-import org.joml.Matrix4f;
+import com.mojang.math.Matrix4f;
 import xfacthd.framedblocks.api.util.Utils;
 import xfacthd.framedblocks.common.blockentity.special.FramedItemFrameBlockEntity;
 
@@ -60,9 +61,9 @@ public class FramedItemFrameRenderer implements BlockEntityRenderer<FramedItemFr
         float yRot = vert ? 0 : dir.toYRot();
         if (vert)
         {
-            poseStack.mulPose(Axis.XP.rotationDegrees(-90F * dir.getAxisDirection().getStep()));
+            poseStack.mulPose(Vector3f.XP.rotationDegrees(-90F * dir.getAxisDirection().getStep()));
         }
-        poseStack.mulPose(Axis.YP.rotationDegrees(180.0F - yRot));
+        poseStack.mulPose(Vector3f.YP.rotationDegrees(180.0F - yRot));
 
         ItemStack item = be.getItem();
         //noinspection ConstantConditions
@@ -70,11 +71,11 @@ public class FramedItemFrameRenderer implements BlockEntityRenderer<FramedItemFr
 
         poseStack.translate(0.0D, 0.0D, ITEM_Z_OFF);
         float itemRotation = mapData != null ? (be.getRotation() % 4 * 2) : be.getRotation();
-        poseStack.mulPose(Axis.ZP.rotationDegrees(itemRotation * 360.0F / 8.0F));
+        poseStack.mulPose(Vector3f.ZP.rotationDegrees(itemRotation * 360.0F / 8.0F));
 
         if (mapData != null)
         {
-            poseStack.mulPose(Axis.ZP.rotationDegrees(180.0F));
+            poseStack.mulPose(Vector3f.ZP.rotationDegrees(180.0F));
 
             poseStack.scale(MAP_SCALE, MAP_SCALE, MAP_SCALE);
             poseStack.translate(-64.0D, -64.0D, -1.0D);

@@ -2,7 +2,7 @@ package xfacthd.framedblocks.client.loader.overlay;
 
 import com.google.gson.*;
 import com.mojang.logging.LogUtils;
-import org.joml.Vector3f;
+import com.mojang.math.Vector3f;
 import net.fabricmc.fabric.api.client.model.ModelResourceProvider;
 import net.minecraft.client.renderer.block.model.BlockModel;
 import net.minecraft.resources.ResourceLocation;
@@ -96,7 +96,7 @@ public final class OverlayLoader
         BlockModel model = BlockModel.fromString(GsonHelper.getAsJsonObject(obj, "model").toString());
 
         Vector3f offset = OverlayGeometry.VEC_ZERO;
-        Vector3f scale = new Vector3f(DEFAULT_SCALE);
+        Vector3f scale = DEFAULT_SCALE.copy();
 
         if (obj.has("center"))
         {
@@ -112,7 +112,7 @@ public final class OverlayLoader
                     GsonHelper.convertToFloat(arr.get(2), "center[2]") / 16F
             );
 
-            offset = new Vector3f(CENTER);
+            offset = CENTER.copy();
             offset.sub(center);
 
             // Slightly skew the scale to avoid z-fighting on off-center models

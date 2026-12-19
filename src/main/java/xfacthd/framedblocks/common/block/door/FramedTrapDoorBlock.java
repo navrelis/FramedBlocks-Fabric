@@ -37,7 +37,7 @@ public class FramedTrapDoorBlock extends TrapDoorBlock implements IFramedBlock
 
     private FramedTrapDoorBlock(BlockType type, Properties props, BlockSetType blockSet)
     {
-        super(props, blockSet.trapdoorClose(), blockSet.trapdoorOpen());
+        super(props);
         this.type = type;
         registerDefaultState(defaultBlockState()
                 .setValue(FramedProperties.SOLID, false)

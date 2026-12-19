@@ -4,7 +4,7 @@ import com.mojang.logging.LogUtils;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.Registry;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.nbt.Tag;
@@ -26,7 +26,7 @@ public final class FluidStack
     private static final Logger LOGGER = LogUtils.getLogger();
     public static final FluidStack EMPTY = new FluidStack(Fluids.EMPTY, 0);
     public static final Codec<FluidStack> CODEC = RecordCodecBuilder.create(inst -> inst.group(
-            BuiltInRegistries.FLUID.byNameCodec().flatXmap(
+            Registry.FLUID.byNameCodec().flatXmap(
                     FluidStack::validateFluid, FluidStack::validateFluid
             ).fieldOf("id").forGetter(FluidStack::getFluid),
             Codec.intRange(1, Integer.MAX_VALUE).fieldOf("amount").forGetter(FluidStack::getAmount),
@@ -151,6 +151,6 @@ public final class FluidStack
     @Override
     public String toString()
     {
-        return amount + " x " + BuiltInRegistries.FLUID.getKey(fluid);
+        return amount + " x " + Registry.FLUID.getKey(fluid);
     }
 }

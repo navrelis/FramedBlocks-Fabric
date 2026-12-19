@@ -113,8 +113,7 @@ public class FramedTorchBlock extends TorchBlock implements IFramedBlock
         return new StandingAndWallBlockItem(
                 FBContent.BLOCK_FRAMED_TORCH.get(),
                 FBContent.BLOCK_FRAMED_WALL_TORCH.get(),
-                new Item.Properties(),
-                Direction.DOWN
+                new Item.Properties()
         );
     }
 

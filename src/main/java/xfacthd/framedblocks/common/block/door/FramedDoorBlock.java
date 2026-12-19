@@ -37,7 +37,7 @@ public class FramedDoorBlock extends DoorBlock implements IFramedBlock
 
     private FramedDoorBlock(BlockType type, Properties props, BlockSetType blockSet)
     {
-        super(props, blockSet.doorClose(), blockSet.doorOpen());
+        super(props);
         this.type = type;
         registerDefaultState(defaultBlockState()
                 .setValue(FramedProperties.SOLID, false)

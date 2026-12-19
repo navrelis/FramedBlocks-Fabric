@@ -33,7 +33,7 @@ public class FramedFenceGateBlock extends FenceGateBlock implements IFramedBlock
 {
     public FramedFenceGateBlock()
     {
-        super(IFramedBlock.createProperties(BlockType.FRAMED_FENCE_GATE), SoundEvents.FENCE_GATE_CLOSE, SoundEvents.FENCE_GATE_OPEN);
+        super(IFramedBlock.createProperties(BlockType.FRAMED_FENCE_GATE));
         registerDefaultState(defaultBlockState()
                 .setValue(FramedProperties.GLOWING, false)
                 .setValue(FramedProperties.PROPAGATES_SKYLIGHT, false)

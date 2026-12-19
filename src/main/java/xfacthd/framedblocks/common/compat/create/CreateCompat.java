@@ -21,13 +21,11 @@ import xfacthd.framedblocks.common.FBContent;
 import xfacthd.framedblocks.api.compat.create.FramedBlockSafeNbtWriter;
 import xfacthd.framedblocks.api.compat.create.FramedBlockEntityItemRequirement;
 import xfacthd.framedblocks.common.blockentity.special.FramedStorageBlockEntity;
-import xfacthd.framedblocks.common.compat.create.schematic.nbt.FramedChiseledBookshelfSafeNbtWriter;
 import xfacthd.framedblocks.common.compat.create.schematic.nbt.FramedItemFrameSafeNbtWriter;
 import xfacthd.framedblocks.common.compat.create.schematic.requirements.FramedDoorBlockItemRequirement;
 import xfacthd.framedblocks.common.compat.create.schematic.requirements.FramedFlowerPotBlockEntityItemRequirement;
 import xfacthd.framedblocks.common.compat.create.schematic.requirements.FramedItemFrameBlockEntityItemRequirement;
 import xfacthd.framedblocks.common.compat.create.schematic.requirements.FramedSpecialDoubleBlockItemRequirements;
-import xfacthd.framedblocks.common.compat.create.schematic.state.FramedChiseledBookshelfStateFilter;
 import xfacthd.framedblocks.common.util.RegisteredBE;
 
 import java.util.Map;
@@ -78,8 +76,6 @@ public final class CreateCompat
                 FBContent.blockEntityTypeFramedChest, new FramedBlockSafeNbtWriter(FramedStorageBlockEntity.INVENTORY_NBT_KEY),
                 FBContent.BE_TYPE_FRAMED_SECRET_STORAGE, new FramedBlockSafeNbtWriter(FramedStorageBlockEntity.INVENTORY_NBT_KEY),
                 FBContent.BE_TYPE_FRAMED_ITEM_FRAME, new FramedItemFrameSafeNbtWriter(),
-                FBContent.BE_TYPE_FRAMED_CHISELED_BOOKSHELF, new FramedChiseledBookshelfSafeNbtWriter()
-        );
 
         public static void init()
         {
@@ -124,7 +120,6 @@ public final class CreateCompat
                 ));
             }
 
-            registerStateFilter(FBContent.BLOCK_FRAMED_CHISELED_BOOKSHELF, new FramedChiseledBookshelfStateFilter());
         }
 
         private static void registerInteractionBehaviour(RegistryObject<Block> block, MovingInteractionBehaviour behaviour)

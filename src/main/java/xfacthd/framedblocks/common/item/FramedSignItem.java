@@ -1,7 +1,6 @@
 package xfacthd.framedblocks.common.item;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.StandingAndWallBlockItem;
@@ -19,12 +18,7 @@ public class FramedSignItem extends StandingAndWallBlockItem
 {
     public FramedSignItem()
     {
-        this(FBContent.BLOCK_FRAMED_SIGN, FBContent.BLOCK_FRAMED_WALL_SIGN, Direction.DOWN);
-    }
-
-    protected FramedSignItem(RegistryObject<Block> standing, RegistryObject<Block> wall, Direction attachFace)
-    {
-        super(standing.get(), wall.get(), new Properties(), attachFace);
+        super(FBContent.BLOCK_FRAMED_SIGN.get(), FBContent.BLOCK_FRAMED_WALL_SIGN.get(), new Properties());
     }
 
     @Override

@@ -103,7 +103,7 @@ public final class FramingSawRecipeBuilder implements RecipeBuilder
         Preconditions.checkState(material > 0, "Material value not set");
         Preconditions.checkState(material / count * count == material, "Material value not divisible by result size");
 
-        recipeId = recipeId.withPrefix("framing_saw/");
+        recipeId = new ResourceLocation(recipeId.getNamespace(), "framing_saw/" + recipeId.getPath());
         finishedRecipeConsumer.accept(new Result(recipeId, result, count, material, additives, disabled));
     }
 

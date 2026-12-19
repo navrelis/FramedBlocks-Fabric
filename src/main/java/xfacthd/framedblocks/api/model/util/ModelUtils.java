@@ -11,7 +11,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
-import org.joml.Vector3f;
+import com.mojang.math.Vector3f;
 import xfacthd.framedblocks.api.FramedBlocksClientAPI;
 import xfacthd.framedblocks.api.model.data.FramedBlockData;
 import xfacthd.framedblocks.api.util.Utils;
@@ -154,12 +154,12 @@ public final class ModelUtils
 
         for (int vert = 0; vert < 4; vert++)
         {
-            normal[vert][0] = v2.x;
-            normal[vert][1] = v2.y;
-            normal[vert][2] = v2.z;
+            normal[vert][0] = v2.x();
+            normal[vert][1] = v2.y();
+            normal[vert][2] = v2.z();
         }
 
-        return Direction.getNearest(v2.x, v2.y, v2.z);
+        return Direction.getNearest(v2.x(), v2.y(), v2.z());
     }
 
     /**

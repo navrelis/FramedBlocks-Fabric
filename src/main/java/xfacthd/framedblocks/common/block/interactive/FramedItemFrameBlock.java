@@ -35,7 +35,7 @@ import xfacthd.framedblocks.common.data.PropertyHolder;
 public class FramedItemFrameBlock extends FramedBlock
 {
     // Minecraft 1.19.3 has no SoundEvents.EMPTY
-    private static final SoundEvent EMPTY_SOUND = SoundEvent.createVariableRangeEvent(new ResourceLocation("intentionally_empty"));
+    private static final SoundEvent EMPTY_SOUND = new SoundEvent(new ResourceLocation("intentionally_empty"));
     private static final SoundType NORMAL_SOUND = new SoundType(
             1F, 1F, SoundEvents.ITEM_FRAME_BREAK, EMPTY_SOUND, SoundEvents.ITEM_FRAME_PLACE, SoundEvents.SCAFFOLDING_HIT, EMPTY_SOUND
     );

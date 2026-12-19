@@ -1,7 +1,7 @@
 package xfacthd.framedblocks.common.util;
 
-import fuzs.forgeconfigapiport.api.config.v2.ForgeConfigRegistry;
-import fuzs.forgeconfigapiport.api.config.v2.ModConfigEvents;
+import net.minecraftforge.api.ModLoadingContext;
+import net.minecraftforge.api.fml.event.config.ModConfigEvents;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
@@ -57,7 +57,7 @@ public final class ServerConfig
     {
         ModConfigEvents.loading(FramedConstants.MOD_ID).register(INSTANCE::onConfigReloaded);
         ModConfigEvents.reloading(FramedConstants.MOD_ID).register(INSTANCE::onConfigReloaded);
-        ForgeConfigRegistry.INSTANCE.register(FramedConstants.MOD_ID, ModConfig.Type.SERVER, SPEC);
+        ModLoadingContext.registerConfig(FramedConstants.MOD_ID, ModConfig.Type.SERVER, SPEC);
     }
 
     static

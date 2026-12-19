@@ -7,7 +7,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
-import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.Registry;
 import net.minecraft.gametest.framework.*;
 import net.minecraft.server.level.ThreadedLevelLightEngine;
 import net.minecraft.world.InteractionHand;
@@ -63,7 +63,7 @@ public final class TestUtils
     {
         if (!(block instanceof IFramedBlock))
         {
-            helper.fail(String.format("Expected instance of IFramedBlock, got %s", BuiltInRegistries.BLOCK.getKey(block)));
+            helper.fail(String.format("Expected instance of IFramedBlock, got %s", Registry.BLOCK.getKey(block)));
             return false;
         }
         return true;
@@ -237,7 +237,7 @@ public final class TestUtils
 
         if (!((IFramedBlock) block).getBlockType().canOccludeWithSolidCamo())
         {
-            helper.fail(String.format("Block %s can not occlude with a solid camo", BuiltInRegistries.BLOCK.getKey(block)));
+            helper.fail(String.format("Block %s can not occlude with a solid camo", Registry.BLOCK.getKey(block)));
             return false;
         }
         return true;
@@ -486,7 +486,7 @@ public final class TestUtils
 
                     Player player = helper.makeMockPlayer();
                     CollisionContext ctx = CollisionContext.of(player);
-                    BuiltInRegistries.ITEM.getTag(Utils.DISABLE_INTANGIBLE)
+                    Registry.ITEM.getTag(Utils.DISABLE_INTANGIBLE)
                             .stream()
                             .flatMap(HolderSet::stream)
                             .map(Holder::value)

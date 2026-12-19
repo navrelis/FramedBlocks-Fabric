@@ -90,8 +90,6 @@ public final class SideSkipPredicates extends BlockTypeMap<SideSkipPredicate>
         put(BlockType.FRAMED_LEVER, SideSkipPredicate.FALSE);
         put(BlockType.FRAMED_SIGN, SideSkipPredicate.FALSE);
         put(BlockType.FRAMED_WALL_SIGN, SideSkipPredicate.FALSE);
-        put(BlockType.FRAMED_HANGING_SIGN, SideSkipPredicate.FALSE);
-        put(BlockType.FRAMED_WALL_HANGING_SIGN, SideSkipPredicate.FALSE);
         put(BlockType.FRAMED_DOUBLE_SLAB, SideSkipPredicate.FALSE);
         put(BlockType.FRAMED_ADJ_DOUBLE_SLAB, SideSkipPredicate.FALSE);
         put(BlockType.FRAMED_ADJ_DOUBLE_COPYCAT_SLAB, SideSkipPredicate.FALSE);
@@ -222,7 +220,6 @@ public final class SideSkipPredicates extends BlockTypeMap<SideSkipPredicate>
         put(BlockType.FRAMED_MINI_CUBE, SideSkipPredicate.FALSE);
         put(BlockType.FRAMED_ONE_WAY_WINDOW, new OneWayWindowSkipPredicate());
         put(BlockType.FRAMED_BOOKSHELF, SideSkipPredicate.FALSE);
-        put(BlockType.FRAMED_CHISELED_BOOKSHELF, SideSkipPredicate.FALSE);
         put(BlockType.FRAMED_CENTERED_SLAB, new CenteredSlabSkipPredicate());
         put(BlockType.FRAMED_CENTERED_PANEL, new CenteredPanelSkipPredicate());
         put(BlockType.FRAMED_CHECKERED_CUBE_SEGMENT, new CheckeredCubeSegmentSkipPredicate());

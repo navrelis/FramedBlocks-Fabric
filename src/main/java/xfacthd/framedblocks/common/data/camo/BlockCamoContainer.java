@@ -80,7 +80,7 @@ public class BlockCamoContainer extends CamoContainer
         @Override
         public CamoContainer fromNbt(CompoundTag tag)
         {
-            BlockState state = NbtUtils.readBlockState(Utils.getBlockHolderLookup(null), tag.getCompound("state"));
+            BlockState state = NbtUtils.readBlockState(tag.getCompound("state"));
             return new BlockCamoContainer(state);
         }
 

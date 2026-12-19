@@ -1,14 +1,15 @@
 package xfacthd.framedblocks.client.data.outline;
 
+import com.mojang.math.Vector3f;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.mojang.math.Axis;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.*;
-import org.joml.Quaternionf;
+import com.mojang.math.Quaternion;
 import xfacthd.framedblocks.api.render.Quaternions;
 import xfacthd.framedblocks.api.render.OutlineRenderer;
 import xfacthd.framedblocks.common.blockentity.special.FramedCollapsibleBlockEntity;
@@ -17,7 +18,7 @@ import xfacthd.framedblocks.common.data.PropertyHolder;
 
 public final class CollapsibleBlockOutlineRenderer implements OutlineRenderer
 {
-    private static final Quaternionf ROTATION = Axis.YN.rotationDegrees(180);
+    private static final Quaternion ROTATION = Vector3f.YN.rotationDegrees(180);
 
     @Override
     public void rotateMatrix(PoseStack poseStack, BlockState state)

@@ -6,7 +6,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiComponent;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.gui.screens.inventory.tooltip.TooltipRenderUtil;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.ItemRenderer;
@@ -14,7 +13,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import net.minecraft.world.item.ItemStack;
-import org.joml.Matrix4f;
+import com.mojang.math.Matrix4f;
 
 import java.util.List;
 import java.util.Optional;
@@ -187,7 +186,18 @@ public final class GuiGraphics extends GuiComponent
         RenderSystem.setShader(GameRenderer::getPositionColorShader);
         builder.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);
         Matrix4f matrix = pose.last().pose();
-        TooltipRenderUtil.renderTooltipBackground(GuiComponent::fillGradient, matrix, builder, x, y, width, height, blitOffset);
+        // Vanilla tooltip box of 1.19.2: background with rounded corners and a gradient border
+        int bg = 0xF0100010, top = 0x505000FF, bottom = 0x5028007F;
+        int right = x + width, low = y + height;
+        GuiComponent.fillGradient(matrix, builder, x - 3, y - 4, right + 3, y - 3, blitOffset, bg, bg);
+        GuiComponent.fillGradient(matrix, builder, x - 3, low + 3, right + 3, low + 4, blitOffset, bg, bg);
+        GuiComponent.fillGradient(matrix, builder, x - 3, y - 3, right + 3, low + 3, blitOffset, bg, bg);
+        GuiComponent.fillGradient(matrix, builder, x - 4, y - 3, x - 3, low + 3, blitOffset, bg, bg);
+        GuiComponent.fillGradient(matrix, builder, right + 3, y - 3, right + 4, low + 3, blitOffset, bg, bg);
+        GuiComponent.fillGradient(matrix, builder, x - 3, y - 2, x - 2, low + 2, blitOffset, top, bottom);
+        GuiComponent.fillGradient(matrix, builder, right + 2, y - 2, right + 3, low + 2, blitOffset, top, bottom);
+        GuiComponent.fillGradient(matrix, builder, x - 3, y - 3, right + 3, y - 2, blitOffset, top, top);
+        GuiComponent.fillGradient(matrix, builder, x - 3, low + 2, right + 3, low + 3, blitOffset, bottom, bottom);
         RenderSystem.enableDepthTest();
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();

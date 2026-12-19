@@ -154,7 +154,7 @@ public final class FluidModel implements BakedModel, IBakedModelExtension
             List<BakedQuad> sideQuads = new ArrayList<>(bareQuads.size());
             for (BakedQuad quad : bareQuads)
             {
-                ResourceLocation texture = quad.getSprite().contents().name();
+                ResourceLocation texture = quad.getSprite().getName();
                 if (texture.equals(WATER_FLOWING))
                 {
                     quad = retexture(quad, flowingSprite);

@@ -2,9 +2,7 @@ package xfacthd.framedblocks.platform.registry;
 
 import com.mojang.datafixers.util.Either;
 import net.minecraft.core.Holder;
-import net.minecraft.core.HolderOwner;
 import net.minecraft.core.Registry;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
@@ -118,10 +116,10 @@ public class DeferredHolder<R, T extends R> implements Holder<R>, Supplier<T>
     }
 
     @Override
-    public boolean canSerializeIn(HolderOwner<R> owner)
+    public boolean isValidInRegistry(Registry<R> registry)
     {
         bind(false);
-        return holder != null && holder.canSerializeIn(owner);
+        return holder != null && holder.isValidInRegistry(registry);
     }
 
     public String getRegisteredName()
@@ -142,7 +140,7 @@ public class DeferredHolder<R, T extends R> implements Holder<R>, Supplier<T>
             return;
         }
 
-        Registry<R> registry = (Registry<R>) BuiltInRegistries.REGISTRY.get(key.registry());
+        Registry<R> registry = (Registry<R>) Registry.REGISTRY.get(key.registry());
         if (registry != null)
         {
             Optional<? extends Holder<R>> found = registry.getHolder(key);

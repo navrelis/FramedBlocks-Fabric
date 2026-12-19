@@ -47,7 +47,7 @@ public class FramedPressurePlateBlock extends PressurePlateBlock implements IFra
     @SuppressWarnings("ConstantConditions")
     protected FramedPressurePlateBlock(BlockType type, Sensitivity sensitivity, Properties props, BlockSetType blockSet)
     {
-        super(sensitivity, props, blockSet.pressurePlateClickOff(), blockSet.pressurePlateClickOn());
+        super(sensitivity, props);
         this.type = type;
         registerDefaultState(defaultBlockState()
                 .setValue(FramedProperties.GLOWING, false)

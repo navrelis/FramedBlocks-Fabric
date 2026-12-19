@@ -176,7 +176,7 @@ public abstract class AbstractFramedSignBlock extends FramedBlock
     private static boolean canEdit(Player player, FramedSignBlockEntity sign, boolean frontText)
     {
         SignText text = sign.getText(frontText);
-        return Arrays.stream(text.getMessages(player.isTextFilteringEnabled())).allMatch(line ->
+        return Arrays.stream(text.getMessages((player instanceof ServerPlayer sp && sp.isTextFilteringEnabled()))).allMatch(line ->
                 line.equals(CommonComponents.EMPTY) || line.getContents() instanceof LiteralContents
         );
     }

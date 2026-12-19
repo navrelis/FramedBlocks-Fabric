@@ -250,7 +250,7 @@ public final class ClientUtils
 
     public static boolean isTexture(BakedQuad quad, ResourceLocation texture)
     {
-        return quad.getSprite().contents().name().equals(texture);
+        return quad.getSprite().getName().equals(texture);
     }
 
     public static void renderTransparentFakeItem(GuiGraphics graphics, ItemStack stack, int x, int y)

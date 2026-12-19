@@ -1,5 +1,6 @@
 package xfacthd.framedblocks.common.block.interactive;
 
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.level.material.Material;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -35,24 +36,28 @@ import java.util.List;
 public class FramedButtonBlock extends ButtonBlock implements IFramedBlock
 {
     private final BlockType type;
+    private final BlockSetType blockSet;
 
     protected FramedButtonBlock(BlockType type, int pressTime, boolean arrowsCanPress, BlockSetType blockSet)
     {
-        super(Properties.of(Material.DECORATION)
+        super(arrowsCanPress, Properties.of(Material.DECORATION)
                 .noCollission()
                 .strength(0.5F)
                 .sound(SoundType.WOOD)
-                .noOcclusion(),
-                pressTime,
-                arrowsCanPress,
-                blockSet.buttonClickOff(),
-                blockSet.buttonClickOn()
+                .noOcclusion()
         );
+        this.blockSet = blockSet;
         this.type = type;
         registerDefaultState(defaultBlockState()
                 .setValue(FramedProperties.GLOWING, false)
                 .setValue(FramedProperties.PROPAGATES_SKYLIGHT, false)
         );
+    }
+
+    @Override
+    protected SoundEvent getSound(boolean on)
+    {
+        return on ? blockSet.buttonClickOn() : blockSet.buttonClickOff();
     }
 
     @Override

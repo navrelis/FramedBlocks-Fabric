@@ -3,7 +3,6 @@ package xfacthd.framedblocks.platform.registry;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.particles.ParticleType;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
@@ -25,14 +24,14 @@ import java.util.stream.Stream;
  */
 public final class ForgeRegistries
 {
-    public static final Wrapper<Block> BLOCKS = new Wrapper<>(BuiltInRegistries.BLOCK);
-    public static final Wrapper<Item> ITEMS = new Wrapper<>(BuiltInRegistries.ITEM);
-    public static final Wrapper<Fluid> FLUIDS = new Wrapper<>(BuiltInRegistries.FLUID);
-    public static final Wrapper<BlockEntityType<?>> BLOCK_ENTITY_TYPES = new Wrapper<>(BuiltInRegistries.BLOCK_ENTITY_TYPE);
-    public static final Wrapper<MenuType<?>> MENU_TYPES = new Wrapper<>(BuiltInRegistries.MENU);
-    public static final Wrapper<RecipeType<?>> RECIPE_TYPES = new Wrapper<>(BuiltInRegistries.RECIPE_TYPE);
-    public static final Wrapper<RecipeSerializer<?>> RECIPE_SERIALIZERS = new Wrapper<>(BuiltInRegistries.RECIPE_SERIALIZER);
-    public static final Wrapper<ParticleType<?>> PARTICLE_TYPES = new Wrapper<>(BuiltInRegistries.PARTICLE_TYPE);
+    public static final Wrapper<Block> BLOCKS = new Wrapper<>(Registry.BLOCK);
+    public static final Wrapper<Item> ITEMS = new Wrapper<>(Registry.ITEM);
+    public static final Wrapper<Fluid> FLUIDS = new Wrapper<>(Registry.FLUID);
+    public static final Wrapper<BlockEntityType<?>> BLOCK_ENTITY_TYPES = new Wrapper<>(Registry.BLOCK_ENTITY_TYPE);
+    public static final Wrapper<MenuType<?>> MENU_TYPES = new Wrapper<>(Registry.MENU);
+    public static final Wrapper<RecipeType<?>> RECIPE_TYPES = new Wrapper<>(Registry.RECIPE_TYPE);
+    public static final Wrapper<RecipeSerializer<?>> RECIPE_SERIALIZERS = new Wrapper<>(Registry.RECIPE_SERIALIZER);
+    public static final Wrapper<ParticleType<?>> PARTICLE_TYPES = new Wrapper<>(Registry.PARTICLE_TYPE);
 
 
 
@@ -106,7 +105,7 @@ public final class ForgeRegistries
             ResourceKey<T> key = registry.getResourceKey(value).orElseThrow(
                     () -> new IllegalArgumentException("Value " + value + " is not registered in " + registry.key().location())
             );
-            return registry.getHolderOrThrow(key);
+            return (Holder.Reference<T>) registry.getHolderOrThrow(key);
         }
 
         /**

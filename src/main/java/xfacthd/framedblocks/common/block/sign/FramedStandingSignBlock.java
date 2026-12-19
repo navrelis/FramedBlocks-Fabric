@@ -1,5 +1,6 @@
 package xfacthd.framedblocks.common.block.sign;
 
+import net.minecraft.util.Mth;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.BlockItem;
@@ -9,7 +10,6 @@ import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.block.state.properties.RotationSegment;
 import net.minecraft.world.phys.shapes.*;
 import xfacthd.framedblocks.api.block.IFramedBlock;
 import xfacthd.framedblocks.api.block.PlacementStateBuilder;
@@ -39,7 +39,7 @@ public class FramedStandingSignBlock extends AbstractFramedSignBlock
         return PlacementStateBuilder.of(this, ctx)
                 .withCustom((state, modCtx) ->
                 {
-                    int rotation = RotationSegment.convertToSegment(modCtx.getRotation() + 180.0F);
+                    int rotation = (Mth.floor((modCtx.getRotation() + 180.0F) * 16.0F / 360.0F + 0.5F) & 15);
                     return state.setValue(BlockStateProperties.ROTATION_16, rotation);
                 })
                 .withWater()
@@ -120,7 +120,7 @@ public class FramedStandingSignBlock extends AbstractFramedSignBlock
     @Override
     public float getYRotationDegrees(BlockState state)
     {
-        return RotationSegment.convertToDegrees(state.getValue(BlockStateProperties.ROTATION_16));
+        return state.getValue(BlockStateProperties.ROTATION_16) * 22.5F;
     }
 
     @Override

@@ -1,7 +1,7 @@
 package xfacthd.framedblocks.client.render.block;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.math.Axis;
+import com.mojang.math.Vector3f;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.blockentity.*;
@@ -14,8 +14,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.world.phys.Vec3;
-import org.joml.Matrix4f;
-import org.joml.Vector3f;
+import com.mojang.math.Matrix4f;
 import xfacthd.framedblocks.api.render.Quaternions;
 import xfacthd.framedblocks.common.block.sign.AbstractFramedSignBlock;
 import xfacthd.framedblocks.common.block.sign.FramedStandingSignBlock;
@@ -67,7 +66,7 @@ public class FramedSignRenderer implements BlockEntityRenderer<FramedSignBlockEn
     protected void applyTransforms(PoseStack poseStack, float yRot, BlockState state)
     {
         poseStack.translate(.5F, .75F * RENDER_SCALE, .5F);
-        poseStack.mulPose(Axis.YP.rotationDegrees(yRot));
+        poseStack.mulPose(Vector3f.YP.rotationDegrees(yRot));
         if (!(state.getBlock() instanceof FramedStandingSignBlock))
         {
             poseStack.translate(0F, -5F/16F, -7F/16F);
@@ -82,7 +81,7 @@ public class FramedSignRenderer implements BlockEntityRenderer<FramedSignBlockEn
         }
 
         Vector3f offset = getTextOffset(signBlock);
-        poseStack.translate(offset.x, offset.y, offset.z);
+        poseStack.translate(offset.x(), offset.y(), offset.z());
         float scale = 0.015625F * getSignTextRenderScale();
         poseStack.scale(scale, -scale, scale);
     }

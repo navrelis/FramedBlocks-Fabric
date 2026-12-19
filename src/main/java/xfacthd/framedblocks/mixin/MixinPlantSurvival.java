@@ -6,7 +6,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.BambooSaplingBlock;
-import net.minecraft.world.level.block.BambooStalkBlock;
+import net.minecraft.world.level.block.BambooBlock;
 import net.minecraft.world.level.block.BigDripleafBlock;
 import net.minecraft.world.level.block.BushBlock;
 import net.minecraft.world.level.block.CactusBlock;
@@ -30,7 +30,7 @@ import xfacthd.framedblocks.api.block.IFramedBlock;
         CactusBlock.class,
         SugarCaneBlock.class,
         MushroomBlock.class,
-        BambooStalkBlock.class,
+        BambooBlock.class,
         BambooSaplingBlock.class,
         BigDripleafBlock.class,
         SmallDripleafBlock.class

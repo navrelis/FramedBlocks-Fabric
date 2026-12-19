@@ -1,11 +1,13 @@
 package xfacthd.framedblocks.client.loader.overlay;
 
+import com.mojang.datafixers.util.Pair;
+import java.util.Set;
 import com.mojang.math.Transformation;
 import net.minecraft.client.renderer.block.model.BlockModel;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.*;
 import net.minecraft.resources.ResourceLocation;
-import org.joml.Vector3f;
+import com.mojang.math.Vector3f;
 
 import java.util.Collection;
 import java.util.function.Function;
@@ -25,14 +27,14 @@ public record OverlayGeometry(BlockModel wrapped, Vector3f offset, Vector3f scal
     }
 
     @Override
-    public void resolveParents(Function<ResourceLocation, UnbakedModel> modelGetter)
+    public Collection<Material> getMaterials(Function<ResourceLocation, UnbakedModel> modelGetter, Set<Pair<String, String>> missing)
     {
-        wrapped.resolveParents(modelGetter);
+        return wrapped.getMaterials(modelGetter, missing);
     }
 
     @Override
     public BakedModel bake(
-            ModelBaker baker,
+            ModelBakery baker,
             Function<Material, TextureAtlasSprite> spriteGetter,
             ModelState transform,
             ResourceLocation modelLocation

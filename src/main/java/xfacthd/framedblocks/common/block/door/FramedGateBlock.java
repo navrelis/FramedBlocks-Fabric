@@ -176,7 +176,7 @@ public class FramedGateBlock extends FramedBlock
 
     private void playSound(@Nullable Entity entity, Level level, BlockPos pos, boolean open)
     {
-        level.playSound(entity, pos, open ? openSound : closeSound, SoundSource.BLOCKS, 1F, level.getRandom().nextFloat() * .1F + .9F);
+        level.playSound(entity instanceof net.minecraft.world.entity.player.Player player ? player : null, pos, open ? openSound : closeSound, SoundSource.BLOCKS, 1F, level.getRandom().nextFloat() * .1F + .9F);
     }
 
 

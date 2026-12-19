@@ -68,7 +68,6 @@ import xfacthd.framedblocks.client.net.ClientNetworkHandler;
 import xfacthd.framedblocks.client.render.item.BlueprintPropertyOverride;
 import xfacthd.framedblocks.client.render.particle.ClientBlockEffects;
 import xfacthd.framedblocks.client.render.special.*;
-import xfacthd.framedblocks.client.render.util.AnimationSplitterSource;
 import xfacthd.framedblocks.client.screen.*;
 import xfacthd.framedblocks.client.screen.overlay.*;
 import xfacthd.framedblocks.client.util.*;
@@ -133,7 +132,6 @@ public final class FBClient implements ClientModInitializer
         registerEventHandlers();
 
         // The sprite source type has to be registered before the first resource reload
-        AnimationSplitterSource.register();
     }
 
     private static void registerMenuScreens()
@@ -152,7 +150,6 @@ public final class FBClient implements ClientModInitializer
     private static void registerBlockEntityRenderers()
     {
         BlockEntityRenderers.register(FBContent.BE_TYPE_FRAMED_SIGN.get(), FramedSignRenderer::new);
-        BlockEntityRenderers.register(FBContent.BE_TYPE_FRAMED_HANGING_SIGN.get(), FramedHangingSignRenderer::new);
         BlockEntityRenderers.register(FBContent.blockEntityTypeFramedChest.get(), FramedChestRenderer::new);
         BlockEntityRenderers.register(FBContent.BE_TYPE_FRAMED_ITEM_FRAME.get(), FramedItemFrameRenderer::new);
 
@@ -349,8 +346,6 @@ public final class FBClient implements ClientModInitializer
         ClientUtils.replaceModels(FBContent.BLOCK_FRAMED_LEVER, registry, FramedLeverModel::new, null);
         ClientUtils.replaceModels(FBContent.BLOCK_FRAMED_SIGN, registry, FramedSignModel::new, ClientUtils.IGNORE_WATERLOGGED);
         ClientUtils.replaceModels(FBContent.BLOCK_FRAMED_WALL_SIGN, registry, FramedWallSignModel::new, ClientUtils.IGNORE_WATERLOGGED);
-        ClientUtils.replaceModels(FBContent.BLOCK_FRAMED_HANGING_SIGN, registry, FramedCeilingHangingSignModel::new, ClientUtils.IGNORE_WATERLOGGED);
-        ClientUtils.replaceModels(FBContent.BLOCK_FRAMED_WALL_HANGING_SIGN, registry, FramedWallHangingSignModel::new, ClientUtils.IGNORE_WATERLOGGED);
         replaceDoubleBlockModels(FBContent.BLOCK_FRAMED_DOUBLE_SLAB, registry, null, ClientUtils.IGNORE_SOLID);
         replaceDoubleBlockModels(FBContent.BLOCK_FRAMED_ADJ_DOUBLE_SLAB, registry, null, ClientUtils.IGNORE_SOLID);
         replaceDoubleBlockModels(FBContent.BLOCK_FRAMED_ADJ_DOUBLE_COPYCAT_SLAB, registry, null, ClientUtils.IGNORE_SOLID);
@@ -495,7 +490,6 @@ public final class FBClient implements ClientModInitializer
         ClientUtils.replaceModels(FBContent.BLOCK_FRAMED_MINI_CUBE, registry, FramedMiniCubeModel::new, ClientUtils.IGNORE_WATERLOGGED);
         ClientUtils.replaceModels(FBContent.BLOCK_FRAMED_ONE_WAY_WINDOW, registry, FramedOneWayWindowModel::new, List.of(FramedProperties.GLOWING));
         ClientUtils.replaceModels(FBContent.BLOCK_FRAMED_BOOKSHELF, registry, FramedBookshelfModel::normal, FramedBookshelfModel.itemSourceNormal(), ClientUtils.IGNORE_SOLID);
-        ClientUtils.replaceModels(FBContent.BLOCK_FRAMED_CHISELED_BOOKSHELF, registry, FramedBookshelfModel::chiseled, FramedBookshelfModel.itemSourceChiseled(), ClientUtils.IGNORE_SOLID);
         ClientUtils.replaceModels(FBContent.BLOCK_FRAMED_CENTERED_SLAB, registry, FramedCenteredSlabModel::new, ClientUtils.IGNORE_DEFAULT);
         ClientUtils.replaceModels(FBContent.BLOCK_FRAMED_CENTERED_PANEL, registry, FramedCenteredPanelModel::new, ClientUtils.IGNORE_DEFAULT);
         ClientUtils.replaceModels(FBContent.BLOCK_FRAMED_CHECKERED_CUBE_SEGMENT, registry, FramedCheckeredCubeSegmentModel::new, ClientUtils.IGNORE_WATERLOGGED);

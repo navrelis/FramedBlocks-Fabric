@@ -1,7 +1,7 @@
 package xfacthd.framedblocks.gametest.selftest.tests;
 
 import com.google.common.collect.Sets;
-import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.Registry;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
@@ -92,9 +92,9 @@ public final class RecipePresence
 
     private static Set<ItemLike> collectMiscItems()
     {
-        return BuiltInRegistries.ITEM
+        return Registry.ITEM
                 .stream()
-                .filter(item -> FramedConstants.MOD_ID.equals(BuiltInRegistries.ITEM.getKey(item).getNamespace()))
+                .filter(item -> FramedConstants.MOD_ID.equals(Registry.ITEM.getKey(item).getNamespace()))
                 .filter(item -> !(item instanceof BlockItem blockItem) || !(blockItem.getBlock() instanceof IFramedBlock))
                 .collect(Collectors.toSet());
     }

@@ -1,12 +1,12 @@
 package xfacthd.framedblocks.common.block.cube;
 
+import net.minecraft.util.Mth;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.block.state.properties.RotationSegment;
 import xfacthd.framedblocks.api.block.PlacementStateBuilder;
 import xfacthd.framedblocks.common.block.FramedBlock;
 import xfacthd.framedblocks.common.data.BlockType;
@@ -32,7 +32,7 @@ public class FramedMiniCubeBlock extends FramedBlock
         return PlacementStateBuilder.of(this, ctx)
                 .withCustom((state, modCtx) -> state.setValue(
                         BlockStateProperties.ROTATION_16,
-                        RotationSegment.convertToSegment(modCtx.getRotation() + 180F)
+                        (Mth.floor((modCtx.getRotation() + 180F) * 16.0F / 360.0F + 0.5F) & 15)
                 ))
                 .withWater()
                 .build();

@@ -154,7 +154,8 @@ public final class ItemHandlerStorage implements Storage<ItemVariant>
 
             ItemStack proto = resource.toStack();
             int count = (int) Math.min(maxAmount, Math.max(1, proto.getMaxStackSize()));
-            ItemStack stack = proto.copyWithCount(count);
+            ItemStack stack = proto.copy();
+        stack.setCount(count);
             if (handler.insertItem(slot, stack, true).getCount() >= count)
             {
                 return 0;

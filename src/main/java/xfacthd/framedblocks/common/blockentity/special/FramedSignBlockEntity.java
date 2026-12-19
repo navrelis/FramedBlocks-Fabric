@@ -91,7 +91,7 @@ public final class FramedSignBlockEntity extends FramedBlockEntity
 
         updateText(text ->
         {
-            boolean filter = player.isTextFilteringEnabled();
+            boolean filter = (player instanceof ServerPlayer sp && sp.isTextFilteringEnabled());
             for (int idx = 0; idx < filteredText.size(); idx++)
             {
                 FilteredText filteredtext = filteredText.get(idx);
@@ -175,7 +175,7 @@ public final class FramedSignBlockEntity extends FramedBlockEntity
     {
         boolean executed = false;
 
-        for (Component line : getText(front).getMessages(player.isTextFilteringEnabled()))
+        for (Component line : getText(front).getMessages((player instanceof ServerPlayer sp && sp.isTextFilteringEnabled())))
         {
             ClickEvent event = line.getStyle().getClickEvent();
             if (event != null && event.getAction() == ClickEvent.Action.RUN_COMMAND)
@@ -388,10 +388,5 @@ public final class FramedSignBlockEntity extends FramedBlockEntity
     public static FramedSignBlockEntity normalSign(BlockPos pos, BlockState state)
     {
         return new FramedSignBlockEntity(FBContent.BE_TYPE_FRAMED_SIGN.get(), pos, state);
-    }
-
-    public static FramedSignBlockEntity hangingSign(BlockPos pos, BlockState state)
-    {
-        return new FramedSignBlockEntity(FBContent.BE_TYPE_FRAMED_HANGING_SIGN.get(), pos, state);
     }
 }

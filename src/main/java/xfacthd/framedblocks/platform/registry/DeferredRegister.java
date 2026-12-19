@@ -3,10 +3,9 @@ package xfacthd.framedblocks.platform.registry;
 import com.mojang.serialization.Lifecycle;
 import net.fabricmc.fabric.api.event.registry.FabricRegistryBuilder;
 import net.fabricmc.fabric.api.event.registry.RegistryAttribute;
-import net.minecraft.core.DefaultedMappedRegistry;
+import net.minecraft.core.DefaultedRegistry;
 import net.minecraft.core.MappedRegistry;
 import net.minecraft.core.Registry;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import org.jetbrains.annotations.Nullable;
@@ -69,13 +68,17 @@ public class DeferredRegister<T>
         }
         registered = true;
 
-        Registry<T> registry = (Registry<T>) BuiltInRegistries.REGISTRY.get(registryKey.location());
+        Registry<T> registry = (Registry<T>) Registry.REGISTRY.get(registryKey.location());
         if (registry == null)
         {
             throw new IllegalStateException("Registry " + registryKey.location() + " does not exist");
         }
 
-        entries.forEach((holder, supplier) -> holder.bind(Registry.registerForHolder(registry, holder.getKey(), supplier.get())));
+        entries.forEach((holder, supplier) ->
+        {
+            Registry.register(registry, holder.getKey(), supplier.get());
+            holder.bind(registry.getHolderOrThrow(holder.getKey()));
+        });
     }
 
     /**
@@ -114,11 +117,11 @@ public class DeferredRegister<T>
         MappedRegistry<T> registry;
         if (defaultKey != null)
         {
-            registry = new DefaultedMappedRegistry<>(defaultKey.toString(), registryKey, Lifecycle.stable(), false);
+            registry = new DefaultedRegistry<>(defaultKey.toString(), registryKey, Lifecycle.stable(), null);
         }
         else
         {
-            registry = new MappedRegistry<>(registryKey, Lifecycle.stable(), false);
+            registry = new MappedRegistry<>(registryKey, Lifecycle.stable(), null);
         }
         FabricRegistryBuilder<T, MappedRegistry<T>> builder = FabricRegistryBuilder.from(registry);
         if (sync)

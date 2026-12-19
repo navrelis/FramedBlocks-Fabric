@@ -1,6 +1,6 @@
 package xfacthd.framedblocks.platform.registry;
 
-import net.minecraft.core.registries.Registries;
+import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
@@ -23,7 +23,7 @@ public class DeferredItem<T extends Item> extends DeferredHolder<Item, T> implem
 
     public static <T extends Item> DeferredItem<T> createItem(ResourceLocation id)
     {
-        return createItem(ResourceKey.create(Registries.ITEM, id));
+        return createItem(ResourceKey.create(Registry.ITEM_REGISTRY, id));
     }
 
     public static <T extends Item> DeferredItem<T> createItem(ResourceKey<Item> key)

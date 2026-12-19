@@ -118,8 +118,7 @@ public class FramedRedstoneTorchBlock extends RedstoneTorchBlock implements IFra
         return new StandingAndWallBlockItem(
                 FBContent.BLOCK_FRAMED_REDSTONE_TORCH.get(),
                 FBContent.BLOCK_FRAMED_REDSTONE_WALL_TORCH.get(),
-                new Item.Properties(),
-                Direction.DOWN
+                new Item.Properties()
         );
     }
 

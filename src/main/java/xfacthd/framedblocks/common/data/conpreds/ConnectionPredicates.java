@@ -90,8 +90,6 @@ public final class ConnectionPredicates extends BlockTypeMap<ConnectionPredicate
         put(BlockType.FRAMED_LEVER, ConnectionPredicate.FALSE);
         put(BlockType.FRAMED_SIGN, ConnectionPredicate.FALSE);
         put(BlockType.FRAMED_WALL_SIGN, ConnectionPredicate.FALSE);
-        put(BlockType.FRAMED_HANGING_SIGN, ConnectionPredicate.FALSE);
-        put(BlockType.FRAMED_WALL_HANGING_SIGN, ConnectionPredicate.FALSE);
         put(BlockType.FRAMED_DOUBLE_SLAB, DoubleSlabConnectionPredicate.INSTANCE);
         put(BlockType.FRAMED_ADJ_DOUBLE_SLAB, DoubleSlabConnectionPredicate.INSTANCE);
         put(BlockType.FRAMED_ADJ_DOUBLE_COPYCAT_SLAB, DoubleSlabConnectionPredicate.INSTANCE);
@@ -222,7 +220,6 @@ public final class ConnectionPredicates extends BlockTypeMap<ConnectionPredicate
         put(BlockType.FRAMED_MINI_CUBE, ConnectionPredicate.FALSE);
         put(BlockType.FRAMED_ONE_WAY_WINDOW, ConnectionPredicate.FULL_FACE);
         put(BlockType.FRAMED_BOOKSHELF, new BookshelfConnectionPredicate());
-        put(BlockType.FRAMED_CHISELED_BOOKSHELF, new ChiseledBookshelfConnectionPredicate());
         put(BlockType.FRAMED_CENTERED_SLAB, new CenteredSlabConnectionPredicate());
         put(BlockType.FRAMED_CENTERED_PANEL, new CenteredPanelConnectionPredicate());
         put(BlockType.FRAMED_CHECKERED_CUBE_SEGMENT, new CheckeredCubeSegmentConnectionPredicate());

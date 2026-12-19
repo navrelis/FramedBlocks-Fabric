@@ -1,6 +1,6 @@
 package xfacthd.framedblocks.common.util;
 
-import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
+import net.fabricmc.fabric.api.client.itemgroup.FabricItemGroupBuilder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
@@ -14,10 +14,9 @@ public final class FramedCreativeTab
     public static CreativeModeTab makeTab()
     {
         // Forge's withTabsBefore(SPAWN_EGGS) has no counterpart, modded tabs are placed after the vanilla tabs
-        return FabricItemGroup.builder(Utils.rl("framed_blocks"))
-                .title(Component.translatable("itemGroup.framed_blocks"))
+        return FabricItemGroupBuilder.create(Utils.rl("framed_blocks"))
                 .icon(() -> new ItemStack(FBContent.BLOCK_FRAMED_CUBE.get()))
-                .displayItems((features, output, hasPermissions) ->
+                .appendItems(output ->
                 {
                     for (BlockType type : BlockType.values())
                     {
@@ -29,19 +28,19 @@ public final class FramedCreativeTab
 
                         if (type.hasBlockItem())
                         {
-                            output.accept(FBContent.byType(type));
+                            output.add(new ItemStack(FBContent.byType(type)));
                         }
                     }
 
-                    output.accept(FBContent.BLOCK_FRAMING_SAW.get());
-                    output.accept(FBContent.BLOCK_POWERED_FRAMING_SAW.get());
+                    output.add(new ItemStack(FBContent.BLOCK_FRAMING_SAW.get()));
+                    output.add(new ItemStack(FBContent.BLOCK_POWERED_FRAMING_SAW.get()));
 
                     for (FramedToolType tool : FramedToolType.values())
                     {
-                        output.accept(FBContent.toolByType(tool));
+                        output.add(new ItemStack(FBContent.toolByType(tool)));
                     }
 
-                    output.accept(FBContent.ITEM_FRAMED_REINFORCEMENT.get());
+                    output.add(new ItemStack(FBContent.ITEM_FRAMED_REINFORCEMENT.get()));
                 })
                 .build();
     }

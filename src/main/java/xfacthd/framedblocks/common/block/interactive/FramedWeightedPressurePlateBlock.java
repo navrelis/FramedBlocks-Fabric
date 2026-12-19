@@ -45,7 +45,7 @@ public class FramedWeightedPressurePlateBlock extends WeightedPressurePlateBlock
 
     protected FramedWeightedPressurePlateBlock(BlockType type, int maxWeight, Properties props, BlockSetType blockSet)
     {
-        super(maxWeight, props, blockSet.pressurePlateClickOff(), blockSet.pressurePlateClickOn());
+        super(maxWeight, props);
         this.type = type;
         registerDefaultState(defaultBlockState()
                 .setValue(FramedProperties.GLOWING, false)

@@ -6,7 +6,7 @@ import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.core.Direction;
 import net.minecraft.client.renderer.block.model.ItemTransforms;
 import net.minecraft.world.level.block.state.BlockState;
-import org.joml.Vector3f;
+import com.mojang.math.Vector3f;
 import xfacthd.framedblocks.api.block.FramedProperties;
 import xfacthd.framedblocks.api.model.FramedBlockModel;
 import xfacthd.framedblocks.api.model.quad.Modifiers;

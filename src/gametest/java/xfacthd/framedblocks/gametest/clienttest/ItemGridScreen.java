@@ -3,7 +3,7 @@ package xfacthd.framedblocks.gametest.clienttest;
 import com.mojang.blaze3d.vertex.PoseStack;
 import xfacthd.framedblocks.platform.client.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.Registry;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
 import net.minecraft.nbt.CompoundTag;
@@ -74,9 +74,9 @@ public final class ItemGridScreen extends Screen
     public static List<ItemStack> collectModItems()
     {
         List<ItemStack> stacks = new ArrayList<>();
-        for (Item item : BuiltInRegistries.ITEM)
+        for (Item item : Registry.ITEM)
         {
-            if (BuiltInRegistries.ITEM.getKey(item).getNamespace().equals(FramedConstants.MOD_ID))
+            if (Registry.ITEM.getKey(item).getNamespace().equals(FramedConstants.MOD_ID))
             {
                 stacks.add(new ItemStack(item));
             }

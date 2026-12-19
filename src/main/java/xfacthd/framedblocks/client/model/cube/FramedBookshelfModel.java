@@ -91,19 +91,8 @@ public class FramedBookshelfModel extends FramedBlockModel
         return new FramedBookshelfModel(state, baseModel, dir -> true);
     }
 
-    public static FramedBookshelfModel chiseled(BlockState state, BakedModel baseModel)
-    {
-        Direction facing = state.getValue(FramedProperties.FACING_HOR);
-        return new FramedBookshelfModel(state, baseModel, facing::equals);
-    }
-
     public static BlockState itemSourceNormal()
     {
         return FBContent.BLOCK_FRAMED_BOOKSHELF.get().defaultBlockState();
-    }
-
-    public static BlockState itemSourceChiseled()
-    {
-        return FBContent.BLOCK_FRAMED_CHISELED_BOOKSHELF.get().defaultBlockState();
     }
 }

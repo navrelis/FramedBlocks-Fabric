@@ -197,9 +197,9 @@ public class PoweredFramingSawScreen extends AbstractContainerScreen<PoweredFram
         int minY = topPos + ENERGY_Y;
         if (mouseX >= minX && mouseX < minX + ENERGY_WIDTH && mouseY >= minY && mouseY < minY + ENERGY_HEIGHT)
         {
-            setTooltipForNextRenderPass(Component.translatable(
+            graphics.renderTooltip(font, Component.translatable(
                     TOOLTIP_ENERGY, menu.getEnergy(), PoweredFramingSawBlockEntity.ENERGY_CAPACITY
-            ));
+            ), mouseX, mouseY);
         }
     }
 

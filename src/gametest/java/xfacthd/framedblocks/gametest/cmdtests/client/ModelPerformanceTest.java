@@ -6,7 +6,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.commands.CommandSourceStack;
-import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.Registry;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.RandomSource;
@@ -47,12 +47,12 @@ public final class ModelPerformanceTest
     {
         Map<String, BlockState> testStates = new LinkedHashMap<>();
 
-        String stoneName = BuiltInRegistries.BLOCK.getKey(Blocks.STONE).toString();
+        String stoneName = Registry.BLOCK.getKey(Blocks.STONE).toString();
         testStates.put(stoneName, Blocks.STONE.defaultBlockState());
         for (BlockType type : BlockType.values())
         {
             BlockState state = FBContent.byType(type).defaultBlockState();
-                String blockName = BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString();
+                String blockName = Registry.BLOCK.getKey(state.getBlock()).toString();
             testStates.put(blockName, state);
         }
 

@@ -3,7 +3,7 @@ package xfacthd.framedblocks.client.data.outline;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.world.level.block.state.BlockState;
-import org.joml.Quaternionf;
+import com.mojang.math.Quaternion;
 import xfacthd.framedblocks.api.render.Quaternions;
 import xfacthd.framedblocks.api.render.OutlineRenderer;
 import xfacthd.framedblocks.common.data.PropertyHolder;
@@ -11,7 +11,7 @@ import xfacthd.framedblocks.common.data.property.HorizontalRotation;
 
 public final class SlopePanelOutlineRenderer implements OutlineRenderer
 {
-    public static final Quaternionf[] ROTATIONS = new Quaternionf[] {
+    public static final Quaternion[] ROTATIONS = new Quaternion[] {
             Quaternions.ONE,
             Quaternions.ZP_180,
             Quaternions.ZP_90,

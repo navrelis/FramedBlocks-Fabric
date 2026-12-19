@@ -2,7 +2,7 @@ package xfacthd.framedblocks.gametest.tests;
 
 import com.google.common.base.Preconditions;
 import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
-import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.Registry;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.*;
 import net.minecraft.world.level.block.Block;
@@ -59,7 +59,7 @@ public class LightSourceTests implements FabricGameTest
 
     private static BlockState resolveTestState(BlockType type)
     {
-        Block block = BuiltInRegistries.BLOCK.get(Utils.rl(type.getName()));
+        Block block = Registry.BLOCK.get(Utils.rl(type.getName()));
         if (block == Blocks.AIR)
         {
             throw new GameTestAssertException("Block for type '" + type.getName() + "' is not registered");

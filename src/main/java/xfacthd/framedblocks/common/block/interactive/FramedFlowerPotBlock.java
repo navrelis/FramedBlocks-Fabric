@@ -2,7 +2,7 @@ package xfacthd.framedblocks.common.block.interactive;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.Registry;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -178,7 +178,7 @@ public class FramedFlowerPotBlock extends FramedBlock
         if (pots == null)
         {
             pots = new IdentityHashMap<>();
-            for (Block block : BuiltInRegistries.BLOCK)
+            for (Block block : Registry.BLOCK)
             {
                 if (block instanceof FlowerPotBlock pot && pot.getContent() != Blocks.AIR)
                 {

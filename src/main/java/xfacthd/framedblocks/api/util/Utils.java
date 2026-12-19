@@ -5,8 +5,7 @@ import it.unimi.dsi.fastutil.longs.Long2ObjectMap;
 import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.*;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.registries.Registries;
+import net.minecraft.core.Registry;
 import net.minecraft.nbt.*;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
@@ -389,7 +388,7 @@ public final class Utils
 
     public static TagKey<Block> blockTag(String modid, String name)
     {
-        return TagKey.create(Registries.BLOCK, new ResourceLocation(modid, name));
+        return TagKey.create(Registry.BLOCK_REGISTRY, new ResourceLocation(modid, name));
     }
 
     public static TagKey<Item> itemTag(String name)
@@ -399,7 +398,7 @@ public final class Utils
 
     public static TagKey<Item> itemTag(String modid, String name)
     {
-        return TagKey.create(Registries.ITEM, new ResourceLocation(modid, name));
+        return TagKey.create(Registry.ITEM_REGISTRY, new ResourceLocation(modid, name));
     }
 
     public static FluidState readFluidStateFromNbt(CompoundTag tag)
@@ -512,16 +511,6 @@ public final class Utils
             be.setIntangible(intangible);
             be.setReinforced(reinforced);
         }
-    }
-
-    public static HolderLookup<Block> getBlockHolderLookup(Level level)
-    {
-        if (level != null)
-        {
-            return level.holderLookup(Registries.BLOCK);
-        }
-        //noinspection deprecation
-        return BuiltInRegistries.BLOCK.asLookup();
     }
 
     public static ResourceLocation rl(String path)

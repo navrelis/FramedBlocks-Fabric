@@ -1,6 +1,6 @@
 package xfacthd.framedblocks.gametest.selftest.tests;
 
-import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -19,9 +19,9 @@ public final class BlockEntityPresence
     {
         reporter.startTest("valid BlockEntityType presence");
 
-        List<BlockEntityType<?>> beTypes = BuiltInRegistries.BLOCK_ENTITY_TYPE
+        List<BlockEntityType<?>> beTypes = Registry.BLOCK_ENTITY_TYPE
                 .stream()
-                .filter(type -> FramedConstants.MOD_ID.equals(BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(type).getNamespace()))
+                .filter(type -> FramedConstants.MOD_ID.equals(Registry.BLOCK_ENTITY_TYPE.getKey(type).getNamespace()))
                 .collect(Collectors.toList());
 
         blocks.forEach(block ->
@@ -41,7 +41,7 @@ public final class BlockEntityPresence
             else if (types.size() > 1)
             {
                 String typesString = types.stream()
-                        .map(BuiltInRegistries.BLOCK_ENTITY_TYPE::getKey)
+                        .map(Registry.BLOCK_ENTITY_TYPE::getKey)
                         .map(ResourceLocation::toString)
                         .collect(Collectors.joining(", "));
                 reporter.warn(

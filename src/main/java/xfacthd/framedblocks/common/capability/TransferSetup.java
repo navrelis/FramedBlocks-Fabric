@@ -23,10 +23,6 @@ public final class TransferSetup
                 FBContent.blockEntityTypeFramedChest.get()
         );
 
-        ItemStorage.SIDED.registerForBlockEntity(
-                (be, side) -> be.getItemStorage(),
-                FBContent.BE_TYPE_FRAMED_CHISELED_BOOKSHELF.get()
-        );
 
         // Hoppers and pipes can only take the result out, the top side exposes nothing (a null side is "any side")
         ItemStorage.SIDED.registerForBlockEntity(

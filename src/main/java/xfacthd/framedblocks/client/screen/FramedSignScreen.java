@@ -1,12 +1,13 @@
 package xfacthd.framedblocks.client.screen;
 
+import com.mojang.math.Vector3f;
 import xfacthd.framedblocks.platform.model.ModelBridge;
 import xfacthd.framedblocks.platform.model.ModelRenderHelper;
 import com.mojang.blaze3d.platform.GlStateManager;
 import com.mojang.blaze3d.platform.Lighting;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.*;
-import com.mojang.math.Axis;
+
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -25,7 +26,7 @@ import xfacthd.framedblocks.common.data.SignText;
 import net.minecraft.world.level.block.state.BlockState;
 import xfacthd.framedblocks.platform.model.RenderTypeHelper;
 import xfacthd.framedblocks.platform.model.ModelData;
-import org.joml.Matrix4f;
+import com.mojang.math.Matrix4f;
 import org.lwjgl.glfw.GLFW;
 import xfacthd.framedblocks.api.render.Quaternions;
 import xfacthd.framedblocks.api.util.Utils;
@@ -67,7 +68,6 @@ public class FramedSignScreen extends Screen
         {
             case FRAMED_SIGN -> 67;
             case FRAMED_WALL_SIGN -> 30;
-            case FRAMED_HANGING_SIGN, FRAMED_WALL_HANGING_SIGN -> 6;
             default -> throw new IllegalArgumentException("Invalid block type: " + sign.getBlockType());
         };
     }
@@ -75,10 +75,7 @@ public class FramedSignScreen extends Screen
     @Override
     protected void init()
     {
-        addRenderableWidget(Button.builder(CommonComponents.GUI_DONE, btn -> Minecraft.getInstance().setScreen(null))
-                .pos(width / 2 - 100, height / 2 + 60)
-                .size(200, 20)
-                .build()
+        addRenderableWidget(new Button(width / 2 - 100, height / 2 + 60, 200, 20, CommonComponents.GUI_DONE, btn -> Minecraft.getInstance().setScreen(null))
         );
 
         //noinspection ConstantConditions
@@ -173,7 +170,7 @@ public class FramedSignScreen extends Screen
         PoseStack poseStack = graphics.pose();
         poseStack.pushPose();
         poseStack.translate(width / 2F, height / 2F, 100);
-        poseStack.mulPose(Axis.YN.rotationDegrees(signBlock.getYRotationDegrees(state)));
+        poseStack.mulPose(Vector3f.YN.rotationDegrees(signBlock.getYRotationDegrees(state)));
         poseStack.mulPose(Quaternions.ZP_180);
         poseStack.scale(112, 112, 112);
         poseStack.translate(-.5, -.25, -.5);

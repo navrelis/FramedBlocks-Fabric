@@ -1,9 +1,9 @@
 package xfacthd.framedblocks.common.data;
 
+import net.minecraft.server.level.ServerPlayer;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.network.chat.*;
-import net.minecraft.util.ExtraCodecs;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.DyeColor;
@@ -19,11 +19,12 @@ import java.util.function.Function;
  */
 public final class SignText
 {
-    private static final Codec<List<Component>> LINES_CODEC = ExtraCodecs.COMPONENT.listOf();
+    private static final Codec<List<Component>> LINES_CODEC =
+            Codec.STRING.<Component>xmap(Component.Serializer::fromJson, Component.Serializer::toJson).listOf();
     public static final Codec<SignText> DIRECT_CODEC = RecordCodecBuilder.create(inst -> inst.group(
             LINES_CODEC.fieldOf("messages").forGetter(text -> List.of(text.messages)),
             LINES_CODEC.optionalFieldOf("filtered_messages").forGetter(SignText::filteredIfDifferent),
-            DyeColor.CODEC.fieldOf("color").orElse(DyeColor.BLACK).forGetter(text -> text.color),
+            Codec.STRING.xmap(name -> DyeColor.byName(name, DyeColor.BLACK), DyeColor::getName).fieldOf("color").orElse(DyeColor.BLACK).forGetter(text -> text.color),
             Codec.BOOL.fieldOf("has_glowing_text").orElse(false).forGetter(text -> text.glowing)
     ).apply(inst, SignText::load));
 
@@ -132,7 +133,7 @@ public final class SignText
 
     public boolean hasAnyClickCommands(Player player)
     {
-        for (Component line : getMessages(player.isTextFilteringEnabled()))
+        for (Component line : getMessages((player instanceof ServerPlayer sp && sp.isTextFilteringEnabled())))
         {
             ClickEvent event = line.getStyle().getClickEvent();
             if (event != null && event.getAction() == ClickEvent.Action.RUN_COMMAND)

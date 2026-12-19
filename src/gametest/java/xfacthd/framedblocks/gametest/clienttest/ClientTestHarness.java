@@ -18,7 +18,7 @@ import net.minecraft.client.tutorial.TutorialSteps;
 import xfacthd.framedblocks.platform.model.ModelBridge;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.registries.Registries;
+import net.minecraft.core.Registry;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.packs.repository.PackRepository;
 import net.minecraft.sounds.SoundSource;
@@ -418,7 +418,7 @@ public final class ClientTestHarness
                 ClientTestConfig.WORLD_NAME,
                 settings,
                 options,
-                access -> access.registryOrThrow(Registries.WORLD_PRESET)
+                access -> access.registryOrThrow(Registry.WORLD_PRESET_REGISTRY)
                         .getHolderOrThrow(WorldPresets.FLAT)
                         .value()
                         .createWorldDimensions()

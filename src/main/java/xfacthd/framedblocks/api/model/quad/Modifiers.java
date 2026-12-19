@@ -4,7 +4,7 @@ import com.google.common.base.Preconditions;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
-import org.joml.*;
+import com.mojang.math.*;
 import xfacthd.framedblocks.api.util.Utils;
 import xfacthd.framedblocks.api.model.util.ModelUtils;
 
@@ -886,9 +886,7 @@ public final class Modifiers
             }
             default -> throw new IllegalArgumentException("Invalid axis!");
         }
-
-        float angleRad = (float) Math.toRadians(angle);
-        Matrix4f transform = new Matrix4f().rotate(new AxisAngle4f(angleRad, axisVec));
+        Matrix4f transform = new Matrix4f(new Quaternion(axisVec, angle, true));
 
         if (rescale)
         {
@@ -907,7 +905,7 @@ public final class Modifiers
                 float scaleFactor = 1.0F / (float)Math.cos(Math.PI / (180D / (double)scaleAngle)) - 1.0F;
                 scaleVec.mul(scaleFactor);
             }
-            scaleMult.absolute();
+            scaleMult.map(Math::abs);
             scaleVec.mul(scaleMult.x(), scaleMult.y(), scaleMult.z());
             scaleVec.add(1.0F, 1.0F, 1.0F);
         }
@@ -918,9 +916,9 @@ public final class Modifiers
             Vector4f vector4f = new Vector4f(pos[i][0] - origin.x(), pos[i][1] - origin.y(), pos[i][2] - origin.z(), 1.0F);
             if (rescale)
             {
-                vector4f.mul(new Vector4f(scaleVec, 1.0F));
+                vector4f.mul(scaleVec);
             }
-            vector4f.mul(transform);
+            vector4f.transform(transform);
 
             pos[i][0] = vector4f.x() + origin.x();
             pos[i][1] = vector4f.y() + origin.y();
@@ -945,7 +943,7 @@ public final class Modifiers
             for (int i = 0; i < 4; i++)
             {
                 Vector4f posVec = new Vector4f(pos[i][0] - origin.x(), pos[i][1] - origin.y(), pos[i][2] - origin.z(), 1.0F);
-                posVec.mul(new Vector4f(scaleVec, 1.0F));
+                posVec.mul(scaleVec);
 
                 pos[i][0] = posVec.x() + origin.x();
                 pos[i][1] = posVec.y() + origin.y();

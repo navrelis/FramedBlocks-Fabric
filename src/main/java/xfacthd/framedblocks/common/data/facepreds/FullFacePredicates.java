@@ -88,8 +88,6 @@ public final class FullFacePredicates extends BlockTypeMap<FullFacePredicate>
         put(BlockType.FRAMED_LEVER, FullFacePredicate.FALSE);
         put(BlockType.FRAMED_SIGN, FullFacePredicate.FALSE);
         put(BlockType.FRAMED_WALL_SIGN, FullFacePredicate.FALSE);
-        put(BlockType.FRAMED_HANGING_SIGN, FullFacePredicate.FALSE);
-        put(BlockType.FRAMED_WALL_HANGING_SIGN, FullFacePredicate.FALSE);
         put(BlockType.FRAMED_DOUBLE_SLAB, FullFacePredicate.Y_AXIS);
         put(BlockType.FRAMED_ADJ_DOUBLE_SLAB, FullFacePredicate.Y_AXIS);
         put(BlockType.FRAMED_ADJ_DOUBLE_COPYCAT_SLAB, FullFacePredicate.Y_AXIS);
@@ -220,7 +218,6 @@ public final class FullFacePredicates extends BlockTypeMap<FullFacePredicate>
         put(BlockType.FRAMED_MINI_CUBE, FullFacePredicate.FALSE);
         put(BlockType.FRAMED_ONE_WAY_WINDOW, new OneWayWindowFullFacePredicate());
         put(BlockType.FRAMED_BOOKSHELF, FullFacePredicate.Y_AXIS);
-        put(BlockType.FRAMED_CHISELED_BOOKSHELF, FullFacePredicate.NOT_HOR_DIR);
         put(BlockType.FRAMED_CENTERED_SLAB, FullFacePredicate.FALSE);
         put(BlockType.FRAMED_CENTERED_PANEL, FullFacePredicate.FALSE);
         put(BlockType.FRAMED_CHECKERED_CUBE_SEGMENT, FullFacePredicate.FALSE);

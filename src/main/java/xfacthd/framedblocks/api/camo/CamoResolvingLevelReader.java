@@ -4,9 +4,7 @@ import com.mojang.logging.LogUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
-import net.minecraft.core.RegistryAccess;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.flag.FeatureFlagSet;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.ColorResolver;
 import net.minecraft.world.level.LevelReader;
@@ -204,18 +202,6 @@ public final class CamoResolvingLevelReader implements LevelReader
     public DimensionType dimensionType()
     {
         return wrapped.dimensionType();
-    }
-
-    @Override
-    public RegistryAccess registryAccess()
-    {
-        return wrapped.registryAccess();
-    }
-
-    @Override
-    public FeatureFlagSet enabledFeatures()
-    {
-        return wrapped.enabledFeatures();
     }
 
     @Override

@@ -1,7 +1,7 @@
 package xfacthd.framedblocks.gametest;
 
 import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
-import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.Registry;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.level.block.Block;
@@ -71,7 +71,7 @@ public class ForeignDefaultMethodTests implements FabricGameTest
 
         List<String> offenders = new ArrayList<>();
         int checked = 0;
-        for (Block block : BuiltInRegistries.BLOCK)
+        for (Block block : Registry.BLOCK)
         {
             if (!(block instanceof IFramedBlock))
             {
@@ -80,7 +80,7 @@ public class ForeignDefaultMethodTests implements FabricGameTest
             checked++;
 
             Class<?> clazz = block.getClass();
-            String name = BuiltInRegistries.BLOCK.getKey(block) + " (" + clazz.getName() + ")";
+            String name = Registry.BLOCK.getKey(block) + " (" + clazz.getName() + ")";
             for (Method ref : refs)
             {
                 Method method = resolve(clazz, ref);

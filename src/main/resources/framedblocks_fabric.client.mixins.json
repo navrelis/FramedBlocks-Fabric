@@ -7,6 +7,8 @@
         "MixinBlockFaceHiding",
         "MixinLevelRenderer",
         "MixinParticleEngine",
+        "MixinTextureAtlasSpriteStillSaw",
+        "MixinTextureAtlasStillSaw",
         "hooks.HookLiquidBlockRenderer",
         "hooks.HookMultiPlayerGameMode"
     ],

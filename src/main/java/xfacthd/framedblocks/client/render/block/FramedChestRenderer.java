@@ -1,11 +1,12 @@
 package xfacthd.framedblocks.client.render.block;
 
+import com.mojang.math.Vector3f;
 import xfacthd.framedblocks.platform.model.ModelBridge;
 import xfacthd.framedblocks.platform.model.ModelRenderHelper;
 import com.google.common.collect.HashBasedTable;
 import com.google.common.collect.Table;
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.math.Axis;
+
 import net.minecraft.client.renderer.block.BlockModelShaper;
 import net.minecraft.client.renderer.block.ModelBlockRenderer;
 import net.minecraft.client.renderer.blockentity.*;
@@ -75,7 +76,7 @@ public class FramedChestRenderer implements BlockEntityRenderer<FramedChestBlock
         poseStack.pushPose();
 
         poseStack.translate(xOff, 9F/16F, zOff);
-        poseStack.mulPose(Utils.isX(dir) ? Axis.ZP.rotationDegrees(angle) : Axis.XN.rotationDegrees(angle));
+        poseStack.mulPose(Utils.isX(dir) ? Vector3f.ZP.rotationDegrees(angle) : Vector3f.XN.rotationDegrees(angle));
         poseStack.translate(-xOff, -9F/16F, -zOff);
 
         renderLidModel(be, state, poseStack, buffer, model, data);

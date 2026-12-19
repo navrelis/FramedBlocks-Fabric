@@ -4,7 +4,7 @@ import com.google.common.base.Stopwatch;
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.context.CommandContext;
 import net.minecraft.commands.CommandSourceStack;
-import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.Registry;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.properties.*;
@@ -42,7 +42,7 @@ public final class BlockStateInfo
         for (BlockType type : TYPES)
         {
             Block block = FBContent.byType(type);
-            String name = BuiltInRegistries.BLOCK.getKey(block).getPath();
+            String name = Registry.BLOCK.getKey(block).getPath();
             int stateCount = block.getStateDefinition().getPossibleStates().size();
             int modelStateCount = client ? ModelStateInfo.getVisitedStateCount(block, stateCount) : 0;
 
