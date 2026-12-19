@@ -1,7 +1,5 @@
 package io.github.xfacthd.framedblocks.common.block.pane;
 
-import io.github.xfacthd.framedblocks.api.block.FramedProperties;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import io.github.xfacthd.framedblocks.api.block.PlacementStateBuilder;
 import io.github.xfacthd.framedblocks.api.util.DirUtils;
 import io.github.xfacthd.framedblocks.common.block.FramedBlock;
@@ -26,7 +24,7 @@ public final class FramedPartialBoardBlock extends FramedBlock {
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         super.createBlockStateDefinition(builder);
-        builder.add(PropertyHolder.FACING_DIR, BlockStateProperties.WATERLOGGED, FramedProperties.SOLID);
+        builder.add(PropertyHolder.FACING_DIR);
     }
 
     @Override

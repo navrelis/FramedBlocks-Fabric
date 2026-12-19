@@ -1,6 +1,5 @@
 package io.github.xfacthd.framedblocks.common.block.pane;
 
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import io.github.xfacthd.framedblocks.api.block.doubleblock.CamoGetter;
 import io.github.xfacthd.framedblocks.api.block.doubleblock.DoubleBlockParts;
 import io.github.xfacthd.framedblocks.api.block.doubleblock.DoubleBlockTopInteractionMode;
@@ -26,7 +25,7 @@ public final class FramedDoubleCornerBoardBlock extends FramedDoubleBlock {
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         super.createBlockStateDefinition(builder);
-        builder.add(PropertyHolder.FACING_DIR, BlockStateProperties.WATERLOGGED);
+        builder.add(PropertyHolder.FACING_DIR);
     }
 
     @Override
