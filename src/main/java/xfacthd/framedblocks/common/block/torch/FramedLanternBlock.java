@@ -1,0 +1,257 @@
+package xfacthd.framedblocks.common.block.torch;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.level.BlockAndTintGetter;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Explosion;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.LanternBlock;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.material.FluidState;
+import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.material.PushReaction;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.phys.BlockHitResult;
+import org.jetbrains.annotations.Nullable;
+import xfacthd.framedblocks.api.block.FramedProperties;
+import xfacthd.framedblocks.api.block.IFramedBlock;
+import xfacthd.framedblocks.api.type.IBlockType;
+import xfacthd.framedblocks.api.util.Utils;
+import xfacthd.framedblocks.common.data.BlockType;
+import xfacthd.framedblocks.common.data.PropertyHolder;
+
+import java.util.List;
+
+public class FramedLanternBlock extends LanternBlock implements IFramedBlock
+{
+    private final BlockType type;
+
+    public FramedLanternBlock(BlockType type)
+    {
+        super(IFramedBlock.createProperties(type)
+                .mapColor(MapColor.METAL)
+                .forceSolidOn()
+                .strength(3.5F)
+                .sound(SoundType.LANTERN)
+                .lightLevel(type == BlockType.FRAMED_SOUL_LANTERN ? (state -> 10) : (state -> 15))
+                .pushReaction(PushReaction.DESTROY)
+        );
+        this.type = type;
+        registerDefaultState(defaultBlockState()
+                .setValue(FramedProperties.GLOWING, false)
+                .setValue(FramedProperties.PROPAGATES_SKYLIGHT, false)
+        );
+    }
+
+    @Override
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder)
+    {
+        super.createBlockStateDefinition(builder);
+        builder.add(FramedProperties.GLOWING, FramedProperties.PROPAGATES_SKYLIGHT, PropertyHolder.CHAIN_TYPE);
+    }
+
+    @Override
+    protected ItemInteractionResult useItemOn(
+            ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit
+    )
+    {
+        return handleUse(state, level, pos, player, hand, hit);
+    }
+
+    @Override
+    public boolean handleBlockLeftClick(BlockState state, Level level, BlockPos pos, Player player)
+    {
+        ItemStack stack = player.getMainHandItem();
+        if (stack.is(Utils.FRAMED_HAMMER.get()))
+        {
+            if (!level.isClientSide())
+            {
+                state = state.setValue(PropertyHolder.CHAIN_TYPE, state.getValue(PropertyHolder.CHAIN_TYPE).next());
+                level.setBlock(pos, state, Block.UPDATE_ALL);
+            }
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public void setPlacedBy(Level level, BlockPos pos, BlockState state, @Nullable LivingEntity placer, ItemStack stack)
+    {
+        tryApplyCamoImmediately(level, pos, placer, stack);
+    }
+
+    @Override
+    @SuppressWarnings("deprecation")
+    public int getLightEmission(BlockState state, BlockGetter level, BlockPos pos)
+    {
+        return Math.max(state.getLightEmission(), IFramedBlock.super.getLightEmission(state, level, pos));
+    }
+
+    @Override
+    public float getShadeBrightness(BlockState state, BlockGetter level, BlockPos pos)
+    {
+        return getCamoShadeBrightness(state, level, pos, super.getShadeBrightness(state, level, pos));
+    }
+
+    @Override
+    public boolean propagatesSkylightDown(BlockState state, BlockGetter level, BlockPos pos)
+    {
+        return state.getValue(FramedProperties.PROPAGATES_SKYLIGHT);
+    }
+
+    @Override
+    public List<ItemStack> getDrops(BlockState state, LootParams.Builder builder)
+    {
+        return getCamoDrops(super.getDrops(state, builder), builder);
+    }
+
+    @Override
+    public void appendHoverText(ItemStack stack, @Nullable BlockGetter level, List<Component> lines, TooltipFlag flag)
+    {
+    }
+
+    @Override
+    public IBlockType getBlockType()
+    {
+        return type;
+    }
+
+    @Override
+    @Nullable
+    public  BlockState getItemModelSource()
+    {
+        return null;
+    }
+
+    @Override
+    public BlockState getAppearance(
+            BlockState state,
+            BlockAndTintGetter level,
+            BlockPos pos,
+            Direction side,
+            @Nullable BlockState queryState,
+            @Nullable BlockPos queryPos
+    )
+    {
+        return IFramedBlock.super.getAppearance(state, level, pos, side, queryState, queryPos);
+    }
+
+    @Override
+    public SoundType getSoundType(BlockState state, LevelReader level, BlockPos pos, @Nullable Entity entity)
+    {
+        return IFramedBlock.super.getSoundType(state, level, pos, entity);
+    }
+
+    @Override
+    public float getFriction(BlockState state, LevelReader level, BlockPos pos, @Nullable Entity entity)
+    {
+        return IFramedBlock.super.getFriction(state, level, pos, entity);
+    }
+
+    @Override
+    public float getExplosionResistance(BlockState state, BlockGetter level, BlockPos pos, Explosion explosion)
+    {
+        return IFramedBlock.super.getExplosionResistance(state, level, pos, explosion);
+    }
+
+    @Override
+    public boolean isFlammable(BlockState state, BlockGetter level, BlockPos pos, Direction face)
+    {
+        return IFramedBlock.super.isFlammable(state, level, pos, face);
+    }
+
+    @Override
+    public int getFlammability(BlockState state, BlockGetter level, BlockPos pos, Direction face)
+    {
+        return IFramedBlock.super.getFlammability(state, level, pos, face);
+    }
+
+    @Override
+    public int getFireSpreadSpeed(BlockState state, BlockGetter level, BlockPos pos, Direction face)
+    {
+        return IFramedBlock.super.getFireSpreadSpeed(state, level, pos, face);
+    }
+
+    @Override
+    public boolean isFireSource(BlockState state, LevelReader level, BlockPos pos, Direction side)
+    {
+        return IFramedBlock.super.isFireSource(state, level, pos, side);
+    }
+
+    @Override
+    public boolean addRunningEffects(BlockState state, Level level, BlockPos pos, Entity entity)
+    {
+        return IFramedBlock.super.addRunningEffects(state, level, pos, entity);
+    }
+
+    @Override
+    public boolean addLandingEffects(
+            BlockState state, ServerLevel level, BlockPos pos, BlockState sameState, LivingEntity entity, int count
+    )
+    {
+        return IFramedBlock.super.addLandingEffects(state, level, pos, sameState, entity, count);
+    }
+
+    @Override
+    public boolean hidesNeighborFace(BlockGetter level, BlockPos pos, BlockState state, BlockState adjState, Direction side)
+    {
+        return IFramedBlock.super.hidesNeighborFace(level, pos, state, adjState, side);
+    }
+
+    @Override
+    public void onBlockStateChange(LevelReader level, BlockPos pos, BlockState oldState, BlockState newState)
+    {
+        IFramedBlock.super.onBlockStateChange(level, pos, oldState, newState);
+    }
+
+    @Override
+    public MapColor getMapColor(BlockState state, BlockGetter level, BlockPos pos, MapColor defaultColor)
+    {
+        return IFramedBlock.super.getMapColor(state, level, pos, defaultColor);
+    }
+
+    @Override
+    public float[] getBeaconColorMultiplier(BlockState state, LevelReader level, BlockPos pos, BlockPos beaconPos)
+    {
+        return IFramedBlock.super.getBeaconColorMultiplier(state, level, pos, beaconPos);
+    }
+
+    @Override
+    public boolean shouldDisplayFluidOverlay(BlockState state, BlockAndTintGetter level, BlockPos pos, FluidState fluid)
+    {
+        return IFramedBlock.super.shouldDisplayFluidOverlay(state, level, pos, fluid);
+    }
+
+    @Override
+    public boolean canEntityDestroy(BlockState state, BlockGetter level, BlockPos pos, Entity entity)
+    {
+        return IFramedBlock.super.canEntityDestroy(state, level, pos, entity);
+    }
+
+    @Override
+    public boolean isLadder(BlockState state, LevelReader level, BlockPos pos, LivingEntity entity)
+    {
+        return IFramedBlock.super.isLadder(state, level, pos, entity);
+    }
+
+    @Override
+    public boolean makesOpenTrapdoorAboveClimbable(BlockState state, LevelReader level, BlockPos pos, BlockState trapdoorState)
+    {
+        return IFramedBlock.super.makesOpenTrapdoorAboveClimbable(state, level, pos, trapdoorState);
+    }
+}

@@ -1,5 +1,6 @@
 package xfacthd.framedblocks.client;
 
+import xfacthd.framedblocks.api.model.wrapping.WrapHelper;
 import net.fabricmc.fabric.api.client.rendering.v1.BuiltinItemRendererRegistry;
 import xfacthd.framedblocks.common.data.property.CompoundDirection;
 import xfacthd.framedblocks.common.data.PropertyHolder;
@@ -279,6 +280,8 @@ public final class FBClient implements ClientModInitializer
 
     private static void onModelRegister(final ModelEvent.RegisterAdditional event)
     {
+        event.register(FramedLanternGeometry.STANDING_CHAIN_LOCATION);
+        event.register(FramedLanternGeometry.HANGING_CHAIN_LOCATION);
         event.register(FluidModel.BARE_MODEL);
         event.register(FluidModel.BARE_MODEL_SINGLE);
         event.register(FramedBlockModel.REINFORCEMENT_LOCATION);
@@ -323,6 +326,14 @@ public final class FBClient implements ClientModInitializer
         ClientUtils.replaceModels(FBContent.BLOCK_FRAMED_ELEVATED_SLOPE_EDGE, registry, FramedElevatedSlopeEdgeModel::new, FramedElevatedSlopeEdgeBlock.itemModelSource(), ClientUtils.IGNORE_WATERLOGGED);
         replaceDoubleBlockModels(FBContent.BLOCK_FRAMED_ELEVATED_DOUBLE_SLOPE_EDGE, registry, FramedElevatedDoubleSlopeEdgeBlock.itemModelSource(), ClientUtils.IGNORE_SOLID);
         replaceDoubleBlockModels(FBContent.BLOCK_FRAMED_STACKED_SLOPE_EDGE, registry, FramedStackedSlopeEdgeBlock.itemModelSource(), ClientUtils.IGNORE_SOLID);
+        wrapGeometry(FBContent.BLOCK_FRAMED_CORNER_SLOPE_EDGE, registry, FramedCornerSlopeEdgeGeometry::new, ClientUtils.IGNORE_WATERLOGGED);
+        wrapGeometry(FBContent.BLOCK_FRAMED_INNER_CORNER_SLOPE_EDGE, registry, FramedInnerCornerSlopeEdgeGeometry::new, ClientUtils.IGNORE_WATERLOGGED);
+        wrapGeometry(FBContent.BLOCK_FRAMED_ELEVATED_CORNER_SLOPE_EDGE, registry, FramedElevatedCornerSlopeEdgeGeometry::new, ClientUtils.IGNORE_DEFAULT);
+        wrapGeometry(FBContent.BLOCK_FRAMED_ELEVATED_INNER_CORNER_SLOPE_EDGE, registry, FramedElevatedInnerCornerSlopeEdgeGeometry::new, ClientUtils.IGNORE_DEFAULT);
+        replaceDoubleBlockModels(FBContent.BLOCK_FRAMED_STACKED_CORNER_SLOPE_EDGE, registry, ((IFramedBlock) FBContent.BLOCK_FRAMED_STACKED_CORNER_SLOPE_EDGE.get()).getItemModelSource(), ClientUtils.IGNORE_DEFAULT);
+        replaceDoubleBlockModels(FBContent.BLOCK_FRAMED_STACKED_INNER_CORNER_SLOPE_EDGE, registry, ((IFramedBlock) FBContent.BLOCK_FRAMED_STACKED_INNER_CORNER_SLOPE_EDGE.get()).getItemModelSource(), ClientUtils.IGNORE_DEFAULT);
+        wrapGeometry(FBContent.BLOCK_FRAMED_THREEWAY_CORNER_SLOPE_EDGE, registry, FramedThreewayCornerSlopeEdgeGeometry::new, ClientUtils.IGNORE_WATERLOGGED);
+        wrapGeometry(FBContent.BLOCK_FRAMED_INNER_THREEWAY_CORNER_SLOPE_EDGE, registry, FramedInnerThreewayCornerSlopeEdgeGeometry::new, ClientUtils.IGNORE_WATERLOGGED);
         wrapGeometry(FBContent.BLOCK_FRAMED_SLOPE_EDGE_SLAB, registry, FramedSlopeEdgeSlabGeometry::new, ClientUtils.IGNORE_DEFAULT);
         wrapGeometry(FBContent.BLOCK_FRAMED_SLOPE_EDGE_PANEL, registry, FramedSlopeEdgePanelGeometry::new, ClientUtils.IGNORE_DEFAULT);
         ClientUtils.replaceModels(FBContent.BLOCK_FRAMED_SLAB, registry, FramedSlabModel::new, ClientUtils.IGNORE_DEFAULT);
@@ -396,6 +407,8 @@ public final class FBClient implements ClientModInitializer
         ClientUtils.replaceModels(FBContent.BLOCK_FRAMED_FLOWER_POT, registry, (state, model) -> new FramedFlowerPotModel(state, model, registry), null);
         ClientUtils.replaceModels(FBContent.BLOCK_FRAMED_PILLAR, registry, FramedPillarModel::new, ClientUtils.IGNORE_WATERLOGGED);
         ClientUtils.replaceModels(FBContent.BLOCK_FRAMED_HALF_PILLAR, registry, FramedHalfPillarModel::new, ClientUtils.IGNORE_WATERLOGGED);
+        wrapGeometry(FBContent.BLOCK_FRAMED_PILLAR_SOCKET, registry, FramedPillarSocketGeometry::new, ClientUtils.IGNORE_DEFAULT);
+        replaceDoubleBlockModels(FBContent.BLOCK_FRAMED_SPLIT_PILLAR_SOCKET, registry, ((IFramedBlock) FBContent.BLOCK_FRAMED_SPLIT_PILLAR_SOCKET.get()).getItemModelSource(), ClientUtils.IGNORE_DEFAULT);
         ClientUtils.replaceModels(FBContent.BLOCK_FRAMED_POST, registry, FramedPillarModel::new, FramedPillarBlock.itemModelSourcePost(), ClientUtils.IGNORE_WATERLOGGED);
         ClientUtils.replaceModels(FBContent.BLOCK_FRAMED_COLLAPSIBLE_BLOCK, registry, FramedCollapsibleBlockModel::new, ClientUtils.IGNORE_WATERLOGGED);
         ClientUtils.replaceModels(FBContent.BLOCK_FRAMED_COLLAPSIBLE_COPYCAT_BLOCK, registry, FramedCollapsibleCopycatBlockModel::new, ClientUtils.IGNORE_WATERLOGGED);
@@ -513,6 +526,9 @@ public final class FBClient implements ClientModInitializer
         ClientUtils.replaceModels(FBContent.BLOCK_FRAMED_GLOWING_CUBE, registry, FramedGlowingCubeModel::new, ClientUtils.IGNORE_SOLID);
         ClientUtils.replaceModels(FBContent.BLOCK_FRAMED_PYRAMID, registry, FramedPyramidModel::new, FramedPyramidModel.itemSource(), ClientUtils.IGNORE_DEFAULT);
         ClientUtils.replaceModels(FBContent.BLOCK_FRAMED_PYRAMID_SLAB, registry, FramedPyramidSlabModel::new, FramedPyramidSlabModel.itemSource(), ClientUtils.IGNORE_DEFAULT);
+        wrapGeometry(FBContent.BLOCK_FRAMED_ELEVATED_PYRAMID_SLAB, registry, FramedElevatedPyramidSlabGeometry::new, ClientUtils.IGNORE_DEFAULT);
+        wrapGeometry(FBContent.BLOCK_FRAMED_UPPER_PYRAMID_SLAB, registry, FramedUpperPyramidSlabGeometry::new, ClientUtils.IGNORE_DEFAULT);
+        replaceDoubleBlockModels(FBContent.BLOCK_FRAMED_STACKED_PYRAMID_SLAB, registry, ((IFramedBlock) FBContent.BLOCK_FRAMED_STACKED_PYRAMID_SLAB.get()).getItemModelSource(), ClientUtils.IGNORE_DEFAULT);
         ClientUtils.replaceModelsSpecial(FBContent.BLOCK_FRAMED_LARGE_BUTTON, registry, FramedLargeButtonModel::new, FramedLargeButtonModel::mergeStates);
         ClientUtils.replaceModelsSpecial(FBContent.BLOCK_FRAMED_LARGE_STONE_BUTTON, registry, FramedLargeStoneButtonModel::create, FramedLargeButtonModel::mergeStates);
         ClientUtils.replaceModels(FBContent.BLOCK_FRAMED_HORIZONTAL_PANE, registry, FramedHorizontalPaneModel::new, ClientUtils.IGNORE_DEFAULT);
@@ -535,7 +551,13 @@ public final class FBClient implements ClientModInitializer
         replaceDoubleBlockModels(FBContent.BLOCK_FRAMED_DOUBLE_HALF_SLOPE, registry, FramedDoubleHalfSlopeBlock.itemSource(), ClientUtils.IGNORE_DEFAULT);
         replaceDoubleBlockModels(FBContent.BLOCK_FRAMED_VERTICAL_DOUBLE_HALF_SLOPE, registry, null, ClientUtils.IGNORE_DEFAULT);
         ClientUtils.replaceModels(FBContent.BLOCK_FRAMED_SLOPED_STAIRS, registry, FramedSlopedStairsModel::new, FramedSlopedStairsModel.itemSource(), ClientUtils.IGNORE_DEFAULT);
+        replaceDoubleBlockModels(FBContent.BLOCK_FRAMED_SLOPED_DOUBLE_STAIRS, registry, ((IFramedBlock) FBContent.BLOCK_FRAMED_SLOPED_DOUBLE_STAIRS.get()).getItemModelSource(), ClientUtils.IGNORE_SOLID);
+        replaceDoubleBlockModels(FBContent.BLOCK_FRAMED_SLICED_SLOPED_STAIRS_SLAB, registry, ((IFramedBlock) FBContent.BLOCK_FRAMED_SLICED_SLOPED_STAIRS_SLAB.get()).getItemModelSource(), ClientUtils.IGNORE_DEFAULT);
+        replaceDoubleBlockModels(FBContent.BLOCK_FRAMED_SLICED_SLOPED_STAIRS_SLOPE, registry, ((IFramedBlock) FBContent.BLOCK_FRAMED_SLICED_SLOPED_STAIRS_SLOPE.get()).getItemModelSource(), ClientUtils.IGNORE_DEFAULT);
         ClientUtils.replaceModels(FBContent.BLOCK_FRAMED_VERTICAL_SLOPED_STAIRS, registry, FramedVerticalSlopedStairsModel::new, FramedVerticalSlopedStairsModel.itemSource(), ClientUtils.IGNORE_DEFAULT);
+        replaceDoubleBlockModels(FBContent.BLOCK_FRAMED_VERTICAL_SLOPED_DOUBLE_STAIRS, registry, ((IFramedBlock) FBContent.BLOCK_FRAMED_VERTICAL_SLOPED_DOUBLE_STAIRS.get()).getItemModelSource(), ClientUtils.IGNORE_SOLID);
+        replaceDoubleBlockModels(FBContent.BLOCK_FRAMED_VERTICAL_SLICED_SLOPED_STAIRS_PANEL, registry, ((IFramedBlock) FBContent.BLOCK_FRAMED_VERTICAL_SLICED_SLOPED_STAIRS_PANEL.get()).getItemModelSource(), ClientUtils.IGNORE_DEFAULT);
+        replaceDoubleBlockModels(FBContent.BLOCK_FRAMED_VERTICAL_SLICED_SLOPED_STAIRS_SLOPE, registry, ((IFramedBlock) FBContent.BLOCK_FRAMED_VERTICAL_SLICED_SLOPED_STAIRS_SLOPE.get()).getItemModelSource(), ClientUtils.IGNORE_DEFAULT);
         ClientUtils.replaceModels(FBContent.BLOCK_FRAMED_MINI_CUBE, registry, FramedMiniCubeModel::new, ClientUtils.IGNORE_WATERLOGGED);
         ClientUtils.replaceModels(FBContent.BLOCK_FRAMED_ONE_WAY_WINDOW, registry, FramedOneWayWindowModel::new, List.of(FramedProperties.GLOWING));
         ClientUtils.replaceModels(FBContent.BLOCK_FRAMED_BOOKSHELF, registry, FramedBookshelfModel::normal, FramedBookshelfModel.itemSourceNormal(), ClientUtils.IGNORE_SOLID);
@@ -549,6 +571,13 @@ public final class FBClient implements ClientModInitializer
         ClientUtils.replaceModels(FBContent.BLOCK_FRAMED_CHECKERED_PANEL_SEGMENT, registry, FramedCheckeredPanelSegmentModel::new, ClientUtils.IGNORE_WATERLOGGED);
         replaceDoubleBlockModels(FBContent.BLOCK_FRAMED_CHECKERED_PANEL, registry, FramedCheckeredPanelBlock.itemModelSource(), ClientUtils.IGNORE_DEFAULT);
         ClientUtils.replaceModels(FBContent.BLOCK_FRAMED_TUBE, registry, FramedTubeModel::new, FramedTubeBlock.itemModelSource(), ClientUtils.IGNORE_DEFAULT);
+        wrapGeometry(FBContent.BLOCK_FRAMED_CORNER_TUBE, registry, FramedCornerTubeGeometry::new, ClientUtils.IGNORE_DEFAULT);
+        wrapGeometry(FBContent.BLOCK_FRAMED_CHAIN, registry, FramedChainGeometry::new, ClientUtils.IGNORE_WATERLOGGED);
+        wrapGeometry(FBContent.BLOCK_FRAMED_LANTERN, registry, FramedLanternGeometry::normal, ClientUtils.IGNORE_WATERLOGGED);
+        wrapGeometry(FBContent.BLOCK_FRAMED_SOUL_LANTERN, registry, FramedLanternGeometry::soul, ClientUtils.IGNORE_WATERLOGGED);
+        wrapGeometry(FBContent.BLOCK_FRAMED_LAYERED_CUBE, registry, FramedLayeredCubeGeometry::new, ClientUtils.IGNORE_DEFAULT);
+        wrapGeometry(FBContent.BLOCK_FRAMED_LIGHTNING_ROD, registry, FramedLightningRodGeometry::new, ClientUtils.IGNORE_WATERLOGGED);
+        wrapGeometry(FBContent.BLOCK_FRAMED_PATH, registry, FramedPathGeometry::new, ClientUtils.IGNORE_SOLID);
 
         stopwatch.stop();
         FramedBlocks.LOGGER.debug("Replaced models for {} blocks in {}", BlockType.COUNT, stopwatch);

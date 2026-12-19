@@ -1,5 +1,6 @@
 package xfacthd.framedblocks.api.model.geometry;
 
+import xfacthd.framedblocks.api.model.wrapping.itemmodel.ItemModelInfo;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import xfacthd.framedblocks.api.model.data.QuadMap;
 import xfacthd.framedblocks.platform.model.ModelData;
@@ -19,6 +20,11 @@ public abstract class Geometry
     public boolean transformAllQuads()
     {
         return false;
+    }
+
+    public ItemModelInfo getItemModelInfo()
+    {
+        return ItemModelInfo.DEFAULT;
     }
 
     public boolean useSolidNoCamoModel()

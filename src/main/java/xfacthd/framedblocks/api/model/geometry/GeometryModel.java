@@ -1,5 +1,7 @@
 package xfacthd.framedblocks.api.model.geometry;
 
+import com.mojang.blaze3d.vertex.PoseStack;
+import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.core.Direction;
@@ -34,5 +36,11 @@ public final class GeometryModel extends FramedBlockModel
     protected void transformQuad(Map<Direction, List<BakedQuad>> quadMap, BakedQuad quad)
     {
         geometry.transformQuad((QuadMap) quadMap, quad);
+    }
+
+    @Override
+    protected void applyInHandTransformation(PoseStack poseStack, ItemDisplayContext ctx)
+    {
+        geometry.getItemModelInfo().applyItemTransform(poseStack, ctx, false);
     }
 }

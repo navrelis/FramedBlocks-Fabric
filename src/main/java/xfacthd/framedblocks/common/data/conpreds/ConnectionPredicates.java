@@ -44,6 +44,16 @@ public final class ConnectionPredicates extends BlockTypeMap<ConnectionPredicate
         put(BlockType.FRAMED_ELEVATED_SLOPE_EDGE, new ElevatedSlopeEdgeConnectionPredicate());
         put(BlockType.FRAMED_ELEVATED_DOUBLE_SLOPE_EDGE, new ElevatedDoubleSlopeEdgeConnectionPredicate());
         put(BlockType.FRAMED_STACKED_SLOPE_EDGE, new StackedSlopeEdgeConnectionPredicate());
+        put(BlockType.FRAMED_CORNER_SLOPE_EDGE, new CornerSlopeEdgeConnectionPredicate());
+        put(BlockType.FRAMED_INNER_CORNER_SLOPE_EDGE, new InnerCornerSlopeEdgeConnectionPredicate());
+        put(BlockType.FRAMED_ELEVATED_CORNER_SLOPE_EDGE, new ElevatedCornerSlopeEdgeConnectionPredicate());
+        put(BlockType.FRAMED_ELEVATED_INNER_CORNER_SLOPE_EDGE, new ElevatedInnerCornerSlopeEdgeConnectionPredicate());
+        put(BlockType.FRAMED_ELEV_DOUBLE_CORNER_SLOPE_EDGE, new ElevatedDoubleCornerSlopeEdgeConnectionPredicate());
+        put(BlockType.FRAMED_ELEV_DOUBLE_INNER_CORNER_SLOPE_EDGE, new ElevatedDoubleInnerCornerSlopeEdgeConnectionPredicate());
+        put(BlockType.FRAMED_STACKED_CORNER_SLOPE_EDGE, new StackedCornerSlopeEdgeConnectionPredicate());
+        put(BlockType.FRAMED_STACKED_INNER_CORNER_SLOPE_EDGE, new StackedInnerCornerSlopeEdgeConnectionPredicate());
+        put(BlockType.FRAMED_THREEWAY_CORNER_SLOPE_EDGE, new ThreewayCornerSlopeEdgeConnectionPredicate());
+        put(BlockType.FRAMED_INNER_THREEWAY_CORNER_SLOPE_EDGE, new InnerThreewayCornerSlopeEdgeConnectionPredicate());
         put(BlockType.FRAMED_SLOPE_EDGE_SLAB, new SlopeEdgeSlabConnectionPredicate());
         put(BlockType.FRAMED_SLOPE_EDGE_PANEL, new SlopeEdgePanelConnectionPredicate());
         put(BlockType.FRAMED_ARCH, ArchConnectionPredicate.INSTANCE);
@@ -145,6 +155,8 @@ public final class ConnectionPredicates extends BlockTypeMap<ConnectionPredicate
         put(BlockType.FRAMED_STOOL, ConnectionPredicate.FALSE);
         put(BlockType.FRAMED_PILLAR, PillarConnectionPredicate.INSTANCE);
         put(BlockType.FRAMED_HALF_PILLAR, new HalfPillarConnectionPredicate());
+        put(BlockType.FRAMED_PILLAR_SOCKET, new PillarSocketConnectionPredicate());
+        put(BlockType.FRAMED_SPLIT_PILLAR_SOCKET, new SplitPillarSocketConnectionPredicate());
         put(BlockType.FRAMED_POST, PillarConnectionPredicate.INSTANCE);
         put(BlockType.FRAMED_OCTAGONAL_PILLAR, ConnectionPredicate.FALSE);
         put(BlockType.FRAMED_DIAGONAL_BRACE, ConnectionPredicate.FALSE);
@@ -231,6 +243,9 @@ public final class ConnectionPredicates extends BlockTypeMap<ConnectionPredicate
         put(BlockType.FRAMED_REDSTONE_LAMP, ConnectionPredicate.FULL_EDGE);
         put(BlockType.FRAMED_PYRAMID, ConnectionPredicate.FULL_FACE);
         put(BlockType.FRAMED_PYRAMID_SLAB, ConnectionPredicate.FULL_FACE);
+        put(BlockType.FRAMED_ELEVATED_PYRAMID_SLAB, new ElevatedPyramidSlabConnectionPredicate());
+        put(BlockType.FRAMED_UPPER_PYRAMID_SLAB, new UpperPyramidSlabConnectionPredicate());
+        put(BlockType.FRAMED_STACKED_PYRAMID_SLAB, new StackedPyramidSlabConnectionPredicate());
         put(BlockType.FRAMED_TARGET, ConnectionPredicate.FULL_EDGE);
         put(BlockType.FRAMED_GATE, DoorConnectionPredicate.INSTANCE);
         put(BlockType.FRAMED_IRON_GATE, DoorConnectionPredicate.INSTANCE);
@@ -250,7 +265,13 @@ public final class ConnectionPredicates extends BlockTypeMap<ConnectionPredicate
         put(BlockType.FRAMED_DOUBLE_HALF_SLOPE, new DoubleHalfSlopeConnectionPredicate());
         put(BlockType.FRAMED_VERTICAL_DOUBLE_HALF_SLOPE, new VerticalDoubleHalfSlopeConnectionPredicate());
         put(BlockType.FRAMED_SLOPED_STAIRS, new SlopedStairsConnectionPredicate());
+        put(BlockType.FRAMED_SLOPED_DOUBLE_STAIRS, new SlopedDoubleStairsConnectionPredicate());
+        put(BlockType.FRAMED_SLICED_SLOPED_STAIRS_SLAB, new SlicedSlopedStairsSlabConnectionPredicate());
+        put(BlockType.FRAMED_SLICED_SLOPED_STAIRS_SLOPE, new SlicedSlopedStairsSlopeConnectionPredicate());
         put(BlockType.FRAMED_VERTICAL_SLOPED_STAIRS, new VerticalSlopeStairsConnectionPredicate());
+        put(BlockType.FRAMED_VERTICAL_SLOPED_DOUBLE_STAIRS, new VerticalSlopedDoubleStairsConnectionPredicate());
+        put(BlockType.FRAMED_VERTICAL_SLICED_SLOPED_STAIRS_PANEL, new VerticalSlicedSlopedStairsPanelConnectionPredicate());
+        put(BlockType.FRAMED_VERTICAL_SLICED_SLOPED_STAIRS_SLOPE, new VerticalSlicedSlopedStairsSlopeConnectionPredicate());
         put(BlockType.FRAMED_MINI_CUBE, ConnectionPredicate.FALSE);
         put(BlockType.FRAMED_ONE_WAY_WINDOW, ConnectionPredicate.FULL_FACE);
         put(BlockType.FRAMED_BOOKSHELF, new BookshelfConnectionPredicate());
@@ -264,6 +285,13 @@ public final class ConnectionPredicates extends BlockTypeMap<ConnectionPredicate
         put(BlockType.FRAMED_CHECKERED_PANEL_SEGMENT, new CheckeredPanelSegmentConnectionPredicate());
         put(BlockType.FRAMED_CHECKERED_PANEL, ConnectionPredicate.FALSE);
         put(BlockType.FRAMED_TUBE, new TubeConnectionPredicate());
+        put(BlockType.FRAMED_CORNER_TUBE, new CornerTubeConnectionPredicate());
+        put(BlockType.FRAMED_CHAIN, new ChainConnectionPredicate());
+        put(BlockType.FRAMED_LANTERN, ConnectionPredicate.FALSE);
+        put(BlockType.FRAMED_SOUL_LANTERN, ConnectionPredicate.FALSE);
+        put(BlockType.FRAMED_LAYERED_CUBE, new LayeredCubeConnectionPredicate());
+        put(BlockType.FRAMED_LIGHTNING_ROD, ConnectionPredicate.FALSE);
+        put(BlockType.FRAMED_PATH, new PathConnectionPredicate());
         put(BlockType.FRAMED_BANNER, ConnectionPredicate.FALSE);
         put(BlockType.FRAMED_WALL_BANNER, ConnectionPredicate.FALSE);
     }

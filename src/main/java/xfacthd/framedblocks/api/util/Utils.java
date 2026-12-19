@@ -1,5 +1,6 @@
 package xfacthd.framedblocks.api.util;
 
+import net.minecraft.world.item.ItemDisplayContext;
 import com.google.common.base.Preconditions;
 import it.unimi.dsi.fastutil.longs.Long2ObjectMap;
 import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
@@ -712,4 +713,15 @@ public final class Utils
 
 
     private Utils() { }
+    public static Direction.Axis getPerpendicularAxis(Direction.Axis axisOne, Direction.Axis axisTwo)
+    {
+        Preconditions.checkArgument(axisOne != axisTwo, "Provided axis must be perpendicular");
+        int idx = Lookups.makePerpAxisIndex(axisOne, axisTwo);
+        return Objects.requireNonNull(Lookups.PERP_AXIS[idx]);
+    }
+
+    public static boolean isHandContext(ItemDisplayContext ctx)
+    {
+        return ctx.firstPerson() || ctx == ItemDisplayContext.THIRD_PERSON_LEFT_HAND || ctx == ItemDisplayContext.THIRD_PERSON_RIGHT_HAND;
+    }
 }

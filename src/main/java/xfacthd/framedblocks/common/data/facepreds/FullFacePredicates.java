@@ -43,6 +43,16 @@ public final class FullFacePredicates extends BlockTypeMap<FullFacePredicate>
         put(BlockType.FRAMED_ELEVATED_SLOPE_EDGE, ElevatedSlopeEdgeFullFacePredicate.INSTANCE);
         put(BlockType.FRAMED_ELEVATED_DOUBLE_SLOPE_EDGE, ElevatedSlopeEdgeFullFacePredicate.INSTANCE);
         put(BlockType.FRAMED_STACKED_SLOPE_EDGE, ElevatedSlopeEdgeFullFacePredicate.INSTANCE);
+        put(BlockType.FRAMED_CORNER_SLOPE_EDGE, FullFacePredicate.FALSE);
+        put(BlockType.FRAMED_INNER_CORNER_SLOPE_EDGE, FullFacePredicate.FALSE);
+        put(BlockType.FRAMED_ELEVATED_CORNER_SLOPE_EDGE, CornerFullFacePredicate.INSTANCE);
+        put(BlockType.FRAMED_ELEVATED_INNER_CORNER_SLOPE_EDGE, InnerCornerFullFacePredicate.INSTANCE);
+        put(BlockType.FRAMED_ELEV_DOUBLE_CORNER_SLOPE_EDGE, CornerFullFacePredicate.INSTANCE);
+        put(BlockType.FRAMED_ELEV_DOUBLE_INNER_CORNER_SLOPE_EDGE, InnerCornerFullFacePredicate.INSTANCE);
+        put(BlockType.FRAMED_STACKED_CORNER_SLOPE_EDGE, CornerFullFacePredicate.INSTANCE);
+        put(BlockType.FRAMED_STACKED_INNER_CORNER_SLOPE_EDGE, InnerCornerFullFacePredicate.INSTANCE);
+        put(BlockType.FRAMED_THREEWAY_CORNER_SLOPE_EDGE, FullFacePredicate.FALSE);
+        put(BlockType.FRAMED_INNER_THREEWAY_CORNER_SLOPE_EDGE, FullFacePredicate.FALSE);
         put(BlockType.FRAMED_SLOPE_EDGE_SLAB, SlopeSlabFullFacePredicate.INSTANCE);
         put(BlockType.FRAMED_SLOPE_EDGE_PANEL, SlopePanelFullFacePredicate.INSTANCE);
         put(BlockType.FRAMED_ARCH, ArchFullFacePredicate.INSTANCE);
@@ -144,6 +154,8 @@ public final class FullFacePredicates extends BlockTypeMap<FullFacePredicate>
         put(BlockType.FRAMED_STOOL, FullFacePredicate.FALSE);
         put(BlockType.FRAMED_PILLAR, FullFacePredicate.FALSE);
         put(BlockType.FRAMED_HALF_PILLAR, FullFacePredicate.FALSE);
+        put(BlockType.FRAMED_PILLAR_SOCKET, FullFacePredicate.DIR);
+        put(BlockType.FRAMED_SPLIT_PILLAR_SOCKET, FullFacePredicate.DIR);
         put(BlockType.FRAMED_POST, FullFacePredicate.FALSE);
         put(BlockType.FRAMED_OCTAGONAL_PILLAR, FullFacePredicate.FALSE);
         put(BlockType.FRAMED_DIAGONAL_BRACE, FullFacePredicate.FALSE);
@@ -230,6 +242,9 @@ public final class FullFacePredicates extends BlockTypeMap<FullFacePredicate>
         put(BlockType.FRAMED_REDSTONE_LAMP, FullFacePredicate.TRUE);
         put(BlockType.FRAMED_PYRAMID, FullFacePredicate.DIR_OPPOSITE);
         put(BlockType.FRAMED_PYRAMID_SLAB, FullFacePredicate.DIR_OPPOSITE);
+        put(BlockType.FRAMED_ELEVATED_PYRAMID_SLAB, FullFacePredicate.DIR_OPPOSITE);
+        put(BlockType.FRAMED_UPPER_PYRAMID_SLAB, FullFacePredicate.FALSE);
+        put(BlockType.FRAMED_STACKED_PYRAMID_SLAB, FullFacePredicate.DIR_OPPOSITE);
         put(BlockType.FRAMED_TARGET, FullFacePredicate.TRUE);
         put(BlockType.FRAMED_GATE, DoorFullFacePredicate.INSTANCE);
         put(BlockType.FRAMED_IRON_GATE, DoorFullFacePredicate.INSTANCE);
@@ -249,7 +264,13 @@ public final class FullFacePredicates extends BlockTypeMap<FullFacePredicate>
         put(BlockType.FRAMED_DOUBLE_HALF_SLOPE, FullFacePredicate.FALSE);
         put(BlockType.FRAMED_VERTICAL_DOUBLE_HALF_SLOPE, FullFacePredicate.FALSE);
         put(BlockType.FRAMED_SLOPED_STAIRS, new SlopedStairsFullFacePredicate());
+        put(BlockType.FRAMED_SLOPED_DOUBLE_STAIRS, new SlopedDoubleStairsFullFacePredicate());
+        put(BlockType.FRAMED_SLICED_SLOPED_STAIRS_SLAB, FullFacePredicate.TOP);
+        put(BlockType.FRAMED_SLICED_SLOPED_STAIRS_SLOPE, new SlicedSlopedStairsSlopeFullFacePredicate());
         put(BlockType.FRAMED_VERTICAL_SLOPED_STAIRS, new VerticalSlopedStairsFullFacePredicate());
+        put(BlockType.FRAMED_VERTICAL_SLOPED_DOUBLE_STAIRS, new VerticalSlopedDoubleStairsFullFacePredicate());
+        put(BlockType.FRAMED_VERTICAL_SLICED_SLOPED_STAIRS_PANEL, FullFacePredicate.HOR_DIR);
+        put(BlockType.FRAMED_VERTICAL_SLICED_SLOPED_STAIRS_SLOPE, new VerticalSlicedSlopedStairsSlopeFullFacePredicate());
         put(BlockType.FRAMED_MINI_CUBE, FullFacePredicate.FALSE);
         put(BlockType.FRAMED_ONE_WAY_WINDOW, new OneWayWindowFullFacePredicate());
         put(BlockType.FRAMED_BOOKSHELF, FullFacePredicate.Y_AXIS);
@@ -263,6 +284,13 @@ public final class FullFacePredicates extends BlockTypeMap<FullFacePredicate>
         put(BlockType.FRAMED_CHECKERED_PANEL_SEGMENT, FullFacePredicate.FALSE);
         put(BlockType.FRAMED_CHECKERED_PANEL, FullFacePredicate.FALSE);
         put(BlockType.FRAMED_TUBE, FullFacePredicate.NOT_AXIS);
+        put(BlockType.FRAMED_CORNER_TUBE, new CornerTubeFullFacePredicate());
+        put(BlockType.FRAMED_CHAIN, FullFacePredicate.FALSE);
+        put(BlockType.FRAMED_LANTERN, FullFacePredicate.FALSE);
+        put(BlockType.FRAMED_SOUL_LANTERN, FullFacePredicate.FALSE);
+        put(BlockType.FRAMED_LAYERED_CUBE, new LayeredCubeFullFacePredicate());
+        put(BlockType.FRAMED_LIGHTNING_ROD, FullFacePredicate.FALSE);
+        put(BlockType.FRAMED_PATH, FullFacePredicate.DOWN);
         put(BlockType.FRAMED_BANNER, FullFacePredicate.FALSE);
         put(BlockType.FRAMED_WALL_BANNER, FullFacePredicate.FALSE);
     }

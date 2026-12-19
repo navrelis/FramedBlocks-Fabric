@@ -1,5 +1,6 @@
 package xfacthd.framedblocks.client.data;
 
+import xfacthd.framedblocks.client.data.outline.PyramidSlabOutlineRenderer;
 import xfacthd.framedblocks.api.render.OutlineRenderer;
 import xfacthd.framedblocks.client.data.outline.*;
 import xfacthd.framedblocks.client.model.curved.*;
@@ -22,6 +23,14 @@ public final class BlockOutlineRenderers
         register(BlockType.FRAMED_SLOPE_EDGE, new SlopeEdgeOutlineRenderer());
         register(BlockType.FRAMED_ELEVATED_SLOPE_EDGE, ElevatedSlopeEdgeOutlineRenderer.INSTANCE);
         register(BlockType.FRAMED_STACKED_SLOPE_EDGE, ElevatedSlopeEdgeOutlineRenderer.INSTANCE);
+        register(BlockType.FRAMED_CORNER_SLOPE_EDGE, new CornerSlopeEdgeOutlineRenderer());
+        register(BlockType.FRAMED_INNER_CORNER_SLOPE_EDGE, new InnerCornerSlopeEdgeOutlineRenderer());
+        register(BlockType.FRAMED_ELEVATED_CORNER_SLOPE_EDGE, ElevatedCornerSlopeEdgeOutlineRenderer.INSTANCE);
+        register(BlockType.FRAMED_ELEVATED_INNER_CORNER_SLOPE_EDGE, ElevatedInnerCornerSlopeEdgeOutlineRenderer.INSTANCE);
+        register(BlockType.FRAMED_STACKED_CORNER_SLOPE_EDGE, ElevatedCornerSlopeEdgeOutlineRenderer.INSTANCE);
+        register(BlockType.FRAMED_STACKED_INNER_CORNER_SLOPE_EDGE, ElevatedInnerCornerSlopeEdgeOutlineRenderer.INSTANCE);
+        register(BlockType.FRAMED_THREEWAY_CORNER_SLOPE_EDGE, new ThreewayCornerSlopeEdgeOutlineRenderer());
+        register(BlockType.FRAMED_INNER_THREEWAY_CORNER_SLOPE_EDGE, new InnerThreewayCornerSlopeEdgeOutlineRenderer());
         register(BlockType.FRAMED_SLOPE_EDGE_SLAB, new SlopeEdgeSlabOutlineRenderer());
         register(BlockType.FRAMED_SLOPE_EDGE_PANEL, new SlopeEdgePanelOutlineRenderer());
         register(BlockType.FRAMED_RAIL_SLOPE, SlopeOutlineRenderer.INSTANCE);
@@ -83,8 +92,10 @@ public final class BlockOutlineRenderers
         register(BlockType.FRAMED_SMALL_INNER_PRISM_CORNER_SLOPE_PANEL_W, new GeometryOutlineRenderer(FramedSmallInnerPrismSlopePanelCornerWallGeometry::new));
         register(BlockType.FRAMED_LARGE_INNER_PRISM_CORNER_SLOPE_PANEL, new GeometryOutlineRenderer(FramedLargeInnerPrismSlopePanelCornerGeometry::new));
         register(BlockType.FRAMED_LARGE_INNER_PRISM_CORNER_SLOPE_PANEL_W, new GeometryOutlineRenderer(FramedLargeInnerPrismSlopePanelCornerWallGeometry::new));
-        register(BlockType.FRAMED_PYRAMID, new PyramidOutlineRenderer(false));
-        register(BlockType.FRAMED_PYRAMID_SLAB, new PyramidOutlineRenderer(true));
+        register(BlockType.FRAMED_PYRAMID, new PyramidOutlineRenderer());
+        register(BlockType.FRAMED_PYRAMID_SLAB, new PyramidSlabOutlineRenderer());
+        register(BlockType.FRAMED_ELEVATED_PYRAMID_SLAB, ElevatedPyramidSlabOutlineRenderer.INSTANCE);
+        register(BlockType.FRAMED_STACKED_PYRAMID_SLAB, ElevatedPyramidSlabOutlineRenderer.INSTANCE);
         register(BlockType.FRAMED_ITEM_FRAME, NoopOutlineRenderer.INSTANCE);
         register(BlockType.FRAMED_GLOWING_ITEM_FRAME, NoopOutlineRenderer.INSTANCE);
         register(BlockType.FRAMED_FANCY_RAIL_SLOPE, SlopeOutlineRenderer.INSTANCE);
@@ -94,8 +105,12 @@ public final class BlockOutlineRenderers
         register(BlockType.FRAMED_HALF_SLOPE, new HalfSlopeOutlineRenderer());
         register(BlockType.FRAMED_VERTICAL_HALF_SLOPE, new VerticalHalfSlopeOutlineRenderer());
         register(BlockType.FRAMED_DIVIDED_SLOPE, SlopeOutlineRenderer.INSTANCE);
-        register(BlockType.FRAMED_SLOPED_STAIRS, new SlopedStairsOutlineRenderer());
-        register(BlockType.FRAMED_VERTICAL_SLOPED_STAIRS, new VerticalSlopedStairsOutlineRenderer());
+        register(BlockType.FRAMED_SLOPED_STAIRS, SlopedStairsOutlineRenderer.INSTANCE);
+        register(BlockType.FRAMED_SLICED_SLOPED_STAIRS_SLAB, SlopedStairsOutlineRenderer.INSTANCE);
+        register(BlockType.FRAMED_SLICED_SLOPED_STAIRS_SLOPE, SlopedStairsOutlineRenderer.INSTANCE);
+        register(BlockType.FRAMED_VERTICAL_SLOPED_STAIRS, VerticalSlopedStairsOutlineRenderer.INSTANCE);
+        register(BlockType.FRAMED_VERTICAL_SLICED_SLOPED_STAIRS_PANEL, VerticalSlopedStairsOutlineRenderer.INSTANCE);
+        register(BlockType.FRAMED_VERTICAL_SLICED_SLOPED_STAIRS_SLOPE, VerticalSlopedStairsOutlineRenderer.INSTANCE);
         register(BlockType.FRAMED_CROWN_MOLDING, new GeometryOutlineRenderer(FramedCrownMoldingGeometry::new));
         register(BlockType.FRAMED_INNER_CROWN_MOLDING_CORNER, new GeometryOutlineRenderer(FramedCrownMoldingCornerGeometry::inner));
         register(BlockType.FRAMED_OUTER_CROWN_MOLDING_CORNER, new GeometryOutlineRenderer(FramedCrownMoldingCornerGeometry::outer));
