@@ -1,5 +1,6 @@
 package xfacthd.framedblocks.gametest.tests;
 
+import static xfacthd.framedblocks.gametest.util.TestUtils.assertTrue;
 import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
 import net.fabricmc.fabric.api.transfer.v1.transaction.Transaction;
 import net.minecraft.core.BlockPos;
@@ -33,18 +34,18 @@ public class EnergyTests implements FabricGameTest
             EnergyStorage storage = EnergyStorage.SIDED.find(helper.getLevel(), pos, side);
             if (side == Direction.UP)
             {
-                helper.assertTrue(storage == null, "Energy storage present on top side");
+                assertTrue(helper, storage == null, "Energy storage present on top side");
             }
             else
             {
-                helper.assertTrue(storage != null, "Energy storage missing on side " + side);
+                assertTrue(helper, storage != null, "Energy storage missing on side " + side);
             }
         }
-        helper.assertTrue(EnergyStorage.SIDED.find(helper.getLevel(), pos, null) != null, "Energy storage missing for null side");
+        assertTrue(helper, EnergyStorage.SIDED.find(helper.getLevel(), pos, null) != null, "Energy storage missing for null side");
 
         EnergyStorage storage = lookup(helper, saw);
-        helper.assertTrue(storage.supportsInsertion(), "Storage does not support insertion");
-        helper.assertTrue(!(storage.supportsExtraction()), "Storage supports extraction");
+        assertTrue(helper, storage.supportsInsertion(), "Storage does not support insertion");
+        assertTrue(helper, !(storage.supportsExtraction()), "Storage supports extraction");
         check(helper, storage.getCapacity(), (long) PoweredFramingSawBlockEntity.ENERGY_CAPACITY, "capacity");
 
         helper.succeed();
@@ -56,7 +57,7 @@ public class EnergyTests implements FabricGameTest
         PoweredFramingSawBlockEntity saw = placeSaw(helper);
         EntityAwareEnergyStorage internal = saw.getEnergyStorage();
         int maxReceive = internal.getMaxReceive();
-        helper.assertTrue(maxReceive > 1 && internal.getCapacity() >= 3 * maxReceive, "Unexpected default energy configuration");
+        assertTrue(helper, maxReceive > 1 && internal.getCapacity() >= 3 * maxReceive, "Unexpected default energy configuration");
         int half = maxReceive / 2;
         EnergyStorage storage = lookup(helper, saw);
 

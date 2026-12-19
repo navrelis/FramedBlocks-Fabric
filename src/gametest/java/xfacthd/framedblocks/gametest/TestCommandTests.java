@@ -1,5 +1,6 @@
 package xfacthd.framedblocks.gametest;
 
+import static xfacthd.framedblocks.gametest.util.TestUtils.assertTrue;
 import com.mojang.brigadier.tree.CommandNode;
 import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
 import net.minecraft.commands.CommandSourceStack;
@@ -19,7 +20,7 @@ public class TestCommandTests implements FabricGameTest
                 .getDispatcher()
                 .getRoot()
                 .getChild(SpecialTestCommand.ROOT_NAME);
-        helper.assertTrue(root != null, "Command '/" + SpecialTestCommand.ROOT_NAME + "' is not registered");
+        assertTrue(helper, root != null, "Command '/" + SpecialTestCommand.ROOT_NAME + "' is not registered");
 
         assertChild(helper, root, "skippredicates", "errors");
         assertChild(helper, root, "skippredicates", "consistency");
@@ -30,7 +31,7 @@ public class TestCommandTests implements FabricGameTest
         assertChild(helper, root, "stateinfo");
 
         boolean modelPerf = root.getChild("modelperf") != null;
-        helper.assertTrue(
+        assertTrue(helper, 
                 modelPerf == Platform.isClient(),
                 "Subcommand 'modelperf' must be registered only in a client environment, registered: " + modelPerf
         );
@@ -44,7 +45,7 @@ public class TestCommandTests implements FabricGameTest
         for (String name : path)
         {
             current = current.getChild(name);
-            helper.assertTrue(current != null, "Missing command node '" + name + "' in path " + String.join(" ", path));
+            assertTrue(helper, current != null, "Missing command node '" + name + "' in path " + String.join(" ", path));
         }
     }
 }

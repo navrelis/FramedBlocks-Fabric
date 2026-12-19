@@ -31,14 +31,14 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.LevelSettings;
-import net.minecraft.world.level.WorldDataConfiguration;
+import net.minecraft.world.level.DataPackConfig;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
-import net.minecraft.world.level.levelgen.WorldOptions;
+import net.minecraft.core.RegistryAccess;
 import net.minecraft.world.level.levelgen.presets.WorldPresets;
 import net.minecraft.world.phys.Vec3;
 import org.apache.logging.log4j.LogManager;
@@ -411,17 +411,17 @@ public final class ClientTestHarness
         rules.getRule(GameRules.RULE_WEATHER_CYCLE).set(false, null);
         rules.getRule(GameRules.RULE_DOMOBSPAWNING).set(false, null);
         LevelSettings settings = new LevelSettings(
-                ClientTestConfig.WORLD_NAME, GameType.CREATIVE, false, Difficulty.PEACEFUL, true, rules, WorldDataConfiguration.DEFAULT
+                ClientTestConfig.WORLD_NAME, GameType.CREATIVE, false, Difficulty.PEACEFUL, true, rules, DataPackConfig.DEFAULT
         );
-        WorldOptions options = new WorldOptions(0L, false, false);
+        RegistryAccess registries = RegistryAccess.builtinCopy().freeze();
         mc.createWorldOpenFlows().createFreshLevel(
                 ClientTestConfig.WORLD_NAME,
                 settings,
-                options,
-                access -> access.registryOrThrow(Registry.WORLD_PRESET_REGISTRY)
+                registries,
+                registries.registryOrThrow(Registry.WORLD_PRESET_REGISTRY)
                         .getHolderOrThrow(WorldPresets.FLAT)
                         .value()
-                        .createWorldDimensions()
+                        .createWorldGenSettings(0L, false, false)
         );
         enter(Phase.WAIT_JOIN);
     }
@@ -474,7 +474,7 @@ public final class ClientTestHarness
         mc.options.enableVsync().set(false);
         mc.options.framerateLimit().set(260);
         mc.options.guiScale().set(2);
-        mc.options.getSoundSourceOptionInstance(SoundSource.MASTER).set(0.0);
+        mc.options.setSoundCategoryVolume(SoundSource.MASTER, 0F);
     }
 
     private void waitJoin()
@@ -1095,9 +1095,7 @@ public final class ClientTestHarness
                 fail("No player when opening the creative inventory");
                 return;
             }
-            CreativeModeInventoryScreen screen = new CreativeModeInventoryScreen(
-                    mc.player, mc.player.connection.enabledFeatures(), true
-            );
+            CreativeModeInventoryScreen screen = new CreativeModeInventoryScreen(mc.player);
             mc.setScreen(screen);
             selectCreativeTab(screen);
             creativeShown = true;
@@ -1119,8 +1117,10 @@ public final class ClientTestHarness
         {
             Method selectTab = CreativeModeInventoryScreen.class.getDeclaredMethod("selectTab", CreativeModeTab.class);
             selectTab.setAccessible(true);
-            // Mod tabs are on the second page of the Fabric tab bar
-            ((net.fabricmc.fabric.impl.client.itemgroup.CreativeGuiExtensions) screen).fabric_nextPage();
+            // Mod tabs are on a later page of the Fabric tab bar
+            net.fabricmc.fabric.impl.item.group.CreativeGuiExtensions pages = (net.fabricmc.fabric.impl.item.group.CreativeGuiExtensions) screen;
+            for (int i = 0; i < 8 && !pages.fabric_isButtonVisible(net.fabricmc.fabric.impl.item.group.FabricCreativeGuiComponents.Type.NEXT); i++) { }
+            pages.fabric_nextPage();
             selectTab.invoke(screen, FBContent.MAIN_TAB);
         }
         catch (ReflectiveOperationException | RuntimeException e)

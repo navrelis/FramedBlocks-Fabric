@@ -70,7 +70,7 @@ public final class SelfTestReporter
         info("Self test completed in {}", stopwatch);
         info("=======================================");
 
-        lines.forEach(entry -> SelfTest.LOGGER.atLevel(entry.logLevel).log(entry.text, entry.params));
+        lines.forEach(SelfTestReporter::logEntry);
     }
 
     public void abort()
@@ -78,7 +78,17 @@ public final class SelfTestReporter
         state = State.ROOT;
         stopwatch.reset();
         error("Self test aborted after an unexpected error, results are incomplete");
-        lines.forEach(entry -> SelfTest.LOGGER.atLevel(entry.logLevel).log(entry.text, entry.params));
+        lines.forEach(SelfTestReporter::logEntry);
+    }
+
+    private static void logEntry(Entry entry)
+    {
+        switch (entry.logLevel)
+        {
+            case ERROR -> SelfTest.LOGGER.error(entry.text, entry.params);
+            case WARN -> SelfTest.LOGGER.warn(entry.text, entry.params);
+            default -> SelfTest.LOGGER.info(entry.text, entry.params);
+        }
     }
 
     private record Entry(Level logLevel, String text, Object... params) { }

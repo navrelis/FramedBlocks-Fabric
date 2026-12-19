@@ -1,5 +1,6 @@
 package xfacthd.framedblocks.gametest.tests;
 
+import static xfacthd.framedblocks.gametest.util.TestUtils.assertTrue;
 import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
 import net.fabricmc.fabric.api.transfer.v1.item.ItemStorage;
 import net.fabricmc.fabric.api.transfer.v1.item.ItemVariant;
@@ -18,7 +19,6 @@ import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.material.Fluids;
 import xfacthd.framedblocks.api.camo.CamoContainer;
 import xfacthd.framedblocks.common.FBContent;
-import xfacthd.framedblocks.common.blockentity.special.FramedChiseledBookshelfBlockEntity;
 import xfacthd.framedblocks.common.blockentity.special.FramedStorageBlockEntity;
 import xfacthd.framedblocks.common.blockentity.special.PoweredFramingSawBlockEntity;
 import xfacthd.framedblocks.common.data.camo.CamoFactories;
@@ -85,7 +85,7 @@ public class TransferTests implements FabricGameTest
         ItemStack before = handler.getStackInSlot(0);
         check(helper, slot.getMaxStackSize(new ItemStack(Items.STONE)), 64, "max stack size of slot");
         check(helper, handler.notifications, 0, "notifications after max stack size probe");
-        helper.assertTrue(handler.getStackInSlot(0) == before, "Max stack size probe replaced the slot contents");
+        assertTrue(helper, handler.getStackInSlot(0) == before, "Max stack size probe replaced the slot contents");
 
         helper.succeed();
     }
@@ -100,14 +100,14 @@ public class TransferTests implements FabricGameTest
 
         for (Direction side : Direction.values())
         {
-            helper.assertTrue(
+            assertTrue(helper, 
                     ItemStorage.SIDED.find(helper.getLevel(), absPos, side) != null,
                     "Item storage missing on side " + side
             );
         }
         Storage<ItemVariant> storage = ItemStorage.SIDED.find(helper.getLevel(), absPos, null);
-        helper.assertTrue(storage != null, "Item storage missing for null side");
-        helper.assertTrue(storage == storageBe.getItemStorage(), "Lookup does not return the block entity storage");
+        assertTrue(helper, storage != null, "Item storage missing for null side");
+        assertTrue(helper, storage == storageBe.getItemStorage(), "Lookup does not return the block entity storage");
 
         LevelChunk chunk = helper.getLevel().getChunkAt(absPos);
         chunk.setUnsaved(false);
@@ -121,7 +121,7 @@ public class TransferTests implements FabricGameTest
             outer.abort();
         }
         check(helper, countItems(storage, STONE), 0L, "stone count after aborted outer transaction");
-        helper.assertTrue(!(chunk.isUnsaved()), "Aborted transaction marked the chunk as changed");
+        assertTrue(helper, !(chunk.isUnsaved()), "Aborted transaction marked the chunk as changed");
 
         try (Transaction tx = Transaction.openOuter())
         {
@@ -129,7 +129,7 @@ public class TransferTests implements FabricGameTest
             check(helper, storage.insert(DIAMOND, 5, tx), 5L, "inserted diamonds");
             tx.commit();
         }
-        helper.assertTrue(chunk.isUnsaved(), "Committed transaction did not mark the chunk as changed");
+        assertTrue(helper, chunk.isUnsaved(), "Committed transaction did not mark the chunk as changed");
         check(helper, countItems(storage, STONE), 100L, "stone count after commit");
         check(helper, countItems(storage, DIAMOND), 5L, "diamond count after commit");
 
@@ -155,44 +155,6 @@ public class TransferTests implements FabricGameTest
     }
 
     @GameTest(template = EMPTY_STRUCTURE)
-    public void bookshelfLookupAndNotification(GameTestHelper helper)
-    {
-        BlockPos pos = new BlockPos(1, 2, 1);
-        helper.setBlock(pos, FBContent.BLOCK_FRAMED_CHISELED_BOOKSHELF.get().defaultBlockState());
-        FramedChiseledBookshelfBlockEntity shelf = (FramedChiseledBookshelfBlockEntity) helper.getBlockEntity(pos);
-        BlockPos absPos = helper.absolutePos(pos);
-
-        for (Direction side : Direction.values())
-        {
-            helper.assertTrue(
-                    ItemStorage.SIDED.find(helper.getLevel(), absPos, side) != null,
-                    "Item storage missing on side " + side
-            );
-        }
-        Storage<ItemVariant> storage = shelf.getItemStorage();
-
-        LevelChunk chunk = helper.getLevel().getChunkAt(absPos);
-        chunk.setUnsaved(false);
-        try (Transaction tx = Transaction.openOuter())
-        {
-            check(helper, storage.insert(DIAMOND, 3, tx), 3L, "inserted amount");
-            tx.abort();
-        }
-        helper.assertTrue(!(chunk.isUnsaved()), "Aborted transaction marked the chunk as changed");
-        check(helper, countItems(storage, DIAMOND), 0L, "diamond count after abort");
-
-        try (Transaction tx = Transaction.openOuter())
-        {
-            check(helper, storage.insert(DIAMOND, 3, tx), 3L, "inserted amount");
-            tx.commit();
-        }
-        helper.assertTrue(chunk.isUnsaved(), "Committed transaction did not mark the chunk as changed");
-        check(helper, countItems(storage, DIAMOND), 3L, "diamond count after commit");
-
-        helper.succeed();
-    }
-
-    @GameTest(template = EMPTY_STRUCTURE)
     public void sawExternalAccessIsRestricted(GameTestHelper helper)
     {
         BlockPos pos = new BlockPos(1, 2, 1);
@@ -206,16 +168,16 @@ public class TransferTests implements FabricGameTest
             Storage<ItemVariant> storage = ItemStorage.SIDED.find(helper.getLevel(), absPos, side);
             if (side == Direction.UP)
             {
-                helper.assertTrue(storage == null, "Item storage present on top side");
+                assertTrue(helper, storage == null, "Item storage present on top side");
             }
             else
             {
-                helper.assertTrue(storage != null, "Item storage missing on side " + side);
+                assertTrue(helper, storage != null, "Item storage missing on side " + side);
             }
         }
         Storage<ItemVariant> storage = ItemStorage.SIDED.find(helper.getLevel(), absPos, null);
-        helper.assertTrue(storage != null, "Item storage missing for null side");
-        helper.assertTrue(storage == saw.getExternalItemStorage(), "Lookup does not return the external storage");
+        assertTrue(helper, storage != null, "Item storage missing for null side");
+        assertTrue(helper, storage == saw.getExternalItemStorage(), "Lookup does not return the external storage");
 
         saw.getItemHandler().setStackInSlot(FramingSawMenu.SLOT_RESULT, new ItemStack(Items.DIAMOND, 5));
         saw.getItemHandler().setStackInSlot(FramingSawMenu.SLOT_ADDITIVE_FIRST, new ItemStack(Items.STONE, 7));
@@ -249,19 +211,19 @@ public class TransferTests implements FabricGameTest
         ItemStack empty = new ItemStack(Items.BUCKET, 16);
         ItemStack stone = new ItemStack(Items.STONE);
 
-        helper.assertTrue(FluidCamoContainer.isFluidContainer(water), "Water bucket is not a fluid container");
-        helper.assertTrue(FluidCamoContainer.isFluidContainer(empty), "Empty bucket is not a fluid container");
-        helper.assertTrue(!(FluidCamoContainer.isFluidContainer(stone)), "Stone is a fluid container");
-        helper.assertTrue(!(FluidCamoContainer.isFluidContainer(ItemStack.EMPTY)), "Empty stack is a fluid container");
-        helper.assertTrue(CamoFactories.getFactory(water) == FBContent.FACTORY_FLUID.get(), "Wrong factory for water bucket");
-        helper.assertTrue(CamoFactories.getFactory(stone) == FBContent.FACTORY_BLOCK.get(), "Wrong factory for stone");
+        assertTrue(helper, FluidCamoContainer.isFluidContainer(water), "Water bucket is not a fluid container");
+        assertTrue(helper, FluidCamoContainer.isFluidContainer(empty), "Empty bucket is not a fluid container");
+        assertTrue(helper, !(FluidCamoContainer.isFluidContainer(stone)), "Stone is a fluid container");
+        assertTrue(helper, !(FluidCamoContainer.isFluidContainer(ItemStack.EMPTY)), "Empty stack is a fluid container");
+        assertTrue(helper, CamoFactories.getFactory(water) == FBContent.FACTORY_FLUID.get(), "Wrong factory for water bucket");
+        assertTrue(helper, CamoFactories.getFactory(stone) == FBContent.FACTORY_BLOCK.get(), "Wrong factory for stone");
 
         CamoContainer.Factory factory = FBContent.FACTORY_FLUID.get();
         CamoContainer camo = factory.fromItem(water);
-        helper.assertTrue(!(camo.isEmpty()), "No camo created from water bucket");
+        assertTrue(helper, !(camo.isEmpty()), "No camo created from water bucket");
         check(helper, camo.getFluid(), Fluids.WATER, "camo fluid");
-        helper.assertTrue(factory.fromItem(empty).isEmpty(), "Camo created from empty bucket");
-        helper.assertTrue(factory.fromItem(ItemStack.EMPTY).isEmpty(), "Camo created from empty stack");
+        assertTrue(helper, factory.fromItem(empty).isEmpty(), "Camo created from empty bucket");
+        assertTrue(helper, factory.fromItem(ItemStack.EMPTY).isEmpty(), "Camo created from empty stack");
         check(helper, water.getItem(), Items.WATER_BUCKET, "item after camo creation");
 
         // Draining must not modify the original stack when the container is replaced
@@ -276,9 +238,9 @@ public class TransferTests implements FabricGameTest
         check(helper, filled.getItem(), Items.WATER_BUCKET, "filled container");
         check(helper, filled.getCount(), 1, "filled container count");
         check(helper, empty.getCount(), 16, "original count after fill");
-        helper.assertTrue(camo.toItemStack(ItemStack.EMPTY).isEmpty(), "Filled the empty stack");
-        helper.assertTrue(camo.toItemStack(stone).isEmpty(), "Filled stone");
-        helper.assertTrue(camo.toItemStack(water).isEmpty(), "Filled an already filled bucket");
+        assertTrue(helper, camo.toItemStack(ItemStack.EMPTY).isEmpty(), "Filled the empty stack");
+        assertTrue(helper, camo.toItemStack(stone).isEmpty(), "Filled stone");
+        assertTrue(helper, camo.toItemStack(water).isEmpty(), "Filled an already filled bucket");
 
         helper.succeed();
     }

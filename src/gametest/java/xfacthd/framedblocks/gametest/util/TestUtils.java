@@ -42,6 +42,15 @@ import java.util.function.Supplier;
 
 public final class TestUtils
 {
+    /** GameTestHelper has no assertTrue before 1.19.3 */
+    public static void assertTrue(net.minecraft.gametest.framework.GameTestHelper helper, boolean condition, String message)
+    {
+        if (!condition)
+        {
+            helper.fail(message);
+        }
+    }
+
     private static final Logger LOGGER = LogUtils.getLogger();
     private static final BlockPos OCCLUSION_BLOCK_TOP_BOTTOM = new BlockPos(1, 3, 1);
     private static final BlockPos OCCLUSION_BLOCK_SIDE = new BlockPos(1, 2, 2);
@@ -133,7 +142,7 @@ public final class TestUtils
         BlockPos absPos = helper.absolutePos(pos);
 
         Player player = helper.makeMockPlayer();
-        player.setPos(absPos.relative(side).getCenter());
+        player.setPos(net.minecraft.world.phys.Vec3.atCenterOf(absPos.relative(side)));
         player.setShiftKeyDown(sneak);
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(item));
 
