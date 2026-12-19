@@ -4,7 +4,7 @@
 
 # FramedBlocks Fabric (Unofficial)
 
-> **This is an unofficial, community port.** It is not affiliated with and not endorsed by the original author, XFactHD. Please report problems with this port in [this repository](https://github.com/navrelis/FramedBlocks-Fabric/issues), not to the upstream project.
+> **Unofficial port. Not affiliated with or endorsed by XFactHD. Do not report issues with this port to the original FramedBlocks project.** Report them in [this repository](https://github.com/navrelis/FramedBlocks-Fabric/issues).
 
 FramedBlocks Fabric is a port of [FramedBlocks](https://github.com/XFactHD/FramedBlocks) by XFactHD (upstream version 10.5.3, NeoForge) to the Fabric mod loader for Minecraft 1.21.1. FramedBlocks adds "framed" versions of many block shapes. A framed block starts out as an empty wooden frame and can be given the appearance of almost any other block, which makes it useful for building with shapes that vanilla Minecraft does not offer in every material.
 
@@ -79,7 +79,9 @@ Requires JDK 17 or newer to start the Gradle wrapper. The Gradle daemon needs JD
 
 - FramedBlocks is Copyright (C) XFactHD and contributors, licensed under the GNU Lesser General Public License v3.0 ([`LICENSE`](LICENSE), [`LICENSE.GPL`](LICENSE.GPL)).
 - The Fabric port is Copyright (C) 2026 navrelis, licensed under the same license.
-- The bundled Forge Config API Port by Fuzs is licensed under the MPL-2.0.
+- This is a modified version of FramedBlocks: navrelis has been changing it since 2026-10-14 (ported from NeoForge to Fabric, shapes added, bugs fixed, some integrations removed).
+- The source of a released file is the git [tag](https://github.com/navrelis/FramedBlocks-Fabric/tags) with the version from its file name.
+- The bundled [Forge Config API Port](https://github.com/Fuzss/forgeconfigapiport) by Fuzs is licensed under the MPL-2.0. It includes [Night Config](https://github.com/TheElectronWill/night-config) (LGPL-3.0).
 - See [`NOTICE.md`](NOTICE.md) for details about the modifications.
 
 Original mod: https://github.com/XFactHD/FramedBlocks. Credit for the concept, the content and the original code goes to XFactHD and the upstream contributors.

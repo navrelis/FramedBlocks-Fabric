@@ -3,11 +3,8 @@
   "id": "framedblocks_fabric",
   "version": "${version}",
   "name": "FramedBlocks Fabric (Unofficial)",
-  "description": "Unofficial Fabric port of FramedBlocks by XFactHD. Building blocks in many shapes that take on the look of any block.",
+  "description": "Unofficial Fabric port of FramedBlocks. Original mod by XFactHD, who is not affiliated with this port. Building blocks in many shapes that take on the look of any block.",
   "authors": [
-    "XFactHD"
-  ],
-  "contributors": [
     "navrelis (Fabric port)"
   ],
   "contact": {
