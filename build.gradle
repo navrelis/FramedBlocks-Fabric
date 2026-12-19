@@ -17,7 +17,7 @@ java {
 }
 
 // Dev runtime only: Sodium 0.4.x refuses to start when the LWJGL jar of the dev environment reports 3.3.2-snapshot instead
-// of 3.3.1 (Sodium issue 2561), although the jar is the 3.3.1 one Minecraft 1.19.3 ships. Only used when Sodium is requested
+// of 3.3.1 (Sodium issue 2561), although the jar is the 3.3.1 one Minecraft 1.19.2 ships. Only used when Sodium is requested
 var sodiumRequested = (findProperty('compat_runtime')?.toString()?.toLowerCase() ?: 'false').split(',').collect { it.trim() }.contains('sodium')
 // -Pperf=true adds the meshing/frame benchmarks to the client test, -Pall_tests=true runs the known failing gametests too
 var perfRun = findProperty('perf')?.toString()?.toLowerCase() == 'true'
@@ -209,7 +209,7 @@ dependencies {
     modApi("fuzs.forgeconfigapiport:forgeconfigapiport-fabric:${forgeconfigapiport_version}") { exclude group: 'net.fabricmc', module: 'fabric-loader' }
     include "fuzs.forgeconfigapiport:forgeconfigapiport-fabric:${forgeconfigapiport_version}"
 
-    // Upstream uses javax.annotation.Nullable in 35 files, Forge provided jsr305 transitively, Minecraft 1.19.3 does not. Compile time only
+    // Upstream uses javax.annotation.Nullable in 35 files, Forge provided jsr305 transitively, Minecraft 1.19.2 does not. Compile time only
     compileOnly "com.google.code.findbugs:jsr305:3.0.2"
 
     // Optional integrations, none of these are required at runtime
@@ -222,6 +222,9 @@ dependencies {
 
     modCompileOnly "maven.modrinth:jade:${jade_version}"
 
+    modCompileOnly("maven.modrinth:supplementaries:${supplementaries_version}") { transitive = false }
+    modCompileOnly("maven.modrinth:moonlight:${moonlight_version}") { transitive = false }
+
     modCompileOnly("maven.modrinth:diagonal-fences:${diagonal_fences_version}") { transitive = false }
 
     modCompileOnly("teamreborn:energy:${team_reborn_energy_version}") { transitive = false }
@@ -231,7 +234,7 @@ dependencies {
 
     // Set compat_runtime=true to run JEI, EMI, REI and Jade in the dev client, or a comma-separated subset (e.g. jei,jade).
     // Sodium and Continuity are not part of "true" and have to be requested explicitly (e.g. sodium or jei,sodium,continuity).
-    // Sodium 0.4.x on 1.19.3 does not implement the Fabric Rendering API, so requesting sodium also adds Indium
+    // Sodium 0.4.x on 1.19.2 does not implement the Fabric Rendering API, so requesting sodium also adds Indium
     var compatRuntime = findProperty('compat_runtime')?.toString()?.toLowerCase() ?: 'false'
     var compatRuntimeAll = compatRuntime == 'true'
     var compatRuntimeSet = compatRuntime.split(',').collect { it.trim() }
