@@ -42,7 +42,7 @@ Install Fabric Loader 0.19 or newer and Fabric API for Minecraft 1.21.1, then pu
 
 ## What is FramedBlocks Fabric?
 
-FramedBlocks Fabric is a port of [FramedBlocks](https://github.com/XFactHD/FramedBlocks) by XFactHD (upstream version 10.5.3 for NeoForge) to Fabric Loader and Fabric API on Minecraft 1.21.1. It is an unofficial community port and is not affiliated with or endorsed by XFactHD.
+FramedBlocks Fabric is a port of [FramedBlocks](https://github.com/XFactHD/FramedBlocks) by XFactHD (made for Forge and NeoForge) to Fabric Loader and Fabric API on Minecraft 1.21.1. It is an unofficial community port and is not affiliated with or endorsed by XFactHD.
 
 FramedBlocks adds "framed" versions of many block shapes. A framed block starts out as an empty wooden frame and can be given the appearance of almost any other block. That makes it useful for building with shapes that vanilla Minecraft does not offer in every material, like a slope made of deepslate tiles or a panel made of cherry planks.
 
@@ -177,4 +177,12 @@ This port is **not affiliated with or endorsed by XFactHD**. Report bugs of the 
 - **Fabric port:** Navrelis
 - **Source of the port:** [https://github.com/navrelis/FramedBlocks-Fabric](https://github.com/navrelis/FramedBlocks-Fabric)
 - **Issues:** [https://github.com/navrelis/FramedBlocks-Fabric/issues](https://github.com/navrelis/FramedBlocks-Fabric/issues)
-- **License:** LGPL-3.0. The bundled Forge Config API Port by Fuzs is MPL-2.0.
+- **License:** LGPL-3.0, see below.
+
+## License and source code
+
+FramedBlocks Fabric is a **modified version** of [FramedBlocks](https://github.com/XFactHD/FramedBlocks) by XFactHD and contributors. Navrelis has been changing it since October 2026: ported from Forge/NeoForge to Fabric, own mod id, rendering and item/fluid transfer rewritten, some integrations removed, shapes added and bugs fixed. Details: [NOTICE.md](https://github.com/navrelis/FramedBlocks-Fabric/blob/mc/1.21.1/NOTICE.md).
+
+- **License:** GNU Lesser General Public License v3.0 ([LGPL](https://github.com/navrelis/FramedBlocks-Fabric/blob/mc/1.21.1/LICENSE), which adds to the [GPL v3](https://github.com/navrelis/FramedBlocks-Fabric/blob/mc/1.21.1/LICENSE.GPL)).
+- **Source code of each file:** the git tag with the version from the file name. For `FramedBlocksFabric-1.1.6+mc1.21.1.jar` that is [1.1.6+mc1.21.1](https://github.com/navrelis/FramedBlocks-Fabric/tree/1.1.6+mc1.21.1). [All tags](https://github.com/navrelis/FramedBlocks-Fabric/tags).
+- **Bundled:** [Forge Config API Port](https://github.com/Fuzss/forgeconfigapiport) by Fuzs (MPL-2.0), which includes [Night Config](https://github.com/TheElectronWill/night-config) (LGPL-3.0) and classes from Forge/NeoForge (LGPL-2.1).

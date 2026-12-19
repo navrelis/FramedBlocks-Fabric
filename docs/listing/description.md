@@ -1,4 +1,4 @@
-![FramedBlocks Fabric](https://raw.githubusercontent.com/navrelis/FramedBlocks-Fabric/1.21.1-fabric/docs/images/banner.png)
+![FramedBlocks Fabric](https://raw.githubusercontent.com/navrelis/FramedBlocks-Fabric/mc/1.21.1/docs/images/banner.png)
 
 **Unofficial port.** This is a community port of [FramedBlocks](https://github.com/XFactHD/FramedBlocks) by XFactHD to Fabric. It is not affiliated with or endorsed by the original author. Report bugs of this port at the [port's issue tracker](https://github.com/navrelis/FramedBlocks-Fabric/issues), not to upstream.
 
@@ -59,8 +59,14 @@ Optional integrations, only active if the other mod is installed: JEI, REI, EMI,
 - Rendering and item/fluid transfer were rewritten for the Fabric APIs.
 - The Athena integration is removed: Fabric Athena computes connected textures while emitting quads, so there is nothing to forward. Camos with connected textures depend on the general model capture instead.
 
-## Credits and license
+## Credits
 
-All credit for the concept and original code goes to XFactHD and contributors. Port by navrelis. Licensed under LGPL-3.0; the bundled Forge Config API Port by Fuzs is MPL-2.0.
+All credit for the concept and original code goes to XFactHD and contributors. Port by navrelis.
 
-Source: https://github.com/navrelis/FramedBlocks-Fabric
+## License and source code
+
+FramedBlocks Fabric is a **modified version** of [FramedBlocks](https://github.com/XFactHD/FramedBlocks) by XFactHD and contributors. Navrelis has been changing it since October 2026: ported from Forge/NeoForge to Fabric, own mod id, rendering and item/fluid transfer rewritten, some integrations removed, shapes added and bugs fixed. Details: [NOTICE.md](https://github.com/navrelis/FramedBlocks-Fabric/blob/mc/1.21.1/NOTICE.md).
+
+- **License:** GNU Lesser General Public License v3.0 ([LGPL](https://github.com/navrelis/FramedBlocks-Fabric/blob/mc/1.21.1/LICENSE), which adds to the [GPL v3](https://github.com/navrelis/FramedBlocks-Fabric/blob/mc/1.21.1/LICENSE.GPL)).
+- **Source code of each file:** the git tag with the version from the file name. For `FramedBlocksFabric-1.1.6+mc1.21.1.jar` that is [1.1.6+mc1.21.1](https://github.com/navrelis/FramedBlocks-Fabric/tree/1.1.6+mc1.21.1). [All tags](https://github.com/navrelis/FramedBlocks-Fabric/tags).
+- **Bundled:** [Forge Config API Port](https://github.com/Fuzss/forgeconfigapiport) by Fuzs (MPL-2.0), which includes [Night Config](https://github.com/TheElectronWill/night-config) (LGPL-3.0) and classes from Forge/NeoForge (LGPL-2.1).

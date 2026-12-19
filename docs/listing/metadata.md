@@ -7,7 +7,7 @@ Suggested values for the Modrinth and CurseForge project pages.
 | Name | FramedBlocks Fabric (Unofficial) |
 | Slug (suggested) | `framedblocks-fabric` |
 | Mod id | `framedblocks_fabric` |
-| Version | 1.1.5+mc1.21.1 |
+| Version | 1.1.6+mc1.21.1 |
 | License | LGPL-3.0-only (SPDX id `LGPL-3.0-only`) |
 | Loaders | Fabric |
 | Game version | 1.21.1 |
@@ -27,7 +27,7 @@ Suggested values for the Modrinth and CurseForge project pages.
 
 - Required: Fabric API
 - Optional (integrations, not all tested in game): JEI, REI, EMI, Jade, Diagonal Blocks, Amendments, Searchables, Additional Placements, AtlasViewer, Team Reborn Energy (`team_reborn_energy`, energy input of the Powered Framing Saw)
-- Bundled: Forge Config API Port (MPL-2.0, Fuzs)
+- Bundled: Forge Config API Port (MPL-2.0, Fuzs), which includes Night Config (LGPL-3.0)
 
 ## Links
 
@@ -35,7 +35,7 @@ Suggested values for the Modrinth and CurseForge project pages.
 - Issues: https://github.com/navrelis/FramedBlocks-Fabric/issues
 - Original mod (upstream): https://github.com/XFactHD/FramedBlocks
 - Wiki: none
-- Banner URL used in the description: https://raw.githubusercontent.com/navrelis/FramedBlocks-Fabric/1.21.1-fabric/docs/images/banner.png
+- Banner URL used in the description: https://raw.githubusercontent.com/navrelis/FramedBlocks-Fabric/mc/1.21.1/docs/images/banner.png
 - Icon: `docs/images/icon.png` (512x512)
 
 ## Notes
