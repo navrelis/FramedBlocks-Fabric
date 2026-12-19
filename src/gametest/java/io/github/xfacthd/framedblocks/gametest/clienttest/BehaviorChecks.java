@@ -734,7 +734,9 @@ public final class BehaviorChecks
 
     private int particleCount()
     {
-        return Integer.parseInt(mc.particleEngine.countParticles());
+        // "<group> <count> ... T <total>"
+        String counts = mc.particleEngine.countParticles();
+        return Integer.parseInt(counts.substring(counts.lastIndexOf(' ') + 1));
     }
 
     /**
