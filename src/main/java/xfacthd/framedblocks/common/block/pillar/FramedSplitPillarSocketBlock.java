@@ -1,5 +1,6 @@
 package xfacthd.framedblocks.common.block.pillar;
 
+import xfacthd.framedblocks.common.blockentity.FramedDoubleBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -85,12 +86,6 @@ public class FramedSplitPillarSocketBlock extends FramedPillarSocketBlock implem
             return CamoGetter.FIRST;
         }
         return CamoGetter.NONE;
-    }
-
-    @Override
-    public SoundType getSoundType(BlockState state, LevelReader level, BlockPos pos, @Nullable Entity entity)
-    {
-        return IFramedDoubleBlock.super.getSoundType(state, level, pos, entity);
     }
 
     @Override

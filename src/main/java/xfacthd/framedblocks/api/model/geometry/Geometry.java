@@ -1,5 +1,8 @@
 package xfacthd.framedblocks.api.model.geometry;
 
+import xfacthd.framedblocks.platform.model.ChunkRenderTypeSet;
+import net.minecraft.util.RandomSource;
+import net.minecraft.client.renderer.RenderType;
 import xfacthd.framedblocks.api.model.wrapping.itemmodel.ItemModelInfo;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import xfacthd.framedblocks.api.model.data.QuadMap;
@@ -25,6 +28,18 @@ public abstract class Geometry
     public ItemModelInfo getItemModelInfo()
     {
         return ItemModelInfo.DEFAULT;
+    }
+
+    public ChunkRenderTypeSet getAdditionalRenderTypes(RandomSource rand, ModelData extraData)
+    {
+        return ChunkRenderTypeSet.none();
+    }
+
+    public void getAdditionalQuads(QuadMap quadMap, RandomSource rand, ModelData data, RenderType renderType) { }
+
+    public boolean useBaseModel()
+    {
+        return false;
     }
 
     public boolean useSolidNoCamoModel()

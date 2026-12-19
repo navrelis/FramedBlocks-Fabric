@@ -1,5 +1,6 @@
 package xfacthd.framedblocks.common.block.stairs.vertical;
 
+import xfacthd.framedblocks.common.block.stairs.FramedVerticalSlopedStairsBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -128,12 +129,6 @@ public class FramedVerticalSlicedSlopedStairsSlopeBlock extends FramedVerticalSl
             return edge == facing ? CamoGetter.SECOND : CamoGetter.NONE;
         }
         return CamoGetter.NONE;
-    }
-
-    @Override
-    public SoundType getSoundType(BlockState state, LevelReader level, BlockPos pos, @Nullable Entity entity)
-    {
-        return IFramedDoubleBlock.super.getSoundType(state, level, pos, entity);
     }
 
     @Override

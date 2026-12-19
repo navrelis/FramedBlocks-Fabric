@@ -716,8 +716,7 @@ public final class Utils
     public static Direction.Axis getPerpendicularAxis(Direction.Axis axisOne, Direction.Axis axisTwo)
     {
         Preconditions.checkArgument(axisOne != axisTwo, "Provided axis must be perpendicular");
-        int idx = Lookups.makePerpAxisIndex(axisOne, axisTwo);
-        return Objects.requireNonNull(Lookups.PERP_AXIS[idx]);
+        return Direction.Axis.values()[3 - axisOne.ordinal() - axisTwo.ordinal()];
     }
 
     public static boolean isHandContext(ItemDisplayContext ctx)

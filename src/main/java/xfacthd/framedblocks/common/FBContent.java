@@ -1,5 +1,6 @@
 package xfacthd.framedblocks.common;
 
+import xfacthd.framedblocks.common.blockentity.doubled.stairs.FramedSlicedSlopedStairsSlabBlockEntity;
 import xfacthd.framedblocks.common.blockentity.doubled.stairs.FramedSlicedSlopedStairsSlopeBlockEntity;
 import xfacthd.framedblocks.common.blockentity.doubled.stairs.FramedVerticalSlicedSlopedStairsPanelBlockEntity;
 import xfacthd.framedblocks.common.blockentity.doubled.stairs.FramedVerticalSlicedSlopedStairsSlopeBlockEntity;
@@ -15,7 +16,6 @@ import xfacthd.framedblocks.common.block.pillar.FramedSplitPillarSocketBlock;
 import xfacthd.framedblocks.common.block.pillar.FramedPillarSocketBlock;
 import xfacthd.framedblocks.common.block.slopeedge.FramedThreewayCornerSlopeEdgeBlock;
 import xfacthd.framedblocks.common.block.slopeedge.FramedStackedInnerCornerSlopeEdgeBlock;
-import xfacthd.framedblocks.common.block.slopeedge.FramedStackedCornerSlopeEdgeBlock;
 import xfacthd.framedblocks.common.block.slopeedge.FramedElevatedCornerSlopeEdgeBlock;
 import xfacthd.framedblocks.common.block.slopeedge.FramedCornerSlopeEdgeBlock;
 import xfacthd.framedblocks.common.blockentity.FramedRayDoubleBlockEntity;
@@ -129,7 +129,6 @@ public final class FBContent
     public static final RegistryObject<Block> BLOCK_FRAMED_INNER_CORNER_SLOPE_EDGE = registerBlock(FramedCornerSlopeEdgeBlock::new, BlockType.FRAMED_INNER_CORNER_SLOPE_EDGE);
     public static final RegistryObject<Block> BLOCK_FRAMED_ELEVATED_CORNER_SLOPE_EDGE = registerBlock(FramedElevatedCornerSlopeEdgeBlock::new, BlockType.FRAMED_ELEVATED_CORNER_SLOPE_EDGE);
     public static final RegistryObject<Block> BLOCK_FRAMED_ELEVATED_INNER_CORNER_SLOPE_EDGE = registerBlock(FramedElevatedCornerSlopeEdgeBlock::new, BlockType.FRAMED_ELEVATED_INNER_CORNER_SLOPE_EDGE);
-    public static final RegistryObject<Block> BLOCK_FRAMED_STACKED_CORNER_SLOPE_EDGE = registerBlock(FramedStackedCornerSlopeEdgeBlock::new, BlockType.FRAMED_STACKED_CORNER_SLOPE_EDGE);
     public static final RegistryObject<Block> BLOCK_FRAMED_STACKED_INNER_CORNER_SLOPE_EDGE = registerBlock(FramedStackedInnerCornerSlopeEdgeBlock::new, BlockType.FRAMED_STACKED_INNER_CORNER_SLOPE_EDGE);
     public static final RegistryObject<Block> BLOCK_FRAMED_THREEWAY_CORNER_SLOPE_EDGE = registerBlock(FramedThreewayCornerSlopeEdgeBlock::new, BlockType.FRAMED_THREEWAY_CORNER_SLOPE_EDGE);
     public static final RegistryObject<Block> BLOCK_FRAMED_INNER_THREEWAY_CORNER_SLOPE_EDGE = registerBlock(FramedThreewayCornerSlopeEdgeBlock::new, BlockType.FRAMED_INNER_THREEWAY_CORNER_SLOPE_EDGE);
@@ -403,10 +402,13 @@ public final class FBContent
     );
     public static final RegisteredBE<FramedRayDoubleBlockEntity> BE_TYPE_FRAMED_DOUBLE_BLOCK = createBlockEntityType(
             FramedRayDoubleBlockEntity::new,
-            BlockType.FRAMED_STACKED_CORNER_SLOPE_EDGE,
             BlockType.FRAMED_STACKED_INNER_CORNER_SLOPE_EDGE,
             BlockType.FRAMED_STACKED_PYRAMID_SLAB,
             BlockType.FRAMED_SPLIT_PILLAR_SOCKET
+    );
+    public static final RegisteredBE<FramedSlicedSlopedStairsSlabBlockEntity> BE_TYPE_FRAMED_SLICED_SLOPED_DOUBLE_STAIRS_SLAB = createBlockEntityType(
+            FramedSlicedSlopedStairsSlabBlockEntity::new,
+            BlockType.FRAMED_SLICED_SLOPED_STAIRS_SLAB
     );
     public static final RegisteredBE<FramedSlicedSlopedStairsSlopeBlockEntity> BE_TYPE_FRAMED_SLICED_SLOPED_DOUBLE_STAIRS_SLOPE = createBlockEntityType(
             FramedSlicedSlopedStairsSlopeBlockEntity::new,

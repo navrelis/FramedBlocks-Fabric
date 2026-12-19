@@ -27,7 +27,6 @@ public final class BlockOutlineRenderers
         register(BlockType.FRAMED_INNER_CORNER_SLOPE_EDGE, new InnerCornerSlopeEdgeOutlineRenderer());
         register(BlockType.FRAMED_ELEVATED_CORNER_SLOPE_EDGE, ElevatedCornerSlopeEdgeOutlineRenderer.INSTANCE);
         register(BlockType.FRAMED_ELEVATED_INNER_CORNER_SLOPE_EDGE, ElevatedInnerCornerSlopeEdgeOutlineRenderer.INSTANCE);
-        register(BlockType.FRAMED_STACKED_CORNER_SLOPE_EDGE, ElevatedCornerSlopeEdgeOutlineRenderer.INSTANCE);
         register(BlockType.FRAMED_STACKED_INNER_CORNER_SLOPE_EDGE, ElevatedInnerCornerSlopeEdgeOutlineRenderer.INSTANCE);
         register(BlockType.FRAMED_THREEWAY_CORNER_SLOPE_EDGE, new ThreewayCornerSlopeEdgeOutlineRenderer());
         register(BlockType.FRAMED_INNER_THREEWAY_CORNER_SLOPE_EDGE, new InnerThreewayCornerSlopeEdgeOutlineRenderer());

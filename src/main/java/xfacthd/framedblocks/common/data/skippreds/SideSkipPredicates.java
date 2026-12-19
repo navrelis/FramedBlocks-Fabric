@@ -60,7 +60,6 @@ public final class SideSkipPredicates extends BlockTypeMap<SideSkipPredicate>
         put(BlockType.FRAMED_ELEVATED_INNER_CORNER_SLOPE_EDGE, new ElevatedInnerCornerSlopeEdgeSkipPredicate());
         put(BlockType.FRAMED_ELEV_DOUBLE_CORNER_SLOPE_EDGE, SideSkipPredicate.FALSE);
         put(BlockType.FRAMED_ELEV_DOUBLE_INNER_CORNER_SLOPE_EDGE, SideSkipPredicate.FALSE);
-        put(BlockType.FRAMED_STACKED_CORNER_SLOPE_EDGE, SideSkipPredicate.FALSE);
         put(BlockType.FRAMED_STACKED_INNER_CORNER_SLOPE_EDGE, SideSkipPredicate.FALSE);
         put(BlockType.FRAMED_THREEWAY_CORNER_SLOPE_EDGE, new ThreewayCornerSlopeEdgeSkipPredicate());
         put(BlockType.FRAMED_INNER_THREEWAY_CORNER_SLOPE_EDGE, new InnerThreewayCornerSlopeEdgeSkipPredicate());
@@ -149,11 +148,9 @@ public final class SideSkipPredicates extends BlockTypeMap<SideSkipPredicate>
         put(BlockType.FRAMED_CORNER_STRIP, new CornerStripSkipPredicate());
         put(BlockType.FRAMED_LATTICE_BLOCK, new LatticeSkipPredicate());
         put(BlockType.FRAMED_THICK_LATTICE, new ThickLatticeSkipPredicate());
-        put(BlockType.FRAMED_CHEST, new ChestSkipPredicate());
         put(BlockType.FRAMED_SECRET_STORAGE, SideSkipPredicate.FALSE);
         put(BlockType.FRAMED_BARREL, SideSkipPredicate.FALSE);
         put(BlockType.FRAMED_CRAFTING_TABLE, SideSkipPredicate.FALSE);
-        put(BlockType.FRAMED_TANK, SideSkipPredicate.FALSE);
         put(BlockType.FRAMED_BARS, SideSkipPredicate.FALSE);
         put(BlockType.FRAMED_PANE, new PaneSkipPredicate());
         put(BlockType.FRAMED_HORIZONTAL_PANE, new HorizontalPaneSkipPredicate());
@@ -291,7 +288,6 @@ public final class SideSkipPredicates extends BlockTypeMap<SideSkipPredicate>
         put(BlockType.FRAMED_CHAIN, new ChainSkipPredicate());
         put(BlockType.FRAMED_LANTERN, SideSkipPredicate.FALSE);
         put(BlockType.FRAMED_SOUL_LANTERN, SideSkipPredicate.FALSE);
-        put(BlockType.FRAMED_HOPPER, new HopperSkipPredicate());
         put(BlockType.FRAMED_LAYERED_CUBE, new LayeredCubeSkipPredicate());
         put(BlockType.FRAMED_LIGHTNING_ROD, SideSkipPredicate.FALSE);
         put(BlockType.FRAMED_PATH, new PathSkipPredicate());

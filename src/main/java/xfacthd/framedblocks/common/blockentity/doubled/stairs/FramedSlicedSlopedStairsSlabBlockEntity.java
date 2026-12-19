@@ -9,10 +9,10 @@ import net.minecraft.world.phys.Vec3;
 import xfacthd.framedblocks.api.block.FramedProperties;
 import xfacthd.framedblocks.api.util.Utils;
 import xfacthd.framedblocks.common.FBContent;
-import xfacthd.framedblocks.common.blockentity.doubled.FramedDoubleBlockEntity;
+import xfacthd.framedblocks.common.blockentity.FramedRayDoubleBlockEntity;
 import xfacthd.framedblocks.api.util.Triangle;
 
-public class FramedSlicedSlopedStairsSlabBlockEntity extends FramedDoubleBlockEntity
+public class FramedSlicedSlopedStairsSlabBlockEntity extends FramedRayDoubleBlockEntity
 {
     static final Triangle[] TRIANGLES = Util.make(new Triangle[4], arr ->
     {

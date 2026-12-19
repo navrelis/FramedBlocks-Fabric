@@ -37,14 +37,10 @@ public class FramedConnectingPyramidBlock extends FramedPyramidBlock
     @Nullable
     public BlockState getStateForPlacement(BlockPlaceContext ctx)
     {
-        return PlacementStateBuilder.of(this, super.getStateForPlacement(ctx), ctx)
-                .withCustom((state, modCtx) ->
-                {
-                    Direction side = state.getValue(BlockStateProperties.FACING);
-                    PillarConnection connection = computeConnection(modCtx.getLevel(), modCtx.getClickedPos(), side);
-                    return state.setValue(PropertyHolder.PILLAR_CONNECTION, connection);
-                })
-                .build();
+        BlockState state = super.getStateForPlacement(ctx);
+        if (state == null) return null;
+        Direction side = state.getValue(BlockStateProperties.FACING);
+        return state.setValue(PropertyHolder.PILLAR_CONNECTION, computeConnection(ctx.getLevel(), ctx.getClickedPos(), side));
     }
 
     @Override

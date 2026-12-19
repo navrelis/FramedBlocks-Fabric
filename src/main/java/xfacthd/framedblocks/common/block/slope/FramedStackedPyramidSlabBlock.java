@@ -94,12 +94,6 @@ public class FramedStackedPyramidSlabBlock extends FramedConnectingPyramidBlock 
     }
 
     @Override
-    public SoundType getSoundType(BlockState state, LevelReader level, BlockPos pos, @Nullable Entity entity)
-    {
-        return IFramedDoubleBlock.super.getSoundType(state, level, pos, entity);
-    }
-
-    @Override
     public boolean addRunningEffects(BlockState state, Level level, BlockPos pos, Entity entity)
     {
         return IFramedDoubleBlock.super.addRunningEffects(state, level, pos, entity);

@@ -45,12 +45,11 @@ public final class FullFacePredicates extends BlockTypeMap<FullFacePredicate>
         put(BlockType.FRAMED_STACKED_SLOPE_EDGE, ElevatedSlopeEdgeFullFacePredicate.INSTANCE);
         put(BlockType.FRAMED_CORNER_SLOPE_EDGE, FullFacePredicate.FALSE);
         put(BlockType.FRAMED_INNER_CORNER_SLOPE_EDGE, FullFacePredicate.FALSE);
-        put(BlockType.FRAMED_ELEVATED_CORNER_SLOPE_EDGE, CornerFullFacePredicate.INSTANCE);
-        put(BlockType.FRAMED_ELEVATED_INNER_CORNER_SLOPE_EDGE, InnerCornerFullFacePredicate.INSTANCE);
-        put(BlockType.FRAMED_ELEV_DOUBLE_CORNER_SLOPE_EDGE, CornerFullFacePredicate.INSTANCE);
-        put(BlockType.FRAMED_ELEV_DOUBLE_INNER_CORNER_SLOPE_EDGE, InnerCornerFullFacePredicate.INSTANCE);
-        put(BlockType.FRAMED_STACKED_CORNER_SLOPE_EDGE, CornerFullFacePredicate.INSTANCE);
-        put(BlockType.FRAMED_STACKED_INNER_CORNER_SLOPE_EDGE, InnerCornerFullFacePredicate.INSTANCE);
+        put(BlockType.FRAMED_ELEVATED_CORNER_SLOPE_EDGE, new CornerFullFacePredicate());
+        put(BlockType.FRAMED_ELEVATED_INNER_CORNER_SLOPE_EDGE, new InnerCornerFullFacePredicate());
+        put(BlockType.FRAMED_ELEV_DOUBLE_CORNER_SLOPE_EDGE, new CornerFullFacePredicate());
+        put(BlockType.FRAMED_ELEV_DOUBLE_INNER_CORNER_SLOPE_EDGE, new InnerCornerFullFacePredicate());
+        put(BlockType.FRAMED_STACKED_INNER_CORNER_SLOPE_EDGE, new InnerCornerFullFacePredicate());
         put(BlockType.FRAMED_THREEWAY_CORNER_SLOPE_EDGE, FullFacePredicate.FALSE);
         put(BlockType.FRAMED_INNER_THREEWAY_CORNER_SLOPE_EDGE, FullFacePredicate.FALSE);
         put(BlockType.FRAMED_SLOPE_EDGE_SLAB, SlopeSlabFullFacePredicate.INSTANCE);
@@ -290,7 +289,7 @@ public final class FullFacePredicates extends BlockTypeMap<FullFacePredicate>
         put(BlockType.FRAMED_SOUL_LANTERN, FullFacePredicate.FALSE);
         put(BlockType.FRAMED_LAYERED_CUBE, new LayeredCubeFullFacePredicate());
         put(BlockType.FRAMED_LIGHTNING_ROD, FullFacePredicate.FALSE);
-        put(BlockType.FRAMED_PATH, FullFacePredicate.DOWN);
+        put(BlockType.FRAMED_PATH, (state, side) -> side == Direction.DOWN);
         put(BlockType.FRAMED_BANNER, FullFacePredicate.FALSE);
         put(BlockType.FRAMED_WALL_BANNER, FullFacePredicate.FALSE);
     }

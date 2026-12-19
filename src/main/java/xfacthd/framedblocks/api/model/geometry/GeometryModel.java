@@ -1,5 +1,8 @@
 package xfacthd.framedblocks.api.model.geometry;
 
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.util.RandomSource;
+import xfacthd.framedblocks.platform.model.ChunkRenderTypeSet;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.client.renderer.block.model.BakedQuad;
@@ -42,5 +45,25 @@ public final class GeometryModel extends FramedBlockModel
     protected void applyInHandTransformation(PoseStack poseStack, ItemDisplayContext ctx)
     {
         geometry.getItemModelInfo().applyItemTransform(poseStack, ctx, false);
+    }
+
+    @Override
+    protected ChunkRenderTypeSet getAdditionalRenderTypes(RandomSource rand, ModelData extraData)
+    {
+        return geometry.getAdditionalRenderTypes(rand, extraData);
+    }
+
+    @Override
+    protected void getAdditionalQuads(
+            Map<Direction, List<BakedQuad>> quadMap, BlockState state, RandomSource rand, ModelData data, RenderType renderType
+    )
+    {
+        geometry.getAdditionalQuads((QuadMap) quadMap, rand, data, renderType);
+    }
+
+    @Override
+    protected boolean useBaseModel()
+    {
+        return geometry.useBaseModel() || super.useBaseModel();
     }
 }

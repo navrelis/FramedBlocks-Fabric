@@ -1,5 +1,7 @@
 package xfacthd.framedblocks.common.block.cube;
 
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -63,7 +65,7 @@ public class FramedLayeredCubeBlock extends FramedBlock
         {
             return false;
         }
-        if (!useContext.getItemInHand().getTagElement("BlockEntityTag") == null)
+        if (useContext.getItemInHand().getTagElement("BlockEntityTag") != null)
         {
             return false;
         }
@@ -76,7 +78,7 @@ public class FramedLayeredCubeBlock extends FramedBlock
     }
 
     @Override
-    public boolean isPathfindable(BlockState state, PathComputationType type) {
+    public boolean isPathfindable(BlockState state, BlockGetter level, BlockPos pos, PathComputationType type) {
         return type == PathComputationType.LAND && state.getValue(BlockStateProperties.LAYERS) < 5;
     }
 

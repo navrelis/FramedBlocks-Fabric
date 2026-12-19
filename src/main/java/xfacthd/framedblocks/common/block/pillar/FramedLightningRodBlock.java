@@ -5,7 +5,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -56,10 +56,11 @@ public class FramedLightningRodBlock extends LightningRodBlock implements IFrame
     }
 
     @Override
-    protected ItemInteractionResult useItemOn(
-            ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit
+    public InteractionResult use(
+            BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit
     )
     {
+        ItemStack stack = player.getItemInHand(hand);
         return handleUse(state, level, pos, player, hand, hit);
     }
 
@@ -124,14 +125,14 @@ public class FramedLightningRodBlock extends LightningRodBlock implements IFrame
 
     // Prevent CopperAgeBackport mixins from oxidizing this block
     @Override
-    protected boolean isRandomlyTicking(BlockState state)
+    public boolean isRandomlyTicking(BlockState state)
     {
         return false;
     }
 
     // Prevent CopperAgeBackport mixins from oxidizing this block
     @Override
-    protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) { }
+    public void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) { }
 
     @Override
     public IBlockType getBlockType()

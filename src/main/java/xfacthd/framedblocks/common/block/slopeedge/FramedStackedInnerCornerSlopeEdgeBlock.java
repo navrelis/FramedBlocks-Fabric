@@ -1,5 +1,6 @@
 package xfacthd.framedblocks.common.block.slopeedge;
 
+import xfacthd.framedblocks.common.util.DoubleBlockTopInteractionMode;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.Tuple;
