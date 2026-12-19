@@ -2518,6 +2518,38 @@ public class OcclusionTests
     }
 
     @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
+    @TestedType(type = BlockType.FRAMED_DIVIDED_BOARD)
+    public void testTop_DividedBoard(GameTestHelper helper)
+    {
+        BlockState state = FBContent.BLOCK_FRAMED_DIVIDED_BOARD.value().defaultBlockState();
+        TestUtils.testDoubleBlockOccludesLightBelow(helper, state, List.of(Direction.NORTH, Direction.SOUTH));
+    }
+
+    @GameTest(structure = STRUCTURE_PREFIX + "box_bottom", setupTicks = SETUP_TICKS, maxTicks = 100)
+    @TestedType(type = BlockType.FRAMED_DIVIDED_BOARD)
+    public void testBottom_DividedBoard(GameTestHelper helper)
+    {
+        BlockState state = FBContent.BLOCK_FRAMED_DIVIDED_BOARD.value().defaultBlockState();
+        TestUtils.testDoubleBlockOccludesLightAbove(helper, state, List.of(Direction.NORTH, Direction.SOUTH));
+    }
+
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
+    @TestedType(type = BlockType.FRAMED_DOUBLE_CORNER_BOARD)
+    public void testTop_DoubleCornerBoard(GameTestHelper helper)
+    {
+        BlockState state = FBContent.BLOCK_FRAMED_DOUBLE_CORNER_BOARD.value().defaultBlockState();
+        TestUtils.testDoubleBlockOccludesLightBelow(helper, state, List.of(Direction.DOWN, Direction.UP));
+    }
+
+    @GameTest(structure = STRUCTURE_PREFIX + "box_bottom", setupTicks = SETUP_TICKS, maxTicks = 100)
+    @TestedType(type = BlockType.FRAMED_DOUBLE_CORNER_BOARD)
+    public void testBottom_DoubleCornerBoard(GameTestHelper helper)
+    {
+        BlockState state = FBContent.BLOCK_FRAMED_DOUBLE_CORNER_BOARD.value().defaultBlockState();
+        TestUtils.testDoubleBlockOccludesLightAbove(helper, state, List.of(Direction.DOWN, Direction.UP));
+    }
+
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_DIVIDED_SLOPE)
     public void testTop_DividedSlope_Bottom(GameTestHelper helper)
     {
