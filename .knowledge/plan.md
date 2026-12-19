@@ -271,3 +271,20 @@ Done for a port = `assemble` green, gametests green, dedicated server "Done", cl
 | V1215 | 1.21.5 | port gate | V1218 | Sonnet | long | branch mc/1.21.5 | 3 | in progress from 60ee6a1e6 (fabric-1215, port/1.21.5) |
 | V263 | 26.3 (guide 1f18a0e39) | port gate | V262 | Sonnet | long | branch mc/26.3 | 3 | in progress from 0a5c9884c (port-263) |
 | REL | Listing text, README, versions table, final report | all ports merged | all | Haiku + lead | short | `docs`, `README.md` | 4 | open; also narrow the mc/1.21.1 range from ~1.21.1 (matches up to 1.21.11) to 1.21.1 |
+
+## Session 25: resume the ports, license check, CurseForge (2026-12-19)
+Port gate as in Session 24. Shape counts (BlockType entries) at start: 267 on 1.21.1, 1.20.6, 1.21.3; 261 on 1.21.11; 245 on 1.21.10, 26.1; 204 on 1.19.3, 1.19.4, 1.20.1, 1.20.2.
+| # | Task | Definition of done | Depends | Model | Size | Files | Wave | Status |
+|---|---|---|---|---|---|---|---|---|
+| W1201 | 1.20.1 shapes steps 6-7, from port/1.20.1-shapes-a | port gate, all 63 types, skippreds zero-diff | - | Sonnet | long | branch of s1201 | 1 | in progress (s1201) |
+| W1214 | 1.21.4 tests, from port/1.21.4 | port gate | - | Sonnet | long | branch of f1214 | 1 | in progress (f1214) |
+| W1218 | 1.21.8 client fix + tests, from port/1.21.8 | port gate, 1.21.6/1.21.7 range checked | - | Sonnet | long | branch of f1218 | 1 | in progress (f1218) |
+| W1204 | 1.20.4, from mc/1.20.4 | port gate | - | Sonnet | long | branch of f1204 | 1 | in progress (f1204) |
+| W262 | 26.2 tests + client, from port/26.2-final + mc/26.1 | port gate | - | Sonnet | long | branch of f262 | 1 | in progress (f262) |
+| W263 | 26.3 compile, server, gametests, from port/26.3 | main+gametest compile, server Done, gametests green | client: W262 | Opus | long | branch of f263 | 1 | in progress (f263) |
+| W1192 | 1.19.2, from mc/1.19.3 | port gate, 1.19/1.19.1 range checked | - | Sonnet | long | branch of f1192 | 1 | in progress (f1192) |
+| LIC | LGPL-3.0 audit: repo, jars, CurseForge text | findings report, fixes on mc/1.21.1, paste-ready description | - | Sonnet | short | `LICENSE*`, `NOTICE.md`, `README.md`, `docs`, `build.gradle`, `fabric.mod.json` | 1 | done, merged d6cf8f763; tags for released files pushed |
+| W1215 | 1.21.5, from port/1.21.5 | port gate | W1218 | Sonnet | long | - | 2 | waiting (f1215) |
+| W264 | 26.4 | port gate | W263 | Sonnet | long | - | 3 | waiting (f264) |
+| SYNC | full block set: 1.21.11+1.21.10 (sync-new), 26.1 (sync-26), 1.20.2+1.20.4 (sync-120), 1.19.4+1.19.3+1.19.2 (sync-119); 1.21.8, 1.21.5 to sync-new later | 267 types or listed exceptions, gate | W1201 for 1.20.x/1.19.x | Sonnet | long | - | 2 | in progress |
+| UP | CurseForge uploads 2.0.0, all versions | full block set, license fixes, tag per jar, uploaded | SYNC, LIC, ports | lead + rel | short | - | 4 | open |

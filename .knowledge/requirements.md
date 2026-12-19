@@ -66,3 +66,8 @@ User (2026-11-15, session 23): "continue until fully done, then upload to CurseF
 ## Session 24: all versions (2026-12-14)
 Task: port FramedBlocks Fabric to all versions from 1.19.x to 26.4 on Fabric, as fast as possible, with as many Sonnet and Opus workers as needed. The automatic test is too slow: make it faster, and test after major changes only, not after every small change; fix what the tests find.
 Defaults taken without asking (from earlier answers): one branch `mc/<ver>` per code group, pushed to `origin`; one jar per group whose range covers the patch versions (e.g. 1.21.6 to 1.21.8); integrations only where a Fabric build exists; full shape set of 1.21.1 in every version; version `1.1.6+mc<ver>`. CurseForge/Modrinth uploads only after the user's explicit yes.
+
+## Session 25 (2026-12-19)
+- Every version gets the full block set of 1.21.1 before upload ("please fix that").
+- Release all versions as 2.0.0 (`2.0.0+mc<ver>`) on CurseForge, after the LGPL fixes are in each branch.
+- Upstream author declined involvement: credit him, but nothing may imply he takes part or endorses the port. Keep the GitHub contributor history (no history rewrite).

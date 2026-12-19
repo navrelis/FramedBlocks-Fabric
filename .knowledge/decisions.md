@@ -123,3 +123,7 @@ S23: CurseForge 1.1.3 tags restricted to 1.21.1 (jar range ~1.21.1 expands to 1.
 - S24: 1.21.2 and 1.21.9 are not supported, the jars are for 1.21.3 and 1.21.10 only: Forge Config API Port has no 1.21.2 build, and the 1.21.9 Fabric API lacks recipe sync and the world render events (23 compile errors).
 - S24: finished workers are archived although Handoffer cleanup refuses them (user yes, 2026-12-14); last commits of those without a version branch are kept as refs/backup/s24/*.
 - S24: shapes go into the finished versions by three merge workers: sync-121 (1.21.10, 1.21.8, 1.21.5), sync-120 (1.20.2, 1.20.4), sync-119 (1.19.4, 1.19.3, 1.19.2).
+- S25: upstream author declined any involvement (forum, Dec 2026). The port continues under LGPL-3.0, which needs no permission. Credit as the original author stays, but nothing may imply he takes part or endorses the port (no author listing, non-endorsement line in README, NOTICE and CurseForge).
+- S25: Opus for f263 (26.3 is a new rendering API generation, main does not compile yet), as in S24.
+- S25: release as 2.0.0 for all versions after the full block set (user). Waiting sessions sync-120, sync-119, f1215, f264, rel started now, because sessions can only start in a user turn.
+- S25: tags = file version on the commit that set it, pushed for the released files; 1.0.0 for 1.21.1 (version 10.5.3-fabric.1 in the build) has no tag yet: it is unclear which commit was uploaded. 2.0.0 tags are pushed with the uploads.
