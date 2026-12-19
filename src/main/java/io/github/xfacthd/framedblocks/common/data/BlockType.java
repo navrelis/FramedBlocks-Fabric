@@ -309,7 +309,9 @@ public enum BlockType implements IBlockType
     FRAMED_HOPPER                                   (false,  true, false,  true, false, false,  true, ConTexMode.FULL_EDGE, Outline.SIMPLE),
     FRAMED_LAYERED_CUBE                             ( true, false,  true,  true,  true, false,  true, ConTexMode.FULL_FACE, Outline.SIMPLE, LayeredCubeShapes::generate),
     FRAMED_LIGHTNING_ROD                            (false, false,  true,  true, false, false,  true, null,                 Outline.SIMPLE),
-    FRAMED_PATH                                     ( true, false, false,  true,  true, false,  true, ConTexMode.FULL_FACE, Outline.SIMPLE, Block.box(0, 0, 0, 16, 15, 16))
+    FRAMED_PATH                                     ( true, false, false,  true,  true, false,  true, ConTexMode.FULL_FACE, Outline.SIMPLE, Block.box(0, 0, 0, 16, 15, 16)),
+    FRAMED_BANNER                                   (false,  true, false,  true, false, false, false, null,                 Outline.SIMPLE, Block.column(8, 0, 16)),
+    FRAMED_WALL_BANNER                              (false,  true, false, false, false, false, false, null,                 Outline.SIMPLE, WallBannerShapes::generate),
     ;
 
     private final String name = toString().toLowerCase(Locale.ROOT);
