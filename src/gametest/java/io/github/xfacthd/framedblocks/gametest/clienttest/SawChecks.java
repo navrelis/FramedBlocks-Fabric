@@ -3,7 +3,7 @@ package io.github.xfacthd.framedblocks.gametest.clienttest;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.renderer.Rect2i;
@@ -14,7 +14,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.minecraft.world.inventory.ClickType;
+import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
@@ -95,7 +95,7 @@ public final class SawChecks
         this.doneHandler = doneHandler;
         try
         {
-            renderTooltip = AbstractContainerScreen.class.getDeclaredMethod("renderTooltip", GuiGraphics.class, int.class, int.class);
+            renderTooltip = AbstractContainerScreen.class.getDeclaredMethod("extractTooltip", GuiGraphicsExtractor.class, int.class, int.class);
             renderTooltip.setAccessible(true);
             leftPos = AbstractContainerScreen.class.getDeclaredField("leftPos");
             leftPos.setAccessible(true);
@@ -112,7 +112,7 @@ public final class SawChecks
         {
             if (screen instanceof FramingSawScreen || screen instanceof PoweredFramingSawScreen)
             {
-                ScreenEvents.afterRender(screen).register(this::afterRender);
+                ScreenEvents.afterExtract(screen).register(this::afterRender);
             }
         });
     }
@@ -210,7 +210,7 @@ public final class SawChecks
     {
         if (stateTicks == 1)
         {
-            mc.setScreen(null);
+            mc.gui.setScreen(null);
             setHotbar(EMPTY_HAND_SLOT, ItemStack.EMPTY);
             mc.player.getInventory().setSelectedSlot(EMPTY_HAND_SLOT);
             return;
@@ -222,7 +222,7 @@ public final class SawChecks
             mc.gameMode.useItemOn(mc.player, InteractionHand.MAIN_HAND, hit);
             return;
         }
-        if (stateTicks > 3 && isExpectedScreen(mc.screen))
+        if (stateTicks > 3 && isExpectedScreen(mc.gui.screen()))
         {
             actions = buildActions();
             actionIndex = 0;
@@ -230,16 +230,16 @@ public final class SawChecks
         }
         else if (stateTicks > WAIT_TIMEOUT_TICKS)
         {
-            failHandler.accept("Saw checks: right click did not open the " + kind + " screen, screen is " + mc.screen);
+            failHandler.accept("Saw checks: right click did not open the " + kind + " screen, screen is " + mc.gui.screen());
             state = State.DONE;
         }
     }
 
     private void run()
     {
-        if (!isExpectedScreen(mc.screen))
+        if (!isExpectedScreen(mc.gui.screen()))
         {
-            problems.add(kind + ": screen closed unexpectedly after action " + actionIndex + ", screen is " + mc.screen);
+            problems.add(kind + ": screen closed unexpectedly after action " + actionIndex + ", screen is " + mc.gui.screen());
             nextKindOrFinish();
             return;
         }
@@ -267,7 +267,7 @@ public final class SawChecks
     private void nextKindOrFinish()
     {
         report.note("Saw checks " + kind + ": " + actions.size() + " actions run");
-        mc.setScreen(null);
+        mc.gui.setScreen(null);
         if (kind == Kind.FRAMING_SAW)
         {
             kind = Kind.POWERED_FRAMING_SAW;
@@ -385,7 +385,7 @@ public final class SawChecks
     private void swap(int sawSlot)
     {
         AbstractContainerMenu menu = mc.player.containerMenu;
-        mc.gameMode.handleInventoryMouseClick(menu.containerId, sawSlot, HOTBAR_SLOT, ClickType.SWAP, mc.player);
+        mc.gameMode.handleContainerInput(menu.containerId, sawSlot, HOTBAR_SLOT, ContainerInput.SWAP, mc.player);
     }
 
     private void selectRecipe(int idx)
@@ -396,7 +396,7 @@ public final class SawChecks
         {
             ClientPlayNetworking.send(new ServerboundSelectFramingSawRecipePayload(menu.containerId, idx));
         }
-        if (mc.screen instanceof FramingSawScreen screen)
+        if (mc.gui.screen() instanceof FramingSawScreen screen)
         {
             // Move through all recipe pages over time
             int left = getInt(leftPos, screen);
@@ -407,7 +407,7 @@ public final class SawChecks
     // endregion
 
     // region tooltip rendering
-    private void afterRender(Screen screen, GuiGraphics graphics, int mouseX, int mouseY, float partialTick)
+    private void afterRender(Screen screen, GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick)
     {
         if (state != State.RUN || !isExpectedScreen(screen))
         {

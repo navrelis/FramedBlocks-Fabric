@@ -1,6 +1,8 @@
 package io.github.xfacthd.framedblocks.gametest.tests;
 
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
+import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -10,7 +12,6 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.animal.pig.Pig;
 import net.minecraft.world.item.Items;
@@ -140,10 +141,10 @@ public class PlatformHookTests
     public void framedLadderIsClimbable(GameTestHelper helper)
     {
         helper.setBlock(CUBE, FBContent.BLOCK_FRAMED_LADDER.value());
-        Pig pig = helper.spawnWithNoFreeWill(EntityType.PIG, CUBE);
+        Pig pig = helper.spawnWithNoFreeWill(EntityTypes.PIG, CUBE);
         helper.assertTrue(pig.onClimbable(), "Entity inside of a framed ladder is not climbing");
 
-        Pig other = helper.spawnWithNoFreeWill(EntityType.PIG, OTHER_CUBE);
+        Pig other = helper.spawnWithNoFreeWill(EntityTypes.PIG, OTHER_CUBE);
         helper.assertFalse(other.onClimbable(), "Entity in empty space is climbing");
         helper.succeed();
     }
@@ -151,7 +152,7 @@ public class PlatformHookTests
     @GameTest(maxTicks = 40)
     public void mapColorFollowsCamo(GameTestHelper helper)
     {
-        placeCube(helper, CUBE, Blocks.RED_WOOL);
+        placeCube(helper, CUBE, Blocks.WOOL.pick(DyeColor.RED));
         BlockState state = helper.getBlockState(CUBE);
         MapColor color = state.getMapColor(helper.getLevel(), helper.absolutePos(CUBE));
         helper.assertTrue(color == MapColor.COLOR_RED, "Map color of a cube with red wool camo is " + color + ", expected the color of the camo");
