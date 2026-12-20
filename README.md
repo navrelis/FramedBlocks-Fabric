@@ -4,17 +4,15 @@
 
 # FramedBlocks Fabric (Unofficial)
 
-> **This is an unofficial, community port.** It is not affiliated with and not endorsed by the original author, XFactHD. Please report problems with this port in [this repository](https://github.com/navrelis/FramedBlocks-Fabric/issues), not to the upstream project.
+> **Unofficial port. Not affiliated with or endorsed by XFactHD. Do not report issues with this port to the original FramedBlocks project.** Report them in [this repository](https://github.com/navrelis/FramedBlocks-Fabric/issues).
 
-FramedBlocks Fabric is a port of [FramedBlocks](https://github.com/XFactHD/FramedBlocks) by XFactHD (upstream branch `1.21.11`, version 11.0.0 work in progress, commit `8c38a156c`, NeoForge) to the Fabric mod loader for Minecraft 1.21.11. FramedBlocks adds "framed" versions of many block shapes. A framed block starts out as an empty wooden frame and can be given the appearance of almost any other block, which makes it useful for building with shapes that vanilla Minecraft does not offer in every material.
-
-> **Status: Beta.** The port to Minecraft 1.21.11 is under construction and not playable yet. The feature list below describes the content of the Minecraft 1.21.1 port and the upstream mod and is updated when the 1.21.11 port is finished.
+FramedBlocks Fabric is a port of [FramedBlocks](https://github.com/XFactHD/FramedBlocks) by XFactHD (upstream branch `1.21.11`, version 11.0.0 work in progress, commit `8c38a156c`, NeoForge) to the Fabric mod loader for Minecraft 26.2. FramedBlocks adds "framed" versions of many block shapes. A framed block starts out as an empty wooden frame and can be given the appearance of almost any other block, which makes it useful for building with shapes that vanilla Minecraft does not offer in every material.
 
 ## Features
 
-The following is taken from the registered content and language file of the original mod this port is based on.
+The following is taken from the registered content of this port.
 
-- **Over 240 framed block shapes.** Shapes include cubes, slabs, panels, slopes, stairs, corner and prism pieces, pillars, slope edges, slope panel/slab corners, pyramids, checkered and layered variants, collapsible blocks and double blocks.
+- **Over 230 framed block shapes.** Shapes include cubes, slabs, panels, slopes, stairs, corner and prism pieces, pillars, slope edges, slope panel/slab corners, pyramids, checkered and layered variants, collapsible blocks and double blocks.
 - **Functional blocks:** doors, iron doors, trapdoors, gates, fences, walls, ladders, levers, buttons, pressure plates, signs and hanging signs, torches, lanterns, flower pots, item frames, bookshelves, chests, hoppers, secret storage, tanks, bars, panes, a lightning rod, a target block, a bouncy cube, a redstone block, rails and rail slopes.
 - **Camouflage ("camo").** Right-click a framed block with a suitable block item to apply that block's appearance (the framed block also takes over the sound of the camo block). Fluids can also be applied as a camo. Blocks with block entities and untagged non-solid blocks are rejected. A Framed Hammer removes the camo again. Whether the camo item is consumed is a server config option.
 - **Tools:** Framed Hammer (toggle per-block options such as waterlogging, and remove camo), Framed Wrench (rotate blocks and switch some shape variants), Framed Screwdriver (rotate the camo texture), Framed Key (lock the state of a block), Framed Blueprint (copy a framed block including its camo; the required materials must be in the inventory).
@@ -24,9 +22,9 @@ The following is taken from the registered content and language file of the orig
 
 ## Requirements
 
-- Minecraft 1.21.11
-- Java 21
-- [Fabric Loader](https://fabricmc.net/use/) 0.19 or newer
+- Minecraft 26.2
+- Java 25
+- [Fabric Loader](https://fabricmc.net/use/) 0.19.5 or newer
 - [Fabric API](https://modrinth.com/mod/fabric-api)
 - Forge Config API Port is bundled with the mod and does not need to be installed separately.
 - Optional: Team Reborn Energy (mod id `team_reborn_energy`, the common energy API on Fabric, used for example by Tech Reborn) for energy input of the Powered Framing Saw. It is not bundled.
@@ -35,7 +33,7 @@ The mod has to be installed on both the client and the server.
 
 ## Installation
 
-1. Install Fabric Loader for Minecraft 1.21.11 and Fabric API.
+1. Install Fabric Loader for Minecraft 26.2 and Fabric API.
 2. Download the mod jar and place it in the `mods` folder of the client and, for multiplayer, of the server.
 3. Start the game.
 
@@ -43,11 +41,11 @@ The mod has to be installed on both the client and the server.
 
 Integrations with the following mods are optional and only active if the respective mod is installed:
 
-JEI, Jade, Diagonal Blocks, Searchables, Additional Placements, AtlasViewer, Team Reborn Energy.
+JEI, Jade, Diagonal Blocks, Searchables, AtlasViewer, Team Reborn Energy.
 
-All integrations compile against the respective mod's API for Minecraft 1.21.11 on Fabric. They have not been tested in game yet. Please report problems on the issue tracker.
+All integrations compile against the respective mod's API for Minecraft 26.2 on Fabric. They have not been tested in game yet. Please report problems on the issue tracker.
 
-Not included: Create, Applied Energistics 2, Building Gadgets and Amendments (no Fabric build for this version) as well as EMI, REI and Athena (the integrations of the 1.21.1 port are not part of this version).
+Not included: Create, Applied Energistics 2, Building Gadgets and Amendments (no Fabric build for this version) as well as EMI, REI, Athena and Additional Placements (integrations of the 1.21.1 port that are not part of this version).
 
 ## Differences from the NeoForge original
 
@@ -61,7 +59,7 @@ Not included: Create, Applied Energistics 2, Building Gadgets and Amendments (no
 
 ## Building from source
 
-Requires JDK 17 or newer to start the Gradle wrapper. The Gradle daemon needs JDK 25 (Fabric Loom 1.18), which is provisioned automatically through the Daemon JVM criteria in `gradle/gradle-daemon-jvm.properties`, and the mod itself is compiled for Java 21 through a Java toolchain.
+Requires JDK 17 or newer to start the Gradle wrapper. The Gradle daemon needs JDK 25 (Fabric Loom 1.19), which is provisioned automatically through the Daemon JVM criteria in `gradle/gradle-daemon-jvm.properties`, and the mod itself is compiled for Java 25 through a Java toolchain.
 
 ```
 ./gradlew build
@@ -75,7 +73,9 @@ On Windows use `gradlew.bat build`. The mod jar is written to `build/libs`. The 
 
 - FramedBlocks is Copyright (C) XFactHD and contributors, licensed under the GNU Lesser General Public License v3.0 ([`LICENSE`](LICENSE), [`LICENSE.GPL`](LICENSE.GPL)).
 - The Fabric port is Copyright (C) 2026 navrelis, licensed under the same license.
-- The bundled Forge Config API Port by Fuzs is licensed under the MPL-2.0.
+- This is a modified version of FramedBlocks: navrelis has been changing it since 2026-10-14 (ported from NeoForge to Fabric, shapes added, bugs fixed, some integrations removed).
+- The source of a released file is the git [tag](https://github.com/navrelis/FramedBlocks-Fabric/tags) with the version from its file name.
+- The bundled [Forge Config API Port](https://github.com/Fuzss/forgeconfigapiport) by Fuzs is licensed under the MPL-2.0. It includes [Night Config](https://github.com/TheElectronWill/night-config) (LGPL-3.0).
 - See [`NOTICE.md`](NOTICE.md) for details about the modifications.
 
 Original mod: https://github.com/XFactHD/FramedBlocks. Credit for the concept, the content and the original code goes to XFactHD and the upstream contributors.
