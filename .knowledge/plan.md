@@ -277,14 +277,14 @@ Port gate as in Session 24. Shape counts (BlockType entries) at start: 267 on 1.
 | # | Task | Definition of done | Depends | Model | Size | Files | Wave | Status |
 |---|---|---|---|---|---|---|---|---|
 | W1201 | 1.20.1 shapes steps 6-7, from port/1.20.1-shapes-a | port gate, all 63 types, skippreds zero-diff | - | Sonnet | long | branch of s1201 | 1 | in progress (s1201) |
-| W1214 | 1.21.4 tests, from port/1.21.4 | port gate | - | Sonnet | long | branch of f1214 | 1 | in progress (f1214) |
-| W1218 | 1.21.8 client fix + tests, from port/1.21.8 | port gate, 1.21.6/1.21.7 range checked | - | Sonnet | long | branch of f1218 | 1 | in progress (f1218) |
-| W1204 | 1.20.4, from mc/1.20.4 | port gate | - | Sonnet | long | branch of f1204 | 1 | in progress (f1204) |
-| W262 | 26.2 tests + client, from port/26.2-final + mc/26.1 | port gate | - | Sonnet | long | branch of f262 | 1 | in progress (f262) |
-| W263 | 26.3 compile, server, gametests, from port/26.3 | main+gametest compile, server Done, gametests green | client: W262 | Opus | long | branch of f263 | 1 | in progress (f263) |
-| W1192 | 1.19.2, from mc/1.19.3 | port gate, 1.19/1.19.1 range checked | - | Sonnet | long | branch of f1192 | 1 | in progress (f1192) |
+| W1214 | 1.21.4 tests, from port/1.21.4 | port gate | - | Sonnet | long | branch of f1214 | 1 | paused (user, 2026-12-19) |
+| W1218 | 1.21.8 client fix + tests, from port/1.21.8 | port gate, 1.21.6/1.21.7 range checked | - | Sonnet | long | branch of f1218 | 1 | paused (user, 2026-12-19) |
+| W1204 | 1.20.4, from mc/1.20.4 | port gate | - | Sonnet | long | branch of f1204 | 1 | done, mc/1.20.4 f95be3533 pushed, range 1.20.4 only |
+| W262 | 26.2 tests + client, from port/26.2-final + mc/26.1 | port gate | - | Sonnet | long | branch of f262 | 1 | done, mc/26.2 ebda759e5 pushed; signs and Sodium screenshots not looked at |
+| W263 | 26.3 compile, server, gametests, from port/26.3 | main+gametest compile, server Done, gametests green | client: W262 | Opus | long | branch of f263 | 1 | paused (user, 2026-12-19) |
+| W1192 | 1.19.2, from mc/1.19.3 | port gate, 1.19/1.19.1 range checked | - | Sonnet | long | branch of f1192 | 1 | paused (user, 2026-12-19) |
 | LIC | LGPL-3.0 audit: repo, jars, CurseForge text | findings report, fixes on mc/1.21.1, paste-ready description | - | Sonnet | short | `LICENSE*`, `NOTICE.md`, `README.md`, `docs`, `build.gradle`, `fabric.mod.json` | 1 | done, merged d6cf8f763; tags for released files pushed |
-| W1215 | 1.21.5, from port/1.21.5 | port gate | W1218 | Sonnet | long | - | 2 | waiting (f1215) |
-| W264 | 26.4 | port gate | W263 | Sonnet | long | - | 3 | waiting (f264) |
-| SYNC | full block set: 1.21.11+1.21.10 (sync-new), 26.1 (sync-26), 1.20.2+1.20.4 (sync-120), 1.19.4+1.19.3+1.19.2 (sync-119); 1.21.8, 1.21.5 to sync-new later | 267 types or listed exceptions, gate | W1201 for 1.20.x/1.19.x | Sonnet | long | - | 2 | in progress |
-| UP | CurseForge uploads 2.0.0, all versions | full block set, license fixes, tag per jar, uploaded | SYNC, LIC, ports | lead + rel | short | - | 4 | open |
+| W1215 | 1.21.5, from port/1.21.5 | port gate | W1218 | Sonnet | long | - | 2 | paused (user, 2026-12-19) |
+| W264 | 26.4 | port gate | W263 | Sonnet | long | - | 3 | paused (user, 2026-12-19) |
+| SYNC | (26.1 done: mc/26.1 38c23d921, 271 types) full block set: 1.21.11+1.21.10 (sync-new), 26.1 (sync-26), 1.20.2+1.20.4 (sync-120), 1.19.4+1.19.3+1.19.2 (sync-119); 1.21.8, 1.21.5 to sync-new later | 267 types or listed exceptions, gate | W1201 for 1.20.x/1.19.x | Sonnet | long | - | 2 | in progress |
+| UP | CurseForge uploads 2.0.0 of the 12 green versions (1.19.3, 1.19.4, 1.20.1, 1.20.2, 1.20.4, 1.20.6, 1.21.1, 1.21.3, 1.21.10, 1.21.11, 26.1, 26.2) | full block set, license fixes, tag per jar, uploaded | SYNC, LIC, ports | lead + rel | short | - | 4 | 1.21.1, 1.20.6, 1.21.3 uploaded 2026-12-20 (files 10456837, 10456839, 10456841), tags pushed; rest open |

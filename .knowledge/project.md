@@ -5,7 +5,7 @@ Fabric port of FramedBlocks by XFactHD (LGPL-3.0-only). Mod id `framedblocks_fab
 ## Branches and versions
 | Branch | Checkout | MC | Java | Current version |
 |---|---|---|---|---|
-| mc/1.21.1 | main checkout F:/Coding/FramedBlocksFabric | 1.21.1 | 21 | 1.1.5+mc1.21.1 |
+| mc/1.21.1 | main checkout F:/Coding/FramedBlocksFabric | 1.21.1 | 21 | 2.0.0+mc1.21.1 (CurseForge) |
 | mc/1.20.1 | worktree F:/wt/m1201 | 1.20.1 | 17 (Gradle toolchain) | 1.0.2+mc1.20.1 |
 Other port branches (1.21.11, 26.3, 1.19.2, 1.18.2, 1.16.5) and their bases: plan.md "Session 11+".
 1.21.1 stack: Loom 1.15.5, Gradle 9.2.1, Loader 0.19.5, Fabric API 0.116.17+1.21.1, Mojang mappings + Parchment 2024.11.17. Port base = upstream 1.21 10.5.3 (fad36bad1) plus the upstream bug fixes up to 10.6.3 ported in session 23.
