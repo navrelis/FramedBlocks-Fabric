@@ -56,7 +56,7 @@ public final class SkipPredicatePresenceConsistency
 
         TESTS.forEach((type, test) ->
         {
-            if (!test.targets.contains(type))
+            if (!test.targets.contains(type) && !SideSkipPredicates.PREDICATES.get(type).getClass().getAnnotation(CullTest.class).noSelfTest())
             {
                 reporter.warn("Type '{}' is missing a test against itself", type);
             }

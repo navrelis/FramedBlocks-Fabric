@@ -5,59 +5,82 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.state.BlockState;
 import xfacthd.framedblocks.api.block.FramedProperties;
+import xfacthd.framedblocks.api.block.IFramedBlock;
 import xfacthd.framedblocks.api.predicate.cull.SideSkipPredicate;
-import xfacthd.framedblocks.common.FBContent;
 import xfacthd.framedblocks.common.data.BlockType;
 import xfacthd.framedblocks.common.data.PropertyHolder;
+import xfacthd.framedblocks.common.data.property.CompoundDirection;
 import xfacthd.framedblocks.common.data.property.SlopeType;
 import xfacthd.framedblocks.common.data.skippreds.CullTest;
-import xfacthd.framedblocks.common.data.skippreds.HalfDir;
 
+/**
+ This class is machine-generated, any manual changes to this class will be overwritten.
+ */
 @CullTest(BlockType.FRAMED_WALL_BOARD)
 public final class WallBoardSkipPredicate implements SideSkipPredicate
 {
     @Override
     public boolean test(BlockGetter level, BlockPos pos, BlockState state, BlockState adjState, Direction side)
     {
-        Direction dir = state.getValue(FramedProperties.FACING_HOR);
-        if (side.getAxis() != dir.getAxis())
+        if (adjState.getBlock() instanceof IFramedBlock block && block.getBlockType() instanceof BlockType blockType)
         {
-            if (adjState.getBlock() == state.getBlock())
-            {
-                return testAgainstWallBoard(dir, adjState);
-            }
-            else if (adjState.getBlock() == FBContent.BLOCK_FRAMED_CORNER_STRIP.get())
-            {
-                return testAgainstCornerStrip(dir, adjState, side);
-            }
-        }
+            Direction dir = state.getValue(FramedProperties.FACING_HOR);
 
+            return switch (blockType)
+            {
+                case FRAMED_WALL_BOARD -> testAgainstWallBoard(
+                        dir, adjState, side
+                );
+                case FRAMED_HALF_BOARD -> testAgainstHalfBoard(
+                        dir, adjState, side
+                );
+                case FRAMED_INNER_CORNER_BOARD -> testAgainstInnerCornerBoard(
+                        dir, adjState, side
+                );
+                case FRAMED_CORNER_STRIP -> testAgainstCornerStrip(
+                        dir, adjState, side
+                );
+                default -> false;
+            };
+        }
         return false;
     }
 
     @CullTest.TestTarget(BlockType.FRAMED_WALL_BOARD)
-    private static boolean testAgainstWallBoard(Direction dir, BlockState adjState)
+    private static boolean testAgainstWallBoard(
+            Direction dir, BlockState adjState, Direction side
+    )
     {
-        return dir == adjState.getValue(FramedProperties.FACING_HOR);
+        Direction adjDir = adjState.getValue(FramedProperties.FACING_HOR);
+        return PaneDirs.WallBoard.getHalfDir(dir, side).isEqualTo(PaneDirs.WallBoard.getHalfDir(adjDir, side.getOpposite()));
+    }
+
+    @CullTest.TestTarget(BlockType.FRAMED_HALF_BOARD)
+    private static boolean testAgainstHalfBoard(
+            Direction dir, BlockState adjState, Direction side
+    )
+    {
+        CompoundDirection adjCmpDir = adjState.getValue(PropertyHolder.FACING_DIR);
+        return PaneDirs.WallBoard.getHalfDir(dir, side).isEqualTo(PaneDirs.HalfBoard.getEdgeDir(adjCmpDir, side.getOpposite()));
+    }
+
+    @CullTest.TestTarget(BlockType.FRAMED_INNER_CORNER_BOARD)
+    private static boolean testAgainstInnerCornerBoard(
+            Direction dir, BlockState adjState, Direction side
+    )
+    {
+        CompoundDirection adjCmpDir = adjState.getValue(PropertyHolder.FACING_DIR);
+        return PaneDirs.WallBoard.getHalfDir(dir, side).isEqualTo(PaneDirs.InnerCornerBoard.getEdgeDir(adjCmpDir, side.getOpposite()));
     }
 
     @CullTest.TestTarget(BlockType.FRAMED_CORNER_STRIP)
-    private static boolean testAgainstCornerStrip(Direction dir, BlockState adjState, Direction side)
+    private static boolean testAgainstCornerStrip(
+            Direction dir, BlockState adjState, Direction side
+    )
     {
         Direction adjDir = adjState.getValue(FramedProperties.FACING_HOR);
         SlopeType adjType = adjState.getValue(PropertyHolder.SLOPE_TYPE);
 
-        return getHalfDir(dir, side).isEqualTo(CornerStripSkipPredicate.getHalfDir(adjDir, adjType, side.getOpposite()));
-    }
-
-
-
-    public static HalfDir getHalfDir(Direction dir, Direction side)
-    {
-        if (side.getAxis() != dir.getAxis())
-        {
-            return HalfDir.fromDirections(side, dir);
-        }
-        return HalfDir.NULL;
+        return PaneDirs.WallBoard.getHalfDir(dir, side).isEqualTo(PaneDirs.CornerStrip.getHalfDir(adjDir, adjType, side.getOpposite()));
     }
 }

@@ -9,6 +9,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import xfacthd.framedblocks.common.FBContent;
+import xfacthd.framedblocks.common.blockentity.special.FramedBarrelBlockEntity;
 import xfacthd.framedblocks.common.blockentity.special.FramedChestBlockEntity;
 import xfacthd.framedblocks.common.blockentity.special.FramedStorageBlockEntity;
 import xfacthd.framedblocks.common.util.FramedUtils;
@@ -87,6 +88,11 @@ public class FramedStorageMenu extends AbstractContainerMenu
         return remainder;
     }
 
+    public FramedStorageBlockEntity getBlockEntity()
+    {
+        return blockEntity;
+    }
+
     @Override
     public void removed(Player player)
     {
@@ -96,6 +102,10 @@ public class FramedStorageMenu extends AbstractContainerMenu
         if (!blockEntity.getLevel().isClientSide() && blockEntity instanceof FramedChestBlockEntity chest)
         {
             chest.close();
+        }
+        else if (!blockEntity.getLevel().isClientSide() && blockEntity instanceof FramedBarrelBlockEntity barrel)
+        {
+            barrel.stopOpen(player);
         }
     }
 }

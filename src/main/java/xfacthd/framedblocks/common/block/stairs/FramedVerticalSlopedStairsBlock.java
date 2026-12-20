@@ -19,9 +19,9 @@ import xfacthd.framedblocks.common.data.property.HorizontalRotation;
 
 public class FramedVerticalSlopedStairsBlock extends FramedBlock
 {
-    public FramedVerticalSlopedStairsBlock()
+    public FramedVerticalSlopedStairsBlock(BlockType type)
     {
-        super(BlockType.FRAMED_VERTICAL_SLOPED_STAIRS);
+        super(type);
         registerDefaultState(defaultBlockState().setValue(FramedProperties.Y_SLOPE, false));
     }
 
