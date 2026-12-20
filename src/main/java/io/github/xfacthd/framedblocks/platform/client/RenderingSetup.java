@@ -1,5 +1,6 @@
 package io.github.xfacthd.framedblocks.platform.client;
 
+import io.github.xfacthd.framedblocks.client.render.item.BannerItemRenderer;
 import io.github.xfacthd.framedblocks.api.block.IFramedBlock;
 import io.github.xfacthd.framedblocks.api.util.Utils;
 import io.github.xfacthd.framedblocks.client.model.item.FramedBlockItemModel;
@@ -66,6 +67,7 @@ public final class RenderingSetup
         ItemModels.ID_MAPPER.put(TankItemModel.Unbaked.ID, TankItemModel.Unbaked.CODEC);
         ConditionalItemModelProperties.ID_MAPPER.put(BlueprintProperty.HAS_DATA, BlueprintProperty.TYPE);
         SpecialModelRenderers.ID_MAPPER.put(TankItemRenderer.Unbaked.ID, TankItemRenderer.Unbaked.CODEC);
+        SpecialModelRenderers.ID_MAPPER.put(BannerItemRenderer.Unbaked.ID, BannerItemRenderer.Unbaked.CODEC);
     }
 
     /**

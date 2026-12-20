@@ -1,5 +1,9 @@
 package io.github.xfacthd.framedblocks.client;
 
+import io.github.xfacthd.framedblocks.client.model.geometry.interactive.FramedBannerFlagGeometry;
+import io.github.xfacthd.framedblocks.client.model.geometry.interactive.FramedBannerGeometry;
+import io.github.xfacthd.framedblocks.client.model.special.FramedBannerFlagModel;
+import io.github.xfacthd.framedblocks.client.render.block.FramedBannerRenderer;
 import fuzs.forgeconfigapiport.fabric.api.v5.client.ConfigScreenFactoryRegistry;
 import io.github.xfacthd.framedblocks.api.block.IBlockType;
 import io.github.xfacthd.framedblocks.api.block.IFramedBlock;
@@ -189,6 +193,7 @@ public final class FBClient implements ClientModInitializer
         BlockEntityRenderers.register(FBContent.BE_TYPE_FRAMED_CHEST.value(), FramedChestRenderer::new);
         BlockEntityRenderers.register(FBContent.BE_TYPE_FRAMED_ITEM_FRAME.value(), FramedItemFrameRenderer::new);
         BlockEntityRenderers.register(FBContent.BE_TYPE_FRAMED_TANK.value(), FramedTankRenderer::new);
+        BlockEntityRenderers.register(FBContent.BE_TYPE_FRAMED_BANNER.value(), FramedBannerRenderer::new);
     }
 
     private static void registerBlockColors()
@@ -444,6 +449,9 @@ public final class FBClient implements ClientModInitializer
         WrapHelper.wrap(FBContent.BLOCK_FRAMED_BOUNCY_CUBE, FramedMarkedCubeGeometry::slime, WrapHelper.IGNORE_SOLID);
         WrapHelper.wrap(FBContent.BLOCK_FRAMED_REDSTONE_BLOCK, FramedMarkedCubeGeometry::redstone, WrapHelper.IGNORE_SOLID);
         WrapHelper.wrap(FBContent.BLOCK_FRAMED_REDSTONE_LAMP, FramedCubeGeometry::new, WrapHelper.IGNORE_SOLID);
+        WrapHelper.wrap(FBContent.BLOCK_FRAMED_GLOWING_CUBE, FramedCubeGeometry::new, WrapHelper.IGNORE_SOLID);
+        WrapHelper.wrap(FBContent.BLOCK_FRAMED_BANNER, FramedBannerGeometry::new, StateMerger.IGNORE_ALL);
+        WrapHelper.wrap(FBContent.BLOCK_FRAMED_WALL_BANNER, FramedBannerGeometry::new, StateMerger.IGNORE_ALL);
         WrapHelper.wrap(FBContent.BLOCK_FRAMED_PRISM, FramedPrismGeometry::new, WrapHelper.IGNORE_DEFAULT);
         WrapHelper.wrap(FBContent.BLOCK_FRAMED_ELEVATED_INNER_PRISM, FramedElevatedInnerPrismGeometry::new, WrapHelper.IGNORE_DEFAULT);
         wrapDoubleModel(FBContent.BLOCK_FRAMED_ELEVATED_INNER_DOUBLE_PRISM, NullCullPredicate.ALWAYS, WrapHelper.IGNORE_SOLID);
@@ -553,6 +561,8 @@ public final class FBClient implements ClientModInitializer
         WrapHelper.wrap(FBContent.BLOCK_FRAMED_LIGHTNING_ROD, FramedLightningRodGeometry::new, WrapHelper.IGNORE_WATERLOGGED);
         WrapHelper.wrap(FBContent.BLOCK_FRAMED_PATH, FramedPathGeometry::new, WrapHelper.IGNORE_SOLID);
 
+        WrapHelper.wrapStandalone(FramedBannerRenderer.TOP_KEY, ctx -> new FramedBannerFlagGeometry(ctx, true), FramedBannerFlagModel::new, WrapHelper.IGNORE_WATERLOGGED);
+        WrapHelper.wrapStandalone(FramedBannerRenderer.BOTTOM_KEY, ctx -> new FramedBannerFlagGeometry(ctx, false), FramedBannerFlagModel::new, WrapHelper.IGNORE_WATERLOGGED);
         WrapHelper.wrapStandalone(FramedChestRenderer.WRAPPER_KEY, FramedChestLidGeometry::new, FramedChestLidModel::new, WrapHelper.IGNORE_WATERLOGGED);
     }
 

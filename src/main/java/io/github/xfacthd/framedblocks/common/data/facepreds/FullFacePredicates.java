@@ -185,6 +185,9 @@ public final class FullFacePredicates extends BlockTypeMap<FullFacePredicate>
         put(BlockType.FRAMED_BOUNCY_CUBE, FullFacePredicate.TRUE);
         put(BlockType.FRAMED_REDSTONE_BLOCK, FullFacePredicate.TRUE);
         put(BlockType.FRAMED_REDSTONE_LAMP, FullFacePredicate.TRUE);
+        put(BlockType.FRAMED_GLOWING_CUBE, FullFacePredicate.TRUE);
+        put(BlockType.FRAMED_BANNER, FullFacePredicate.FALSE);
+        put(BlockType.FRAMED_WALL_BANNER, FullFacePredicate.FALSE);
         put(BlockType.FRAMED_PRISM, new PrismFullFacePredicate());
         put(BlockType.FRAMED_ELEVATED_INNER_PRISM, new ElevatedInnerPrismFullFacePredicate());
         put(BlockType.FRAMED_ELEVATED_INNER_DOUBLE_PRISM, new ElevatedInnerDoublePrismFullFacePredicate());

@@ -143,6 +143,9 @@ public final class SideSkipPredicates extends BlockTypeMap<SideSkipPredicate>
         put(BlockType.FRAMED_BOUNCY_CUBE, SideSkipPredicate.FALSE);
         put(BlockType.FRAMED_REDSTONE_BLOCK, SideSkipPredicate.FALSE);
         put(BlockType.FRAMED_REDSTONE_LAMP, SideSkipPredicate.FALSE);
+        put(BlockType.FRAMED_GLOWING_CUBE, SideSkipPredicate.FALSE);
+        put(BlockType.FRAMED_BANNER, SideSkipPredicate.FALSE);
+        put(BlockType.FRAMED_WALL_BANNER, SideSkipPredicate.FALSE);
         put(BlockType.FRAMED_PRISM, new PrismSkipPredicate());
         put(BlockType.FRAMED_ELEVATED_INNER_PRISM, new ElevatedInnerPrismSkipPredicate());
         put(BlockType.FRAMED_SLOPED_PRISM, new SlopedPrismSkipPredicate());

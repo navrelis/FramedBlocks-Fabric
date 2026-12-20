@@ -1,5 +1,6 @@
 package io.github.xfacthd.framedblocks.common.data;
 
+import io.github.xfacthd.framedblocks.common.data.shapes.interactive.WallBannerShapes;
 import com.google.common.base.Preconditions;
 import io.github.xfacthd.framedblocks.api.block.IBlockType;
 import io.github.xfacthd.framedblocks.api.predicate.contex.ConTexMode;
@@ -201,6 +202,7 @@ public enum BlockType implements IBlockType
     FRAMED_BOUNCY_CUBE                              ( true, false, false,  true, false, false,  true, ConTexMode.FULL_FACE, Outline.SIMPLE, Shapes.block()),
     FRAMED_REDSTONE_BLOCK                           ( true, false, false,  true,  true, false,  true, ConTexMode.FULL_FACE, Outline.SIMPLE, Shapes.block()),
     FRAMED_REDSTONE_LAMP                            ( true, false, false,  true,  true, false, false, ConTexMode.FULL_FACE, Outline.SIMPLE, Shapes.block()),
+    FRAMED_GLOWING_CUBE                             ( true, false, false,  true,  true, false, false, ConTexMode.FULL_FACE, Outline.SIMPLE, Shapes.block()),
     FRAMED_PRISM                                    ( true, false,  true,  true,  true, false,  true, ConTexMode.FULL_FACE, Outline.MODEL, PrismShapes.OUTER),
     FRAMED_ELEVATED_INNER_PRISM                     ( true, false,  true,  true,  true, false,  true, ConTexMode.FULL_FACE, Outline.MODEL, ElevatedPrismShapes.INNER),
     FRAMED_ELEVATED_INNER_DOUBLE_PRISM              ( true,  true, false,  true,  true,  true,  true, ConTexMode.FULL_FACE, Outline.SIMPLE, Shapes.block()),
@@ -308,7 +310,9 @@ public enum BlockType implements IBlockType
     FRAMED_HOPPER                                   (false,  true, false,  true, false, false,  true, ConTexMode.FULL_EDGE, Outline.SIMPLE),
     FRAMED_LAYERED_CUBE                             ( true, false,  true,  true,  true, false,  true, ConTexMode.FULL_FACE, Outline.SIMPLE, LayeredCubeShapes::generate),
     FRAMED_LIGHTNING_ROD                            (false, false,  true,  true, false, false,  true, null,                 Outline.SIMPLE),
-    FRAMED_PATH                                     ( true, false, false,  true,  true, false,  true, ConTexMode.FULL_FACE, Outline.SIMPLE, Block.box(0, 0, 0, 16, 15, 16))
+    FRAMED_PATH                                     ( true, false, false,  true,  true, false,  true, ConTexMode.FULL_FACE, Outline.SIMPLE, Block.box(0, 0, 0, 16, 15, 16)),
+    FRAMED_BANNER                                   (false,  true, false,  true, false, false, false, null,                 Outline.SIMPLE, Block.column(8, 0, 16)),
+    FRAMED_WALL_BANNER                              (false,  true, false, false, false, false, false, null,                 Outline.SIMPLE, WallBannerShapes::generate),
     ;
 
     private final String name = toString().toLowerCase(Locale.ROOT);

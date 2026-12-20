@@ -1,5 +1,9 @@
 package io.github.xfacthd.framedblocks.common;
 
+import io.github.xfacthd.framedblocks.common.block.cube.FramedGlowingCubeBlock;
+import io.github.xfacthd.framedblocks.common.block.interactive.banner.FramedBannerBlock;
+import io.github.xfacthd.framedblocks.common.block.interactive.banner.FramedWallBannerBlock;
+import io.github.xfacthd.framedblocks.common.blockentity.special.FramedBannerBlockEntity;
 import com.google.common.base.Preconditions;
 import com.mojang.serialization.MapCodec;
 import io.github.xfacthd.framedblocks.api.block.IFramedBlock;
@@ -289,6 +293,7 @@ public final class FBContent
     public static final Holder<Block> BLOCK_FRAMED_COLLAPSIBLE_COPYCAT_BLOCK = registerBlock(FramedCollapsibleCopycatBlock::new, BlockType.FRAMED_COLLAPSIBLE_COPYCAT_BLOCK);
     public static final Holder<Block> BLOCK_FRAMED_BOUNCY_CUBE = registerBlock(FramedBouncyCubeBlock::new, BlockType.FRAMED_BOUNCY_CUBE);
     public static final Holder<Block> BLOCK_FRAMED_REDSTONE_BLOCK = registerBlock(FramedRedstoneBlock::new, BlockType.FRAMED_REDSTONE_BLOCK);
+    public static final Holder<Block> BLOCK_FRAMED_GLOWING_CUBE = registerBlock(FramedGlowingCubeBlock::new, BlockType.FRAMED_GLOWING_CUBE);
     public static final Holder<Block> BLOCK_FRAMED_REDSTONE_LAMP = registerBlock(FramedRedstoneLampBlock::new, BlockType.FRAMED_REDSTONE_LAMP);
     public static final Holder<Block> BLOCK_FRAMED_PRISM = registerBlock(FramedPrismBlock::new, BlockType.FRAMED_PRISM);
     public static final Holder<Block> BLOCK_FRAMED_ELEVATED_INNER_PRISM = registerBlock(FramedElevatedPrismBlock::new, BlockType.FRAMED_ELEVATED_INNER_PRISM);
@@ -398,6 +403,8 @@ public final class FBContent
     public static final Holder<Block> BLOCK_FRAMED_LAYERED_CUBE = registerBlock(FramedLayeredCubeBlock::new, BlockType.FRAMED_LAYERED_CUBE);
     public static final Holder<Block> BLOCK_FRAMED_LIGHTNING_ROD = registerBlock(FramedLightningRodBlock::new, BlockType.FRAMED_LIGHTNING_ROD);
     public static final Holder<Block> BLOCK_FRAMED_PATH = registerBlock(FramedPathBlock::new, BlockType.FRAMED_PATH);
+    public static final Holder<Block> BLOCK_FRAMED_BANNER = registerBlock(FramedBannerBlock::new, BlockType.FRAMED_BANNER);
+    public static final Holder<Block> BLOCK_FRAMED_WALL_BANNER = registerBlock(FramedWallBannerBlock::new, BlockType.FRAMED_WALL_BANNER);
     // endregion
 
     // region Special Blocks
@@ -569,6 +576,10 @@ public final class FBContent
     public static final DeferredBlockEntity<FramedStorageBlockEntity> BE_TYPE_FRAMED_SECRET_STORAGE = registerBlockEntity(
             FramedStorageBlockEntity::new,
             BlockType.FRAMED_SECRET_STORAGE
+    );
+    public static final DeferredBlockEntity<FramedBannerBlockEntity> BE_TYPE_FRAMED_BANNER = registerBlockEntity(
+            FramedBannerBlockEntity::new,
+            BlockType.FRAMED_BANNER, BlockType.FRAMED_WALL_BANNER
     );
     public static final DeferredBlockEntity<FramedTankBlockEntity> BE_TYPE_FRAMED_TANK = registerBlockEntity(
             FramedTankBlockEntity::new,

@@ -187,6 +187,9 @@ public final class ConnectionPredicates extends BlockTypeMap<ConnectionPredicate
         put(BlockType.FRAMED_BOUNCY_CUBE, ConnectionPredicate.FULL_EDGE);
         put(BlockType.FRAMED_REDSTONE_BLOCK, ConnectionPredicate.FULL_EDGE);
         put(BlockType.FRAMED_REDSTONE_LAMP, ConnectionPredicate.FULL_EDGE);
+        put(BlockType.FRAMED_GLOWING_CUBE, ConnectionPredicate.FULL_EDGE);
+        put(BlockType.FRAMED_BANNER, ConnectionPredicate.FALSE);
+        put(BlockType.FRAMED_WALL_BANNER, ConnectionPredicate.FALSE);
         put(BlockType.FRAMED_PRISM, new PrismConnectionPredicate());
         put(BlockType.FRAMED_ELEVATED_INNER_PRISM, new ElevatedInnerPrismConnectionPredicate());
         put(BlockType.FRAMED_ELEVATED_INNER_DOUBLE_PRISM, new ElevatedInnerDoublePrismConnectionPredicate());
