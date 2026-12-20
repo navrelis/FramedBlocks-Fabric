@@ -3,3 +3,5 @@
 - Running: first `assemble` for 1.20.2 (background task bkqnvp1ut). Result unverified.
 - Left: adapt to 1.20.2, gate (server "Done" twice), sync/1.20.4 from mc/1.20.4 (f95be3533), gate.
 - Missing types carried from 1.20.1: FRAMED_TANK, FRAMED_HOPPER, FRAMED_STACKED_CORNER_SLOPE_EDGE.
+- Update: 1.20.2 `assemble` exit 0 with no source adaptation; skip predicate codegen rerun has zero content diff (only LF endings, restored).
+- Gate running (background task bxxni5cl5: quickTest Indigo and Sodium, server twice). Results unverified.
