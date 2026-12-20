@@ -8,3 +8,10 @@
 - Banner flags, banner item, glowing cube looked at in a temporary client scene (removed).
 - Skip predicate generator: tools/skippreds-codegen is not on this branch, check not run; the three new types use no skip predicate.
 - Open: upgrading a 1.21.1 world loses framed_floor/framed_wall_board (no registry alias). New lang keys only in en_us. License changes of a4d3c6e43/ed48f245c not ported (worker lic handover).
+
+## Task 2: 1.21.10 (branch sync/1.21.10)
+- Merge 4d0edc7d7 of claude/jolly-pascal-89b842 into mc/1.21.10 (conflicts: gradle.properties, FramedBoardBlock import), plus the 1.21.10 API adaptation commit (BannerModel/RenderType/ResourceLocation/Util packages, getExtents(Set), GameTest messages as Component).
+- BlockType count 269, same differences to 267 as on 1.21.11.
+- Gate: quickTest Indigo GAMETEST PASS 727/754, CLIENT PASS; Sodium GAMETEST PASS 727/754, CLIENT PASS; assemble EXIT 0; runServer "Done (0.388s)" on port 25621 (25565 was taken; changed only in the untracked run/server.properties).
+- Banners and glowing cube looked at in a temporary client scene (removed). Skippreds generator absent, not run.
+- No background tasks left, no client running.
