@@ -15,9 +15,9 @@ import xfacthd.framedblocks.common.data.PropertyHolder;
 
 public class FramedSlopedStairsBlock extends FramedBlock
 {
-    public FramedSlopedStairsBlock()
+    public FramedSlopedStairsBlock(BlockType type)
     {
-        super(BlockType.FRAMED_SLOPED_STAIRS);
+        super(type);
         registerDefaultState(defaultBlockState()
                 .setValue(FramedProperties.TOP, false)
                 .setValue(PropertyHolder.RIGHT, false)

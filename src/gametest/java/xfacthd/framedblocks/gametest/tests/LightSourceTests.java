@@ -54,7 +54,9 @@ public class LightSourceTests implements FabricGameTest
                 type != BlockType.FRAMED_SOUL_TORCH &&
                 type != BlockType.FRAMED_SOUL_WALL_TORCH &&
                 type != BlockType.FRAMED_REDSTONE_TORCH &&
-                type != BlockType.FRAMED_REDSTONE_WALL_TORCH;
+                type != BlockType.FRAMED_REDSTONE_WALL_TORCH &&
+                type != BlockType.FRAMED_LANTERN &&
+                type != BlockType.FRAMED_SOUL_LANTERN;
     }
 
     private static BlockState resolveTestState(BlockType type)
@@ -105,6 +107,7 @@ public class LightSourceTests implements FabricGameTest
         return switch ((BlockType) type)
         {
             case FRAMED_DIVIDED_SLAB,
+                 FRAMED_DIVIDED_BOARD,
                  FRAMED_DOUBLE_PANEL,
                  FRAMED_DOUBLE_SLOPE_PANEL,
                  FRAMED_INV_DOUBLE_SLOPE_PANEL,

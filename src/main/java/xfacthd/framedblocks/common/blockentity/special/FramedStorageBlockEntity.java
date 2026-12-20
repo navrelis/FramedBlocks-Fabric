@@ -32,25 +32,32 @@ public class FramedStorageBlockEntity extends FramedBlockEntity implements Exten
     public static final Component TITLE = Utils.translate("title", "framed_secret_storage");
     public static final String INVENTORY_NBT_KEY = "inventory";
 
-    private final ItemStackHandler itemHandler = new ItemStackHandler(9 * 4)
-    {
-        @Override
-        protected void onContentsChanged(int slot)
-        {
-            FramedStorageBlockEntity.this.setChanged();
-        }
-    };
-    private final ItemHandlerStorage itemStorage = new ItemHandlerStorage(itemHandler, () -> !isRemoved());
+    private final ItemStackHandler itemHandler;
+    private final ItemHandlerStorage itemStorage;
     private Component customName = null;
 
     public FramedStorageBlockEntity(BlockPos pos, BlockState state)
     {
-        super(FBContent.BE_TYPE_FRAMED_SECRET_STORAGE.get(), pos, state);
+        this(FBContent.BE_TYPE_FRAMED_SECRET_STORAGE.get(), pos, state, 9 * 4);
     }
 
     protected FramedStorageBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state)
     {
+        this(type, pos, state, 9 * 4);
+    }
+
+    protected FramedStorageBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, int slots)
+    {
         super(type, pos, state);
+        this.itemHandler = new ItemStackHandler(slots)
+        {
+            @Override
+            protected void onContentsChanged(int slot)
+            {
+                FramedStorageBlockEntity.this.setChanged();
+            }
+        };
+        this.itemStorage = new ItemHandlerStorage(itemHandler, () -> !isRemoved());
     }
 
     public void open(ServerPlayer player)

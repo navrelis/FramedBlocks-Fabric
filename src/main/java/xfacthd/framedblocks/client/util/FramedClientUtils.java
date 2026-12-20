@@ -1,6 +1,7 @@
 package xfacthd.framedblocks.client.util;
 
 import xfacthd.framedblocks.api.model.FramedBlockModel;
+import xfacthd.framedblocks.client.render.block.FramedBannerRenderer;
 import xfacthd.framedblocks.client.model.ModelEventsBridge;
 import xfacthd.framedblocks.client.render.block.FramedChestRenderer;
 
@@ -16,6 +17,7 @@ public final class FramedClientUtils
                 .forEach(FramedBlockModel::clearCache);
 
         FramedChestRenderer.clearModelCaches();
+        FramedBannerRenderer.clearModelCaches();
     }
 
 
