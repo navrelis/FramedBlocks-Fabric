@@ -5,3 +5,5 @@
 - Missing types carried from 1.20.1: FRAMED_TANK, FRAMED_HOPPER, FRAMED_STACKED_CORNER_SLOPE_EDGE.
 - Update: 1.20.2 `assemble` exit 0 with no source adaptation; skip predicate codegen rerun has zero content diff (only LF endings, restored).
 - Gate running (background task bxxni5cl5: quickTest Indigo and Sodium, server twice). Results unverified.
+- 1.20.2 gate passed (code commit be70df554): quickTest Indigo and Sodium "GAMETEST PASS 961/961, CLIENT PASS", server "Done" fresh (12.1s) and again with those configs (3.5s), codegen zero content diff. BlockType, FBContent, src/generated identical to 5e385fbd1.
+- 1.20.4: sync/1.20.4 from f95be3533, merged 7eee17c21 without conflicts, `assemble` exit 0. Gate running (task bn1mn02q6), unverified.
