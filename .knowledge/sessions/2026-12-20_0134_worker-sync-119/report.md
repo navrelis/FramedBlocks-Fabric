@@ -10,3 +10,8 @@
 - Unverified: visual look of the new blocks in game.
 ## 1.19.3 (branch sync/1.19.3): in progress
 - Merged 3b31ef4e4 without conflicts; first compile fixes committed; compile check running (bzhfq8acu), unverified.
+## 1.19.3: done (branch sync/1.19.3, head = this commit)
+- Merge of 3b31ef4e4 into mc/1.19.3 without conflicts; adaptation 8baaf13cd (ItemTransforms.TransformType, BakedModelManagerHelper).
+- BlockType list identical to 1.20.1 (264; TANK, HOPPER, STACKED_CORNER_SLOPE_EDGE missing there too); no version-specific exceptions.
+- Gate: assemble + quickTest GAMETEST PASS 961/961, CLIENT PASS (Indigo and sodium); runServer Done (10.025s) fresh and Done (4.787s) with those configs, 0 exceptions; skip predicate generator zero-diff.
+- Unverified: visual look in game. No background tasks or servers left running. 1.19.2 not done (on hold by the lead).
