@@ -1,0 +1,8 @@
+{
+  "values": [
+    "framedblocks_fabric:framed_elev_double_corner_slope_edge",
+    "framedblocks_fabric:framed_elev_double_inner_corner_slope_edge",
+    "framedblocks_fabric:framed_sloped_double_stairs",
+    "framedblocks_fabric:framed_vertical_sloped_double_stairs"
+  ]
+}

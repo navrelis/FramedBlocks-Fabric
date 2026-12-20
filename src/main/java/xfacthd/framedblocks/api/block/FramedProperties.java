@@ -25,4 +25,6 @@ public final class FramedProperties
 
 
     private FramedProperties() { }
+
+    public static final BooleanProperty COPYCAT_STYLE = BooleanProperty.create("copycat_style");
 }

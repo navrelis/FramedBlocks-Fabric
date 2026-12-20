@@ -34,6 +34,11 @@ public final class TransferSetup
                 FBContent.BE_TYPE_POWERED_FRAMING_SAW.get()
         );
 
+        ItemStorage.SIDED.registerForBlockEntity(
+                (be, side) -> be.getItemStorage(),
+                FBContent.BE_TYPE_FRAMED_BARREL.get()
+        );
+
         EnergyCompat.init();
     }
 

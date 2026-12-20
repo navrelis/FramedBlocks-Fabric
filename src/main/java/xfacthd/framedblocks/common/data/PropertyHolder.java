@@ -1,5 +1,8 @@
 package xfacthd.framedblocks.common.data;
 
+import xfacthd.framedblocks.common.data.property.PillarConnection;
+import xfacthd.framedblocks.common.data.property.CornerTubeOrientation;
+import xfacthd.framedblocks.common.data.property.ChainType;
 import net.minecraft.world.level.block.state.properties.*;
 import xfacthd.framedblocks.common.data.property.*;
 
@@ -32,4 +35,9 @@ public final class PropertyHolder
 
 
     private PropertyHolder() { }
+
+    public static final EnumProperty<ChainType> CHAIN_TYPE = EnumProperty.create("chain", ChainType.class);
+    public static final EnumProperty<CornerTubeOrientation> CORNER_TYPE_ORIENTATION = EnumProperty.create("orientation", CornerTubeOrientation.class);
+    public static final EnumProperty<PillarConnection> PILLAR_CONNECTION = EnumProperty.create("pillar", PillarConnection.class);
+    public static final BooleanProperty THICK = BooleanProperty.create("thick");
 }
