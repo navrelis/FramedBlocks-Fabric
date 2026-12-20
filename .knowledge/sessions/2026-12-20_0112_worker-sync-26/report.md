@@ -17,3 +17,10 @@
 - mc/1.21.1 gametests for these blocks (OcclusionTests cases) not ported.
 - run/eula.txt and run/server.properties (port 25599) left in the worktree run dir (ignored by git).
 - No background tasks left.
+
+## Task 2: 26.2 (branch sync/26.2 = mc/26.2 ebda759e5 + 26.1 result 38c23d921)
+- Merge clean; compileJava and compileGametestJava exit 0 without changes.
+- `assemble` exit 0. `quickTest` with Sodium: GAMETEST PASS 729/756, CLIENT PASS. Indigo: gametests PASS 729/756, client FAIL once on beacon_beam_through_framed_glass
+  (no beam sections), PASS on a `runClientTest` rerun: looks timing-dependent.
+- Dedicated server `Done (0.470s)`, stopped by PID. Only ERROR: Windows performance counter lookup.
+- New blocks not looked at visually. No background tasks left.
