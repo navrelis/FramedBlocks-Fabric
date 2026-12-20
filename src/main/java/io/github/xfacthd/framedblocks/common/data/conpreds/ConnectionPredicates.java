@@ -297,5 +297,8 @@ public final class ConnectionPredicates extends BlockTypeMap<ConnectionPredicate
         put(BlockType.FRAMED_PATH, new PathConnectionPredicate());
         put(BlockType.FRAMED_BANNER, ConnectionPredicate.FALSE);
         put(BlockType.FRAMED_WALL_BANNER, ConnectionPredicate.FALSE);
+        put(BlockType.FRAMED_FLOOR_BOARD, new FloorBoardConnectionPredicate());
+        put(BlockType.FRAMED_WALL_BOARD, new WallBoardConnectionPredicate());
+        put(BlockType.FRAMED_GLOWING_CUBE, ConnectionPredicate.FULL_EDGE);
     }
 }

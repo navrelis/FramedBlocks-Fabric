@@ -104,6 +104,9 @@ public final class BlockOverlayPredicates extends BlockTypeMap<BlockOverlayPredi
         put(BlockType.FRAMED_HANGING_SIGN, BlockOverlayPredicate.ALWAYS);
         put(BlockType.FRAMED_WALL_HANGING_SIGN, BlockOverlayPredicate.ALWAYS);
         put(BlockType.FRAMED_BOARD, BlockOverlayPredicate.ALWAYS);
+        put(BlockType.FRAMED_FLOOR_BOARD, BlockOverlayPredicate.ALWAYS);
+        put(BlockType.FRAMED_WALL_BOARD, BlockOverlayPredicate.ALWAYS);
+        put(BlockType.FRAMED_GLOWING_CUBE, BlockOverlayPredicate.ALWAYS);
         put(BlockType.FRAMED_HALF_BOARD, BlockOverlayPredicate.ALWAYS);
         put(BlockType.FRAMED_DIVIDED_BOARD, new DividedBoardBlockOverlayPredicate());
         put(BlockType.FRAMED_CORNER_BOARD, BlockOverlayPredicate.ALWAYS);

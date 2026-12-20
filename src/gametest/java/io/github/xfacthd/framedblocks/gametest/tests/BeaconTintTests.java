@@ -68,6 +68,7 @@ public final class BeaconTintTests
             BlockType.FRAMED_DIAGONAL_BRACE,
             BlockType.FRAMED_WALL_SHELF,
             BlockType.FRAMED_WALL_BANNER,
+            BlockType.FRAMED_WALL_BOARD,
             BlockType.FRAMED_HALF_BOARD,
             BlockType.FRAMED_CORNER_BOARD,
             BlockType.FRAMED_INNER_CORNER_BOARD,

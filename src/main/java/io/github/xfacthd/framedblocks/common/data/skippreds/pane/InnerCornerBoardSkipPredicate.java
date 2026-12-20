@@ -95,6 +95,12 @@ public final class InnerCornerBoardSkipPredicate implements SideSkipPredicate {
                 case FRAMED_MASONRY_CORNER_SEGMENT -> testAgainstMasonryCornerSegment(
                         cmpDir, adjState, side
                 );
+                case FRAMED_FLOOR_BOARD -> testAgainstFloorBoard(
+                        cmpDir, adjState, side
+                );
+                case FRAMED_WALL_BOARD -> testAgainstWallBoard(
+                        cmpDir, adjState, side
+                );
                 default -> false;
             };
         }
@@ -299,5 +305,23 @@ public final class InnerCornerBoardSkipPredicate implements SideSkipPredicate {
         boolean adjTop = adjState.getValue(FramedProperties.TOP);
 
         return PaneDirs.InnerCornerBoard.getStairDir(cmpDir, side).isEqualTo(SlabDirs.MasonryCornerSegment.getStairDir(adjDir, adjTop, side.getOpposite()));
+    }
+
+    @CullTest.TestTarget(BlockType.FRAMED_FLOOR_BOARD)
+    private static boolean testAgainstFloorBoard(
+            CompoundDirection cmpDir, BlockState adjState, Direction side
+    )
+    {
+        boolean adjTop = adjState.getValue(FramedProperties.TOP);
+        return PaneDirs.InnerCornerBoard.getEdgeDir(cmpDir, side).isEqualTo(PaneDirs.FloorBoard.getHalfDir(adjTop, side.getOpposite()));
+    }
+
+    @CullTest.TestTarget(BlockType.FRAMED_WALL_BOARD)
+    private static boolean testAgainstWallBoard(
+            CompoundDirection cmpDir, BlockState adjState, Direction side
+    )
+    {
+        Direction adjDir = adjState.getValue(FramedProperties.FACING_HOR);
+        return PaneDirs.InnerCornerBoard.getEdgeDir(cmpDir, side).isEqualTo(PaneDirs.WallBoard.getHalfDir(adjDir, side.getOpposite()));
     }
 }

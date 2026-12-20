@@ -212,5 +212,8 @@ public final class SideSkipPredicates extends BlockTypeMap<SideSkipPredicate>
         put(BlockType.FRAMED_PATH, new PathSkipPredicate());
         put(BlockType.FRAMED_BANNER, SideSkipPredicate.FALSE);
         put(BlockType.FRAMED_WALL_BANNER, SideSkipPredicate.FALSE);
+        put(BlockType.FRAMED_FLOOR_BOARD, new FloorBoardSkipPredicate());
+        put(BlockType.FRAMED_WALL_BOARD, new WallBoardSkipPredicate());
+        put(BlockType.FRAMED_GLOWING_CUBE, SideSkipPredicate.FALSE);
     }
 }

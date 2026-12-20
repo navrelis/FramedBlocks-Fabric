@@ -1,0 +1,13 @@
+{
+  "type": "framedblocks_fabric:frame",
+  "additives": [
+    {
+      "count": 4,
+      "ingredient": "#c:dusts/glowstone"
+    }
+  ],
+  "material": 6144,
+  "result": {
+    "id": "framedblocks_fabric:framed_glowing_cube"
+  }
+}

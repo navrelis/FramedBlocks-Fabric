@@ -295,5 +295,8 @@ public final class FullFacePredicates extends BlockTypeMap<FullFacePredicate>
         put(BlockType.FRAMED_PATH, FullFacePredicate.DOWN);
         put(BlockType.FRAMED_BANNER, FullFacePredicate.FALSE);
         put(BlockType.FRAMED_WALL_BANNER, FullFacePredicate.FALSE);
+        put(BlockType.FRAMED_FLOOR_BOARD, FullFacePredicate.TOP);
+        put(BlockType.FRAMED_WALL_BOARD, FullFacePredicate.HOR_DIR);
+        put(BlockType.FRAMED_GLOWING_CUBE, FullFacePredicate.TRUE);
     }
 }

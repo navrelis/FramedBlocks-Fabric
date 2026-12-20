@@ -1,5 +1,7 @@
 package io.github.xfacthd.framedblocks.common.data;
 
+import io.github.xfacthd.framedblocks.common.data.shapes.pane.WallBoardShapes;
+import io.github.xfacthd.framedblocks.common.data.shapes.pane.FloorBoardShapes;
 import com.google.common.base.Preconditions;
 import io.github.xfacthd.framedblocks.api.block.IBlockType;
 import io.github.xfacthd.framedblocks.api.block.render.NullCullPredicate;
@@ -312,6 +314,9 @@ public enum BlockType implements IBlockType
     FRAMED_PATH                                     ( true, false, false,  true,  true, false,  true, ConTexMode.FULL_FACE, Outline.SIMPLE, Block.box(0, 0, 0, 16, 15, 16)),
     FRAMED_BANNER                                   (false,  true, false,  true, false, false, false, null,                 Outline.SIMPLE, Block.column(8, 0, 16)),
     FRAMED_WALL_BANNER                              (false,  true, false, false, false, false, false, null,                 Outline.SIMPLE, WallBannerShapes::generate),
+    FRAMED_FLOOR_BOARD                              ( true, false,  true,  true,  true, false,  true, ConTexMode.FULL_FACE, Outline.SIMPLE, FloorBoardShapes::generate),
+    FRAMED_WALL_BOARD                               ( true, false,  true,  true,  true, false,  true, ConTexMode.FULL_FACE, Outline.SIMPLE, WallBoardShapes::generate),
+    FRAMED_GLOWING_CUBE                             ( true, false, false,  true,  true, false,  true, ConTexMode.FULL_FACE, Outline.SIMPLE, Shapes.block()),
     ;
 
     private final String name = toString().toLowerCase(Locale.ROOT);
