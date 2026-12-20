@@ -1,12 +1,10 @@
 package xfacthd.framedblocks.api.model.geometry;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.minecraft.world.item.ItemDisplayContext;
+import net.minecraft.client.renderer.block.model.ItemTransforms;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.util.RandomSource;
 import xfacthd.framedblocks.platform.model.ChunkRenderTypeSet;
-import com.mojang.blaze3d.vertex.PoseStack;
-import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.core.Direction;
@@ -44,7 +42,7 @@ public final class GeometryModel extends FramedBlockModel
     }
 
     @Override
-    protected void applyInHandTransformation(PoseStack poseStack, ItemDisplayContext ctx)
+    protected void applyInHandTransformation(PoseStack poseStack, ItemTransforms.TransformType ctx)
     {
         geometry.getItemModelInfo().applyItemTransform(poseStack, ctx, false);
     }

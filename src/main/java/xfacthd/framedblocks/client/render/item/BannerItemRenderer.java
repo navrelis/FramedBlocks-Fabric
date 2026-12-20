@@ -10,7 +10,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.color.item.ItemColor;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.world.item.ItemDisplayContext;
+import net.minecraft.client.renderer.block.model.ItemTransforms;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
@@ -35,7 +35,7 @@ public final class BannerItemRenderer implements BuiltinItemRendererRegistry.Dyn
     private ModelData lastModelData = ModelData.EMPTY;
 
     @Override
-    public void render(ItemStack stack, ItemDisplayContext ctx, PoseStack poseStack, MultiBufferSource buffer, int light, int overlay)
+    public void render(ItemStack stack, ItemTransforms.TransformType ctx, PoseStack poseStack, MultiBufferSource buffer, int light, int overlay)
     {
         Minecraft mc = Minecraft.getInstance();
         if (pole == null || bar == null)

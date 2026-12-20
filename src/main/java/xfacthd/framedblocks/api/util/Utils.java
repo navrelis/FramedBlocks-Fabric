@@ -1,6 +1,6 @@
 package xfacthd.framedblocks.api.util;
 
-import net.minecraft.world.item.ItemDisplayContext;
+import net.minecraft.client.renderer.block.model.ItemTransforms;
 import com.google.common.base.Preconditions;
 import it.unimi.dsi.fastutil.longs.Long2ObjectMap;
 import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
@@ -719,8 +719,8 @@ public final class Utils
         return Direction.Axis.values()[3 - axisOne.ordinal() - axisTwo.ordinal()];
     }
 
-    public static boolean isHandContext(ItemDisplayContext ctx)
+    public static boolean isHandContext(ItemTransforms.TransformType ctx)
     {
-        return ctx.firstPerson() || ctx == ItemDisplayContext.THIRD_PERSON_LEFT_HAND || ctx == ItemDisplayContext.THIRD_PERSON_RIGHT_HAND;
+        return ctx.firstPerson() || ctx == ItemTransforms.TransformType.THIRD_PERSON_LEFT_HAND || ctx == ItemTransforms.TransformType.THIRD_PERSON_RIGHT_HAND;
     }
 }

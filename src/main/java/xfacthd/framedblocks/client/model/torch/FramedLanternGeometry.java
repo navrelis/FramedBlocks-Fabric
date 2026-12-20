@@ -1,5 +1,6 @@
 package xfacthd.framedblocks.client.model.torch;
 
+import net.fabricmc.fabric.api.client.model.BakedModelManagerHelper;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.RenderType;
@@ -180,7 +181,7 @@ public class FramedLanternGeometry extends Geometry
         }
         else if (renderType == RenderType.cutout() && chain == ChainType.METAL)
         {
-            quadMap.get(null).addAll(Minecraft.getInstance().getModelManager().getModel(hanging ? HANGING_CHAIN_LOCATION : STANDING_CHAIN_LOCATION).getQuads(state, null, rand));
+            quadMap.get(null).addAll(BakedModelManagerHelper.getModel(Minecraft.getInstance().getModelManager(), hanging ? HANGING_CHAIN_LOCATION : STANDING_CHAIN_LOCATION).getQuads(state, null, rand));
         }
     }
 
