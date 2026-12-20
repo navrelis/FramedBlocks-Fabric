@@ -1,10 +1,10 @@
 **Unofficial port. Not affiliated with or endorsed by XFactHD. Do not report issues with this port to the original FramedBlocks project.**
 
-FramedBlocks Fabric is an unofficial port of FramedBlocks by XFactHD to the Fabric mod loader, for Minecraft 1.21.1. It adds framed versions of over 230 block shapes. A framed block starts out as an empty wooden frame and takes on the look of almost any other block, so you can build slopes, corners, panels and many more shapes in any material.
+FramedBlocks Fabric is an unofficial port of FramedBlocks by XFactHD to the Fabric mod loader. It adds framed versions of over 230 block shapes. Supported Minecraft versions in 2.0.0: 1.20.6, 1.21.1, 1.21.3, 26.1 and 26.2. More versions are coming. The 1.20 and 1.21 versions have the same 269 blocks, the 26.x versions 273. A framed block starts out as an empty wooden frame and takes on the look of almost any other block, so you can build slopes, corners, panels and many more shapes in any material.
 
-Last updated: October 2026
+Last updated: December 2026
 
-![FramedBlocks Fabric. Over 200 framed shapes that take on the look of any block. For Fabric, Minecraft 1.21.1. Unofficial port of FramedBlocks by XFactHD. In the background, a cottage built from framed blocks.](dist/img/01-hero.png)
+![FramedBlocks Fabric. Over 200 framed shapes that take on the look of any block. For Fabric. Unofficial port of FramedBlocks by XFactHD. In the background, a cottage built from framed blocks.](dist/img/01-hero.png)
 
 ![Any block, any shape. A new framed block is an empty wooden frame. Two pictures of the same eight framed shapes, among them a slope, stairs and a corner slope: before, empty wooden frames; after, each one has a different camo, such as oak planks, stone bricks, copper, cherry planks and sandstone. Right-click with a block: the framed block takes the look of the block in your hand. Fluids work too. Take it off: the Framed Hammer removes the camo again. Not accepted as camo: blocks with block entities and untagged non-solid blocks.](dist/img/02-camo.png)
 
@@ -12,7 +12,7 @@ Place a framed block and right-click it with a block item: the frame now looks l
 
 ![Over 230 framed shapes. 269 blocks in the registry. 232 framed shapes with an item. 2 Framing Saws to switch between shapes. A picture of 48 different framed shapes on pedestals, all with the same smooth quartz camo. Shapes include cubes, slabs, panels, slopes, stairs, corner and prism pieces, pillars, slope edges, slope panel and slab corners, pyramids, checkered and layered variants, collapsible blocks and double blocks.](dist/img/03-shapes.png)
 
-The block registry of the mod holds 269 blocks. 232 of them are framed shapes with their own item; the rest are 35 framed blocks without an item of their own (wall-mounted variants, vertical half slopes, waterloggable pressure plates and a few multi-part blocks) and the two saws. The shapes range from simple cubes, slabs and panels to slope edges, pyramids and collapsible blocks.
+On 1.20 and 1.21 the block registry of the mod holds 269 blocks. 232 of them are framed shapes with their own item; the rest are 35 framed blocks without an item of their own (wall-mounted variants, vertical half slopes, waterloggable pressure plates and a few multi-part blocks) and the two saws. The shapes range from simple cubes, slabs and panels to slope edges, pyramids and collapsible blocks. The 26.x versions have 4 blocks more: the Framed Board, the Framed Copper Torch (standing and wall) and the Framed Copper Lantern.
 
 ![Two camos in one block. Double blocks hold two framed parts in one block space, and each part takes its own camo. A picture of ten double blocks, each with two different camos. Up close: the roof of a cottage, built from framed slopes and inner and outer corner slopes with wood plank camos.](dist/img/04-double.png)
 
@@ -34,17 +34,17 @@ Five tools change framed blocks after placing them: the Framed Hammer, Wrench, S
 
 The Framing Saw converts one framed shape into another using a material-value system, with a searchable recipe screen. The Powered Framing Saw does the same and runs without energy by default.
 
-![Optional integrations. Each one is only active when the other mod is installed: JEI, REI, EMI, Jade, Diagonal Blocks, Amendments, Searchables, Additional Placements, AtlasViewer and Team Reborn Energy. JEI, REI, EMI and Jade load their plugin in the automated client test. The others are not tested in game yet. Removed in this port: Create, Applied Energistics 2 and Building Gadgets, because no Fabric builds of them exist for Minecraft 1.21.1.](dist/img/09-compat.png)
+![Optional integrations. Each one is only active when the other mod is installed: JEI, REI, EMI, Jade, Diagonal Blocks, Amendments, Searchables, Additional Placements, AtlasViewer and Team Reborn Energy. JEI, REI, EMI and Jade load their plugin in the automated client test. The others are not tested in game yet. Removed in this port: Create, Applied Energistics 2 and Building Gadgets, because no Fabric builds of them exist for these Minecraft versions.](dist/img/09-compat.png)
 
 Ten optional integrations are built in and only switch on when the other mod is installed. Create, Applied Energistics 2 and Building Gadgets are not supported in this port.
 
-![Install in three steps. 1, Fabric: install Fabric Loader 0.19 or newer for Minecraft 1.21.1, and Fabric API. 2, Mods folder: put the mod into the mods folder of the game, and of the server for multiplayer. 3, Play: start the game. Requirements: Java 21. Needed on both the client and the server. Forge Config API Port is bundled. Not compatible with NeoForge worlds: the mod id is framedblocks_fabric, so worlds and items from the NeoForge version do not carry over.](dist/img/10-install.png)
+![Install in three steps. 1, Fabric: install Fabric Loader and Fabric API for your Minecraft version. 2, Mods folder: put the mod into the mods folder of the game, and of the server for multiplayer. 3, Play: start the game. Requirements: Java 21, or Java 25 for Minecraft 26.x. Needed on both the client and the server. Forge Config API Port is bundled. Not compatible with NeoForge worlds: the mod id is framedblocks_fabric, so worlds and items from the NeoForge version do not carry over.](dist/img/10-install.png)
 
-Install Fabric Loader 0.19 or newer and Fabric API for Minecraft 1.21.1, then put the mod into the `mods` folder of the game and of the server. Java 21 is required, and Forge Config API Port is already bundled.
+Install Fabric Loader 0.19 or newer and Fabric API for your Minecraft version, then put the mod into the `mods` folder of the game and of the server. Java 21 is required (Java 25 for Minecraft 26.x), and Forge Config API Port is already bundled.
 
 ## What is FramedBlocks Fabric?
 
-FramedBlocks Fabric is a port of [FramedBlocks](https://github.com/XFactHD/FramedBlocks) by XFactHD (made for Forge and NeoForge) to Fabric Loader and Fabric API on Minecraft 1.21.1. It is an unofficial community port and is not affiliated with or endorsed by XFactHD.
+FramedBlocks Fabric is a port of [FramedBlocks](https://github.com/XFactHD/FramedBlocks) by XFactHD (made for Forge and NeoForge) to Fabric Loader and Fabric API. It is an unofficial community port and is not affiliated with or endorsed by XFactHD.
 
 FramedBlocks adds "framed" versions of many block shapes. A framed block starts out as an empty wooden frame and can be given the appearance of almost any other block. That makes it useful for building with shapes that vanilla Minecraft does not offer in every material, like a slope made of deepslate tiles or a panel made of cherry planks.
 
@@ -61,15 +61,9 @@ The look a framed block takes on is called its camo.
 
 ## Which shapes are there?
 
-The block registry contains 269 blocks: 232 framed shapes that have an item, 35 further framed blocks without an item of their own (wall-mounted variants of torches, signs, the banner and corner slope panels, vertical half slopes, waterloggable pressure plates and a few multi-part blocks, which are produced by the item of another shape), the Framing Saw and the Powered Framing Saw.
+On 1.20 and 1.21 the block registry contains 269 blocks: 232 framed shapes that have an item, 35 further framed blocks without an item of their own (wall-mounted variants of torches, signs, the banner and corner slope panels, vertical half slopes, waterloggable pressure plates and a few multi-part blocks, which are produced by the item of another shape), the Framing Saw and the Powered Framing Saw. The 26.x versions have 4 blocks more: the Framed Board, the Framed Copper Torch (standing and wall) and the Framed Copper Lantern.
 
 - **Building shapes:** cubes, slabs, panels, slopes, stairs, corner and prism pieces, pillars, slope edges, slope panel and slope slab corners, pyramids, checkered and layered variants, collapsible blocks and double blocks.
-- **Fixed in 1.1.5:** Inserting items into the Framing Saw (for example with shift-click) no longer crashes the game with an AbstractMethodError on RecipeInput.getItem (issue #5).
-- **Checked in 1.1.4:** Create and other mods that bundle Porting Lib work with framed blocks on 1.21.1. The Porting Lib crash fixed in 1.0.2+mc1.20.1 does not occur here; this release adds a client test for it and has no functional changes.
-- **Fixed in 1.1.3:** Putting framed blocks into the Framing Saw or the Powered Framing Saw no longer crashes the game (a recipe tooltip with a stale status, and the Powered Framing Saw receiving items before it finished loading). The Framed Layered Cube placed sideways now has the correct hitbox and collision on all sides (upstream #778) and correct face culling for a single downward layer. Ported upstream fixes: connected textures on inner prisms, hit detection on adjustable double blocks, the framed trapdoor bottom face, the iron door texture, collapsible copycat placement, camo level reader chunk access and better error context in the quad cache.
-- **Fixed in 1.1.2:** Placing or using framed blocks no longer crashes the game with NeoForge-on-Fabric layers such as Sporran (AbstractMethodError caused by conflicting default methods). All block hooks that NeoForge also defines now have concrete implementations.
-- **Fixed in 1.1.1:** Framed blocks and items no longer crash the game in modpacks. Three crashes are fixed: Sodium 0.8 together with a mod that wraps block models (such as Continuity), Continuity on its own (a framed block without camo could recurse on its own model), and mods that add NeoForge block methods to vanilla blocks (NeoForge-on-Fabric layers such as Sporran). If another mod's model throws while its quads are read, the mod now logs one warning and uses the plain quads instead of crashing.
-- **New in 1.1.0:** 28 new shapes. 12 are backported from newer upstream FramedBlocks versions: slope edge slab, slope edge panel, small and large prism corner slope panels (outer and inner), half board, divided board, corner board, inner corner board, double corner board and the framed banner (placed on a wall it becomes the wall banner). 16 are new in this port: arch, inner arch, crown molding with inner and outer corner, octagonal pillar, window frame, table, chair, stool, diagonal brace, corbel, wall shelf, barrel (27 slots), crafting table and redstone lamp (emits light level 15 when powered).
 - **Functional blocks:** doors, iron doors, trapdoors, gates, fences, walls, ladders, levers, buttons, pressure plates, signs and hanging signs, torches, lanterns, flower pots, item frames, bookshelves, chests, hoppers, secret storage, tanks, bars, panes, a lightning rod, a target block, a bouncy cube, a redstone block, rails and rail slopes.
 
 ## Tools and upgrades
@@ -97,12 +91,14 @@ FramedBlocks Fabric has config files for client rendering, overlays, server rule
 
 ## What do I need to install?
 
+Minecraft 1.20.6, 1.21.1, 1.21.3, 26.1 and 26.2, each with its own file (the 26.1 file also covers 26.1.1 and 26.1.2). More versions are coming.
+
 | What | Version |
 |---|---|
-| **Minecraft** | 1.21.1 |
-| **Java** | 21 |
-| **Fabric Loader** | 0.19 or newer |
-| **Fabric API** | the version for Minecraft 1.21.1 |
+| **Minecraft** | 1.20.6, 1.21.1, 1.21.3, 26.1 and 26.2 |
+| **Java** | 21; 25 for Minecraft 26.x |
+| **Fabric Loader** | 0.19 or newer; 0.19.5 or newer for 26.x |
+| **Fabric API** | the version for your Minecraft version |
 | **Forge Config API Port** | bundled, nothing to install |
 | **Team Reborn Energy** | optional, only for energy input of the Powered Framing Saw (not bundled) |
 
@@ -110,17 +106,24 @@ The mod has to be installed on both the client and the server.
 
 ## How do I install it?
 
-1. Install Fabric Loader for Minecraft 1.21.1 and Fabric API.
+1. Install Fabric Loader and Fabric API for your Minecraft version.
 2. Put the mod jar into the `mods` folder of the client and, for multiplayer, of the server.
 3. Start the game.
 
 ## Which mods does it work with?
 
-These integrations are optional and only active if the other mod is installed: JEI, REI, EMI, Jade, Diagonal Blocks, Amendments, Searchables, Additional Placements, AtlasViewer and Team Reborn Energy.
+All integrations are optional and only active if the other mod is installed. They differ by Minecraft version:
 
-All integrations compile against the API of the other mod for Minecraft 1.21.1 on Fabric. In a world, JEI, REI, EMI and Jade load the FramedBlocks plugin (automated client test). The remaining integrations have not been tested in game yet. Please report problems on the [issue tracker](https://github.com/navrelis/FramedBlocks-Fabric/issues).
+| Minecraft | Optional integrations |
+|---|---|
+| 1.20.6 | JEI, REI, EMI, Jade, Diagonal Blocks, Searchables, Additional Placements, AtlasViewer, Team Reborn Energy |
+| 1.21.1 | JEI, REI, EMI, Jade, Diagonal Blocks, Amendments, Searchables, Additional Placements, AtlasViewer, Team Reborn Energy |
+| 1.21.3 | REI, Jade, Diagonal Blocks, Amendments, Searchables, Additional Placements, AtlasViewer, Team Reborn Energy |
+| 26.1, 26.2 | JEI, Jade, Diagonal Blocks, Searchables, AtlasViewer, Team Reborn Energy |
 
-Not included, because no Fabric build of these mods exists for Minecraft 1.21.1: Create, Applied Energistics 2 and Building Gadgets. Their integrations were removed from the port.
+On 1.21.1, JEI, REI, EMI and Jade load the FramedBlocks plugin in a world (automated client test). The other integrations have not been tested in game yet. Please report problems on the [issue tracker](https://github.com/navrelis/FramedBlocks-Fabric/issues).
+
+Not included, because no Fabric build of these mods exists for these Minecraft versions: Create, Applied Energistics 2 and Building Gadgets. Their integrations were removed from the port.
 
 ## Differences from the NeoForge original
 
@@ -161,7 +164,7 @@ Not by default. With Team Reborn Energy installed, other mods can feed it energy
 
 ### Does it work with Create or Applied Energistics 2?
 
-No. Those integrations were removed from the port, because no Fabric builds of Create, Applied Energistics 2 or Building Gadgets exist for Minecraft 1.21.1.
+No. Those integrations were removed from the port, because no Fabric builds of Create, Applied Energistics 2 or Building Gadgets exist for these Minecraft versions.
 
 ### Where do I report bugs?
 
@@ -186,5 +189,5 @@ This port is **not affiliated with or endorsed by XFactHD**. Report bugs of the 
 FramedBlocks Fabric is a **modified version** of [FramedBlocks](https://github.com/XFactHD/FramedBlocks) by XFactHD and contributors. Navrelis has been changing it since October 2026: ported from Forge/NeoForge to Fabric, own mod id, rendering and item/fluid transfer rewritten, some integrations removed, shapes added and bugs fixed. Details: [NOTICE.md](https://github.com/navrelis/FramedBlocks-Fabric/blob/mc/1.21.1/NOTICE.md).
 
 - **License:** GNU Lesser General Public License v3.0 ([LGPL](https://github.com/navrelis/FramedBlocks-Fabric/blob/mc/1.21.1/LICENSE), which adds to the [GPL v3](https://github.com/navrelis/FramedBlocks-Fabric/blob/mc/1.21.1/LICENSE.GPL)).
-- **Source code of each file:** the git tag with the version from the file name. For `FramedBlocksFabric-1.1.6+mc1.21.1.jar` that is [1.1.6+mc1.21.1](https://github.com/navrelis/FramedBlocks-Fabric/tree/1.1.6+mc1.21.1). [All tags](https://github.com/navrelis/FramedBlocks-Fabric/tags).
+- **Source code of each file:** the git tag with the version from the file name. For `FramedBlocksFabric-2.0.0+mc1.21.1.jar` that is 2.0.0+mc1.21.1. The tags: [2.0.0+mc1.20.6](https://github.com/navrelis/FramedBlocks-Fabric/tree/2.0.0+mc1.20.6), [2.0.0+mc1.21.1](https://github.com/navrelis/FramedBlocks-Fabric/tree/2.0.0+mc1.21.1), [2.0.0+mc1.21.3](https://github.com/navrelis/FramedBlocks-Fabric/tree/2.0.0+mc1.21.3), [2.0.0+mc26.1](https://github.com/navrelis/FramedBlocks-Fabric/tree/2.0.0+mc26.1), [2.0.0+mc26.2](https://github.com/navrelis/FramedBlocks-Fabric/tree/2.0.0+mc26.2). [All tags](https://github.com/navrelis/FramedBlocks-Fabric/tags).
 - **Bundled:** [Forge Config API Port](https://github.com/Fuzss/forgeconfigapiport) by Fuzs (MPL-2.0), which includes [Night Config](https://github.com/TheElectronWill/night-config) (LGPL-3.0) and classes from Forge/NeoForge (LGPL-2.1).

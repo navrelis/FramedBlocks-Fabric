@@ -7,10 +7,10 @@ Suggested values for the Modrinth and CurseForge project pages.
 | Name | FramedBlocks Fabric (Unofficial) |
 | Slug (suggested) | `framedblocks-fabric` |
 | Mod id | `framedblocks_fabric` |
-| Version | 2.0.0+mc1.20.6, 2.0.0+mc1.21.1, 2.0.0+mc1.21.3 (more coming) |
+| Version | 2.0.0+mc1.20.6, 2.0.0+mc1.21.1, 2.0.0+mc1.21.3, 2.0.0+mc26.1, 2.0.0+mc26.2 (more coming) |
 | License | LGPL-3.0-only (SPDX id `LGPL-3.0-only`) |
 | Loaders | Fabric |
-| Game version | 1.20.6, 1.21.1, 1.21.3, one per file |
+| Game version | 1.20.6, 1.21.1, 1.21.3, 26.1.2, 26.2, one per file |
 | Client side | Required |
 | Server side | Required |
 | Environment (Modrinth) | Client and server, both required |

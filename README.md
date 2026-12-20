@@ -8,6 +8,8 @@
 
 FramedBlocks Fabric is a port of [FramedBlocks](https://github.com/XFactHD/FramedBlocks) by XFactHD (upstream version 10.5.3, NeoForge) to the Fabric mod loader for Minecraft 1.21.1. FramedBlocks adds "framed" versions of many block shapes. A framed block starts out as an empty wooden frame and can be given the appearance of almost any other block, which makes it useful for building with shapes that vanilla Minecraft does not offer in every material.
 
+This branch is for Minecraft 1.21.1. Released versions: 1.20.6, 1.21.1, 1.21.3, 26.1 and 26.2, with more coming. Each has its own file and its own branch (`mc/<version>`).
+
 ## Features
 
 The following is taken from the registered content and language file of this port (upstream version 10.5.3 plus the shapes listed under "New in 1.1.0").
@@ -44,6 +46,8 @@ The mod has to be installed on both the client and the server.
 3. Start the game.
 
 ## Compatibility
+
+This section is about Minecraft 1.21.1. Other versions have fewer integrations: 1.20.6 has no Amendments; 1.21.3 has no JEI and EMI; 26.1 and 26.2 have JEI, Jade, Diagonal Blocks, Searchables, AtlasViewer and Team Reborn Energy.
 
 Integrations with the following mods are optional and only active if the respective mod is installed:
 
