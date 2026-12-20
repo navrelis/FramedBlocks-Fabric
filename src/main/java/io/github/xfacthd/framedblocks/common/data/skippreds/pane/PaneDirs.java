@@ -7,7 +7,7 @@ import io.github.xfacthd.framedblocks.common.data.skippreds.CornerDir;
 import io.github.xfacthd.framedblocks.common.data.skippreds.HalfDir;
 import io.github.xfacthd.framedblocks.common.data.skippreds.TriangleDir;
 import net.minecraft.core.Direction;
-import net.minecraft.util.Util;
+import net.minecraft.Util;
 
 public final class PaneDirs {
     public static final class Board {

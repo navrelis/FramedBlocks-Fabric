@@ -2,6 +2,7 @@ package io.github.xfacthd.framedblocks.gametest.tests;
 
 import com.mojang.logging.LogUtils;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
+import net.minecraft.network.chat.Component;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -140,7 +141,7 @@ public class PredicateMapTests
         {
             assertCulls(helper, culledPairs, type, type);
         }
-        helper.assertTrue(culled > 0, "No culling at all between the curved blocks");
+        helper.assertTrue(culled > 0, Component.literal("No culling at all between the curved blocks"));
         helper.succeed();
     }
 
@@ -170,7 +171,7 @@ public class PredicateMapTests
     {
         helper.assertTrue(
                 culledPairs.getOrDefault(type, Set.of()).contains(adjType),
-                "Type " + type + " never culls against " + adjType
+                Component.literal("Type " + type + " never culls against " + adjType)
         );
     }
 

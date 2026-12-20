@@ -15,12 +15,12 @@ import io.github.xfacthd.framedblocks.common.blockentity.special.FramedBannerBlo
 import io.github.xfacthd.framedblocks.platform.model.ModelDataHelper;
 import io.github.xfacthd.framedblocks.platform.model.ModelHelper;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.model.object.banner.BannerModel;
+import net.minecraft.client.model.BannerModel;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
-import net.minecraft.client.renderer.rendertype.RenderTypes;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.state.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.resources.model.Material;
@@ -141,7 +141,7 @@ public final class FramedBannerRenderer implements BlockEntityRenderer<FramedBan
                 standing ? models.standing : models.wall,
                 Unit.INSTANCE,
                 poseStack,
-                material.renderType(RenderTypes::entitySolid),
+                material.renderType(RenderType::entitySolid),
                 light,
                 overlay,
                 -1,

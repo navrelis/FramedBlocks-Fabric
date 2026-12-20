@@ -15,15 +15,14 @@ import net.minecraft.client.model.geom.EntityModelSet;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.special.SpecialModelRenderer;
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 import org.joml.Vector3f;
-import org.joml.Vector3fc;
 import org.jspecify.annotations.Nullable;
 
-import java.util.function.Consumer;
+import java.util.Set;
 
 /**
  * Renders the Framed Banner item like the vanilla banner item: the standing banner without rotation and without swing,
@@ -69,16 +68,16 @@ public final class BannerItemRenderer implements SpecialModelRenderer<CamoContai
     }
 
     @Override
-    public void getExtents(Consumer<Vector3fc> extents)
+    public void getExtents(Set<Vector3f> extents)
     {
         // Bounds of the standing banner
-        extents.accept(new Vector3f(0.08F, 0F, 0.4F));
-        extents.accept(new Vector3f(0.92F, 1.84F, 0.6F));
+        extents.add(new Vector3f(0.08F, 0F, 0.4F));
+        extents.add(new Vector3f(0.92F, 1.84F, 0.6F));
     }
 
     public static final class Unbaked implements SpecialModelRenderer.Unbaked
     {
-        public static final Identifier ID = Utils.id("banner");
+        public static final ResourceLocation ID = Utils.id("banner");
         public static final BannerItemRenderer.Unbaked INSTANCE = new BannerItemRenderer.Unbaked();
         public static final MapCodec<BannerItemRenderer.Unbaked> CODEC = MapCodec.unit(INSTANCE);
 
