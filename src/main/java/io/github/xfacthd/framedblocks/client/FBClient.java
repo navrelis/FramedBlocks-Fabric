@@ -30,12 +30,14 @@ import io.github.xfacthd.framedblocks.client.model.FluidCubeModel;
 import io.github.xfacthd.framedblocks.client.model.RuntimeMaterialBaker;
 import io.github.xfacthd.framedblocks.client.model.baked.FramedBlockStateModel;
 import io.github.xfacthd.framedblocks.client.model.geometry.cube.*;
+import io.github.xfacthd.framedblocks.client.model.geometry.curved.*;
 import io.github.xfacthd.framedblocks.client.model.geometry.door.*;
 import io.github.xfacthd.framedblocks.client.model.geometry.interactive.*;
 import io.github.xfacthd.framedblocks.client.model.geometry.pane.*;
 import io.github.xfacthd.framedblocks.client.model.geometry.pillar.*;
 import io.github.xfacthd.framedblocks.client.model.geometry.prism.*;
 import io.github.xfacthd.framedblocks.client.model.geometry.rail.*;
+import io.github.xfacthd.framedblocks.client.model.geometry.rect.*;
 import io.github.xfacthd.framedblocks.client.model.geometry.slab.*;
 import io.github.xfacthd.framedblocks.client.model.geometry.slope.*;
 import io.github.xfacthd.framedblocks.client.model.geometry.slopeedge.*;
@@ -49,9 +51,11 @@ import io.github.xfacthd.framedblocks.client.model.item.modelprovider.FenceBlock
 import io.github.xfacthd.framedblocks.client.model.item.FramedBlockItemModel;
 import io.github.xfacthd.framedblocks.client.model.item.TankItemModel;
 import io.github.xfacthd.framedblocks.client.model.item.property.BlueprintProperty;
+import io.github.xfacthd.framedblocks.client.model.special.FramedBannerFlagModel;
 import io.github.xfacthd.framedblocks.client.model.special.FramedChestLidModel;
 import io.github.xfacthd.framedblocks.client.model.wrapping.ModelWrappingManager;
 import io.github.xfacthd.framedblocks.client.net.ClientNetworkHandler;
+import io.github.xfacthd.framedblocks.client.render.block.FramedBannerRenderer;
 import io.github.xfacthd.framedblocks.client.render.block.FramedChestRenderer;
 import io.github.xfacthd.framedblocks.client.render.block.FramedHangingSignRenderer;
 import io.github.xfacthd.framedblocks.client.render.block.FramedItemFrameRenderer;
@@ -62,6 +66,7 @@ import io.github.xfacthd.framedblocks.client.render.debug.impl.CollapsibleBlockD
 import io.github.xfacthd.framedblocks.client.render.debug.impl.ConnectionPredicateDebugRenderer;
 import io.github.xfacthd.framedblocks.client.render.debug.impl.DoubleBlockPartDebugRenderer;
 import io.github.xfacthd.framedblocks.client.render.debug.impl.QuadWindingDebugRenderer;
+import io.github.xfacthd.framedblocks.client.render.item.BannerItemRenderer;
 import io.github.xfacthd.framedblocks.client.render.particle.BlockOverlayParticle;
 import io.github.xfacthd.framedblocks.client.render.particle.FluidSpriteParticle;
 import io.github.xfacthd.framedblocks.client.render.special.BlockOutlineRenderer;
@@ -190,6 +195,7 @@ public final class FBClient implements ClientModInitializer
         BlockEntityRenderers.register(FBContent.BE_TYPE_FRAMED_CHEST.value(), FramedChestRenderer::new);
         BlockEntityRenderers.register(FBContent.BE_TYPE_FRAMED_ITEM_FRAME.value(), FramedItemFrameRenderer::new);
         BlockEntityRenderers.register(FBContent.BE_TYPE_FRAMED_TANK.value(), FramedTankRenderer::new);
+        BlockEntityRenderers.register(FBContent.BE_TYPE_FRAMED_BANNER.value(), FramedBannerRenderer::new);
     }
 
     private static void registerBlockColors()
@@ -294,6 +300,9 @@ public final class FBClient implements ClientModInitializer
         WrapHelper.wrap(FBContent.BLOCK_FRAMED_INNER_THREEWAY_CORNER, FramedInnerThreewayCornerGeometry::new, WrapHelper.DEFAULT_MERGER);
         wrapDoubleModel(FBContent.BLOCK_FRAMED_DOUBLE_THREEWAY_CORNER, WrapHelper.DEFAULT_MERGER);
         WrapHelper.wrap(FBContent.BLOCK_FRAMED_SLOPE_EDGE, FramedSlopeEdgeGeometry::new, WrapHelper.DEFAULT_MERGER);
+        WrapHelper.wrap(FBContent.BLOCK_FRAMED_CROWN_MOLDING, FramedCrownMoldingGeometry::new, WrapHelper.DEFAULT_MERGER);
+        WrapHelper.wrap(FBContent.BLOCK_FRAMED_INNER_CROWN_MOLDING_CORNER, FramedCrownMoldingCornerGeometry::inner, WrapHelper.DEFAULT_MERGER);
+        WrapHelper.wrap(FBContent.BLOCK_FRAMED_OUTER_CROWN_MOLDING_CORNER, FramedCrownMoldingCornerGeometry::outer, WrapHelper.DEFAULT_MERGER);
         WrapHelper.wrap(FBContent.BLOCK_FRAMED_ELEVATED_SLOPE_EDGE, FramedElevatedSlopeEdgeGeometry::new, WrapHelper.DEFAULT_MERGER);
         wrapDoubleModel(FBContent.BLOCK_FRAMED_ELEVATED_DOUBLE_SLOPE_EDGE, WrapHelper.DEFAULT_MERGER);
         wrapDoubleModel(FBContent.BLOCK_FRAMED_STACKED_SLOPE_EDGE, WrapHelper.DEFAULT_MERGER);
@@ -309,6 +318,8 @@ public final class FBClient implements ClientModInitializer
         WrapHelper.wrap(FBContent.BLOCK_FRAMED_INNER_THREEWAY_CORNER_SLOPE_EDGE, FramedInnerThreewayCornerSlopeEdgeGeometry::new, WrapHelper.DEFAULT_MERGER);
         WrapHelper.wrap(FBContent.BLOCK_FRAMED_SLOPE_EDGE_SLAB, FramedSlopeEdgeSlabGeometry::new, WrapHelper.DEFAULT_MERGER);
         WrapHelper.wrap(FBContent.BLOCK_FRAMED_SLOPE_EDGE_PANEL, FramedSlopeEdgePanelGeometry::new, WrapHelper.DEFAULT_MERGER);
+        WrapHelper.wrap(FBContent.BLOCK_FRAMED_ARCH, FramedArchGeometry::arch, WrapHelper.DEFAULT_MERGER);
+        WrapHelper.wrap(FBContent.BLOCK_FRAMED_INNER_ARCH, FramedArchGeometry::innerArch, WrapHelper.DEFAULT_MERGER);
         WrapHelper.wrap(FBContent.BLOCK_FRAMED_SLAB, FramedSlabGeometry::new, WrapHelper.DEFAULT_MERGER);
         wrapDoubleModel(FBContent.BLOCK_FRAMED_DOUBLE_SLAB, WrapHelper.DEFAULT_MERGER);
         wrapDoubleModel(FBContent.BLOCK_FRAMED_ADJ_DOUBLE_SLAB, AdjustableDoubleBlockItemModelInfo.STANDARD, WrapHelper.DEFAULT_MERGER);
@@ -382,15 +393,27 @@ public final class FBClient implements ClientModInitializer
         WrapHelper.wrap(FBContent.BLOCK_FRAMED_REDSTONE_TORCH, FramedTorchGeometry::redstone, WrapHelper.DEFAULT_MERGER);
         WrapHelper.wrap(FBContent.BLOCK_FRAMED_REDSTONE_WALL_TORCH, FramedWallTorchGeometry::redstone, WrapHelper.DEFAULT_MERGER);
         WrapHelper.wrap(FBContent.BLOCK_FRAMED_BOARD, FramedBoardGeometry::new, WrapHelper.DEFAULT_MERGER);
+        WrapHelper.wrap(FBContent.BLOCK_FRAMED_FLOOR_BOARD, FramedFloorBoardGeometry::new, WrapHelper.DEFAULT_MERGER);
+        WrapHelper.wrap(FBContent.BLOCK_FRAMED_WALL_BOARD, FramedWallBoardGeometry::new, WrapHelper.DEFAULT_MERGER);
+        WrapHelper.wrap(FBContent.BLOCK_FRAMED_GLOWING_CUBE, FramedGlowingCubeGeometry::new, WrapHelper.DEFAULT_MERGER);
+        WrapHelper.wrap(FBContent.BLOCK_FRAMED_HALF_BOARD, FramedHalfBoardGeometry::new, WrapHelper.DEFAULT_MERGER);
+        wrapDoubleModel(FBContent.BLOCK_FRAMED_DIVIDED_BOARD, WrapHelper.DEFAULT_MERGER);
+        WrapHelper.wrap(FBContent.BLOCK_FRAMED_CORNER_BOARD, FramedCornerBoardGeometry::new, WrapHelper.DEFAULT_MERGER);
+        WrapHelper.wrap(FBContent.BLOCK_FRAMED_INNER_CORNER_BOARD, FramedInnerCornerBoardGeometry::new, WrapHelper.DEFAULT_MERGER);
+        wrapDoubleModel(FBContent.BLOCK_FRAMED_DOUBLE_CORNER_BOARD, WrapHelper.DEFAULT_MERGER);
+        WrapHelper.wrap(FBContent.BLOCK_FRAMED_WALL_SHELF, FramedRectGeometry::wallShelf, WrapHelper.DEFAULT_MERGER);
         WrapHelper.wrap(FBContent.BLOCK_FRAMED_CORNER_STRIP, FramedCornerStripGeometry::new, WrapHelper.DEFAULT_MERGER);
         WrapHelper.wrap(FBContent.BLOCK_FRAMED_LATTICE, FramedLatticeGeometry::new, WrapHelper.DEFAULT_MERGER);
         WrapHelper.wrap(FBContent.BLOCK_FRAMED_THICK_LATTICE, FramedLatticeGeometry::new, WrapHelper.DEFAULT_MERGER);
         WrapHelper.wrap(FBContent.BLOCK_FRAMED_CHEST, FramedChestGeometry::new, WrapHelper.DEFAULT_MERGER);
         WrapHelper.wrap(FBContent.BLOCK_FRAMED_SECRET_STORAGE, FramedCubeGeometry::new, WrapHelper.DEFAULT_MERGER);
+        WrapHelper.wrap(FBContent.BLOCK_FRAMED_BARREL, FramedBarrelGeometry::new, Utils.concat(Set.of(BlockStateProperties.OPEN), WrapHelper.IGNORED_PROPS));
+        WrapHelper.wrap(FBContent.BLOCK_FRAMED_CRAFTING_TABLE, FramedCubeGeometry::new, WrapHelper.DEFAULT_MERGER);
         WrapHelper.wrap(FBContent.BLOCK_FRAMED_TANK, FramedCubeGeometry::new, WrapHelper.DEFAULT_MERGER);
         WrapHelper.wrap(FBContent.BLOCK_FRAMED_BARS, FramedBarsGeometry::new, WrapHelper.DEFAULT_MERGER);
         WrapHelper.wrap(FBContent.BLOCK_FRAMED_PANE, FramedPaneGeometry::new, WrapHelper.DEFAULT_MERGER);
         WrapHelper.wrap(FBContent.BLOCK_FRAMED_HORIZONTAL_PANE, FramedHorizontalPaneGeometry::new, WrapHelper.DEFAULT_MERGER);
+        WrapHelper.wrap(FBContent.BLOCK_FRAMED_WINDOW_FRAME, FramedRectGeometry::windowFrame, WrapHelper.DEFAULT_MERGER);
         WrapHelper.wrap(FBContent.BLOCK_FRAMED_RAIL_SLOPE, FramedRailSlopeGeometry::normal, WrapHelper.DEFAULT_MERGER);
         WrapHelper.wrap(FBContent.BLOCK_FRAMED_POWERED_RAIL_SLOPE, FramedRailSlopeGeometry::powered, WrapHelper.DEFAULT_MERGER);
         WrapHelper.wrap(FBContent.BLOCK_FRAMED_DETECTOR_RAIL_SLOPE, FramedRailSlopeGeometry::detector, WrapHelper.DEFAULT_MERGER);
@@ -404,15 +427,22 @@ public final class FBClient implements ClientModInitializer
         wrapDoubleModel(FBContent.BLOCK_FRAMED_FANCY_DETECTOR_RAIL_SLOPE, WrapHelper.DEFAULT_MERGER);
         wrapDoubleModel(FBContent.BLOCK_FRAMED_FANCY_ACTIVATOR_RAIL_SLOPE, WrapHelper.DEFAULT_MERGER);
         WrapHelper.wrap(FBContent.BLOCK_FRAMED_FLOWER_POT, FramedFlowerPotGeometry::new, WrapHelper.DEFAULT_MERGER);
+        WrapHelper.wrap(FBContent.BLOCK_FRAMED_TABLE, FramedRectGeometry::table, WrapHelper.DEFAULT_MERGER);
+        WrapHelper.wrap(FBContent.BLOCK_FRAMED_CHAIR, FramedRectGeometry::chair, WrapHelper.DEFAULT_MERGER);
+        WrapHelper.wrap(FBContent.BLOCK_FRAMED_STOOL, FramedRectGeometry::stool, WrapHelper.DEFAULT_MERGER);
         WrapHelper.wrap(FBContent.BLOCK_FRAMED_PILLAR, FramedPillarGeometry::new, WrapHelper.DEFAULT_MERGER);
         WrapHelper.wrap(FBContent.BLOCK_FRAMED_HALF_PILLAR, FramedHalfPillarGeometry::new, WrapHelper.DEFAULT_MERGER);
         WrapHelper.wrap(FBContent.BLOCK_FRAMED_PILLAR_SOCKET, FramedPillarSocketGeometry::new, WrapHelper.DEFAULT_MERGER);
         wrapDoubleModel(FBContent.BLOCK_FRAMED_SPLIT_PILLAR_SOCKET, WrapHelper.DEFAULT_MERGER);
         WrapHelper.wrap(FBContent.BLOCK_FRAMED_POST, FramedPillarGeometry::new, WrapHelper.DEFAULT_MERGER);
+        WrapHelper.wrap(FBContent.BLOCK_FRAMED_OCTAGONAL_PILLAR, FramedOctagonalPillarGeometry::new, WrapHelper.DEFAULT_MERGER);
+        WrapHelper.wrap(FBContent.BLOCK_FRAMED_DIAGONAL_BRACE, FramedDiagonalBraceGeometry::new, WrapHelper.DEFAULT_MERGER);
+        WrapHelper.wrap(FBContent.BLOCK_FRAMED_CORBEL, FramedRectGeometry::corbel, WrapHelper.DEFAULT_MERGER);
         WrapHelper.wrap(FBContent.BLOCK_FRAMED_COLLAPSIBLE_BLOCK, FramedCollapsibleBlockGeometry::new, WrapHelper.DEFAULT_MERGER);
         WrapHelper.wrap(FBContent.BLOCK_FRAMED_COLLAPSIBLE_COPYCAT_BLOCK, FramedCollapsibleCopycatBlockGeometry::new, WrapHelper.DEFAULT_MERGER);
         WrapHelper.wrap(FBContent.BLOCK_FRAMED_BOUNCY_CUBE, FramedMarkedCubeGeometry::slime, WrapHelper.DEFAULT_MERGER);
         WrapHelper.wrap(FBContent.BLOCK_FRAMED_REDSTONE_BLOCK, FramedMarkedCubeGeometry::redstone, WrapHelper.DEFAULT_MERGER);
+        WrapHelper.wrap(FBContent.BLOCK_FRAMED_REDSTONE_LAMP, FramedCubeGeometry::new, WrapHelper.DEFAULT_MERGER);
         WrapHelper.wrap(FBContent.BLOCK_FRAMED_PRISM, FramedPrismGeometry::new, WrapHelper.DEFAULT_MERGER);
         WrapHelper.wrap(FBContent.BLOCK_FRAMED_ELEVATED_INNER_PRISM, FramedElevatedInnerPrismGeometry::new, WrapHelper.DEFAULT_MERGER);
         wrapDoubleModel(FBContent.BLOCK_FRAMED_ELEVATED_INNER_DOUBLE_PRISM, WrapHelper.DEFAULT_MERGER);
@@ -522,7 +552,14 @@ public final class FBClient implements ClientModInitializer
         WrapHelper.wrap(FBContent.BLOCK_FRAMED_LIGHTNING_ROD, FramedLightningRodGeometry::new, WrapHelper.DEFAULT_MERGER);
         WrapHelper.wrap(FBContent.BLOCK_FRAMED_PATH, FramedPathGeometry::new, WrapHelper.DEFAULT_MERGER);
 
+        WrapHelper.wrapEmpty(FBContent.BLOCK_FRAMED_BANNER);
+        WrapHelper.wrapEmpty(FBContent.BLOCK_FRAMED_WALL_BANNER);
+
         WrapHelper.wrapStandalone(FramedChestRenderer.WRAPPER_KEY, FramedChestLidGeometry::new, FramedChestLidModel::new, WrapHelper.DEFAULT_MERGER);
+        WrapHelper.wrapStandalone(FramedBannerRenderer.WRAPPER_KEY, FramedBannerFlagGeometry::new, FramedBannerFlagModel::new, FramedBannerFlagGeometry.STATE_MERGER);
+
+        WrapHelper.overrideBlockModelFactory(FBContent.BLOCK_FRAMED_BANNER, BannerItemRenderer::createBlockModel);
+        WrapHelper.overrideBlockModelFactory(FBContent.BLOCK_FRAMED_WALL_BANNER, BannerItemRenderer::createBlockModel);
     }
 
     private static void onRegisterStandaloneModels(ModelEvent.RegisterStandalone event)

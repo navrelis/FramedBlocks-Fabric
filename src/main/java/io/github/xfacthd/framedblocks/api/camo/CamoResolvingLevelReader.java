@@ -11,6 +11,7 @@ import net.minecraft.core.RegistryAccess;
 import net.minecraft.world.attribute.EnvironmentAttributeReader;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.flag.FeatureFlagSet;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.BiomeManager;
@@ -68,6 +69,24 @@ final class CamoResolvingLevelReader implements LevelReader
         return wrapped.getFluidState(pos);
     }
 
+    @Override
+    public ChunkAccess getChunk(BlockPos pos)
+    {
+        return wrapped.getChunk(pos);
+    }
+
+    @Override
+    public ChunkAccess getChunk(int chunkX, int chunkZ)
+    {
+        return wrapped.getChunk(chunkX, chunkZ);
+    }
+
+    @Override
+    public ChunkAccess getChunk(int chunkX, int chunkZ, ChunkStatus chunkStatus)
+    {
+        return wrapped.getChunk(chunkX, chunkZ, chunkStatus);
+    }
+
     @Nullable
     @Override
     public BlockEntity getBlockEntity(BlockPos pos)
@@ -87,6 +106,13 @@ final class CamoResolvingLevelReader implements LevelReader
     public ChunkAccess getChunk(int x, int z, ChunkStatus status, boolean required)
     {
         return wrapped.getChunk(x, z, status, required);
+    }
+
+    @Override
+    @Nullable
+    public BlockGetter getChunkForCollisions(int chunkX, int chunkZ)
+    {
+        return wrapped.getChunkForCollisions(chunkX, chunkZ);
     }
 
     @Override

@@ -83,13 +83,13 @@ final class PartConsumerImpl implements PartConsumer
             BlockAndTintGetter level,
             BlockPos pos,
             RandomSource random,
-            BlockState framedState,
+            BlockState queryState,
             BlockState camoState,
             boolean cullNonNull,
             @Nullable QuadListModifier modifier
     )
     {
-        ModelHelper.collectParts(model, level, pos, framedState, random, srcParts);
+        ModelHelper.collectParts(model, level, pos, queryState, random, srcParts);
         for (BlockStateModelPart part : srcParts)
         {
             accept(part, camoState, false, true, cullNonNull, true, camoState, modifier);

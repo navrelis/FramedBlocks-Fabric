@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "C": "framedblocks_fabric:framed_cube",
+    "G": "#c:dusts/glowstone"
+  },
+  "pattern": [
+    " G ",
+    "GCG",
+    " G "
+  ],
+  "result": {
+    "id": "framedblocks_fabric:framed_glowing_cube"
+  }
+}

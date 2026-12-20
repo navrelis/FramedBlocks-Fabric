@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "framedblocks_fabric:framed_cube",
+    "minecraft:redstone_lamp"
+  ],
+  "result": {
+    "id": "framedblocks_fabric:framed_redstone_lamp"
+  }
+}

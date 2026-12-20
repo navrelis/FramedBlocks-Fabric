@@ -202,6 +202,11 @@ public final class ClientTestReport
         {
             return true;
         }
+        // Sodium's performance hint for vertex consumer wrappers, ours only wraps the one ghost preview block
+        if (message.contains("GhostVertexConsumer does not support optimized vertex writing"))
+        {
+            return true;
+        }
         return message.startsWith("Error loading class:") && (
                 message.contains("ca/spottedleaf/starlight")
                         || message.contains("com/electronwill/nightconfig/core/io/IoUtils")

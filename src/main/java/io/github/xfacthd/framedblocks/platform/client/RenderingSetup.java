@@ -6,6 +6,7 @@ import io.github.xfacthd.framedblocks.client.model.item.TankItemModel;
 import io.github.xfacthd.framedblocks.client.model.item.property.BlueprintProperty;
 import io.github.xfacthd.framedblocks.client.model.unbaked.FramedBlockModelDefinition;
 import io.github.xfacthd.framedblocks.client.render.item.TankItemRenderer;
+import io.github.xfacthd.framedblocks.client.render.item.BannerItemRenderer;
 import io.github.xfacthd.framedblocks.platform.client.event.WorldRenderBridge;
 import io.github.xfacthd.framedblocks.platform.model.CustomBlockModelDefinitions;
 import io.github.xfacthd.framedblocks.platform.model.FramedModelLoadingPlugin;
@@ -58,6 +59,7 @@ public final class RenderingSetup
         ItemModels.ID_MAPPER.put(TankItemModel.Unbaked.ID, TankItemModel.Unbaked.CODEC);
         ConditionalItemModelProperties.ID_MAPPER.put(BlueprintProperty.HAS_DATA, BlueprintProperty.TYPE);
         SpecialModelRenderers.ID_MAPPER.put(TankItemRenderer.Unbaked.ID, TankItemRenderer.Unbaked.CODEC);
+        SpecialModelRenderers.ID_MAPPER.put(BannerItemRenderer.Unbaked.ID, BannerItemRenderer.Unbaked.CODEC);
     }
 
     /**

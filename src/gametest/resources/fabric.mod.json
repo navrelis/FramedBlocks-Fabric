@@ -23,6 +23,7 @@
       "io.github.xfacthd.framedblocks.gametest.tests.LightSourceTests",
       "io.github.xfacthd.framedblocks.gametest.tests.OcclusionTests",
       "io.github.xfacthd.framedblocks.gametest.tests.PlatformHookTests",
+      "io.github.xfacthd.framedblocks.gametest.tests.PredicateMapTests",
       "io.github.xfacthd.framedblocks.gametest.BlockEntityLoadTests",
       "io.github.xfacthd.framedblocks.gametest.TransferTests",
       "io.github.xfacthd.framedblocks.gametest.TestCommandTests",
