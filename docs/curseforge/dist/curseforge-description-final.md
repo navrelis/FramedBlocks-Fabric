@@ -1,6 +1,6 @@
 **Unofficial port. Not affiliated with or endorsed by XFactHD. Do not report issues with this port to the original FramedBlocks project.**
 
-FramedBlocks Fabric is an unofficial port of FramedBlocks by XFactHD to the Fabric mod loader. It adds framed versions of over 230 block shapes. The Files tab lists the supported Minecraft versions. A framed block starts out as an empty wooden frame and takes on the look of almost any other block, so you can build slopes, corners, panels and many more shapes in any material.
+FramedBlocks Fabric is an unofficial port of FramedBlocks by XFactHD to the Fabric mod loader. It adds framed versions of over 230 block shapes. Supported Minecraft versions in 2.0.0: 1.20.6, 1.21.1 and 1.21.3. More versions are coming. Every version has the same 269 blocks. A framed block starts out as an empty wooden frame and takes on the look of almost any other block, so you can build slopes, corners, panels and many more shapes in any material.
 
 Last updated: December 2026
 
@@ -36,7 +36,7 @@ Ten optional integrations are built in and only switch on when the other mod is 
 
 ![Install in three steps. 1, Fabric: install Fabric Loader 0.19 or newer for Minecraft 1.21.1, and Fabric API. 2, Mods folder: put the mod into the mods folder of the game, and of the server for multiplayer. 3, Play: start the game. Requirements: Java 21. Needed on both the client and the server. Forge Config API Port is bundled. Not compatible with NeoForge worlds: the mod id is framedblocks_fabric, so worlds and items from the NeoForge version do not carry over.](https://media.forgecdn.net/attachments/2054/302/10-install-png.png)
 
-Install Fabric Loader 0.19 or newer and Fabric API for Minecraft 1.21.1, then put the mod into the `mods` folder of the game and of the server. Java 21 is required, and Forge Config API Port is already bundled.
+Install Fabric Loader 0.19 or newer and Fabric API for your Minecraft version, then put the mod into the `mods` folder of the game and of the server. Java 21 is required, and Forge Config API Port is already bundled.
 
 ## What is FramedBlocks Fabric?
 
@@ -87,14 +87,14 @@ FramedBlocks Fabric has config files for client rendering, overlays, server rule
 
 ## What do I need to install?
 
-The table is for Minecraft 1.21.1. For other Minecraft versions, check the Java version and dependencies of the file.
+Minecraft 1.20.6, 1.21.1 or 1.21.3, each with its own file. More versions are coming.
 
 | What | Version |
 |---|---|
-| **Minecraft** | 1.21.1 |
+| **Minecraft** | 1.20.6, 1.21.1 or 1.21.3 |
 | **Java** | 21 |
 | **Fabric Loader** | 0.19 or newer |
-| **Fabric API** | the version for Minecraft 1.21.1 |
+| **Fabric API** | the version for your Minecraft version |
 | **Forge Config API Port** | bundled, nothing to install |
 | **Team Reborn Energy** | optional, only for energy input of the Powered Framing Saw (not bundled) |
 
@@ -102,17 +102,23 @@ The mod has to be installed on both the client and the server.
 
 ## How do I install it?
 
-1. Install Fabric Loader for Minecraft 1.21.1 and Fabric API.
+1. Install Fabric Loader and Fabric API for your Minecraft version.
 2. Put the mod jar into the `mods` folder of the client and, for multiplayer, of the server.
 3. Start the game.
 
 ## Which mods does it work with?
 
-These integrations are optional and only active if the other mod is installed: JEI, REI, EMI, Jade, Diagonal Blocks, Amendments, Searchables, Additional Placements, AtlasViewer and Team Reborn Energy.
+All integrations are optional and only active if the other mod is installed. They differ by Minecraft version:
 
-All integrations compile against the API of the other mod for Minecraft 1.21.1 on Fabric. In a world, JEI, REI, EMI and Jade load the FramedBlocks plugin (automated client test). The remaining integrations have not been tested in game yet. Please report problems on the [issue tracker](https://github.com/navrelis/FramedBlocks-Fabric/issues).
+| Minecraft | Optional integrations |
+|---|---|
+| 1.20.6 | JEI, REI, EMI, Jade, Diagonal Blocks, Searchables, Additional Placements, AtlasViewer, Team Reborn Energy |
+| 1.21.1 | JEI, REI, EMI, Jade, Diagonal Blocks, Amendments, Searchables, Additional Placements, AtlasViewer, Team Reborn Energy |
+| 1.21.3 | REI, Jade, Diagonal Blocks, Amendments, Searchables, Additional Placements, AtlasViewer, Team Reborn Energy |
 
-Not included, because no Fabric build of these mods exists for Minecraft 1.21.1: Create, Applied Energistics 2 and Building Gadgets. Their integrations were removed from the port.
+On 1.21.1, JEI, REI, EMI and Jade load the FramedBlocks plugin in a world (automated client test). The other integrations have not been tested in game yet. Please report problems on the [issue tracker](https://github.com/navrelis/FramedBlocks-Fabric/issues).
+
+Not included, because no Fabric build of these mods exists for these Minecraft versions: Create, Applied Energistics 2 and Building Gadgets. Their integrations were removed from the port.
 
 ## Differences from the NeoForge original
 
@@ -153,7 +159,7 @@ Not by default. With Team Reborn Energy installed, other mods can feed it energy
 
 ### Does it work with Create or Applied Energistics 2?
 
-No. Those integrations were removed from the port, because no Fabric builds of Create, Applied Energistics 2 or Building Gadgets exist for Minecraft 1.21.1.
+No. Those integrations were removed from the port, because no Fabric builds of Create, Applied Energistics 2 or Building Gadgets exist for these Minecraft versions.
 
 ### Where do I report bugs?
 
@@ -178,5 +184,5 @@ This port is **not affiliated with or endorsed by XFactHD**. Report bugs of the 
 FramedBlocks Fabric is a **modified version** of [FramedBlocks](https://github.com/XFactHD/FramedBlocks) by XFactHD and contributors. Navrelis has been changing it since October 2026: ported from Forge/NeoForge to Fabric, own mod id, rendering and item/fluid transfer rewritten, some integrations removed, shapes added and bugs fixed. Details: [NOTICE.md](https://github.com/navrelis/FramedBlocks-Fabric/blob/mc/1.21.1/NOTICE.md).
 
 - **License:** GNU Lesser General Public License v3.0 ([LGPL](https://github.com/navrelis/FramedBlocks-Fabric/blob/mc/1.21.1/LICENSE), which adds to the [GPL v3](https://github.com/navrelis/FramedBlocks-Fabric/blob/mc/1.21.1/LICENSE.GPL)).
-- **Source code of each file:** the git tag with the version from the file name. For `FramedBlocksFabric-1.1.6+mc1.21.1.jar` that is [1.1.6+mc1.21.1](https://github.com/navrelis/FramedBlocks-Fabric/tree/1.1.6+mc1.21.1). [All tags](https://github.com/navrelis/FramedBlocks-Fabric/tags).
+- **Source code of each file:** the git tag with the version from the file name. For `FramedBlocksFabric-2.0.0+mc1.21.1.jar` that is [2.0.0+mc1.21.1](https://github.com/navrelis/FramedBlocks-Fabric/tree/2.0.0+mc1.21.1); the other files have the tags [2.0.0+mc1.20.6](https://github.com/navrelis/FramedBlocks-Fabric/tree/2.0.0+mc1.20.6) and [2.0.0+mc1.21.3](https://github.com/navrelis/FramedBlocks-Fabric/tree/2.0.0+mc1.21.3). [All tags](https://github.com/navrelis/FramedBlocks-Fabric/tags).
 - **Bundled:** [Forge Config API Port](https://github.com/Fuzss/forgeconfigapiport) by Fuzs (MPL-2.0), which includes [Night Config](https://github.com/TheElectronWill/night-config) (LGPL-3.0) and classes from Forge/NeoForge (LGPL-2.1).
