@@ -276,7 +276,7 @@ Done for a port = `assemble` green, gametests green, dedicated server "Done", cl
 Port gate as in Session 24. Shape counts (BlockType entries) at start: 267 on 1.21.1, 1.20.6, 1.21.3; 261 on 1.21.11; 245 on 1.21.10, 26.1; 204 on 1.19.3, 1.19.4, 1.20.1, 1.20.2.
 | # | Task | Definition of done | Depends | Model | Size | Files | Wave | Status |
 |---|---|---|---|---|---|---|---|---|
-| W1201 | 1.20.1 shapes steps 6-7, from port/1.20.1-shapes-a | port gate, all 63 types, skippreds zero-diff | - | Sonnet | long | branch of s1201 | 1 | in progress (s1201) |
+| W1201 | 1.20.1 shapes steps 6-7, from port/1.20.1-shapes-a | port gate, all 63 types, skippreds zero-diff | - | Sonnet | long | branch of s1201 | 1 | done, mc/1.20.1 pushed, 264 of 267 (TANK, HOPPER, STACKED_CORNER_SLOPE_EDGE open) |
 | W1214 | 1.21.4 tests, from port/1.21.4 | port gate | - | Sonnet | long | branch of f1214 | 1 | paused (user, 2026-12-19) |
 | W1218 | 1.21.8 client fix + tests, from port/1.21.8 | port gate, 1.21.6/1.21.7 range checked | - | Sonnet | long | branch of f1218 | 1 | paused (user, 2026-12-19) |
 | W1204 | 1.20.4, from mc/1.20.4 | port gate | - | Sonnet | long | branch of f1204 | 1 | done, mc/1.20.4 f95be3533 pushed, range 1.20.4 only |
@@ -287,4 +287,4 @@ Port gate as in Session 24. Shape counts (BlockType entries) at start: 267 on 1.
 | W1215 | 1.21.5, from port/1.21.5 | port gate | W1218 | Sonnet | long | - | 2 | paused (user, 2026-12-19) |
 | W264 | 26.4 | port gate | W263 | Sonnet | long | - | 3 | paused (user, 2026-12-19) |
 | SYNC | (26.1 done: mc/26.1 38c23d921, 271 types) full block set: 1.21.11+1.21.10 (sync-new), 26.1 (sync-26), 1.20.2+1.20.4 (sync-120), 1.19.4+1.19.3+1.19.2 (sync-119); 1.21.8, 1.21.5 to sync-new later | 267 types or listed exceptions, gate | W1201 for 1.20.x/1.19.x | Sonnet | long | - | 2 | in progress |
-| UP | CurseForge uploads 2.0.0 of the 12 green versions (1.19.3, 1.19.4, 1.20.1, 1.20.2, 1.20.4, 1.20.6, 1.21.1, 1.21.3, 1.21.10, 1.21.11, 26.1, 26.2) | full block set, license fixes, tag per jar, uploaded | SYNC, LIC, ports | lead + rel | short | - | 4 | 1.21.1, 1.20.6, 1.21.3 uploaded 2026-12-20 (files 10456837, 10456839, 10456841), tags pushed; rest open |
+| UP | CurseForge uploads 2.0.0 of the 12 green versions (1.19.3, 1.19.4, 1.20.1, 1.20.2, 1.20.4, 1.20.6, 1.21.1, 1.21.3, 1.21.10, 1.21.11, 26.1, 26.2) | full block set, license fixes, tag per jar, uploaded | SYNC, LIC, ports | lead + rel | short | - | 4 | 1.21.1, 1.20.6, 1.21.3 uploaded 2026-12-20 (files 10456837, 10456839, 10456841), tags pushed; 26.2 uploaded (10457035); 26.1 built and tagged, upload waits for the user (3 MC tags); rest open |
