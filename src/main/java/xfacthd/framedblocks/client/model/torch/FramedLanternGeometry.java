@@ -38,7 +38,6 @@ public class FramedLanternGeometry extends Geometry
     private final ChainType chain;
     private final boolean soul;
     private final BakedModel baseModel;
-    private final BakedModel chainModel;
 
     private FramedLanternGeometry(GeometryFactory.Context ctx, boolean soul)
     {
@@ -47,7 +46,6 @@ public class FramedLanternGeometry extends Geometry
         this.chain = ctx.state().getValue(PropertyHolder.CHAIN_TYPE);
         this.soul = soul;
         this.baseModel = ctx.baseModel();
-        this.chainModel = Minecraft.getInstance().getModelManager().getModel(hanging ? HANGING_CHAIN_LOCATION : STANDING_CHAIN_LOCATION);
     }
 
     @Override
@@ -182,7 +180,7 @@ public class FramedLanternGeometry extends Geometry
         }
         else if (renderType == RenderType.cutout() && chain == ChainType.METAL)
         {
-            quadMap.get(null).addAll(chainModel.getQuads(state, null, rand));
+            quadMap.get(null).addAll(Minecraft.getInstance().getModelManager().getModel(hanging ? HANGING_CHAIN_LOCATION : STANDING_CHAIN_LOCATION).getQuads(state, null, rand));
         }
     }
 

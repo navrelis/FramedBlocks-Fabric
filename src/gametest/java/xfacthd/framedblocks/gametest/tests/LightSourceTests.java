@@ -54,7 +54,9 @@ public class LightSourceTests implements FabricGameTest
                 type != BlockType.FRAMED_SOUL_TORCH &&
                 type != BlockType.FRAMED_SOUL_WALL_TORCH &&
                 type != BlockType.FRAMED_REDSTONE_TORCH &&
-                type != BlockType.FRAMED_REDSTONE_WALL_TORCH;
+                type != BlockType.FRAMED_REDSTONE_WALL_TORCH &&
+                type != BlockType.FRAMED_LANTERN &&
+                type != BlockType.FRAMED_SOUL_LANTERN;
     }
 
     private static BlockState resolveTestState(BlockType type)
