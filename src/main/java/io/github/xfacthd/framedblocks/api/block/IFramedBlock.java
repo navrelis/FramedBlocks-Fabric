@@ -147,6 +147,14 @@ public interface IFramedBlock extends EntityBlock, FabricBlock
         return InteractionResult.FAIL;
     }
 
+    /**
+     * {@return whether the model of the given state should always be rendered fullbright, independent of the emissive frame modifier}
+     */
+    default boolean isEmissiveInState(BlockState state)
+    {
+        return false;
+    }
+
     default boolean hasDynamicLightEmission(BlockState state)
     {
         return state.getValue(FramedProperties.GLOWING);
