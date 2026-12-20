@@ -110,13 +110,13 @@ public class FunctionalBlockTests implements FabricGameTest
         helper.assertTrue(menu.stillValid(player), "Menu is not valid next to the framed crafting table");
 
         helper.setBlock(POS, Blocks.CRAFTING_TABLE);
-        helper.assertFalse(menu.stillValid(player), "Menu is valid next to a vanilla crafting table");
+        helper.assertTrue(!menu.stillValid(player), "Menu is valid next to a vanilla crafting table");
 
         helper.setBlock(POS, Blocks.AIR);
-        helper.assertFalse(menu.stillValid(player), "Menu is valid without the framed crafting table");
+        helper.assertTrue(!menu.stillValid(player), "Menu is valid without the framed crafting table");
 
         AbstractContainerMenu direct = new FramedCraftingMenu(2, player.getInventory(), ContainerLevelAccess.create(helper.getLevel(), absPos));
-        helper.assertFalse(direct.stillValid(player), "Menu is valid without the framed crafting table");
+        helper.assertTrue(!direct.stillValid(player), "Menu is valid without the framed crafting table");
         helper.succeed();
     }
 
