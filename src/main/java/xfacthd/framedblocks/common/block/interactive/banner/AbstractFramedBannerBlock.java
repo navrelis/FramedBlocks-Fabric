@@ -20,7 +20,6 @@ abstract class AbstractFramedBannerBlock extends FramedBlock
     protected AbstractFramedBannerBlock(BlockType blockType)
     {
         super(blockType, IFramedBlock.createProperties(blockType)
-                .forceSolidOn()
                 .noCollission()
                 .strength(1F)
         );
@@ -33,7 +32,7 @@ abstract class AbstractFramedBannerBlock extends FramedBlock
     public boolean canSurvive(BlockState state, LevelReader level, BlockPos pos)
     {
         Direction attachDir = getAttachDir(state);
-        return level.getBlockState(pos.relative(attachDir)).isSolid();
+        return level.getBlockState(pos.relative(attachDir)).getMaterial().isSolid();
     }
 
     @Override
@@ -54,7 +53,7 @@ abstract class AbstractFramedBannerBlock extends FramedBlock
     }
 
     @Override
-    public boolean isPossibleToRespawnInThis(BlockState state)
+    public boolean isPossibleToRespawnInThis()
     {
         return true;
     }
