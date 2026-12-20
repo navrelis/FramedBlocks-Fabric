@@ -39,12 +39,6 @@ public final class InnerCornerSkipPredicate implements SideSkipPredicate
                 case FRAMED_SLOPE -> testAgainstSlope(
                         dir, type, adjState, side
                 );
-                case FRAMED_HALF_SLOPE -> testAgainstHalfSlope(
-                        dir, type, adjState, side
-                );
-                case FRAMED_VERTICAL_HALF_SLOPE -> testAgainstVerticalHalfSlope(
-                        dir, type, adjState, side
-                );
                 case FRAMED_CORNER_SLOPE -> testAgainstCorner(
                         dir, type, adjState, side
                 );
@@ -54,12 +48,6 @@ public final class InnerCornerSkipPredicate implements SideSkipPredicate
                 );
                 case FRAMED_INNER_THREEWAY_CORNER,
                      FRAMED_INNER_PRISM_CORNER -> testAgainstInnerThreewayCorner(
-                        dir, type, adjState, side
-                );
-                case FRAMED_SLOPED_STAIRS -> testAgainstSlopedStairs(
-                        dir, type, adjState, side
-                );
-                case FRAMED_VERTICAL_SLOPED_STAIRS -> testAgainstVerticalSlopedStairs(
                         dir, type, adjState, side
                 );
                 case FRAMED_RAIL_SLOPE,
@@ -78,6 +66,18 @@ public final class InnerCornerSkipPredicate implements SideSkipPredicate
                         dir, type, adjState, side
                 );
                 case FRAMED_LARGE_INNER_PRISM_CORNER_SLOPE_PANEL_W -> testAgainstLargeInnerPrismSlopePanelCornerWall(
+                        dir, type, adjState, side
+                );
+                case FRAMED_HALF_SLOPE -> testAgainstHalfSlope(
+                        dir, type, adjState, side
+                );
+                case FRAMED_VERTICAL_HALF_SLOPE -> testAgainstVerticalHalfSlope(
+                        dir, type, adjState, side
+                );
+                case FRAMED_SLOPED_STAIRS -> testAgainstSlopedStairs(
+                        dir, type, adjState, side
+                );
+                case FRAMED_VERTICAL_SLOPED_STAIRS -> testAgainstVerticalSlopedStairs(
                         dir, type, adjState, side
                 );
                 default -> false;
@@ -106,29 +106,6 @@ public final class InnerCornerSkipPredicate implements SideSkipPredicate
         SlopeType adjType = adjState.getValue(PropertyHolder.SLOPE_TYPE);
 
         return SlopeDirs.InnerCorner.getTriDir(dir, type, side).isEqualTo(SlopeDirs.Slope.getTriDir(adjDir, adjType, side.getOpposite()));
-    }
-
-    @CullTest.TestTarget(BlockType.FRAMED_HALF_SLOPE)
-    private static boolean testAgainstHalfSlope(
-            Direction dir, CornerType type, BlockState adjState, Direction side
-    )
-    {
-        Direction adjDir = adjState.getValue(FramedProperties.FACING_HOR);
-        boolean adjTop = adjState.getValue(FramedProperties.TOP);
-        boolean adjRight = adjState.getValue(PropertyHolder.RIGHT);
-
-        return SlopeDirs.InnerCorner.getTriDir(dir, type, side).isEqualTo(SlopeDirs.HalfSlope.getTriDir(adjDir, adjTop, adjRight, side.getOpposite()));
-    }
-
-    @CullTest.TestTarget(BlockType.FRAMED_VERTICAL_HALF_SLOPE)
-    private static boolean testAgainstVerticalHalfSlope(
-            Direction dir, CornerType type, BlockState adjState, Direction side
-    )
-    {
-        Direction adjDir = adjState.getValue(FramedProperties.FACING_HOR);
-        boolean adjTop = adjState.getValue(FramedProperties.TOP);
-
-        return SlopeDirs.InnerCorner.getTriDir(dir, type, side).isEqualTo(SlopeDirs.VerticalHalfSlope.getTriDir(adjDir, adjTop, side.getOpposite()));
     }
 
     @CullTest.TestTarget(BlockType.FRAMED_CORNER_SLOPE)
@@ -168,28 +145,6 @@ public final class InnerCornerSkipPredicate implements SideSkipPredicate
         boolean adjTop = adjState.getValue(FramedProperties.TOP);
 
         return SlopeDirs.InnerCorner.getTriDir(dir, type, side).isEqualTo(SlopeDirs.InnerThreewayCorner.getTriDir(adjDir, adjTop, side.getOpposite()));
-    }
-
-    @CullTest.TestTarget(BlockType.FRAMED_SLOPED_STAIRS)
-    private static boolean testAgainstSlopedStairs(
-            Direction dir, CornerType type, BlockState adjState, Direction side
-    )
-    {
-        Direction adjDir = adjState.getValue(FramedProperties.FACING_HOR);
-        boolean adjTop = adjState.getValue(FramedProperties.TOP);
-
-        return SlopeDirs.InnerCorner.getTriDir(dir, type, side).isEqualTo(StairsDirs.SlopedStairs.getTriDir(adjDir, adjTop, side.getOpposite()));
-    }
-
-    @CullTest.TestTarget(BlockType.FRAMED_VERTICAL_SLOPED_STAIRS)
-    private static boolean testAgainstVerticalSlopedStairs(
-            Direction dir, CornerType type, BlockState adjState, Direction side
-    )
-    {
-        Direction adjDir = adjState.getValue(FramedProperties.FACING_HOR);
-        HorizontalRotation adjRot = adjState.getValue(PropertyHolder.ROTATION);
-
-        return SlopeDirs.InnerCorner.getTriDir(dir, type, side).isEqualTo(StairsDirs.VerticalSlopedStairs.getTriDir(adjDir, adjRot, side.getOpposite()));
     }
 
     @CullTest.TestTarget({
@@ -248,5 +203,50 @@ public final class InnerCornerSkipPredicate implements SideSkipPredicate
         HorizontalRotation adjRot = adjState.getValue(PropertyHolder.ROTATION);
 
         return SlopeDirs.InnerCorner.getTriDir(dir, type, side).isEqualTo(SlopePanelCornerDirs.LargeInnerPrismSlopePanelCornerWall.getFrontTriDir(adjDir, adjRot, side.getOpposite()));
+    }
+
+    @CullTest.TestTarget(BlockType.FRAMED_HALF_SLOPE)
+    private static boolean testAgainstHalfSlope(
+            Direction dir, CornerType type, BlockState adjState, Direction side
+    )
+    {
+        Direction adjDir = adjState.getValue(FramedProperties.FACING_HOR);
+        boolean adjTop = adjState.getValue(FramedProperties.TOP);
+        boolean adjRight = adjState.getValue(PropertyHolder.RIGHT);
+
+        return SlopeDirs.InnerCorner.getTriDir(dir, type, side).isEqualTo(SlopeDirs.HalfSlope.getTriDir(adjDir, adjTop, adjRight, side.getOpposite()));
+    }
+
+    @CullTest.TestTarget(BlockType.FRAMED_VERTICAL_HALF_SLOPE)
+    private static boolean testAgainstVerticalHalfSlope(
+            Direction dir, CornerType type, BlockState adjState, Direction side
+    )
+    {
+        Direction adjDir = adjState.getValue(FramedProperties.FACING_HOR);
+        boolean adjTop = adjState.getValue(FramedProperties.TOP);
+
+        return SlopeDirs.InnerCorner.getTriDir(dir, type, side).isEqualTo(SlopeDirs.VerticalHalfSlope.getTriDir(adjDir, adjTop, side.getOpposite()));
+    }
+
+    @CullTest.TestTarget(BlockType.FRAMED_SLOPED_STAIRS)
+    private static boolean testAgainstSlopedStairs(
+            Direction dir, CornerType type, BlockState adjState, Direction side
+    )
+    {
+        Direction adjDir = adjState.getValue(FramedProperties.FACING_HOR);
+        boolean adjTop = adjState.getValue(FramedProperties.TOP);
+
+        return SlopeDirs.InnerCorner.getTriDir(dir, type, side).isEqualTo(StairsDirs.SlopedStairs.getTriDir(adjDir, adjTop, side.getOpposite()));
+    }
+
+    @CullTest.TestTarget(BlockType.FRAMED_VERTICAL_SLOPED_STAIRS)
+    private static boolean testAgainstVerticalSlopedStairs(
+            Direction dir, CornerType type, BlockState adjState, Direction side
+    )
+    {
+        Direction adjDir = adjState.getValue(FramedProperties.FACING_HOR);
+        HorizontalRotation adjRot = adjState.getValue(PropertyHolder.ROTATION);
+
+        return SlopeDirs.InnerCorner.getTriDir(dir, type, side).isEqualTo(StairsDirs.VerticalSlopedStairs.getTriDir(adjDir, adjRot, side.getOpposite()));
     }
 }

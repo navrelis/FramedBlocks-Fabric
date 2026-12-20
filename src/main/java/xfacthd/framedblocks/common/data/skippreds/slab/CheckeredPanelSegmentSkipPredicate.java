@@ -57,6 +57,9 @@ public final class CheckeredPanelSegmentSkipPredicate implements SideSkipPredica
                 case FRAMED_CORNER_PILLAR -> testAgainstCornerPillar(
                         dir, second, adjState, side
                 );
+                case FRAMED_MASONRY_CORNER_SEGMENT -> testAgainstMasonryCornerSegment(
+                        dir, second, adjState, side
+                );
                 case FRAMED_STAIRS -> testAgainstStairs(
                         dir, second, adjState, side
                 );
@@ -91,9 +94,6 @@ public final class CheckeredPanelSegmentSkipPredicate implements SideSkipPredica
                         dir, second, adjState, side
                 );
                 case FRAMED_EXT_CORNER_SLOPE_PANEL_W -> testAgainstExtendedCornerSlopePanelWall(
-                        dir, second, adjState, side
-                );
-                case FRAMED_MASONRY_CORNER_SEGMENT -> testAgainstMasonryCornerSegment(
                         dir, second, adjState, side
                 );
                 case FRAMED_CHECKERED_CUBE_SEGMENT -> testAgainstCheckeredCubeSegment(
@@ -172,6 +172,17 @@ public final class CheckeredPanelSegmentSkipPredicate implements SideSkipPredica
     {
         Direction adjDir = adjState.getValue(FramedProperties.FACING_HOR);
         return SlabDirs.CheckeredPanelSegment.getCornerDir(dir, second, side).isEqualTo(PillarDirs.CornerPillar.getCornerDir(adjDir, side.getOpposite()));
+    }
+
+    @CullTest.TestTarget(BlockType.FRAMED_MASONRY_CORNER_SEGMENT)
+    private static boolean testAgainstMasonryCornerSegment(
+            Direction dir, boolean second, BlockState adjState, Direction side
+    )
+    {
+        Direction adjDir = adjState.getValue(FramedProperties.FACING_HOR);
+        boolean adjTop = adjState.getValue(FramedProperties.TOP);
+
+        return SlabDirs.CheckeredPanelSegment.getCornerDir(dir, second, side).isEqualTo(SlabDirs.MasonryCornerSegment.getCornerDir(adjDir, adjTop, side.getOpposite()));
     }
 
     @CullTest.TestTarget(BlockType.FRAMED_STAIRS)
@@ -304,17 +315,6 @@ public final class CheckeredPanelSegmentSkipPredicate implements SideSkipPredica
         HorizontalRotation adjRot = adjState.getValue(PropertyHolder.ROTATION);
 
         return SlabDirs.CheckeredPanelSegment.getCornerDir(dir, second, side).isEqualTo(SlopePanelCornerDirs.ExtendedCornerSlopePanelWall.getCornerDir(adjDir, adjRot, side.getOpposite()));
-    }
-
-    @CullTest.TestTarget(BlockType.FRAMED_MASONRY_CORNER_SEGMENT)
-    private static boolean testAgainstMasonryCornerSegment(
-            Direction dir, boolean second, BlockState adjState, Direction side
-    )
-    {
-        Direction adjDir = adjState.getValue(FramedProperties.FACING_HOR);
-        boolean adjTop = adjState.getValue(FramedProperties.TOP);
-
-        return SlabDirs.CheckeredPanelSegment.getCornerDir(dir, second, side).isEqualTo(SlabDirs.MasonryCornerSegment.getCornerDir(adjDir, adjTop, side.getOpposite()));
     }
 
     @CullTest.TestTarget(BlockType.FRAMED_CHECKERED_CUBE_SEGMENT)

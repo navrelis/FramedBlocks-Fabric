@@ -66,6 +66,9 @@ public final class ThreewayCornerPillarSkipPredicate implements SideSkipPredicat
                 case FRAMED_CORNER_PILLAR -> testAgainstCornerPillar(
                         dir, top, adjState, side
                 );
+                case FRAMED_MASONRY_CORNER_SEGMENT -> testAgainstMasonryCornerSegment(
+                        dir, top, adjState, side
+                );
                 case FRAMED_STAIRS -> testAgainstStairs(
                         dir, top, adjState, side
                 );
@@ -118,9 +121,6 @@ public final class ThreewayCornerPillarSkipPredicate implements SideSkipPredicat
                         dir, top, adjState, side
                 );
                 case FRAMED_EXT_INNER_CORNER_SLOPE_PANEL_W -> testAgainstExtendedInnerCornerSlopePanelWall(
-                        dir, top, adjState, side
-                );
-                case FRAMED_MASONRY_CORNER_SEGMENT -> testAgainstMasonryCornerSegment(
                         dir, top, adjState, side
                 );
                 case FRAMED_CHECKERED_SLAB_SEGMENT -> testAgainstCheckeredSlabSegment(
@@ -235,6 +235,18 @@ public final class ThreewayCornerPillarSkipPredicate implements SideSkipPredicat
     {
         Direction adjDir = adjState.getValue(FramedProperties.FACING_HOR);
         return PillarDirs.ThreewayCornerPillar.getCornerDir(dir, top, side).isEqualTo(PillarDirs.CornerPillar.getCornerDir(adjDir, side.getOpposite()));
+    }
+
+    @CullTest.TestTarget(BlockType.FRAMED_MASONRY_CORNER_SEGMENT)
+    private static boolean testAgainstMasonryCornerSegment(
+            Direction dir, boolean top, BlockState adjState, Direction side
+    )
+    {
+        Direction adjDir = adjState.getValue(FramedProperties.FACING_HOR);
+        boolean adjTop = adjState.getValue(FramedProperties.TOP);
+
+        return PillarDirs.ThreewayCornerPillar.getStairDir(dir, top, side).isEqualTo(SlabDirs.MasonryCornerSegment.getStairDir(adjDir, adjTop, side.getOpposite())) ||
+               PillarDirs.ThreewayCornerPillar.getCornerDir(dir, top, side).isEqualTo(SlabDirs.MasonryCornerSegment.getCornerDir(adjDir, adjTop, side.getOpposite()));
     }
 
     @CullTest.TestTarget(BlockType.FRAMED_STAIRS)
@@ -435,18 +447,6 @@ public final class ThreewayCornerPillarSkipPredicate implements SideSkipPredicat
         HorizontalRotation adjRot = adjState.getValue(PropertyHolder.ROTATION);
 
         return PillarDirs.ThreewayCornerPillar.getStairDir(dir, top, side).isEqualTo(SlopePanelCornerDirs.ExtendedInnerCornerSlopePanelWall.getStairDir(adjDir, adjRot, side.getOpposite()));
-    }
-
-    @CullTest.TestTarget(BlockType.FRAMED_MASONRY_CORNER_SEGMENT)
-    private static boolean testAgainstMasonryCornerSegment(
-            Direction dir, boolean top, BlockState adjState, Direction side
-    )
-    {
-        Direction adjDir = adjState.getValue(FramedProperties.FACING_HOR);
-        boolean adjTop = adjState.getValue(FramedProperties.TOP);
-
-        return PillarDirs.ThreewayCornerPillar.getStairDir(dir, top, side).isEqualTo(SlabDirs.MasonryCornerSegment.getStairDir(adjDir, adjTop, side.getOpposite())) ||
-               PillarDirs.ThreewayCornerPillar.getCornerDir(dir, top, side).isEqualTo(SlabDirs.MasonryCornerSegment.getCornerDir(adjDir, adjTop, side.getOpposite()));
     }
 
     @CullTest.TestTarget(BlockType.FRAMED_CHECKERED_SLAB_SEGMENT)

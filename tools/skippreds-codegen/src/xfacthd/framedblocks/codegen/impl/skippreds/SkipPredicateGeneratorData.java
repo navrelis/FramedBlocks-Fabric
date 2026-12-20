@@ -86,6 +86,65 @@ final class SkipPredicateGeneratorData
                             new TestDir("TriangleDir", "Tri", null, "elev_slope_edge_tri"),
                             new TestDir("HalfDir", "Half", null, "half_xz_hor", "half_xz_vert", "half_y")
                     ),
+            entry("FRAMED_CORNER_SLOPE_EDGE", "slopeedge")
+                    .props(
+                            Property.api("Direction", "dir", "FACING_HOR", PropType.PRIMITIVE),
+                            Property.internal("CornerType", "type", "CORNER_TYPE", PropType.CUSTOM),
+                            Property.internal("boolean", "alt", "ALT_TYPE", PropType.PRIMITIVE)
+                    )
+                    .dirs(
+                            new TestDir("QuarterTriangleDir", "Tri", null, "slope_edge_tri_xz", "slope_edge_tri_y"),
+                            new TestDir("CornerDir", "Corner", null, "corner_xz", "corner_y")
+                    ),
+            entry("FRAMED_INNER_CORNER_SLOPE_EDGE", "slopeedge")
+                    .props(
+                            Property.api("Direction", "dir", "FACING_HOR", PropType.PRIMITIVE),
+                            Property.internal("CornerType", "type", "CORNER_TYPE", PropType.CUSTOM),
+                            Property.internal("boolean", "alt", "ALT_TYPE", PropType.PRIMITIVE)
+                    )
+                    .dirs(
+                            new TestDir("QuarterTriangleDir", "Tri", null, "slope_edge_tri_xz", "slope_edge_tri_y"),
+                            new TestDir("HalfDir", "Half", null, "half_xz_hor", "half_xz_vert", "half_y"),
+                            new TestDir("TriangleDir", "Stair", null, "stair_xz", "stair_y")
+                    ),
+            entry("FRAMED_ELEVATED_CORNER_SLOPE_EDGE", "slopeedge")
+                    .props(
+                            Property.api("Direction", "dir", "FACING_HOR", PropType.PRIMITIVE),
+                            Property.internal("CornerType", "type", "CORNER_TYPE", PropType.CUSTOM)
+                    )
+                    .dirs(
+                            new TestDir("TriangleDir", "Tri", null, "elev_slope_edge_tri"),
+                            new TestDir("HalfDir", "Half", null, "half_xz_hor", "half_xz_vert", "half_y"),
+                            new TestDir("CornerDir", "Corner", null, "corner_xz", "corner_y")
+                    ),
+            entry("FRAMED_ELEVATED_INNER_CORNER_SLOPE_EDGE", "slopeedge")
+                    .props(
+                            Property.api("Direction", "dir", "FACING_HOR", PropType.PRIMITIVE),
+                            Property.internal("CornerType", "type", "CORNER_TYPE", PropType.CUSTOM)
+                    )
+                    .dirs(
+                            new TestDir("TriangleDir", "Tri", null, "elev_slope_edge_tri"),
+                            new TestDir("TriangleDir", "Stair", null, "stair_xz", "stair_y")
+                    ),
+            entry("FRAMED_THREEWAY_CORNER_SLOPE_EDGE", "slopeedge")
+                    .props(
+                            Property.api("Direction", "dir", "FACING_HOR", PropType.PRIMITIVE),
+                            Property.api("boolean", "top", "TOP", PropType.PRIMITIVE),
+                            Property.internal("boolean", "right", "RIGHT", PropType.PRIMITIVE),
+                            Property.internal("boolean", "alt", "ALT_TYPE", PropType.PRIMITIVE)
+                    )
+                    .dirs(new TestDir("QuarterTriangleDir", "Tri", null, "slope_edge_tri_xz", "slope_edge_tri_y")),
+            entry("FRAMED_INNER_THREEWAY_CORNER_SLOPE_EDGE", "slopeedge")
+                    .props(
+                            Property.api("Direction", "dir", "FACING_HOR", PropType.PRIMITIVE),
+                            Property.api("boolean", "top", "TOP", PropType.PRIMITIVE),
+                            Property.internal("boolean", "right", "RIGHT", PropType.PRIMITIVE),
+                            Property.internal("boolean", "alt", "ALT_TYPE", PropType.PRIMITIVE)
+                    )
+                    .dirs(
+                            new TestDir("QuarterTriangleDir", "Tri", null, "slope_edge_tri_xz", "slope_edge_tri_y"),
+                            new TestDir("TriangleDir", "Stair", null, "stair_xz", "stair_y")
+                    ),
             entry("FRAMED_SLOPE_EDGE_SLAB", "slopeedge")
                     .props(
                             Property.api("Direction", "dir", "FACING_HOR", PropType.PRIMITIVE),
@@ -338,6 +397,12 @@ final class SkipPredicateGeneratorData
             entry("FRAMED_HALF_PILLAR", "pillar")
                     .props(Property.vanilla("Direction", "dir", "FACING", PropType.PRIMITIVE).withEarlyExit())
                     .dirs(new TestDir("boolean", "Pillar", null, "pillar_hor", "pillar_vert")),
+            entry("FRAMED_PILLAR_SOCKET", "pillar")
+                    .props(Property.vanilla("Direction", "dir", "FACING", PropType.PRIMITIVE))
+                    .dirs(
+                            new TestDir("HalfDir", "Half", null, "half_xz_hor", "half_xz_vert", "half_y"),
+                            new TestDir("boolean", "Pillar", null, "pillar_hor", "pillar_vert")
+                    ),
             entry("FRAMED_POST", "pillar")
                     .props(Property.vanilla("Direction.Axis", "axis", "AXIS", PropType.PRIMITIVE).withEarlyExit())
                     .dirs(new TestDir("boolean", "Post", null, "post_hor", "post_vert")),
@@ -671,8 +736,44 @@ final class SkipPredicateGeneratorData
                     ),
             entry("FRAMED_GLOWING_CUBE", "cube"),
             entry("FRAMED_REDSTONE_LAMP", IGNORED_PKG),
-            entry("FRAMED_PYRAMID", "cube"),
-            entry("FRAMED_PYRAMID_SLAB", "cube"),
+            entry("FRAMED_PYRAMID", "slope")
+                    .props(
+                            Property.vanilla("Direction", "dir", "FACING", PropType.PRIMITIVE)
+                                    .withEarlyExit(),
+                            Property.internal("PillarConnection", "connection", "PILLAR_CONNECTION", PropType.CUSTOM)
+                                    .withEarlyExit()
+                    )
+                    .dirs(
+                            new TestDir("boolean", "Post", null, "post_hor", "post_vert")
+                                    .withExcludedTypes("FRAMED_PYRAMID", "FRAMED_ELEVATED_PYRAMID_SLAB", "FRAMED_UPPER_PYRAMID_SLAB"),
+                            new TestDir("boolean", "Pillar", null, "pillar_hor", "pillar_vert")
+                                    .withExcludedTypes("FRAMED_PYRAMID", "FRAMED_ELEVATED_PYRAMID_SLAB", "FRAMED_UPPER_PYRAMID_SLAB")
+                    ),
+            entry("FRAMED_PYRAMID_SLAB", "slope"),
+            entry("FRAMED_ELEVATED_PYRAMID_SLAB", "slope")
+                    .props(
+                            Property.vanilla("Direction", "dir", "FACING", PropType.PRIMITIVE),
+                            Property.internal("PillarConnection", "connection", "PILLAR_CONNECTION", PropType.CUSTOM)
+                    )
+                    .dirs(
+                            new TestDir("HalfDir", "Half", List.of("dir"), "half_xz_hor", "half_xz_vert", "half_y"),
+                            new TestDir("boolean", "Post", null, "post_hor", "post_vert")
+                                    .withExcludedTypes("FRAMED_ELEVATED_PYRAMID_SLAB", "FRAMED_PYRAMID", "FRAMED_UPPER_PYRAMID_SLAB"),
+                            new TestDir("boolean", "Pillar", null, "pillar_hor", "pillar_vert")
+                                    .withExcludedTypes("FRAMED_ELEVATED_PYRAMID_SLAB", "FRAMED_PYRAMID", "FRAMED_UPPER_PYRAMID_SLAB")
+                    ),
+            entry("FRAMED_UPPER_PYRAMID_SLAB", "slope").props(
+                            Property.vanilla("Direction", "dir", "FACING", PropType.PRIMITIVE)
+                                    .withEarlyExit(),
+                            Property.internal("PillarConnection", "connection", "PILLAR_CONNECTION", PropType.CUSTOM)
+                                    .withEarlyExit()
+                    )
+                    .dirs(
+                            new TestDir("boolean", "Post", null, "post_hor", "post_vert")
+                                    .withExcludedTypes("FRAMED_UPPER_PYRAMID_SLAB", "FRAMED_PYRAMID", "FRAMED_ELEVATED_PYRAMID_SLAB"),
+                            new TestDir("boolean", "Pillar", null, "pillar_hor", "pillar_vert")
+                                    .withExcludedTypes("FRAMED_UPPER_PYRAMID_SLAB", "FRAMED_PYRAMID", "FRAMED_ELEVATED_PYRAMID_SLAB")
+                    ),
             entry("FRAMED_TARGET", IGNORED_PKG),
             entry("FRAMED_GATE", "door")
                     .props(
@@ -752,7 +853,35 @@ final class SkipPredicateGeneratorData
                             new TestDir("DiagCornerDir", "DiagCorner", null, "checker_xz"),
                             new TestDir("CornerDir", "Corner", null, "corner_xz", "corner_y")
                     ),
-            entry("FRAMED_TUBE", "cube"),
+            entry("FRAMED_TUBE", "misc")
+                    .props(
+                            Property.vanilla("Direction.Axis", "axis", "AXIS", PropType.PRIMITIVE)
+                                    .withEarlyExit(),
+                            Property.internal("boolean", "thick", "THICK", PropType.PRIMITIVE)
+                    )
+                    .dirs(new TestDir("TubeOpening", "Opening", null, "tube_opening")),
+            entry("FRAMED_CORNER_TUBE", "misc")
+                    .props(
+                            Property.internal("CornerTubeOrientation", "orientation", "CORNER_TYPE_ORIENTATION", PropType.CUSTOM)
+                                    .withEarlyExit(),
+                            Property.internal("boolean", "thick", "THICK", PropType.PRIMITIVE)
+                    )
+                    .dirs(new TestDir("TubeOpening", "Opening", null, "tube_opening")),
+            entry("FRAMED_CHAIN", "pillar"),
+            entry("FRAMED_LANTERN", IGNORED_PKG),
+            entry("FRAMED_SOUL_LANTERN", IGNORED_PKG),
+            entry("FRAMED_LAYERED_CUBE", "misc")
+                    .props(
+                            Property.vanilla("Direction", "facing", "FACING", PropType.PRIMITIVE),
+                            Property.vanilla("int", "layers", "LAYERS", PropType.PRIMITIVE)
+                    )
+                    .dirs(
+                            new TestDir("int", "Layers", null, "layers_dir"),
+                            new TestDir("HalfDir", "Half", null, "half_xz_hor", "half_xz_vert", "half_y")
+                                    .withExcludedTypes("FRAMED_LAYERED_CUBE")
+                    ),
+            entry("FRAMED_LIGHTNING_ROD", IGNORED_PKG),
+            entry("FRAMED_PATH", IGNORED_PKG),
             entry("FRAMED_BANNER", IGNORED_PKG),
             entry("FRAMED_WALL_BANNER", IGNORED_PKG)
     );

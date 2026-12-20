@@ -46,12 +46,6 @@ public final class ElevatedSlopeEdgeSkipPredicate implements SideSkipPredicate
                 case FRAMED_ELEVATED_SLOPE_EDGE -> testAgainstElevatedSlopeEdge(
                         dir, type, adjState, side
                 );
-                case FRAMED_HALF_SLOPE -> testAgainstHalfSlope(
-                        dir, type, adjState, side
-                );
-                case FRAMED_VERTICAL_HALF_SLOPE -> testAgainstVerticalHalfSlope(
-                        dir, type, adjState, side
-                );
                 case FRAMED_SLOPE_EDGE -> testAgainstSlopeEdge(
                         dir, type, adjState, side
                 );
@@ -82,22 +76,19 @@ public final class ElevatedSlopeEdgeSkipPredicate implements SideSkipPredicate
                 case FRAMED_CORNER_PILLAR -> testAgainstCornerPillar(
                         dir, type, adjState, side
                 );
+                case FRAMED_MASONRY_CORNER_SEGMENT -> testAgainstMasonryCornerSegment(
+                        dir, type, adjState, side
+                );
                 case FRAMED_STAIRS -> testAgainstStairs(
                         dir, type, adjState, side
                 );
                 case FRAMED_HALF_STAIRS -> testAgainstHalfStairs(
                         dir, type, adjState, side
                 );
-                case FRAMED_SLOPED_STAIRS -> testAgainstSlopedStairs(
-                        dir, type, adjState, side
-                );
                 case FRAMED_VERTICAL_STAIRS -> testAgainstVerticalStairs(
                         dir, type, adjState, side
                 );
                 case FRAMED_VERTICAL_HALF_STAIRS -> testAgainstVerticalHalfStairs(
-                        dir, type, adjState, side
-                );
-                case FRAMED_VERTICAL_SLOPED_STAIRS -> testAgainstVerticalSlopedStairs(
                         dir, type, adjState, side
                 );
                 case FRAMED_HALF_BOARD -> testAgainstHalfBoard(
@@ -139,7 +130,16 @@ public final class ElevatedSlopeEdgeSkipPredicate implements SideSkipPredicate
                 case FRAMED_ELEVATED_PYRAMID_SLAB -> testAgainstElevatedPyramidSlab(
                         dir, type, adjState, side
                 );
-                case FRAMED_MASONRY_CORNER_SEGMENT -> testAgainstMasonryCornerSegment(
+                case FRAMED_HALF_SLOPE -> testAgainstHalfSlope(
+                        dir, type, adjState, side
+                );
+                case FRAMED_VERTICAL_HALF_SLOPE -> testAgainstVerticalHalfSlope(
+                        dir, type, adjState, side
+                );
+                case FRAMED_SLOPED_STAIRS -> testAgainstSlopedStairs(
+                        dir, type, adjState, side
+                );
+                case FRAMED_VERTICAL_SLOPED_STAIRS -> testAgainstVerticalSlopedStairs(
                         dir, type, adjState, side
                 );
                 case FRAMED_LAYERED_CUBE -> testAgainstLayeredCube(
@@ -161,29 +161,6 @@ public final class ElevatedSlopeEdgeSkipPredicate implements SideSkipPredicate
 
         return SlopeEdgeDirs.ElevatedSlopeEdge.getTriDir(dir, type, side).isEqualTo(SlopeEdgeDirs.ElevatedSlopeEdge.getTriDir(adjDir, adjType, side.getOpposite())) ||
                SlopeEdgeDirs.ElevatedSlopeEdge.getHalfDir(dir, type, side).isEqualTo(SlopeEdgeDirs.ElevatedSlopeEdge.getHalfDir(adjDir, adjType, side.getOpposite()));
-    }
-
-    @CullTest.TestTarget(BlockType.FRAMED_HALF_SLOPE)
-    private static boolean testAgainstHalfSlope(
-            Direction dir, SlopeType type, BlockState adjState, Direction side
-    )
-    {
-        Direction adjDir = adjState.getValue(FramedProperties.FACING_HOR);
-        boolean adjTop = adjState.getValue(FramedProperties.TOP);
-        boolean adjRight = adjState.getValue(PropertyHolder.RIGHT);
-
-        return SlopeEdgeDirs.ElevatedSlopeEdge.getHalfDir(dir, type, side).isEqualTo(SlopeDirs.HalfSlope.getHalfDir(adjDir, adjTop, adjRight, side.getOpposite()));
-    }
-
-    @CullTest.TestTarget(BlockType.FRAMED_VERTICAL_HALF_SLOPE)
-    private static boolean testAgainstVerticalHalfSlope(
-            Direction dir, SlopeType type, BlockState adjState, Direction side
-    )
-    {
-        Direction adjDir = adjState.getValue(FramedProperties.FACING_HOR);
-        boolean adjTop = adjState.getValue(FramedProperties.TOP);
-
-        return SlopeEdgeDirs.ElevatedSlopeEdge.getHalfDir(dir, type, side).isEqualTo(SlopeDirs.VerticalHalfSlope.getHalfDir(adjDir, adjTop, side.getOpposite()));
     }
 
     @CullTest.TestTarget(BlockType.FRAMED_SLOPE_EDGE)
@@ -295,6 +272,17 @@ public final class ElevatedSlopeEdgeSkipPredicate implements SideSkipPredicate
         return SlopeEdgeDirs.ElevatedSlopeEdge.getHalfDir(dir, type, side).isEqualTo(PillarDirs.CornerPillar.getHalfDir(adjDir, side.getOpposite()));
     }
 
+    @CullTest.TestTarget(BlockType.FRAMED_MASONRY_CORNER_SEGMENT)
+    private static boolean testAgainstMasonryCornerSegment(
+            Direction dir, SlopeType type, BlockState adjState, Direction side
+    )
+    {
+        Direction adjDir = adjState.getValue(FramedProperties.FACING_HOR);
+        boolean adjTop = adjState.getValue(FramedProperties.TOP);
+
+        return SlopeEdgeDirs.ElevatedSlopeEdge.getHalfDir(dir, type, side).isEqualTo(SlabDirs.MasonryCornerSegment.getHalfDir(adjDir, adjTop, side.getOpposite()));
+    }
+
     @CullTest.TestTarget(BlockType.FRAMED_STAIRS)
     private static boolean testAgainstStairs(
             Direction dir, SlopeType type, BlockState adjState, Direction side
@@ -319,17 +307,6 @@ public final class ElevatedSlopeEdgeSkipPredicate implements SideSkipPredicate
         return SlopeEdgeDirs.ElevatedSlopeEdge.getHalfDir(dir, type, side).isEqualTo(StairsDirs.HalfStairs.getHalfDir(adjDir, adjTop, adjRight, side.getOpposite()));
     }
 
-    @CullTest.TestTarget(BlockType.FRAMED_SLOPED_STAIRS)
-    private static boolean testAgainstSlopedStairs(
-            Direction dir, SlopeType type, BlockState adjState, Direction side
-    )
-    {
-        Direction adjDir = adjState.getValue(FramedProperties.FACING_HOR);
-        boolean adjTop = adjState.getValue(FramedProperties.TOP);
-
-        return SlopeEdgeDirs.ElevatedSlopeEdge.getHalfDir(dir, type, side).isEqualTo(StairsDirs.SlopedStairs.getHalfDir(adjDir, adjTop, side.getOpposite()));
-    }
-
     @CullTest.TestTarget(BlockType.FRAMED_VERTICAL_STAIRS)
     private static boolean testAgainstVerticalStairs(
             Direction dir, SlopeType type, BlockState adjState, Direction side
@@ -350,17 +327,6 @@ public final class ElevatedSlopeEdgeSkipPredicate implements SideSkipPredicate
         boolean adjTop = adjState.getValue(FramedProperties.TOP);
 
         return SlopeEdgeDirs.ElevatedSlopeEdge.getHalfDir(dir, type, side).isEqualTo(StairsDirs.VerticalHalfStairs.getHalfDir(adjDir, adjTop, side.getOpposite()));
-    }
-
-    @CullTest.TestTarget(BlockType.FRAMED_VERTICAL_SLOPED_STAIRS)
-    private static boolean testAgainstVerticalSlopedStairs(
-            Direction dir, SlopeType type, BlockState adjState, Direction side
-    )
-    {
-        Direction adjDir = adjState.getValue(FramedProperties.FACING_HOR);
-        HorizontalRotation adjRot = adjState.getValue(PropertyHolder.ROTATION);
-
-        return SlopeEdgeDirs.ElevatedSlopeEdge.getHalfDir(dir, type, side).isEqualTo(StairsDirs.VerticalSlopedStairs.getHalfDir(adjDir, adjRot, side.getOpposite()));
     }
 
     @CullTest.TestTarget(BlockType.FRAMED_HALF_BOARD)
@@ -500,15 +466,49 @@ public final class ElevatedSlopeEdgeSkipPredicate implements SideSkipPredicate
         return SlopeEdgeDirs.ElevatedSlopeEdge.getHalfDir(dir, type, side).isEqualTo(SlopeDirs.ElevatedPyramidSlab.getHalfDir(adjDir, side.getOpposite()));
     }
 
-    @CullTest.TestTarget(BlockType.FRAMED_MASONRY_CORNER_SEGMENT)
-    private static boolean testAgainstMasonryCornerSegment(
+    @CullTest.TestTarget(BlockType.FRAMED_HALF_SLOPE)
+    private static boolean testAgainstHalfSlope(
+            Direction dir, SlopeType type, BlockState adjState, Direction side
+    )
+    {
+        Direction adjDir = adjState.getValue(FramedProperties.FACING_HOR);
+        boolean adjTop = adjState.getValue(FramedProperties.TOP);
+        boolean adjRight = adjState.getValue(PropertyHolder.RIGHT);
+
+        return SlopeEdgeDirs.ElevatedSlopeEdge.getHalfDir(dir, type, side).isEqualTo(SlopeDirs.HalfSlope.getHalfDir(adjDir, adjTop, adjRight, side.getOpposite()));
+    }
+
+    @CullTest.TestTarget(BlockType.FRAMED_VERTICAL_HALF_SLOPE)
+    private static boolean testAgainstVerticalHalfSlope(
             Direction dir, SlopeType type, BlockState adjState, Direction side
     )
     {
         Direction adjDir = adjState.getValue(FramedProperties.FACING_HOR);
         boolean adjTop = adjState.getValue(FramedProperties.TOP);
 
-        return SlopeEdgeDirs.ElevatedSlopeEdge.getHalfDir(dir, type, side).isEqualTo(SlabDirs.MasonryCornerSegment.getHalfDir(adjDir, adjTop, side.getOpposite()));
+        return SlopeEdgeDirs.ElevatedSlopeEdge.getHalfDir(dir, type, side).isEqualTo(SlopeDirs.VerticalHalfSlope.getHalfDir(adjDir, adjTop, side.getOpposite()));
+    }
+
+    @CullTest.TestTarget(BlockType.FRAMED_SLOPED_STAIRS)
+    private static boolean testAgainstSlopedStairs(
+            Direction dir, SlopeType type, BlockState adjState, Direction side
+    )
+    {
+        Direction adjDir = adjState.getValue(FramedProperties.FACING_HOR);
+        boolean adjTop = adjState.getValue(FramedProperties.TOP);
+
+        return SlopeEdgeDirs.ElevatedSlopeEdge.getHalfDir(dir, type, side).isEqualTo(StairsDirs.SlopedStairs.getHalfDir(adjDir, adjTop, side.getOpposite()));
+    }
+
+    @CullTest.TestTarget(BlockType.FRAMED_VERTICAL_SLOPED_STAIRS)
+    private static boolean testAgainstVerticalSlopedStairs(
+            Direction dir, SlopeType type, BlockState adjState, Direction side
+    )
+    {
+        Direction adjDir = adjState.getValue(FramedProperties.FACING_HOR);
+        HorizontalRotation adjRot = adjState.getValue(PropertyHolder.ROTATION);
+
+        return SlopeEdgeDirs.ElevatedSlopeEdge.getHalfDir(dir, type, side).isEqualTo(StairsDirs.VerticalSlopedStairs.getHalfDir(adjDir, adjRot, side.getOpposite()));
     }
 
     @CullTest.TestTarget(BlockType.FRAMED_LAYERED_CUBE)

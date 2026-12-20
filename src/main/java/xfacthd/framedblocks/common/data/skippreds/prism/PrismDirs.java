@@ -29,7 +29,7 @@ public final class PrismDirs
         private Prism() { }
     }
 
-    public static final class ElevatedInnerPrism
+    public static final class InnerPrism
     {
         public static boolean testEarlyExit(DirectionAxis dirAxis, Direction side)
         {
@@ -47,7 +47,7 @@ public final class PrismDirs
             return HalfDir.NULL;
         }
 
-        private ElevatedInnerPrism() { }
+        private InnerPrism() { }
     }
 
     public static final class SlopedPrism
@@ -71,7 +71,7 @@ public final class PrismDirs
         private SlopedPrism() { }
     }
 
-    public static final class ElevatedInnerSlopedPrism
+    public static final class InnerSlopedPrism
     {
         public static boolean testEarlyExit(CompoundDirection cmpDir, Direction side)
         {
@@ -89,6 +89,6 @@ public final class PrismDirs
             return HalfDir.NULL;
         }
 
-        private ElevatedInnerSlopedPrism() { }
+        private InnerSlopedPrism() { }
     }
 }

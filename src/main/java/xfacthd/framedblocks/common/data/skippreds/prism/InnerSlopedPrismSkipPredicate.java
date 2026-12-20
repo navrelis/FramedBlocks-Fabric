@@ -16,13 +16,13 @@ import xfacthd.framedblocks.common.data.skippreds.CullTest;
  This class is machine-generated, any manual changes to this class will be overwritten.
  */
 @CullTest(BlockType.FRAMED_INNER_SLOPED_PRISM)
-public final class ElevatedInnerSlopedPrismSkipPredicate implements SideSkipPredicate
+public final class InnerSlopedPrismSkipPredicate implements SideSkipPredicate
 {
     @Override
     public boolean test(BlockGetter level, BlockPos pos, BlockState state, BlockState adjState, Direction side)
     {
         CompoundDirection cmpDir = state.getValue(PropertyHolder.FACING_DIR);
-        if (PrismDirs.ElevatedInnerSlopedPrism.testEarlyExit(cmpDir, side))
+        if (PrismDirs.InnerSlopedPrism.testEarlyExit(cmpDir, side))
         {
             return false;
         }
@@ -31,10 +31,10 @@ public final class ElevatedInnerSlopedPrismSkipPredicate implements SideSkipPred
         {
             return switch (blockType)
             {
-                case FRAMED_INNER_SLOPED_PRISM -> testAgainstElevatedInnerSlopedPrism(
+                case FRAMED_INNER_SLOPED_PRISM -> testAgainstInnerSlopedPrism(
                         cmpDir, adjState, side
                 );
-                case FRAMED_INNER_PRISM -> testAgainstElevatedInnerPrism(
+                case FRAMED_INNER_PRISM -> testAgainstInnerPrism(
                         cmpDir, adjState, side
                 );
                 default -> false;
@@ -44,20 +44,20 @@ public final class ElevatedInnerSlopedPrismSkipPredicate implements SideSkipPred
     }
 
     @CullTest.TestTarget(BlockType.FRAMED_INNER_SLOPED_PRISM)
-    private static boolean testAgainstElevatedInnerSlopedPrism(
+    private static boolean testAgainstInnerSlopedPrism(
             CompoundDirection cmpDir, BlockState adjState, Direction side
     )
     {
         CompoundDirection adjCmpDir = adjState.getValue(PropertyHolder.FACING_DIR);
-        return PrismDirs.ElevatedInnerSlopedPrism.getTriDir(cmpDir, side).isEqualTo(PrismDirs.ElevatedInnerSlopedPrism.getTriDir(adjCmpDir, side.getOpposite()));
+        return PrismDirs.InnerSlopedPrism.getTriDir(cmpDir, side).isEqualTo(PrismDirs.InnerSlopedPrism.getTriDir(adjCmpDir, side.getOpposite()));
     }
 
     @CullTest.TestTarget(BlockType.FRAMED_INNER_PRISM)
-    private static boolean testAgainstElevatedInnerPrism(
+    private static boolean testAgainstInnerPrism(
             CompoundDirection cmpDir, BlockState adjState, Direction side
     )
     {
         DirectionAxis adjDirAxis = adjState.getValue(PropertyHolder.FACING_AXIS);
-        return PrismDirs.ElevatedInnerSlopedPrism.getTriDir(cmpDir, side).isEqualTo(PrismDirs.ElevatedInnerPrism.getTriDir(adjDirAxis, side.getOpposite()));
+        return PrismDirs.InnerSlopedPrism.getTriDir(cmpDir, side).isEqualTo(PrismDirs.InnerPrism.getTriDir(adjDirAxis, side.getOpposite()));
     }
 }

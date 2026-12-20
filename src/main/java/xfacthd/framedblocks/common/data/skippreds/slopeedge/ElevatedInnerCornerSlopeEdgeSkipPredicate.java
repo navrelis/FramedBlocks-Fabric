@@ -55,6 +55,9 @@ public final class ElevatedInnerCornerSlopeEdgeSkipPredicate implements SideSkip
                 case FRAMED_INNER_THREEWAY_CORNER_SLOPE_EDGE -> testAgainstInnerThreewayCornerSlopeEdge(
                         dir, type, adjState, side
                 );
+                case FRAMED_MASONRY_CORNER_SEGMENT -> testAgainstMasonryCornerSegment(
+                        dir, type, adjState, side
+                );
                 case FRAMED_STAIRS -> testAgainstStairs(
                         dir, type, adjState, side
                 );
@@ -89,9 +92,6 @@ public final class ElevatedInnerCornerSlopeEdgeSkipPredicate implements SideSkip
                         dir, type, adjState, side
                 );
                 case FRAMED_EXT_INNER_CORNER_SLOPE_PANEL_W -> testAgainstExtendedInnerCornerSlopePanelWall(
-                        dir, type, adjState, side
-                );
-                case FRAMED_MASONRY_CORNER_SEGMENT -> testAgainstMasonryCornerSegment(
                         dir, type, adjState, side
                 );
                 default -> false;
@@ -157,6 +157,17 @@ public final class ElevatedInnerCornerSlopeEdgeSkipPredicate implements SideSkip
         boolean adjAlt = adjState.getValue(PropertyHolder.ALT_TYPE);
 
         return SlopeEdgeDirs.ElevatedInnerCornerSlopeEdge.getStairDir(dir, type, side).isEqualTo(SlopeEdgeDirs.InnerThreewayCornerSlopeEdge.getStairDir(adjDir, adjTop, adjRight, adjAlt, side.getOpposite()));
+    }
+
+    @CullTest.TestTarget(BlockType.FRAMED_MASONRY_CORNER_SEGMENT)
+    private static boolean testAgainstMasonryCornerSegment(
+            Direction dir, CornerType type, BlockState adjState, Direction side
+    )
+    {
+        Direction adjDir = adjState.getValue(FramedProperties.FACING_HOR);
+        boolean adjTop = adjState.getValue(FramedProperties.TOP);
+
+        return SlopeEdgeDirs.ElevatedInnerCornerSlopeEdge.getStairDir(dir, type, side).isEqualTo(SlabDirs.MasonryCornerSegment.getStairDir(adjDir, adjTop, side.getOpposite()));
     }
 
     @CullTest.TestTarget(BlockType.FRAMED_STAIRS)
@@ -289,16 +300,5 @@ public final class ElevatedInnerCornerSlopeEdgeSkipPredicate implements SideSkip
         HorizontalRotation adjRot = adjState.getValue(PropertyHolder.ROTATION);
 
         return SlopeEdgeDirs.ElevatedInnerCornerSlopeEdge.getStairDir(dir, type, side).isEqualTo(SlopePanelCornerDirs.ExtendedInnerCornerSlopePanelWall.getStairDir(adjDir, adjRot, side.getOpposite()));
-    }
-
-    @CullTest.TestTarget(BlockType.FRAMED_MASONRY_CORNER_SEGMENT)
-    private static boolean testAgainstMasonryCornerSegment(
-            Direction dir, CornerType type, BlockState adjState, Direction side
-    )
-    {
-        Direction adjDir = adjState.getValue(FramedProperties.FACING_HOR);
-        boolean adjTop = adjState.getValue(FramedProperties.TOP);
-
-        return SlopeEdgeDirs.ElevatedInnerCornerSlopeEdge.getStairDir(dir, type, side).isEqualTo(SlabDirs.MasonryCornerSegment.getStairDir(adjDir, adjTop, side.getOpposite()));
     }
 }
