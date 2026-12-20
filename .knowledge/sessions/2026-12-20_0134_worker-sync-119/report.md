@@ -8,3 +8,5 @@
 - Merge 246785be8 (5e385fbd1); adaptations 09db47d2b + gametest assertFalse fix. BlockType list identical to 1.20.1 (TANK, HOPPER, STACKED_CORNER_SLOPE_EDGE still missing there); no 1.19.4-only exceptions.
 - Gate: assemble + quickTest GAMETEST PASS 961/961, CLIENT PASS (Indigo and -Pcompat_runtime=sodium); runServer Done (10.091s) fresh, Done (4.844s) with those configs, 0 exceptions; skip predicate generator zero-diff.
 - Unverified: visual look of the new blocks in game.
+## 1.19.3 (branch sync/1.19.3): in progress
+- Merged 3b31ef4e4 without conflicts; first compile fixes committed; compile check running (bzhfq8acu), unverified.
