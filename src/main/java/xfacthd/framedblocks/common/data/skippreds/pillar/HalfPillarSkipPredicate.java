@@ -8,25 +8,55 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import xfacthd.framedblocks.api.block.FramedProperties;
 import xfacthd.framedblocks.api.block.IFramedBlock;
 import xfacthd.framedblocks.api.predicate.cull.SideSkipPredicate;
-import xfacthd.framedblocks.api.util.Utils;
 import xfacthd.framedblocks.common.data.BlockType;
+import xfacthd.framedblocks.common.data.PropertyHolder;
+import xfacthd.framedblocks.common.data.property.PillarConnection;
 import xfacthd.framedblocks.common.data.skippreds.CullTest;
+import xfacthd.framedblocks.common.data.skippreds.slope.SlopeDirs;
 
+/**
+ This class is machine-generated, any manual changes to this class will be overwritten.
+ */
 @CullTest(BlockType.FRAMED_HALF_PILLAR)
 public final class HalfPillarSkipPredicate implements SideSkipPredicate
 {
     @Override
     public boolean test(BlockGetter level, BlockPos pos, BlockState state, BlockState adjState, Direction side)
     {
-        Direction face = state.getValue(BlockStateProperties.FACING);
-        if (side == face && adjState.getBlock() instanceof IFramedBlock block && block.getBlockType() instanceof BlockType type)
+        Direction dir = state.getValue(BlockStateProperties.FACING);
+        if (PillarDirs.HalfPillar.testEarlyExit(dir, side))
         {
-            return switch (type)
+            return false;
+        }
+
+        if (adjState.getBlock() instanceof IFramedBlock block && block.getBlockType() instanceof BlockType blockType)
+        {
+            return switch (blockType)
             {
-                case FRAMED_HALF_PILLAR -> testAgainstHalfPillar(adjState, side);
-                case FRAMED_PILLAR -> testAgainstPillar(adjState, side);
-                case FRAMED_WALL -> testAgainstWall(adjState, side);
-                case FRAMED_THICK_LATTICE -> testAgainstThickLattice(adjState, side);
+                case FRAMED_HALF_PILLAR -> testAgainstHalfPillar(
+                        dir, adjState, side
+                );
+                case FRAMED_WALL -> testAgainstWall(
+                        dir, adjState, side
+                );
+                case FRAMED_THICK_LATTICE -> testAgainstThickLattice(
+                        dir, adjState, side
+                );
+                case FRAMED_PILLAR -> testAgainstPillar(
+                        dir, adjState, side
+                );
+                case FRAMED_PILLAR_SOCKET -> testAgainstPillarSocket(
+                        dir, adjState, side
+                );
+                case FRAMED_PYRAMID -> testAgainstPyramid(
+                        dir, adjState, side
+                );
+                case FRAMED_ELEVATED_PYRAMID_SLAB -> testAgainstElevatedPyramidSlab(
+                        dir, adjState, side
+                );
+                case FRAMED_UPPER_PYRAMID_SLAB -> testAgainstUpperPyramidSlab(
+                        dir, adjState, side
+                );
                 default -> false;
             };
         }
@@ -34,31 +64,83 @@ public final class HalfPillarSkipPredicate implements SideSkipPredicate
     }
 
     @CullTest.TestTarget(BlockType.FRAMED_HALF_PILLAR)
-    private static boolean testAgainstHalfPillar(BlockState adjState, Direction side)
+    private static boolean testAgainstHalfPillar(
+            Direction dir, BlockState adjState, Direction side
+    )
     {
-        return adjState.getValue(BlockStateProperties.FACING) == side.getOpposite();
-    }
-
-    @CullTest.TestTarget(BlockType.FRAMED_PILLAR)
-    private static boolean testAgainstPillar(BlockState adjState, Direction side)
-    {
-        return adjState.getValue(BlockStateProperties.AXIS) == side.getAxis();
+        Direction adjDir = adjState.getValue(BlockStateProperties.FACING);
+        return (PillarDirs.HalfPillar.isPillarDir(dir, side) && PillarDirs.HalfPillar.isPillarDir(adjDir, side.getOpposite()));
     }
 
     @CullTest.TestTarget(BlockType.FRAMED_WALL)
-    private static boolean testAgainstWall(BlockState adjState, Direction side)
+    private static boolean testAgainstWall(
+            Direction dir, BlockState adjState, Direction side
+    )
     {
-        return Utils.isY(side) && adjState.getValue(BlockStateProperties.UP);
+        boolean adjUp = adjState.getValue(BlockStateProperties.UP);
+        return (PillarDirs.HalfPillar.isPillarDir(dir, side) && PillarDirs.Wall.isPillarDir(adjUp, side.getOpposite()));
     }
 
     @CullTest.TestTarget(BlockType.FRAMED_THICK_LATTICE)
-    private static boolean testAgainstThickLattice(BlockState adjState, Direction side)
+    private static boolean testAgainstThickLattice(
+            Direction dir, BlockState adjState, Direction side
+    )
     {
-        return switch (side.getAxis())
-        {
-            case X -> adjState.getValue(FramedProperties.X_AXIS);
-            case Y -> adjState.getValue(FramedProperties.Y_AXIS);
-            case Z -> adjState.getValue(FramedProperties.Z_AXIS);
-        };
+        boolean adjXAxis = adjState.getValue(FramedProperties.X_AXIS);
+        boolean adjYAxis = adjState.getValue(FramedProperties.Y_AXIS);
+        boolean adjZAxis = adjState.getValue(FramedProperties.Z_AXIS);
+
+        return (PillarDirs.HalfPillar.isPillarDir(dir, side) && PillarDirs.ThickLattice.isPillarDir(adjXAxis, adjYAxis, adjZAxis, side.getOpposite()));
+    }
+
+    @CullTest.TestTarget(BlockType.FRAMED_PILLAR)
+    private static boolean testAgainstPillar(
+            Direction dir, BlockState adjState, Direction side
+    )
+    {
+        Direction.Axis adjAxis = adjState.getValue(BlockStateProperties.AXIS);
+        return (PillarDirs.HalfPillar.isPillarDir(dir, side) && PillarDirs.Pillar.isPillarDir(adjAxis, side.getOpposite()));
+    }
+
+    @CullTest.TestTarget(BlockType.FRAMED_PILLAR_SOCKET)
+    private static boolean testAgainstPillarSocket(
+            Direction dir, BlockState adjState, Direction side
+    )
+    {
+        Direction adjDir = adjState.getValue(BlockStateProperties.FACING);
+        return (PillarDirs.HalfPillar.isPillarDir(dir, side) && PillarDirs.PillarSocket.isPillarDir(adjDir, side.getOpposite()));
+    }
+
+    @CullTest.TestTarget(BlockType.FRAMED_PYRAMID)
+    private static boolean testAgainstPyramid(
+            Direction dir, BlockState adjState, Direction side
+    )
+    {
+        Direction adjDir = adjState.getValue(BlockStateProperties.FACING);
+        PillarConnection adjConnection = adjState.getValue(PropertyHolder.PILLAR_CONNECTION);
+
+        return (PillarDirs.HalfPillar.isPillarDir(dir, side) && SlopeDirs.Pyramid.isPillarDir(adjDir, adjConnection, side.getOpposite()));
+    }
+
+    @CullTest.TestTarget(BlockType.FRAMED_ELEVATED_PYRAMID_SLAB)
+    private static boolean testAgainstElevatedPyramidSlab(
+            Direction dir, BlockState adjState, Direction side
+    )
+    {
+        Direction adjDir = adjState.getValue(BlockStateProperties.FACING);
+        PillarConnection adjConnection = adjState.getValue(PropertyHolder.PILLAR_CONNECTION);
+
+        return (PillarDirs.HalfPillar.isPillarDir(dir, side) && SlopeDirs.ElevatedPyramidSlab.isPillarDir(adjDir, adjConnection, side.getOpposite()));
+    }
+
+    @CullTest.TestTarget(BlockType.FRAMED_UPPER_PYRAMID_SLAB)
+    private static boolean testAgainstUpperPyramidSlab(
+            Direction dir, BlockState adjState, Direction side
+    )
+    {
+        Direction adjDir = adjState.getValue(BlockStateProperties.FACING);
+        PillarConnection adjConnection = adjState.getValue(PropertyHolder.PILLAR_CONNECTION);
+
+        return (PillarDirs.HalfPillar.isPillarDir(dir, side) && SlopeDirs.UpperPyramidSlab.isPillarDir(adjDir, adjConnection, side.getOpposite()));
     }
 }

@@ -192,8 +192,8 @@ public class PoweredFramingSawBlockEntity extends BlockEntity
     {
         if (slot == FramingSawMenu.SLOT_INPUT)
         {
-            // The cache is only available after onLoad() ran, external access may happen before that
-            return cache != null && cache.getMaterialValue(stack.getItem()) > 0;
+            // Not cached, onLoad() only runs on the next level tick and items may be inserted before that
+            return FramingSawRecipeCache.get(level.isClientSide()).getMaterialValue(stack.getItem()) > 0;
         }
         else if (slot < FramingSawMenu.SLOT_RESULT)
         {

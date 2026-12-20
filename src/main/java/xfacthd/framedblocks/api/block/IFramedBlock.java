@@ -84,6 +84,12 @@ public interface IFramedBlock extends EntityBlock, FabricBlock
         return ((IFramedBlock) state.getBlock()).isSuffocating(state, level, pos);
     }
 
+    /** The state rendered by the item model of blocks whose model is built from a Geometry */
+    default BlockState getItemModelSource()
+    {
+        return null;
+    }
+
     default BlockItem createBlockItem()
     {
         return new BlockItem((Block) this, new Item.Properties());
