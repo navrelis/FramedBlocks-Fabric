@@ -25,3 +25,41 @@ BlockType 264 of 267 (was 237). mod_version 1.1.6+mc1.20.1, jar range stays "1.2
 - Test changes: TestUtils picks another hit for ray based double blocks; light/beacon exclusions as on 1.21.1; self test honours noSelfTest.
 
 No background tasks running.
+
+## Stopped at the limit (2026-12-20T00:33:20.160Z)
+
+Reason: soft | branch claude/friendly-hawking-6a4fe6 | context 313,352 tokens
+
+**Git status**
+
+clean
+
+**Last commits**
+
+```
+5e385fbd1 s1201 report
+c759259ae Fix two Framing Saw crashes from 1.21.1 (stale powered saw tooltip status, recipe cache before onLoad)
+ec3708104 Self test: respect CullTest noSelfTest
+4b339a487 Regenerate skip predicates with the 1.21.1 generator data
+0afbb2c31 Tests: ray based double blocks, lantern light, beacon exclusions; lazy lantern chain model
+```
+
+**Diff stat**
+
+no changes
+
+**Progress**
+
+6/6, about 1 calls left
+
+### Done
+
+The task is finished: 264 of 267 types, 1.1.6+mc1.20.1, gate evidence above; hash 5e385fbd1 already sent to the lead.
+
+### Left
+
+FRAMED_TANK, FRAMED_HOPPER, FRAMED_STACKED_CORNER_SLOPE_EDGE (reasons above). Sodium quickTest and runServer not rerun after the saw fix c759259ae. Open points above.
+
+### State of the files
+
+All committed; no background tasks, no running server.
