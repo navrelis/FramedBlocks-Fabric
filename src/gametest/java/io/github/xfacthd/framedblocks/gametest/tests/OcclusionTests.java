@@ -66,6 +66,14 @@ public class OcclusionTests
     }
 
     @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
+    @TestedType(type = BlockType.FRAMED_GLOWING_CUBE)
+    public void test_GlowingCube(GameTestHelper helper)
+    {
+        BlockState state = FBContent.BLOCK_FRAMED_GLOWING_CUBE.value().defaultBlockState();
+        TestUtils.testBlockOccludesLightBelow(helper, state);
+    }
+
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_SLOPE)
     public void testTop_Slope_Bottom(GameTestHelper helper)
     {

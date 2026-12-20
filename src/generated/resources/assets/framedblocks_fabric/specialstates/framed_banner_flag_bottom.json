@@ -13,5 +13,6 @@
     "facing=west": {
       "model": "framedblocks_fabric:block/framed_cube"
     }
-  }
+  },
+  "wrapper_key": "framedblocks_fabric:framed_banner_flag_bottom"
 }

@@ -561,8 +561,8 @@ public final class FBClient implements ClientModInitializer
         WrapHelper.wrap(FBContent.BLOCK_FRAMED_LIGHTNING_ROD, FramedLightningRodGeometry::new, WrapHelper.IGNORE_WATERLOGGED);
         WrapHelper.wrap(FBContent.BLOCK_FRAMED_PATH, FramedPathGeometry::new, WrapHelper.IGNORE_SOLID);
 
-        WrapHelper.wrapStandalone(FramedBannerRenderer.TOP_KEY, ctx -> new FramedBannerFlagGeometry(ctx, true), FramedBannerFlagModel::new, WrapHelper.IGNORE_WATERLOGGED);
-        WrapHelper.wrapStandalone(FramedBannerRenderer.BOTTOM_KEY, ctx -> new FramedBannerFlagGeometry(ctx, false), FramedBannerFlagModel::new, WrapHelper.IGNORE_WATERLOGGED);
+        WrapHelper.wrapStandalone(FramedBannerRenderer.TOP_KEY, ctx -> new FramedBannerFlagGeometry(ctx, true), FramedBannerFlagModel::new, WrapHelper.IGNORE_ALWAYS);
+        WrapHelper.wrapStandalone(FramedBannerRenderer.BOTTOM_KEY, ctx -> new FramedBannerFlagGeometry(ctx, false), FramedBannerFlagModel::new, WrapHelper.IGNORE_ALWAYS);
         WrapHelper.wrapStandalone(FramedChestRenderer.WRAPPER_KEY, FramedChestLidGeometry::new, FramedChestLidModel::new, WrapHelper.IGNORE_WATERLOGGED);
     }
 
