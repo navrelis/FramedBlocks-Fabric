@@ -325,6 +325,7 @@ public final class FBClient implements ClientModInitializer
         wrapGeometry(FBContent.BLOCK_FRAMED_ELEVATED_INNER_CORNER_SLOPE_EDGE, registry, FramedElevatedInnerCornerSlopeEdgeGeometry::new, ClientUtils.IGNORE_DEFAULT);
         replaceDoubleBlockModels(FBContent.BLOCK_FRAMED_ELEVATED_DOUBLE_CORNER_SLOPE_EDGE, registry, ((IFramedBlock) FBContent.BLOCK_FRAMED_ELEVATED_DOUBLE_CORNER_SLOPE_EDGE.get()).getItemModelSource(), ClientUtils.IGNORE_SOLID);
         replaceDoubleBlockModels(FBContent.BLOCK_FRAMED_ELEVATED_DOUBLE_INNER_CORNER_SLOPE_EDGE, registry, ((IFramedBlock) FBContent.BLOCK_FRAMED_ELEVATED_DOUBLE_INNER_CORNER_SLOPE_EDGE.get()).getItemModelSource(), ClientUtils.IGNORE_SOLID);
+        replaceDoubleBlockModels(FBContent.BLOCK_FRAMED_STACKED_CORNER_SLOPE_EDGE, registry, ((IFramedBlock) FBContent.BLOCK_FRAMED_STACKED_CORNER_SLOPE_EDGE.get()).getItemModelSource(), ClientUtils.IGNORE_DEFAULT);
         replaceDoubleBlockModels(FBContent.BLOCK_FRAMED_STACKED_INNER_CORNER_SLOPE_EDGE, registry, ((IFramedBlock) FBContent.BLOCK_FRAMED_STACKED_INNER_CORNER_SLOPE_EDGE.get()).getItemModelSource(), ClientUtils.IGNORE_DEFAULT);
         wrapGeometry(FBContent.BLOCK_FRAMED_THREEWAY_CORNER_SLOPE_EDGE, registry, FramedThreewayCornerSlopeEdgeGeometry::new, ClientUtils.IGNORE_WATERLOGGED);
         wrapGeometry(FBContent.BLOCK_FRAMED_INNER_THREEWAY_CORNER_SLOPE_EDGE, registry, FramedInnerThreewayCornerSlopeEdgeGeometry::new, ClientUtils.IGNORE_WATERLOGGED);
