@@ -18,6 +18,7 @@ import xfacthd.framedblocks.common.block.slope.FramedConnectingPyramidBlock;
 import xfacthd.framedblocks.common.block.pillar.FramedSplitPillarSocketBlock;
 import xfacthd.framedblocks.common.block.pillar.FramedPillarSocketBlock;
 import xfacthd.framedblocks.common.block.slopeedge.FramedThreewayCornerSlopeEdgeBlock;
+import xfacthd.framedblocks.common.block.slopeedge.FramedStackedCornerSlopeEdgeBlock;
 import xfacthd.framedblocks.common.block.slopeedge.FramedStackedInnerCornerSlopeEdgeBlock;
 import xfacthd.framedblocks.common.block.slopeedge.FramedElevatedCornerSlopeEdgeBlock;
 import xfacthd.framedblocks.common.block.slopeedge.FramedCornerSlopeEdgeBlock;
@@ -134,6 +135,7 @@ public final class FBContent
     public static final RegistryObject<Block> BLOCK_FRAMED_ELEVATED_INNER_CORNER_SLOPE_EDGE = registerBlock(FramedElevatedCornerSlopeEdgeBlock::new, BlockType.FRAMED_ELEVATED_INNER_CORNER_SLOPE_EDGE);
     public static final RegistryObject<Block> BLOCK_FRAMED_ELEVATED_DOUBLE_CORNER_SLOPE_EDGE = registerBlock(FramedElevatedDoubleCornerSlopeEdgeBlock::new, BlockType.FRAMED_ELEV_DOUBLE_CORNER_SLOPE_EDGE);
     public static final RegistryObject<Block> BLOCK_FRAMED_ELEVATED_DOUBLE_INNER_CORNER_SLOPE_EDGE = registerBlock(FramedElevatedDoubleInnerCornerSlopeEdgeBlock::new, BlockType.FRAMED_ELEV_DOUBLE_INNER_CORNER_SLOPE_EDGE);
+    public static final RegistryObject<Block> BLOCK_FRAMED_STACKED_CORNER_SLOPE_EDGE = registerBlock(FramedStackedCornerSlopeEdgeBlock::new, BlockType.FRAMED_STACKED_CORNER_SLOPE_EDGE);
     public static final RegistryObject<Block> BLOCK_FRAMED_STACKED_INNER_CORNER_SLOPE_EDGE = registerBlock(FramedStackedInnerCornerSlopeEdgeBlock::new, BlockType.FRAMED_STACKED_INNER_CORNER_SLOPE_EDGE);
     public static final RegistryObject<Block> BLOCK_FRAMED_THREEWAY_CORNER_SLOPE_EDGE = registerBlock(FramedThreewayCornerSlopeEdgeBlock::new, BlockType.FRAMED_THREEWAY_CORNER_SLOPE_EDGE);
     public static final RegistryObject<Block> BLOCK_FRAMED_INNER_THREEWAY_CORNER_SLOPE_EDGE = registerBlock(FramedThreewayCornerSlopeEdgeBlock::new, BlockType.FRAMED_INNER_THREEWAY_CORNER_SLOPE_EDGE);
@@ -407,6 +409,7 @@ public final class FBContent
     );
     public static final RegisteredBE<FramedRayDoubleBlockEntity> BE_TYPE_FRAMED_DOUBLE_BLOCK = createBlockEntityType(
             FramedRayDoubleBlockEntity::new,
+            BlockType.FRAMED_STACKED_CORNER_SLOPE_EDGE,
             BlockType.FRAMED_STACKED_INNER_CORNER_SLOPE_EDGE,
             BlockType.FRAMED_STACKED_PYRAMID_SLAB,
             BlockType.FRAMED_SPLIT_PILLAR_SOCKET
