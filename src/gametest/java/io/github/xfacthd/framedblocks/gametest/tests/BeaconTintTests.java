@@ -71,6 +71,7 @@ public final class BeaconTintTests
             BlockType.FRAMED_HALF_BOARD,
             BlockType.FRAMED_CORNER_BOARD,
             BlockType.FRAMED_INNER_CORNER_BOARD,
+            BlockType.FRAMED_WALL_BOARD,
             BlockType.FRAMED_WINDOW_FRAME,
             BlockType.FRAMED_CROWN_MOLDING,
             BlockType.FRAMED_OUTER_CROWN_MOLDING_CORNER,

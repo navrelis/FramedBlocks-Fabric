@@ -107,6 +107,8 @@ public final class SideSkipPredicates extends BlockTypeMap<SideSkipPredicate>
         put(BlockType.FRAMED_HALF_BOARD, new HalfBoardSkipPredicate());
         put(BlockType.FRAMED_CORNER_BOARD, new CornerBoardSkipPredicate());
         put(BlockType.FRAMED_INNER_CORNER_BOARD, new InnerCornerBoardSkipPredicate());
+        put(BlockType.FRAMED_FLOOR_BOARD, new FloorBoardSkipPredicate());
+        put(BlockType.FRAMED_WALL_BOARD, new WallBoardSkipPredicate());
         put(BlockType.FRAMED_CORNER_STRIP, new CornerStripSkipPredicate());
         put(BlockType.FRAMED_LATTICE_BLOCK, new LatticeSkipPredicate());
         put(BlockType.FRAMED_THICK_LATTICE, new ThickLatticeSkipPredicate());

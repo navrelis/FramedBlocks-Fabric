@@ -161,6 +161,8 @@ public enum BlockType implements IBlockType
     FRAMED_CORNER_BOARD                             ( true, false,  true,  true,  true, false,  true, ConTexMode.DETAILED,  Outline.SIMPLE, BoardShapes::generateCorner),
     FRAMED_INNER_CORNER_BOARD                       ( true, false,  true,  true,  true, false,  true, ConTexMode.FULL_EDGE, Outline.SIMPLE, BoardShapes::generateInnerCorner),
     FRAMED_DOUBLE_CORNER_BOARD                      ( true, false,  true,  true,  true,  true,  true, ConTexMode.FULL_EDGE, Outline.SIMPLE, BoardShapes::generateDouble),
+    FRAMED_FLOOR_BOARD                              ( true, false,  true,  true,  true, false,  true, ConTexMode.FULL_FACE, Outline.SIMPLE, FloorBoardShapes::generate),
+    FRAMED_WALL_BOARD                               ( true, false,  true,  true,  true, false,  true, ConTexMode.FULL_FACE, Outline.SIMPLE, WallBoardShapes::generate),
     FRAMED_CORNER_STRIP                             (false, false,  true,  true,  true, false,  true, ConTexMode.FULL_EDGE, Outline.SIMPLE, CornerStripShapes::generate),
     FRAMED_LATTICE_BLOCK                            (false, false,  true,  true,  true, false,  true, ConTexMode.DETAILED,  Outline.SIMPLE, LatticeShapes.THIN),
     FRAMED_THICK_LATTICE                            (false, false,  true,  true,  true, false,  true, ConTexMode.DETAILED,  Outline.SIMPLE, LatticeShapes.THICK),
