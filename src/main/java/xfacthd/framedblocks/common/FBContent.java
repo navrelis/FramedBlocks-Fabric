@@ -357,6 +357,7 @@ public final class FBContent
     public static final RegistryObject<Block> BLOCK_FRAMED_CHAIN = registerBlock(FramedChainBlock::new, BlockType.FRAMED_CHAIN);
     public static final RegistryObject<Block> BLOCK_FRAMED_LANTERN = registerBlock(FramedLanternBlock::new, BlockType.FRAMED_LANTERN);
     public static final RegistryObject<Block> BLOCK_FRAMED_SOUL_LANTERN = registerBlock(FramedLanternBlock::new, BlockType.FRAMED_SOUL_LANTERN);
+    public static final RegistryObject<Block> BLOCK_FRAMED_HOPPER = registerBlock(FramedHopperBlock::new, BlockType.FRAMED_HOPPER);
     public static final RegistryObject<Block> BLOCK_FRAMED_LAYERED_CUBE = registerBlock(FramedLayeredCubeBlock::new, BlockType.FRAMED_LAYERED_CUBE);
     public static final RegistryObject<Block> BLOCK_FRAMED_LIGHTNING_ROD = registerBlock(FramedLightningRodBlock::new, BlockType.FRAMED_LIGHTNING_ROD);
     public static final RegistryObject<Block> BLOCK_FRAMED_PATH = registerBlock(FramedPathBlock::new, BlockType.FRAMED_PATH);
@@ -517,6 +518,10 @@ public final class FBContent
     public static final RegisteredBE<FramedBarrelBlockEntity> BE_TYPE_FRAMED_BARREL = createBlockEntityType(
             FramedBarrelBlockEntity::new,
             BlockType.FRAMED_BARREL
+    );
+    public static final RegisteredBE<FramedHopperBlockEntity> BE_TYPE_FRAMED_HOPPER = createBlockEntityType(
+            FramedHopperBlockEntity::new,
+            BlockType.FRAMED_HOPPER
     );
     public static final RegisteredBE<FramedTankBlockEntity> BE_TYPE_FRAMED_TANK = createBlockEntityType(
             FramedTankBlockEntity::new,

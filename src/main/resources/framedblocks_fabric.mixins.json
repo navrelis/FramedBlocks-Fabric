@@ -18,6 +18,7 @@
         "MixinExplosionDamageCalculator",
         "MixinFireBlock",
         "MixinFlyingMob",
+        "MixinHopperBlockEntity",
         "MixinItemEntity",
         "MixinLavaFluid",
         "MixinLevelChunkHooks",
