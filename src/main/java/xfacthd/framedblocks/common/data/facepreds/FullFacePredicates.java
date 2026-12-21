@@ -140,6 +140,7 @@ public final class FullFacePredicates extends BlockTypeMap<FullFacePredicate>
         put(BlockType.FRAMED_SECRET_STORAGE, FullFacePredicate.TRUE);
         put(BlockType.FRAMED_BARREL, FullFacePredicate.NOT_DIR);
         put(BlockType.FRAMED_CRAFTING_TABLE, FullFacePredicate.TRUE);
+        put(BlockType.FRAMED_TANK, FullFacePredicate.TRUE);
         put(BlockType.FRAMED_BARS, FullFacePredicate.FALSE);
         put(BlockType.FRAMED_PANE, FullFacePredicate.FALSE);
         put(BlockType.FRAMED_HORIZONTAL_PANE, FullFacePredicate.FALSE);

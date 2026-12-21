@@ -199,6 +199,7 @@ public final class FBContent
     public static final RegistryObject<Block> BLOCK_FRAMED_THICK_LATTICE = registerBlock(FramedLatticeBlock::new, BlockType.FRAMED_THICK_LATTICE);
     public static final RegistryObject<Block> BLOCK_FRAMED_VERTICAL_STAIRS = registerBlock(FramedVerticalStairsBlock::new, BlockType.FRAMED_VERTICAL_STAIRS);
     public static final RegistryObject<Block> BLOCK_FRAMED_CHEST = registerBlock(FramedChestBlock::new, BlockType.FRAMED_CHEST);
+    public static final RegistryObject<Block> BLOCK_FRAMED_TANK = registerBlock(FramedTankBlock::new, BlockType.FRAMED_TANK);
     public static final RegistryObject<Block> BLOCK_FRAMED_BARS = registerBlock(FramedPaneBlock::new, BlockType.FRAMED_BARS);
     public static final RegistryObject<Block> BLOCK_FRAMED_PANE = registerBlock(FramedPaneBlock::new, BlockType.FRAMED_PANE);
     public static final RegistryObject<Block> BLOCK_FRAMED_RAIL_SLOPE = registerBlock(FramedRailSlopeBlock::normal, BlockType.FRAMED_RAIL_SLOPE);
@@ -515,6 +516,10 @@ public final class FBContent
     public static final RegisteredBE<FramedBarrelBlockEntity> BE_TYPE_FRAMED_BARREL = createBlockEntityType(
             FramedBarrelBlockEntity::new,
             BlockType.FRAMED_BARREL
+    );
+    public static final RegisteredBE<FramedTankBlockEntity> BE_TYPE_FRAMED_TANK = createBlockEntityType(
+            FramedTankBlockEntity::new,
+            BlockType.FRAMED_TANK
     );
     public static final RegisteredBE<FramedFlowerPotBlockEntity> BE_TYPE_FRAMED_FLOWER_POT = createBlockEntityType(
             FramedFlowerPotBlockEntity::new,
