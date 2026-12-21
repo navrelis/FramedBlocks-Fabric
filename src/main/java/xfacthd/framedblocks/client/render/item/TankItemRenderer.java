@@ -15,6 +15,7 @@ import net.minecraft.world.item.ItemStack;
 import xfacthd.framedblocks.client.model.FramedTankItemModel;
 import xfacthd.framedblocks.client.render.block.FramedTankRenderer;
 import xfacthd.framedblocks.common.capability.TankFluidHandler;
+import xfacthd.framedblocks.mixin.client.render.InvokerItemRenderer;
 import xfacthd.framedblocks.platform.model.ModelBridge;
 import xfacthd.framedblocks.platform.transfer.FluidStack;
 import xfacthd.framedblocks.platform.transfer.FluidUnits;
@@ -53,7 +54,7 @@ public final class TankItemRenderer implements BuiltinItemRendererRegistry.Dynam
             for (RenderType type : ModelBridge.getRenderTypes(pass, stack, true))
             {
                 VertexConsumer consumer = ItemRenderer.getFoilBufferDirect(buffer, type, true, glint);
-                renderer.renderModelLists(pass, stack, light, overlay, poseStack, consumer);
+                ((InvokerItemRenderer) renderer).framedblocks$renderModelLists(pass, stack, light, overlay, poseStack, consumer);
             }
         }
 
