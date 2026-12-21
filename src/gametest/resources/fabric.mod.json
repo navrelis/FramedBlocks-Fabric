@@ -27,6 +27,7 @@
       "xfacthd.framedblocks.gametest.TestCommandTests",
       "xfacthd.framedblocks.gametest.AuxLightStoreTests",
       "xfacthd.framedblocks.gametest.tests.TransferTests",
+      "xfacthd.framedblocks.gametest.TankAndHopperTests",
       "xfacthd.framedblocks.gametest.tests.EnergyTests",
       "xfacthd.framedblocks.gametest.ForeignDefaultMethodTests"
     ]
