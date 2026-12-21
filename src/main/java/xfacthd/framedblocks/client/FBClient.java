@@ -51,6 +51,7 @@ import xfacthd.framedblocks.client.data.extensions.block.NoEffectsClientBlockExt
 import xfacthd.framedblocks.client.data.extensions.block.OneWayWindowClientBlockExtensions;
 import xfacthd.framedblocks.client.model.FluidModel;
 import xfacthd.framedblocks.client.model.FramedDoubleBlockModel;
+import xfacthd.framedblocks.client.model.FramedTankItemModel;
 import xfacthd.framedblocks.client.model.ModelEvent;
 import xfacthd.framedblocks.client.model.ModelEventsBridge;
 import xfacthd.framedblocks.client.model.cube.*;
@@ -74,6 +75,7 @@ import xfacthd.framedblocks.client.render.block.*;
 import xfacthd.framedblocks.client.net.ClientNetworkHandler;
 import xfacthd.framedblocks.client.render.item.BlueprintPropertyOverride;
 import xfacthd.framedblocks.client.render.item.BannerItemRenderer;
+import xfacthd.framedblocks.client.render.item.TankItemRenderer;
 import xfacthd.framedblocks.client.render.particle.ClientBlockEffects;
 import xfacthd.framedblocks.client.render.special.*;
 import xfacthd.framedblocks.client.render.util.AnimationSplitterSource;
@@ -160,6 +162,8 @@ public final class FBClient implements ClientModInitializer
     private static void registerBlockEntityRenderers()
     {
         BuiltinItemRendererRegistry.INSTANCE.register(FBContent.BLOCK_FRAMED_BANNER.get().asItem(), new BannerItemRenderer());
+        BuiltinItemRendererRegistry.INSTANCE.register(FBContent.BLOCK_FRAMED_TANK.get().asItem(), new TankItemRenderer());
+        BlockEntityRenderers.register(FBContent.BE_TYPE_FRAMED_TANK.get(), FramedTankRenderer::new);
         BlockEntityRenderers.register(FBContent.BE_TYPE_FRAMED_BANNER.get(), FramedBannerRenderer::new);
         BlockEntityRenderers.register(FBContent.BE_TYPE_FRAMED_SIGN.get(), FramedSignRenderer::new);
         BlockEntityRenderers.register(FBContent.BE_TYPE_FRAMED_HANGING_SIGN.get(), FramedHangingSignRenderer::new);
@@ -519,6 +523,8 @@ public final class FBClient implements ClientModInitializer
         ClientUtils.replaceModelsSpecial(FBContent.BLOCK_FRAMED_BANNER, registry, (state, model) -> new GeometryModel(state, model, FramedBannerGeometry::new), ClientUtils.IGNORE_ALL);
         ClientUtils.replaceModelsSpecial(FBContent.BLOCK_FRAMED_WALL_BANNER, registry, (state, model) -> new GeometryModel(state, model, FramedBannerGeometry::new), ClientUtils.IGNORE_ALL);
         ClientUtils.replaceModels(FBContent.BLOCK_FRAMED_CRAFTING_TABLE, registry, FramedCubeModel::new, ClientUtils.IGNORE_SOLID);
+        ClientUtils.replaceModels(FBContent.BLOCK_FRAMED_TANK, registry, FramedCubeModel::new, ClientUtils.IGNORE_SOLID);
+        registry.computeIfPresent(FramedTankItemModel.getLocation(), (loc, model) -> FramedTankItemModel.wrap(model));
         ClientUtils.replaceModels(FBContent.BLOCK_FRAMED_REDSTONE_LAMP, registry, FramedRedstoneLampModel::new, ClientUtils.IGNORE_SOLID);
         replaceDoubleBlockModels(FBContent.BLOCK_FRAMED_DOUBLE_STAIRS, registry, FramedDoubleStairsBlock.itemSource(), ClientUtils.IGNORE_SOLID);
         replaceDoubleBlockModels(FBContent.BLOCK_FRAMED_VERTICAL_DOUBLE_STAIRS, registry, FramedVerticalDoubleStairsBlock.itemModelSource(), ClientUtils.IGNORE_SOLID);

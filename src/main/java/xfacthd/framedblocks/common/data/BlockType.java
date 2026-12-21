@@ -154,6 +154,7 @@ public enum BlockType implements IBlockType
     FRAMED_SECRET_STORAGE                           ( true, false,  true, false,  true, false, false, false, ConTexMode.FULL_FACE, Shapes.block()),
     FRAMED_BARREL                                   (false, false,  true, false,  true, false, false, false, ConTexMode.FULL_FACE, Shapes.block()),
     FRAMED_CRAFTING_TABLE                           ( true, false, false, false,  true, false, false, false, ConTexMode.FULL_FACE, Shapes.block()),
+    FRAMED_TANK                                     ( true, false,  true, false,  true,  true, false, false, ConTexMode.FULL_FACE, Shapes.block()),
     FRAMED_BARS                                     (false, false, false,  true,  true,  true, false,  true, null),
     FRAMED_PANE                                     (false, false, false,  true,  true,  true, false,  true, ConTexMode.DETAILED),
     FRAMED_HORIZONTAL_PANE                          ( true, false, false,  true,  true,  true, false, false, ConTexMode.DETAILED, Block.box(0, 7, 0, 16, 9, 16)),
