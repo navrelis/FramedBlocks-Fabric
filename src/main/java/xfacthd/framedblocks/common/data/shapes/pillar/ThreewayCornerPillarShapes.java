@@ -16,8 +16,8 @@ public final class ThreewayCornerPillarShapes
     public static ShapeProvider generate(ImmutableList<BlockState> states)
     {
         VoxelShape[] shapes = ShapeUtils.makeHorizontalRotationsWithFlag(
-                VerticalStairsShapes.SHAPES.get(new VerticalStairsShapes.ShapeKey(Direction.NORTH, StairsType.TOP_CORNER)),
-                VerticalStairsShapes.SHAPES.get(new VerticalStairsShapes.ShapeKey(Direction.NORTH, StairsType.BOTTOM_CORNER)),
+                VerticalStairsShapes.SHAPES.get(new VerticalStairsShapes.ShapeKey(Direction.NORTH, StairsType.TOP_BOTH)),
+                VerticalStairsShapes.SHAPES.get(new VerticalStairsShapes.ShapeKey(Direction.NORTH, StairsType.BOTTOM_BOTH)),
                 Direction.NORTH
         );
 

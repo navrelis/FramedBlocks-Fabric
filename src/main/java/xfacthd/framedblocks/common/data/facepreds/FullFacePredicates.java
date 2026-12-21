@@ -49,6 +49,7 @@ public final class FullFacePredicates extends BlockTypeMap<FullFacePredicate>
         put(BlockType.FRAMED_ELEVATED_INNER_CORNER_SLOPE_EDGE, new InnerCornerFullFacePredicate());
         put(BlockType.FRAMED_ELEV_DOUBLE_CORNER_SLOPE_EDGE, new CornerFullFacePredicate());
         put(BlockType.FRAMED_ELEV_DOUBLE_INNER_CORNER_SLOPE_EDGE, new InnerCornerFullFacePredicate());
+        put(BlockType.FRAMED_STACKED_CORNER_SLOPE_EDGE, new CornerFullFacePredicate());
         put(BlockType.FRAMED_STACKED_INNER_CORNER_SLOPE_EDGE, new InnerCornerFullFacePredicate());
         put(BlockType.FRAMED_THREEWAY_CORNER_SLOPE_EDGE, FullFacePredicate.FALSE);
         put(BlockType.FRAMED_INNER_THREEWAY_CORNER_SLOPE_EDGE, FullFacePredicate.FALSE);
