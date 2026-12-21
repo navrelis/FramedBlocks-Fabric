@@ -287,6 +287,7 @@ public final class ConnectionPredicates extends BlockTypeMap<ConnectionPredicate
         put(BlockType.FRAMED_CHECKERED_PANEL, ConnectionPredicate.FALSE);
         put(BlockType.FRAMED_TUBE, new TubeConnectionPredicate());
         put(BlockType.FRAMED_CORNER_TUBE, new CornerTubeConnectionPredicate());
+        put(BlockType.FRAMED_HOPPER, new HopperConnectionPredicate());
         put(BlockType.FRAMED_CHAIN, new ChainConnectionPredicate());
         put(BlockType.FRAMED_LANTERN, ConnectionPredicate.FALSE);
         put(BlockType.FRAMED_SOUL_LANTERN, ConnectionPredicate.FALSE);

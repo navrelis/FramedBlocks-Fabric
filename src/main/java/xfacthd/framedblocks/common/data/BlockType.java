@@ -303,6 +303,7 @@ public enum BlockType implements IBlockType
     FRAMED_CHAIN                                    (false, false, false,  true,  true,  true, false, false, ConTexMode.DETAILED, ChainShapes::generate),
     FRAMED_LANTERN                                  (false, false, false,  true,  true, false, false, false, null),
     FRAMED_SOUL_LANTERN                             (false, false, false,  true,  true, false, false, false, null),
+    FRAMED_HOPPER                                   (false, false,  true, false,  true, false, false, false, ConTexMode.FULL_EDGE),
     FRAMED_LAYERED_CUBE                             ( true, false, false,  true,  true,  true, false, false, ConTexMode.FULL_FACE, LayeredCubeShapes::generate),
     FRAMED_LIGHTNING_ROD                            (false, false, false,  true,  true, false, false, false, null),
     FRAMED_PATH                                     ( true, false, false, false,  true,  true, false, false, ConTexMode.FULL_FACE, Block.box(0, 0, 0, 16, 15, 16)),
