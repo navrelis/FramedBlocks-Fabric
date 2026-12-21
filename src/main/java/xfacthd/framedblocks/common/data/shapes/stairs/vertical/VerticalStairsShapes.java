@@ -15,10 +15,30 @@ public final class VerticalStairsShapes
 {
     public static final ShapeCache<ShapeKey> SHAPES = ShapeCache.create(map ->
     {
+        VoxelShape topFwdShape = ShapeUtils.orUnoptimized(
+                Block.box(0, 0, 0, 8, 16, 16),
+                Block.box(8, 0, 0, 16, 8, 8)
+        );
+
+        VoxelShape topCcwShape = ShapeUtils.orUnoptimized(
+                Block.box(0, 0, 0, 16, 16, 8),
+                Block.box(0, 0, 8, 8, 8, 16)
+        );
+
         VoxelShape topBothShape = ShapeUtils.orUnoptimized(
                 Block.box(8, 0, 8, 16, 16, 16),
                 Block.box(8, 0, 0, 16, 8, 8),
                 Block.box(0, 0, 8, 8, 8, 16)
+        );
+
+        VoxelShape bottomFwdShape = ShapeUtils.orUnoptimized(
+                Block.box(0, 0, 0, 8, 16, 16),
+                Block.box(8, 8, 0, 16, 16, 8)
+        );
+
+        VoxelShape bottomCcwShape = ShapeUtils.orUnoptimized(
+                Block.box(0, 0, 0, 16, 16, 8),
+                Block.box(0, 8, 8, 8, 16, 16)
         );
 
         VoxelShape bottomBothShape = ShapeUtils.orUnoptimized(
@@ -31,8 +51,12 @@ public final class VerticalStairsShapes
                 map.put(new ShapeKey(dir, StairsType.VERTICAL), shape)
         );
 
-        ShapeUtils.makeHorizontalRotations(topBothShape, Direction.SOUTH, map, StairsType.TOP_CORNER, ShapeKey::new);
-        ShapeUtils.makeHorizontalRotations(bottomBothShape, Direction.SOUTH, map, StairsType.BOTTOM_CORNER, ShapeKey::new);
+        ShapeUtils.makeHorizontalRotations(topFwdShape, Direction.NORTH, map, StairsType.TOP_FWD, ShapeKey::new);
+        ShapeUtils.makeHorizontalRotations(topCcwShape, Direction.NORTH, map, StairsType.TOP_CCW, ShapeKey::new);
+        ShapeUtils.makeHorizontalRotations(topBothShape, Direction.SOUTH, map, StairsType.TOP_BOTH, ShapeKey::new);
+        ShapeUtils.makeHorizontalRotations(bottomFwdShape, Direction.NORTH, map, StairsType.BOTTOM_FWD, ShapeKey::new);
+        ShapeUtils.makeHorizontalRotations(bottomCcwShape, Direction.NORTH, map, StairsType.BOTTOM_CCW, ShapeKey::new);
+        ShapeUtils.makeHorizontalRotations(bottomBothShape, Direction.SOUTH, map, StairsType.BOTTOM_BOTH, ShapeKey::new);
     });
 
     public static ShapeProvider generate(ImmutableList<BlockState> states)
