@@ -168,6 +168,13 @@ public class FramedHopperBlock extends HopperBlock implements IFramedBlock
     }
 
     @Override
+    @SuppressWarnings("deprecation")
+    public int getLightEmission(BlockState state, BlockGetter level, BlockPos pos)
+    {
+        return IFramedBlock.super.getLightEmission(state, level, pos);
+    }
+
+    @Override
     public SoundType getSoundType(BlockState state, LevelReader level, BlockPos pos, @Nullable Entity entity)
     {
         return IFramedBlock.super.getSoundType(state, level, pos, entity);

@@ -1,6 +1,7 @@
 package xfacthd.framedblocks.common.data;
 
 import xfacthd.framedblocks.common.data.property.PillarConnection;
+import xfacthd.framedblocks.common.data.property.StairsTypeProperty;
 import xfacthd.framedblocks.common.data.property.CornerTubeOrientation;
 import xfacthd.framedblocks.common.data.property.ChainType;
 import net.minecraft.world.level.block.state.properties.*;
@@ -10,7 +11,7 @@ public final class PropertyHolder
 {
     public static final EnumProperty<SlopeType> SLOPE_TYPE = EnumProperty.create("type", SlopeType.class);
     public static final EnumProperty<CornerType> CORNER_TYPE = EnumProperty.create("type", CornerType.class);
-    public static final EnumProperty<StairsType> STAIRS_TYPE = EnumProperty.create("type", StairsType.class);
+    public static final EnumProperty<StairsType> STAIRS_TYPE = StairsTypeProperty.create("type");
     public static final EnumProperty<ChestState> CHEST_STATE = EnumProperty.create("state", ChestState.class);
     public static final EnumProperty<RailShape> ASCENDING_RAIL_SHAPE = EnumProperty.create("shape", RailShape.class, RailShape::isAscending);
     public static final EnumProperty<NullableDirection> NULLABLE_FACE = EnumProperty.create("face", NullableDirection.class);
