@@ -1,5 +1,6 @@
 package io.github.xfacthd.framedblocks.common.data.skippreds.pane;
 
+import io.github.xfacthd.framedblocks.api.util.DirUtils;
 import io.github.xfacthd.framedblocks.common.block.pane.FramedPartialBoardBlock;
 import io.github.xfacthd.framedblocks.common.data.property.CompoundDirection;
 import io.github.xfacthd.framedblocks.common.data.property.SlopeType;
@@ -10,6 +11,34 @@ import net.minecraft.core.Direction;
 import net.minecraft.Util;
 
 public final class PaneDirs {
+    public static final class FloorBoard
+    {
+        public static HalfDir getHalfDir(boolean top, Direction side)
+        {
+            if (!DirUtils.isY(side))
+            {
+                return HalfDir.fromDirections(side, top ? Direction.UP : Direction.DOWN);
+            }
+            return HalfDir.NULL;
+        }
+
+        private FloorBoard() { }
+    }
+
+    public static final class WallBoard
+    {
+        public static HalfDir getHalfDir(Direction dir, Direction side)
+        {
+            if (side.getAxis() != dir.getAxis())
+            {
+                return HalfDir.fromDirections(side, dir);
+            }
+            return HalfDir.NULL;
+        }
+
+        private WallBoard() { }
+    }
+
     public static final class Board {
         private static final int[] EDGE_MASKS = Util.make(new int[3], arr -> {
             for (Direction.Axis axis : Direction.Axis.values()) {
