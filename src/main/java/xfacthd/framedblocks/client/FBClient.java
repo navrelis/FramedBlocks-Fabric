@@ -573,6 +573,7 @@ public final class FBClient implements ClientModInitializer
         replaceDoubleBlockModels(FBContent.BLOCK_FRAMED_CHECKERED_PANEL, registry, FramedCheckeredPanelBlock.itemModelSource(), ClientUtils.IGNORE_DEFAULT);
         ClientUtils.replaceModels(FBContent.BLOCK_FRAMED_TUBE, registry, FramedTubeModel::new, FramedTubeBlock.itemModelSource(), ClientUtils.IGNORE_DEFAULT);
         wrapGeometry(FBContent.BLOCK_FRAMED_CORNER_TUBE, registry, FramedCornerTubeGeometry::new, ClientUtils.IGNORE_DEFAULT);
+        wrapGeometry(FBContent.BLOCK_FRAMED_HOPPER, registry, FramedHopperGeometry::new, ClientUtils.IGNORE_ALWAYS);
         wrapGeometry(FBContent.BLOCK_FRAMED_CHAIN, registry, FramedChainGeometry::new, ClientUtils.IGNORE_WATERLOGGED);
         wrapGeometry(FBContent.BLOCK_FRAMED_LANTERN, registry, FramedLanternGeometry::normal, ClientUtils.IGNORE_WATERLOGGED);
         wrapGeometry(FBContent.BLOCK_FRAMED_SOUL_LANTERN, registry, FramedLanternGeometry::soul, ClientUtils.IGNORE_WATERLOGGED);

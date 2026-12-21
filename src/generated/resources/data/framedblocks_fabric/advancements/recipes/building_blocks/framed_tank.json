@@ -5,7 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": "minecraft:bucket"
+            "items": ["minecraft:bucket"]
           }
         ]
       },

@@ -372,6 +372,7 @@ final class SkipPredicateGeneratorData
             entry("FRAMED_SECRET_STORAGE", IGNORED_PKG),
             entry("FRAMED_BARREL", IGNORED_PKG),
             entry("FRAMED_CRAFTING_TABLE", IGNORED_PKG),
+            entry("FRAMED_TANK", IGNORED_PKG),
             entry("FRAMED_BARS", "pane"),
             entry("FRAMED_PANE", "pane"),
             entry("FRAMED_HORIZONTAL_PANE", "pane"),
@@ -870,6 +871,12 @@ final class SkipPredicateGeneratorData
             entry("FRAMED_CHAIN", "pillar"),
             entry("FRAMED_LANTERN", IGNORED_PKG),
             entry("FRAMED_SOUL_LANTERN", IGNORED_PKG),
+            entry("FRAMED_HOPPER", "misc")
+                    .dirs(
+                            new TestDir("boolean", "HopperSide", null, "hopper_side"),
+                            new TestDir("TubeOpening", "Opening", null, "tube_opening")
+                                    .withExcludedTypes("FRAMED_HOPPER")
+                    ),
             entry("FRAMED_LAYERED_CUBE", "misc")
                     .props(
                             Property.vanilla("Direction", "facing", "FACING", PropType.PRIMITIVE),
