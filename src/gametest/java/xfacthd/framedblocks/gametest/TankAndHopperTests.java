@@ -13,6 +13,9 @@ import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtUtils;
+import net.minecraft.core.registries.Registries;
+import xfacthd.framedblocks.common.data.PropertyHolder;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
@@ -33,9 +36,9 @@ import xfacthd.framedblocks.platform.transfer.FluidStack;
 import java.util.List;
 
 /**
- * Transaction semantics of the Transfer API adapters and persistence of the tank contents
+ * Transaction semantics and persistence of the framed tank and hopper, legacy vertical stairs state values
  */
-public class TransferTests implements FabricGameTest
+public class TankAndHopperTests implements FabricGameTest
 {
     private static final FluidVariant WATER = FluidVariant.of(Fluids.WATER);
     private static final ItemVariant STONE = ItemVariant.of(Items.STONE);
@@ -261,6 +264,22 @@ public class TransferTests implements FabricGameTest
         check(helper, loaded.getItem(0).getItem(), Items.STONE, "item after load");
         check(helper, loaded.getItem(0).getCount(), 1, "item count after load");
 
+        helper.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE)
+    public void legacyVerticalStairsValuesAreMigrated(GameTestHelper helper)
+    {
+        for (String[] pair : new String[][] { { "top_corner", "top_both" }, { "bottom_corner", "bottom_both" }, { "vertical", "vertical" }, { "top_fwd", "top_fwd" } })
+        {
+            CompoundTag props = new CompoundTag();
+            props.putString("type", pair[0]);
+            CompoundTag tag = new CompoundTag();
+            tag.putString("Name", FBContent.BLOCK_FRAMED_VERTICAL_STAIRS.getId().toString());
+            tag.put("Properties", props);
+            BlockState state = NbtUtils.readBlockState(helper.getLevel().holderLookup(Registries.BLOCK), tag);
+            check(helper, state.getValue(PropertyHolder.STAIRS_TYPE).getSerializedName(), pair[1], "type read from " + pair[0]);
+        }
         helper.succeed();
     }
 
