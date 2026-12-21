@@ -1,5 +1,6 @@
 package xfacthd.framedblocks.common.capability;
 
+import net.fabricmc.fabric.api.transfer.v1.fluid.FluidStorage;
 import net.fabricmc.fabric.api.transfer.v1.item.ItemStorage;
 import net.minecraft.core.Direction;
 import xfacthd.framedblocks.common.FBContent;
@@ -37,6 +38,16 @@ public final class TransferSetup
         ItemStorage.SIDED.registerForBlockEntity(
                 (be, side) -> be.getItemStorage(),
                 FBContent.BE_TYPE_FRAMED_BARREL.get()
+        );
+
+        FluidStorage.SIDED.registerForBlockEntity(
+                (be, side) -> be.getFluidStorage(),
+                FBContent.BE_TYPE_FRAMED_TANK.get()
+        );
+
+        FluidStorage.ITEM.registerForItems(
+                (stack, context) -> new TankItemFluidStorage(context),
+                FBContent.BLOCK_FRAMED_TANK.get().asItem()
         );
 
         EnergyCompat.init();
