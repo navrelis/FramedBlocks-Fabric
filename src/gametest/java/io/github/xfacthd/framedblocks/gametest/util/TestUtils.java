@@ -61,7 +61,7 @@ public final class TestUtils
     private static final BlockPos INTANGIBILITY_BLOCK = new BlockPos(0, 2, 0);
     private static final BlockPos BEACON_TINT_BLOCK = new BlockPos(0, 2, 0);
     private static final BlockPos BEACON_TINT_BEACON = new BlockPos(0, 0, 0);
-    private static final int BEACON_COLOR_RED = DyeColor.RED.getTextureDiffuseColor();
+    private static final int BEACON_COLOR_RED = ((net.minecraft.world.level.block.BeaconBeamBlock) net.minecraft.world.level.block.Blocks.STAINED_GLASS.pick(DyeColor.RED)).getColor();
     // Double blocks average the tints of both of their components (they multiplied them before 1.21.11)
     private static final int BEACON_COLOR_RED_DOUBLE = ARGB.average(BEACON_COLOR_RED, BEACON_COLOR_RED);
     private static final long LIGHT_TIMEOUT_SECONDS = 10;

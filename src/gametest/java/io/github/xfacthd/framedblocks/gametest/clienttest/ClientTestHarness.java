@@ -947,7 +947,7 @@ public final class ClientTestHarness
         return String.format(
                 "target %s yaw %s pitch %s, player %s, frames %d, all sections rendered: %s (%s)",
                 view.pos, view.yaw, view.pitch, player, frameCount - phaseStartFrame,
-                mc.levelRenderer.hasRenderedAllSections(), mc.levelExtractor.sectionStatistics()
+                mc.levelRenderer.hasRenderedAllSections(), "n/a"
         );
     }
 

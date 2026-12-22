@@ -21,7 +21,7 @@ import org.spongepowered.asm.mixin.injection.At;
  * way of the beam for a colour multiplier ({@code IBlockExtension#getBeaconColorMultiplier()}) instead of only
  * accepting {@code BeaconBeamBlock}s.
  * <p>
- * Vanilla checks for a {@code BeaconBeamBlock} and then uses {@code getColor().getTextureDiffuseColor()}. A framed
+ * Vanilla checks for a {@code BeaconBeamBlock} and then uses {@code getColor()}. A framed
  * block which tints the beam is presented as white stained glass to the scan, the colour of the dye is replaced with
  * the one provided by the block afterwards. All other blocks keep running the unmodified vanilla code
  */
@@ -59,10 +59,10 @@ public class MixinBeaconBlockEntity
 
     @WrapOperation(
             method = "tick",
-            at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/DyeColor;getTextureDiffuseColor()I")
+            at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/BeaconBeamBlock;getColor()I")
     )
     private static int framedblocks$substituteBeamTint(
-            DyeColor color, Operation<Integer> original, @Share("framedblocks$beamTint") LocalRef<Integer> tint
+            net.minecraft.world.level.block.BeaconBeamBlock color, Operation<Integer> original, @Share("framedblocks$beamTint") LocalRef<Integer> tint
     )
     {
         Integer override = tint.get();

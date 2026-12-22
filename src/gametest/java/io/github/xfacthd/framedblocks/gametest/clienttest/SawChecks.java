@@ -112,7 +112,7 @@ public final class SawChecks
         {
             if (screen instanceof FramingSawScreen || screen instanceof PoweredFramingSawScreen)
             {
-                ScreenEvents.afterExtract(screen).register(this::afterRender);
+                ScreenEvents.afterExtract(screen).register((scr, graphics) -> afterRender(scr, graphics, (int) mc.mouseHandler.getScaledXPos(mc.getWindow()), (int) mc.mouseHandler.getScaledYPos(mc.getWindow()), 0F));
             }
         });
     }

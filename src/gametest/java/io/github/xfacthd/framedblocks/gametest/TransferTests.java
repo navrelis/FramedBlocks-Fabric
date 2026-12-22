@@ -575,7 +575,7 @@ public class TransferTests
 
         // Probing a slot with a menu slot does not modify the handler
         handler.notifications = 0;
-        ResourceHandlerSlot slot = new ResourceHandlerSlot(handler, handler::set, 0, 0, 0);
+        ResourceHandlerSlot slot = new ResourceHandlerSlot(handler, handler::set, 0, 0, 0, net.minecraft.world.inventory.Slot.Section.CONTAINER);
         check(helper, slot.getMaxStackSize(new ItemStack(Items.STONE)), 64, "max stack size of slot");
         slot.getItem();
         slot.setChanged();
@@ -588,7 +588,7 @@ public class TransferTests
     public void resourceHandlerSlotWritesBackInPlaceChanges(GameTestHelper helper)
     {
         CountingItemHandler handler = new CountingItemHandler(2);
-        ResourceHandlerSlot slot = new ResourceHandlerSlot(handler, handler::set, 0, 0, 0);
+        ResourceHandlerSlot slot = new ResourceHandlerSlot(handler, handler::set, 0, 0, 0, net.minecraft.world.inventory.Slot.Section.CONTAINER);
 
         slot.set(new ItemStack(Items.STONE, 10));
         check(helper, handler.total(), 10, "item count after set");

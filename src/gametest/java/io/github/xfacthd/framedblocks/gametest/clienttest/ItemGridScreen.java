@@ -40,7 +40,7 @@ public final class ItemGridScreen extends Screen
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick)
+    public void extractRenderState(GuiGraphicsExtractor graphics)
     {
         graphics.fill(0, 0, width, height, 0xFF2B2B2B);
         graphics.text(font, heading + " (" + stacks.size() + " stacks)", MARGIN, 3, 0xFFFFFFFF);

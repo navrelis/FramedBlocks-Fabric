@@ -12,12 +12,7 @@ public class TestCommandTests
     @GameTest(maxTicks = 100)
     public void commandRegistered(GameTestHelper helper)
     {
-        CommandNode<CommandSourceStack> root = helper.getLevel()
-                .getServer()
-                .getCommands()
-                .getDispatcher()
-                .getRoot()
-                .getChild(SpecialTestCommand.ROOT_NAME);
+        CommandNode<?> root = getDispatcherRoot(helper).getChild(SpecialTestCommand.ROOT_NAME);
         helper.assertTrue(root != null, "Command '/" + SpecialTestCommand.ROOT_NAME + "' is not registered");
 
         assertChild(helper, root, "skippredicates", "errors");
@@ -36,9 +31,25 @@ public class TestCommandTests
         helper.succeed();
     }
 
-    private static void assertChild(GameTestHelper helper, CommandNode<CommandSourceStack> node, String... path)
+    private static CommandNode<?> getDispatcherRoot(GameTestHelper helper)
     {
-        CommandNode<CommandSourceStack> current = node;
+        try
+        {
+            var field = net.minecraft.commands.CommandBox.class.getDeclaredField("dispatcher");
+            field.setAccessible(true);
+            var dispatcher = (com.mojang.brigadier.CommandDispatcher<?>) field.get(helper.getLevel().getServer().getCommands().parseBox());
+            return dispatcher.getRoot();
+        }
+        catch (ReflectiveOperationException e)
+        {
+            throw new IllegalStateException(e);
+        }
+    }
+
+
+    private static void assertChild(GameTestHelper helper, CommandNode<?> node, String... path)
+    {
+        CommandNode<?> current = node;
         for (String name : path)
         {
             current = current.getChild(name);

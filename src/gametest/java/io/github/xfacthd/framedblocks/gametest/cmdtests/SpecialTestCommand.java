@@ -62,7 +62,7 @@ public final class SpecialTestCommand
                 )
                 .then(Commands.literal("chunkban")
                         .then(Commands.argument("confirm", StringArgumentType.string())
-                                .then(Commands.argument("state", BlockStateArgument.block(buildContext))
+                                .then(Commands.argument("state", BlockStateArgument.block())
                                         .executes(ctx -> ChunkBanTest.startChunkBanTest(ctx, true))
                                 )
                                 .executes(ctx-> ChunkBanTest.startChunkBanTest(ctx, false))
