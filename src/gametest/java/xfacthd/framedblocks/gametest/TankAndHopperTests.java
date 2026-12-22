@@ -124,7 +124,7 @@ public class TankAndHopperTests implements FabricGameTest
         Player player = helper.makeMockPlayer();
 
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BUCKET));
-        helper.assertFalse(FluidStorageUtil.interactWithFluidStorage(storage, player, InteractionHand.MAIN_HAND), "Empty bucket on empty tank moved fluid");
+        helper.assertTrue(!(FluidStorageUtil.interactWithFluidStorage(storage, player, InteractionHand.MAIN_HAND)), "Empty bucket on empty tank moved fluid");
         check(helper, tank.notifications, 0, "notifications after failed bucket fill");
 
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.WATER_BUCKET));
@@ -142,7 +142,7 @@ public class TankAndHopperTests implements FabricGameTest
         tank.getFluidHandlerModifiable().setFluid(new FluidStack(Fluids.WATER, TankFluidHandler.CAPACITY));
         tank.notifications = 0;
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.LAVA_BUCKET));
-        helper.assertFalse(FluidStorageUtil.interactWithFluidStorage(storage, player, InteractionHand.MAIN_HAND), "Lava bucket was emptied into full water tank");
+        helper.assertTrue(!(FluidStorageUtil.interactWithFluidStorage(storage, player, InteractionHand.MAIN_HAND)), "Lava bucket was emptied into full water tank");
         check(helper, tank.notifications, 0, "notifications after failed bucket emptying");
         check(helper, tank.amount(), TankFluidHandler.CAPACITY, "amount after failed bucket emptying");
 
