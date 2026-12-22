@@ -22,11 +22,11 @@ public abstract class MixinModelManager
     /**
      * Fire {@link xfacthd.framedblocks.client.model.ModelEvent.ModifyBakingResult} with the mutable map of baked
      * top-level models right after baking, before the block state to model cache is built from it (equivalent of
-     * the Forge event). {@code loadModels()} queries the map exactly once, {@code apply()} later stores the same
+     * the Forge event). {@code apply()} queries the map exactly once and stores the same
      * map instance as the model registry
      */
     @WrapOperation(
-            method = "loadModels",
+            method = "apply(Lnet/minecraft/client/resources/model/ModelBakery;Lnet/minecraft/server/packs/resources/ResourceManager;Lnet/minecraft/util/profiling/ProfilerFiller;)V",
             at = @At(
                     value = "INVOKE",
                     target = "Lnet/minecraft/client/resources/model/ModelBakery;getBakedTopLevelModels()Ljava/util/Map;"
@@ -45,7 +45,7 @@ public abstract class MixinModelManager
      * Fire {@link xfacthd.framedblocks.client.model.ModelEvent.BakingCompleted} after the reloaded models were
      * applied (equivalent of the Forge event)
      */
-    @Inject(method = "apply", at = @At("TAIL"))
+    @Inject(method = "apply(Lnet/minecraft/client/resources/model/ModelBakery;Lnet/minecraft/server/packs/resources/ResourceManager;Lnet/minecraft/util/profiling/ProfilerFiller;)V", at = @At("TAIL"))
     private void framedblocks$fireBakingCompleted(CallbackInfo ci)
     {
         ModelEventsBridge.onBakingCompleted((ModelManager) (Object) this, bakedRegistry);
