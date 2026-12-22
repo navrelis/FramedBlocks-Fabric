@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "framedblocks_fabric:framed_fancy_activator_rail"
+        "recipes": "framedblocks_fabric:framed_fancy_activator_rail"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

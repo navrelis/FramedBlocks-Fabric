@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "framedblocks_fabric:framed_threeway_corner_pillar"
+        "recipes": "framedblocks_fabric:framed_threeway_corner_pillar"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

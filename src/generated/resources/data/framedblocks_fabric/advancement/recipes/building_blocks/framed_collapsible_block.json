@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "framedblocks_fabric:framed_collapsible_block"
+        "recipes": "framedblocks_fabric:framed_collapsible_block"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

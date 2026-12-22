@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "framedblocks_fabric:framed_elevated_slope_slab_rotate_to_framed_extended_slope_panel"
+        "recipes": "framedblocks_fabric:framed_elevated_slope_slab_rotate_to_framed_extended_slope_panel"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

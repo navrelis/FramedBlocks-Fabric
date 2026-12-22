@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "framedblocks_fabric:framed_inner_prism_corner"
+        "recipes": "framedblocks_fabric:framed_inner_prism_corner"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "framedblocks_fabric:framed_crafting_table"
+        "recipes": "framedblocks_fabric:framed_crafting_table"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

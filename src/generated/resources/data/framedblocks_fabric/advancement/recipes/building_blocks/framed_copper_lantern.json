@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "framedblocks_fabric:framed_copper_lantern"
+        "recipes": "framedblocks_fabric:framed_copper_lantern"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

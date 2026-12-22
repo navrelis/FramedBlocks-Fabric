@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "framedblocks_fabric:framed_thick_lattice"
+        "recipes": "framedblocks_fabric:framed_thick_lattice"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
