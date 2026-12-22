@@ -173,7 +173,7 @@ public final class ClientTestHarness
             throw new IllegalStateException("Failed to prepare the client test output directory", e);
         }
 
-        report.environment("Minecraft", SharedConstants.getCurrentVersion().name());
+        report.environment("Minecraft", SharedConstants.getCurrentVersion().getName());
         FabricLoader.getInstance().getModContainer("framedblocks_fabric").ifPresent(
                 mod -> report.environment("FramedBlocks", mod.getMetadata().getVersion().getFriendlyString())
         );

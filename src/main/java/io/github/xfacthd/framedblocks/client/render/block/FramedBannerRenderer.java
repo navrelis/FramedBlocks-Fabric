@@ -29,6 +29,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.RotationSegment;
 
@@ -64,7 +65,8 @@ public final class FramedBannerRenderer implements BlockEntityRenderer<FramedBan
             PoseStack poseStack,
             MultiBufferSource buffer,
             int light,
-            int overlay
+            int overlay,
+            Vec3 cameraPos
     )
     {
         Level level = be.getLevel();
@@ -75,12 +77,6 @@ public final class FramedBannerRenderer implements BlockEntityRenderer<FramedBan
         SingleBlockFakeLevel fakeLevel = SingleBlockFakeLevel.atPos(level, pos, state, ModelDataHelper.get(level, pos));
         float phase = ((float) Math.floorMod(pos.getX() * 7L + pos.getY() * 9L + pos.getZ() * 13L + level.getGameTime(), 100L) + partialTick) / 100F;
         renderBanner(models, fakeLevel, state, pos, phase, poseStack, buffer, light, OverlayTexture.NO_OVERLAY);
-    }
-
-    @Override
-    public boolean shouldRenderOffScreen()
-    {
-        return false;
     }
 
     /**

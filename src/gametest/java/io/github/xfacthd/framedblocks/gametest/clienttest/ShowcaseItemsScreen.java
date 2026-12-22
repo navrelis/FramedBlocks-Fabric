@@ -41,11 +41,11 @@ public final class ShowcaseItemsScreen extends Screen
         {
             float centerX = left + cell * (i % columns + 0.5F);
             float centerY = top + cell * (i / columns + 0.5F);
-            graphics.pose().pushMatrix();
-            graphics.pose().translate(centerX, centerY);
-            graphics.pose().scale(scale, scale);
+            graphics.pose().pushPose();
+            graphics.pose().translate(centerX, centerY, 0F);
+            graphics.pose().scale(scale, scale, 1F);
             graphics.renderItem(stacks.get(i), -8, -8);
-            graphics.pose().popMatrix();
+            graphics.pose().popPose();
         }
     }
 

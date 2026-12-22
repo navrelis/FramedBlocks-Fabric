@@ -6,9 +6,8 @@ import io.github.xfacthd.framedblocks.api.screen.overlay.RegisterBlockInteractOv
 import io.github.xfacthd.framedblocks.api.util.Utils;
 import io.github.xfacthd.framedblocks.common.config.ClientConfig;
 import io.github.xfacthd.framedblocks.platform.event.ModEvents;
-import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement;
-import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
-import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
+import net.fabricmc.fabric.api.client.rendering.v1.HudLayerRegistrationCallback;
+import net.fabricmc.fabric.api.client.rendering.v1.IdentifiedLayer;
 import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
 import net.fabricmc.fabric.api.resource.SimpleSynchronousResourceReloadListener;
 import net.minecraft.client.DeltaTracker;
@@ -67,7 +66,9 @@ public final class BlockInteractOverlayLayer implements LayeredDraw.Layer
         // regular HUD pass, the layer is still above everything but the sound subtitles (bottom right corner) and
         // below all screens, same as with NeoForge. The call site of the player list is only reached while the HUD is
         // visible, which the layer checks as well
-        HudElementRegistry.attachElementAfter(VanillaHudElements.PLAYER_LIST, Utils.id("block_interact"), new BlockInteractOverlayLayer());
+        HudLayerRegistrationCallback.EVENT.register(
+                drawer -> drawer.attachLayerAfter(IdentifiedLayer.PLAYER_LIST, Utils.id("block_interact"), new BlockInteractOverlayLayer())
+        );
         ResourceManagerHelper.get(PackType.CLIENT_RESOURCES).registerReloadListener(new SimpleSynchronousResourceReloadListener()
         {
             @Override
