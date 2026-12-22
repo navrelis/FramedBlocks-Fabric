@@ -235,7 +235,7 @@ public final class ClientTestReport
      */
     private static boolean isFirstRunConfigCorrection(LogCapture.LoggedEvent event)
     {
-        if (!"Forge Config API Port".equals(event.logger()) && !"ForgeConfigSpec".equals(event.logger()))
+        if (!"Forge Config API Port".equals(event.logger()) && !"net.minecraftforge.common.ForgeConfigSpec".equals(event.logger()))
         {
             return false;
         }
