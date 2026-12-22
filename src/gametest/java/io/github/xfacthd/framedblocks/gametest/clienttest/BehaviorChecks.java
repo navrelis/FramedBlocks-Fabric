@@ -460,7 +460,7 @@ public final class BehaviorChecks
             {
                 for (Direction side : new Direction[] { Direction.UP, Direction.NORTH, Direction.EAST })
                 {
-                    mc.level.addBreakingBlockEffect(pos, side);
+                    mc.level.addBreakingBlockEffects(pos, side, false);
                 }
             }
             LOGGER.info("Behaviour check destroy_and_hit_particles: crack() on {} positions, particles {} -> {}", targets.size(), particlesBefore, particleCount());

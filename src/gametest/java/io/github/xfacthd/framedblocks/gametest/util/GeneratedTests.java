@@ -17,6 +17,7 @@ import net.minecraft.gametest.framework.TestData;
 import net.minecraft.gametest.framework.TestEnvironmentDefinition;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Rotation;
 import org.slf4j.Logger;
 
@@ -120,6 +121,7 @@ public final class GeneratedTests
             ResourceKey<Consumer<GameTestHelper>> functionKey = ResourceKey.create(Registries.TEST_FUNCTION, entry.id());
             TestData<Holder<TestEnvironmentDefinition<?>>> data = new TestData<>(
                     defaultEnvironment,
+                    Level.OVERWORLD,
                     entry.structure(),
                     entry.maxTicks(),
                     entry.setupTicks(),

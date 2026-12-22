@@ -13,6 +13,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.SignText;
+import net.minecraft.world.level.block.entity.SignTextSlot;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.BlockHitResult;
@@ -747,12 +748,13 @@ public final class ShowcaseScenes
         BlockEntity sign = b.place(mirror(0), 1, 5, FBContent.byType(BlockType.FRAMED_WALL_SIGN), GridBuilder.blockCamo(Blocks.BIRCH_PLANKS), "facing=north");
         if (sign instanceof FramedSignBlockEntity signBe)
         {
-            SignText text = new SignText()
-                    .setMessage(0, Component.literal("Framed"))
-                    .setMessage(1, Component.literal("Blocks"))
-                    .setMessage(2, Component.literal("Dress up any"))
-                    .setMessage(3, Component.literal("block"));
-            signBe.setText(text, true);
+            SignText text = SignText.EMPTY.asMutable()
+                    .setLine(0, Component.literal("Framed"))
+                    .setLine(1, Component.literal("Blocks"))
+                    .setLine(2, Component.literal("Dress up any"))
+                    .setLine(3, Component.literal("block"))
+                    .asImmutable();
+            signBe.setText(text, SignTextSlot.FRONT);
         }
 
         BlockEntity frame = b.place(mirror(1), 1, 5, FBContent.byType(BlockType.FRAMED_ITEM_FRAME), GridBuilder.blockCamo(Blocks.DARK_OAK_PLANKS), "facing=south");

@@ -5,6 +5,7 @@ import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.gametest.framework.*;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.level.block.entity.SignTextSlot;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockState;
@@ -37,13 +38,13 @@ public class InteractionTests
                     TestUtils.assertTrue(
                             helper,
                             POS_ABOVE_FLOOR,
-                            be.getText(true).getColor() == DyeColor.BLACK,
-                            () -> String.format("Expected sign text color to be 'black', got '%s'", be.getText(true).getColor())
+                            be.getText(SignTextSlot.FRONT).getColor() == DyeColor.BLACK,
+                            () -> String.format("Expected sign text color to be 'black', got '%s'", be.getText(SignTextSlot.FRONT).getColor())
                     );
                     TestUtils.assertTrue(
                             helper,
                             POS_ABOVE_FLOOR,
-                            !be.getText(true).hasGlowingText(),
+                            !be.getText(SignTextSlot.FRONT).hasGlowingText(),
                             () -> "Sign text should not be glowing"
                     );
                     TestUtils.assertTrue(
@@ -55,7 +56,7 @@ public class InteractionTests
                 },
                 // Vanilla signs can only be dyed if they have text on the interacted side
                 () -> TestUtils.getBlockEntity(helper, POS_ABOVE_FLOOR, FramedSignBlockEntity.class)
-                        .updateText(text -> text.setMessage(0, Component.literal("Test")), true),
+                        .updateText(text -> text.asMutable().setLine(0, Component.literal("Test")).asImmutable(), SignTextSlot.FRONT),
                 () -> TestUtils.clickWithItem(helper, POS_ABOVE_FLOOR, Items.DYE.pick(DyeColor.RED), Direction.SOUTH),
                 () ->
                 {
@@ -63,13 +64,13 @@ public class InteractionTests
                     TestUtils.assertTrue(
                             helper,
                             POS_ABOVE_FLOOR,
-                            be.getText(true).getColor() == DyeColor.RED,
-                            () -> String.format("Expected sign text color to be 'red', got '%s'", be.getText(true).getColor())
+                            be.getText(SignTextSlot.FRONT).getColor() == DyeColor.RED,
+                            () -> String.format("Expected sign text color to be 'red', got '%s'", be.getText(SignTextSlot.FRONT).getColor())
                     );
                     TestUtils.assertTrue(
                             helper,
                             POS_ABOVE_FLOOR,
-                            !be.getText(true).hasGlowingText(),
+                            !be.getText(SignTextSlot.FRONT).hasGlowingText(),
                             () -> "Sign text should not be glowing"
                     );
                     TestUtils.assertTrue(
@@ -86,13 +87,13 @@ public class InteractionTests
                     TestUtils.assertTrue(
                             helper,
                             POS_ABOVE_FLOOR,
-                            be.getText(true).getColor() == DyeColor.RED,
-                            () -> String.format("Expected sign text color to be 'red', got '%s'", be.getText(true).getColor())
+                            be.getText(SignTextSlot.FRONT).getColor() == DyeColor.RED,
+                            () -> String.format("Expected sign text color to be 'red', got '%s'", be.getText(SignTextSlot.FRONT).getColor())
                     );
                     TestUtils.assertTrue(
                             helper,
                             POS_ABOVE_FLOOR,
-                            be.getText(true).hasGlowingText(),
+                            be.getText(SignTextSlot.FRONT).hasGlowingText(),
                             () -> "Sign text should be glowing"
                     );
                     TestUtils.assertTrue(
@@ -109,13 +110,13 @@ public class InteractionTests
                     TestUtils.assertTrue(
                             helper,
                             POS_ABOVE_FLOOR,
-                            be.getText(true).getColor() == DyeColor.RED,
-                            () -> String.format("Expected sign text color to be 'red', got '%s'", be.getText(true).getColor())
+                            be.getText(SignTextSlot.FRONT).getColor() == DyeColor.RED,
+                            () -> String.format("Expected sign text color to be 'red', got '%s'", be.getText(SignTextSlot.FRONT).getColor())
                     );
                     TestUtils.assertTrue(
                             helper,
                             POS_ABOVE_FLOOR,
-                            be.getText(true).hasGlowingText(),
+                            be.getText(SignTextSlot.FRONT).hasGlowingText(),
                             () -> "Sign text should be glowing"
                     );
                     TestUtils.assertTrue(
@@ -132,13 +133,13 @@ public class InteractionTests
                     TestUtils.assertTrue(
                             helper,
                             POS_ABOVE_FLOOR,
-                            be.getText(true).getColor() == DyeColor.RED,
-                            () -> String.format("Expected sign text color to be 'red', got '%s'", be.getText(true).getColor())
+                            be.getText(SignTextSlot.FRONT).getColor() == DyeColor.RED,
+                            () -> String.format("Expected sign text color to be 'red', got '%s'", be.getText(SignTextSlot.FRONT).getColor())
                     );
                     TestUtils.assertTrue(
                             helper,
                             POS_ABOVE_FLOOR,
-                            be.getText(true).hasGlowingText(),
+                            be.getText(SignTextSlot.FRONT).hasGlowingText(),
                             () -> "Sign text should be glowing"
                     );
                     TestUtils.assertTrue(
