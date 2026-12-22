@@ -1,6 +1,5 @@
 package io.github.xfacthd.framedblocks.gametest.tests;
 
-import net.minecraft.client.renderer.blockentity.AbstractSignRenderer;
 import net.minecraft.core.*;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.gametest.framework.*;
@@ -542,7 +541,7 @@ public class InteractionTests
                     TestUtils.assertTrue(
                             helper,
                             POS_ABOVE_FLOOR,
-                            be.getOverlayColor() == AbstractSignRenderer.BRIGHT_TEXT_COLORS.pick(DyeColor.RED),
+                            be.getOverlayColor() == FramedTargetBlockEntity.getColorValue(DyeColor.RED),
                             () -> String.format("Expected target color to be '16711680' (red), got '%s'", be.getOverlayColor())
                     );
                 },
@@ -553,7 +552,7 @@ public class InteractionTests
                     TestUtils.assertTrue(
                             helper,
                             POS_ABOVE_FLOOR,
-                            be.getOverlayColor() == AbstractSignRenderer.BRIGHT_TEXT_COLORS.pick(DyeColor.LIME),
+                            be.getOverlayColor() == FramedTargetBlockEntity.getColorValue(DyeColor.LIME),
                             () -> String.format("Expected target color to be '12582656' (lime), got '%s'", be.getOverlayColor())
                     );
                 },

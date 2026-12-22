@@ -47,9 +47,20 @@ public class FramedTargetBlockEntity extends FramedBlockEntity
         return false;
     }
 
+    // Same values as the client-only AbstractSignRenderer.BRIGHT_TEXT_COLORS, indexed by DyeColor id
+    private static final int[] COLOR_VALUES = {
+            -1, -38881, -65281, -6635315, -256, -4194560, -38476, -8355712,
+            -2894893, -16711681, -6283024, -16776961, -7650029, -16711936, -65536, -16777216
+    };
+
+    public static int getColorValue(DyeColor color)
+    {
+        return COLOR_VALUES[color.getId()];
+    }
+
     public int getOverlayColor()
     {
-        return net.minecraft.client.renderer.blockentity.AbstractSignRenderer.BRIGHT_TEXT_COLORS.pick(overlayColor);
+        return getColorValue(overlayColor);
     }
 
     @Override

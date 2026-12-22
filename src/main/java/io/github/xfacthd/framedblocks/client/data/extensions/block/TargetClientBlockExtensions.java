@@ -17,6 +17,6 @@ public final class TargetClientBlockExtensions extends FramedClientBlockExtensio
     protected void collectAdditionalTintValues(BlockState state, BlockAndTintGetter level, BlockPos pos, ModelData modelData, IntList tintValues)
     {
         DyeColor dyeColor = modelData.get(FramedTargetBlockEntity.COLOR_PROPERTY);
-        tintValues.add(net.minecraft.client.renderer.blockentity.AbstractSignRenderer.BRIGHT_TEXT_COLORS.pick(Objects.requireNonNullElse(dyeColor, FramedTargetBlockEntity.DEFAULT_COLOR)));
+        tintValues.add(FramedTargetBlockEntity.getColorValue(Objects.requireNonNullElse(dyeColor, FramedTargetBlockEntity.DEFAULT_COLOR)));
     }
 }
