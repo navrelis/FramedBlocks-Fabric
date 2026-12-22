@@ -15,7 +15,7 @@ The license texts are in [`LICENSE`](LICENSE) (LGPL v3) and [`LICENSE.GPL`](LICE
 
 This is a modified version: navrelis has been changing it since 2026-10-14 (the date of each later change is in the git history; the latest release this notice covers is 2.0.0+mc1.21.3 of 2026-12-20). In summary, compared to the NeoForge original:
 
-- The mod loader was changed from NeoForge to Fabric (Fabric Loader and Fabric API, Minecraft 1.21.3).
+- The mod loader was changed from NeoForge to Fabric (Fabric Loader and Fabric API, Minecraft 1.21.4).
 - The mod id was changed to `framedblocks_fabric`. Worlds and items created with the NeoForge mod are therefore not compatible.
 - Rendering was rebuilt on the Fabric Rendering API.
 - NeoForge capabilities were replaced by the Fabric Transfer API.

@@ -6,7 +6,7 @@
 
 > **Unofficial port. Not affiliated with or endorsed by XFactHD. Do not report issues with this port to the original FramedBlocks project.** Report them in [this repository](https://github.com/navrelis/FramedBlocks-Fabric/issues).
 
-FramedBlocks Fabric is a port of [FramedBlocks](https://github.com/XFactHD/FramedBlocks) by XFactHD (upstream version 10.5.3, NeoForge) to the Fabric mod loader for Minecraft 1.21.3. FramedBlocks adds "framed" versions of many block shapes. A framed block starts out as an empty wooden frame and can be given the appearance of almost any other block, which makes it useful for building with shapes that vanilla Minecraft does not offer in every material.
+FramedBlocks Fabric is a port of [FramedBlocks](https://github.com/XFactHD/FramedBlocks) by XFactHD (upstream version 10.5.3, NeoForge) to the Fabric mod loader for Minecraft 1.21.4. FramedBlocks adds "framed" versions of many block shapes. A framed block starts out as an empty wooden frame and can be given the appearance of almost any other block, which makes it useful for building with shapes that vanilla Minecraft does not offer in every material.
 
 ## Features
 
@@ -28,7 +28,7 @@ The following is taken from the registered content and language file of this por
 
 ## Requirements
 
-- Minecraft 1.21.3
+- Minecraft 1.21.4
 - Java 21
 - [Fabric Loader](https://fabricmc.net/use/) 0.19 or newer
 - [Fabric API](https://modrinth.com/mod/fabric-api)
@@ -39,7 +39,7 @@ The mod has to be installed on both the client and the server.
 
 ## Installation
 
-1. Install Fabric Loader for Minecraft 1.21.3 and Fabric API.
+1. Install Fabric Loader for Minecraft 1.21.4 and Fabric API.
 2. Download the mod jar and place it in the `mods` folder of the client and, for multiplayer, of the server.
 3. Start the game.
 
