@@ -1,0 +1,8 @@
+{
+  "type": "framedblocks_fabric:rotate_shape",
+  "block": "framedblocks_fabric:framed_wall_board",
+  "result": {
+    "id": "framedblocks_fabric:framed_floor_board"
+  },
+  "tool": "#c:tools/wrench"
+}
