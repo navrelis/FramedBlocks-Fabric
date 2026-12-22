@@ -112,21 +112,9 @@ public final class FramedChiseledBookshelfBlockEntity extends ChiseledBookShelfB
     }
 
     @Override
-<<<<<<< HEAD
     public void onDataPacket(Connection net, CompoundTag nbt, HolderLookup.Provider provider)
     {
         delegate.onDataPacket(net, nbt, provider, super::loadWithComponents);
-=======
-    public Packet<ClientGamePacketListener> getUpdatePacket()
-    {
-        return delegate.getUpdatePacket();
-    }
-
-    @Override
-    public void onDataPacket(Connection net, ValueInput input)
-    {
-        delegate.onDataPacket(net, input);
->>>>>>> claude/nifty-bhabha-4d9d27
     }
 
     @Override

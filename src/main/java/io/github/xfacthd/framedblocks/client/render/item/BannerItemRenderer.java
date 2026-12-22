@@ -19,10 +19,8 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
-import org.joml.Vector3f;
 import org.jspecify.annotations.Nullable;
 
-import java.util.Set;
 
 /**
  * Renders the Framed Banner item like the vanilla banner item: the standing banner without rotation and without swing,
@@ -64,14 +62,6 @@ public final class BannerItemRenderer implements SpecialModelRenderer<CamoContai
     public CamoContainer<?, ?> extractArgument(ItemStack stack)
     {
         return stack.getOrDefault(FBContent.DC_TYPE_CAMO_LIST.value(), CamoList.EMPTY).getCamo(0);
-    }
-
-    @Override
-    public void getExtents(Set<Vector3f> extents)
-    {
-        // Bounds of the standing banner
-        extents.add(new Vector3f(0.08F, 0F, 0.4F));
-        extents.add(new Vector3f(0.92F, 1.84F, 0.6F));
     }
 
     public static final class Unbaked implements SpecialModelRenderer.Unbaked

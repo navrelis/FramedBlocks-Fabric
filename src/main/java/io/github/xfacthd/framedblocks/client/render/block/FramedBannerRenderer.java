@@ -31,7 +31,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.RotationSegment;
-import net.minecraft.world.phys.Vec3;
 
 import java.util.Objects;
 
@@ -65,8 +64,7 @@ public final class FramedBannerRenderer implements BlockEntityRenderer<FramedBan
             PoseStack poseStack,
             MultiBufferSource buffer,
             int light,
-            int overlay,
-            Vec3 cameraPos
+            int overlay
     )
     {
         Level level = be.getLevel();
