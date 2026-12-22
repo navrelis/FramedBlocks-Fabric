@@ -7,7 +7,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.client.renderer.block.model.ItemTransforms;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import com.mojang.math.Vector3f;
+import org.joml.Vector3f;
 import xfacthd.framedblocks.api.block.FramedProperties;
 import xfacthd.framedblocks.api.model.FramedBlockModel;
 import xfacthd.framedblocks.api.model.quad.Modifiers;
@@ -93,7 +93,7 @@ public class FramedPyramidSlabModel extends FramedBlockModel
                     angle *= -1F;
                 }
 
-                Vector3f origin = facing.getOpposite().step();
+                Vector3f origin = new Vector3f(facing.getOpposite().getStepX(), facing.getOpposite().getStepY(), facing.getOpposite().getStepZ());
             origin.set(Math.max(origin.x(), ZERO.x()), Math.max(origin.y(), ZERO.y()), Math.max(origin.z(), ZERO.z()));
                 if (up)
                 {

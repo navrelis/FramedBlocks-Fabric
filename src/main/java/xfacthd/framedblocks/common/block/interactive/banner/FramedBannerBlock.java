@@ -11,7 +11,6 @@ import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.block.state.properties.RotationSegment;
 import xfacthd.framedblocks.common.FBContent;
 import xfacthd.framedblocks.common.data.BlockType;
 
@@ -32,7 +31,7 @@ public final class FramedBannerBlock extends AbstractFramedBannerBlock
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext ctx)
     {
-        int rotation = RotationSegment.convertToSegment(ctx.getRotation() + 180F);
+        int rotation = net.minecraft.util.Mth.floor((double) ((ctx.getRotation() + 180F) * 16F / 360F) + .5D) & 15;
         return defaultBlockState().setValue(BlockStateProperties.ROTATION_16, rotation);
     }
 
@@ -62,8 +61,7 @@ public final class FramedBannerBlock extends AbstractFramedBannerBlock
         return new StandingAndWallBlockItem(
                 FBContent.BLOCK_FRAMED_BANNER.get(),
                 FBContent.BLOCK_FRAMED_WALL_BANNER.get(),
-                new Item.Properties(),
-                Direction.DOWN
+                new Item.Properties()
         );
     }
 }

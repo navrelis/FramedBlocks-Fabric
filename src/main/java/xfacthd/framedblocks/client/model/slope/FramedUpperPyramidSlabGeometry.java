@@ -84,7 +84,7 @@ public class FramedUpperPyramidSlabGeometry extends FramedPyramidGeometry
                     angle *= -1F;
                 }
 
-                Vector3f origin = facing.getOpposite().step().max(ZERO);
+                Vector3f origin = new Vector3f(facing.getOpposite().getStepX(), facing.getOpposite().getStepY(), facing.getOpposite().getStepZ()).max(ZERO);
                 if (up)
                 {
                     origin.add(0, 1, 0);

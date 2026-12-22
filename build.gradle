@@ -212,6 +212,9 @@ dependencies {
         exclude group: 'net.fabricmc.fabric-api'
     }
     include("net.minecraftforge:forgeconfigapiport-fabric:${forgeconfigapiport_version}") { transitive = false }
+    // 1.19.3+ code uses org.joml.Vector3f, 1.19.2 vanilla still has com.mojang.math
+    implementation("org.joml:joml:1.10.5")
+    include("org.joml:joml:1.10.5")
 
     // Nested in the Forge Config API Port jar, its POM does not put it on the compile classpath
     compileOnly "com.electronwill.night-config:core:3.6.5"

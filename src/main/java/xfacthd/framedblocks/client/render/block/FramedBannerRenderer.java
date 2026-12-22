@@ -3,7 +3,6 @@ package xfacthd.framedblocks.client.render.block;
 import java.util.Map;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.geom.EntityModelSet;
 import net.minecraft.client.model.geom.ModelLayers;
@@ -23,7 +22,6 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.block.state.properties.RotationSegment;
 import xfacthd.framedblocks.api.block.FramedProperties;
 import xfacthd.framedblocks.api.model.wrapping.GeometryFactory;
 import xfacthd.framedblocks.platform.model.ModelRenderHelper;
@@ -119,7 +117,7 @@ public class FramedBannerRenderer implements BlockEntityRenderer<FramedBannerBlo
         if (standing)
         {
             int rotation = state.getValue(BlockStateProperties.ROTATION_16);
-            angle = RotationSegment.convertToDegrees(rotation);
+            angle = rotation * 22.5F;
             modelDir = DIRECTIONS[((rotation + 8) >> 2) & 0b11];
         }
         else
@@ -133,12 +131,12 @@ public class FramedBannerRenderer implements BlockEntityRenderer<FramedBannerBlo
         if (standing)
         {
             poseStack.translate(.5F, .5F, .5F);
-            poseStack.mulPose(Axis.YN.rotationDegrees(angle));
+            poseStack.mulPose(com.mojang.math.Vector3f.YN.rotationDegrees(angle));
         }
         else
         {
             poseStack.translate(.5F, -1F / 6F, .5F);
-            poseStack.mulPose(Axis.YN.rotationDegrees(angle));
+            poseStack.mulPose(com.mojang.math.Vector3f.YN.rotationDegrees(angle));
             poseStack.translate(0F, -.3125F, -.4375F);
         }
         poseStack.scale(POLE_SCALE, -POLE_SCALE, -POLE_SCALE);
@@ -160,11 +158,11 @@ public class FramedBannerRenderer implements BlockEntityRenderer<FramedBannerBlo
         // Flag, the flag models span [0, 1] x [-2, 0] x [0, 1/16] with the front facing south
         poseStack.pushPose();
         poseStack.translate(.5F, 0F, .5F);
-        poseStack.mulPose(Axis.YN.rotationDegrees(angle));
+        poseStack.mulPose(com.mojang.math.Vector3f.YN.rotationDegrees(angle));
         poseStack.translate(0F, standing ? 2F : 1F, -.5F);
         poseStack.scale(FLAG_SCALE, FLAG_SCALE, FLAG_SCALE);
         poseStack.translate(-.5F, standing ? -.2F : -.175F, standing ? .65F : .125F);
-        poseStack.mulPose(Axis.XP.rotation((-0.0125F + 0.01F * Mth.cos(Mth.TWO_PI * swing)) * Mth.PI));
+        poseStack.mulPose(com.mojang.math.Vector3f.XP.rotation((-0.0125F + 0.01F * Mth.cos(Mth.TWO_PI * swing)) * Mth.PI));
 
         float red = (float) (color >> 16 & 255) / 255F;
         float green = (float) (color >> 8 & 255) / 255F;
