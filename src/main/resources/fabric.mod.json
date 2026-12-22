@@ -41,7 +41,7 @@
   "accessWidener": "framedblocks_fabric.accesswidener",
   "depends": {
     "fabricloader": ">=0.19.5",
-    "minecraft": ">=1.21.6 <=1.21.8",
+    "minecraft": "1.21.8",
     "java": ">=21",
     "fabric-api": "*",
     "forgeconfigapiport": "*"

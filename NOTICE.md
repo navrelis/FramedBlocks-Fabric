@@ -13,7 +13,7 @@ The license texts are in [`LICENSE`](LICENSE) (LGPL v3) and [`LICENSE.GPL`](LICE
 
 ## Modifications
 
-This is a modified version: navrelis has been changing it since 2026-10-14 (the date of each later change is in the git history; the latest release this notice covers is 2.0.0+mc1.21.10 of 2026-12-22). The port to Minecraft 1.21.10 started on 2026-10-17, on top of the Fabric port for Minecraft 1.21.1. In summary, compared to the NeoForge original:
+This is a modified version: navrelis has been changing it since 2026-10-14 (the date of each later change is in the git history; the latest release this notice covers is 2.0.0+mc1.21.8 of 2026-12-22). The port to Minecraft 1.21.8 started on 2026-10-17, on top of the Fabric port for Minecraft 1.21.1. In summary, compared to the NeoForge original:
 
 - The mod loader was changed from NeoForge to Fabric (Fabric Loader and Fabric API, Minecraft 1.21.11).
 - The mod id was changed to `framedblocks_fabric`. Worlds and items created with the NeoForge mod are therefore not compatible.
@@ -29,7 +29,7 @@ The complete list of changes is the git history of this repository compared with
 ## Sources
 
 - This port: https://github.com/navrelis/FramedBlocks-Fabric
-- Source of a released file: the git tag with the version from the file name, for example https://github.com/navrelis/FramedBlocks-Fabric/tree/2.0.0+mc1.21.10 (all tags: https://github.com/navrelis/FramedBlocks-Fabric/tags)
+- Source of a released file: the git tag with the version from the file name, for example https://github.com/navrelis/FramedBlocks-Fabric/tree/2.0.0+mc1.21.8 (all tags: https://github.com/navrelis/FramedBlocks-Fabric/tags)
 - Original (upstream): https://github.com/XFactHD/FramedBlocks
 
 ## Bundled third-party software
