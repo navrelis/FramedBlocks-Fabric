@@ -261,7 +261,7 @@ public class FramingSawScreen extends AbstractContainerScreen<FramingSawMenu> im
         return mouseX >= leftPos + x && mouseX < leftPos + x + w && mouseY >= topPos + y && mouseY < topPos + y + h;
     }
 
-    private void extractCustomTooltips(GuiGraphicsExtractor graphics, int mouseX, int mouseY)
+    public void extractCustomTooltips(GuiGraphicsExtractor graphics, int mouseX, int mouseY)
     {
         ItemStack input = getInputStack();
         if (!input.isEmpty() && isHoveringArea(WARNING_X, WARNING_Y, 16, 16, mouseX, mouseY) && cache.containsAdditive(input.getItem()))

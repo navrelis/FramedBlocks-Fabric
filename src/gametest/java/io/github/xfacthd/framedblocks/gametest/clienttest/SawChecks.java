@@ -1,5 +1,6 @@
 package io.github.xfacthd.framedblocks.gametest.clienttest;
 
+import io.github.xfacthd.framedblocks.client.screen.IFramingSawScreen;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.minecraft.client.Minecraft;
@@ -95,7 +96,7 @@ public final class SawChecks
         this.doneHandler = doneHandler;
         try
         {
-            renderTooltip = AbstractContainerScreen.class.getDeclaredMethod("extractTooltip", GuiGraphicsExtractor.class, int.class, int.class);
+            renderTooltip = IFramingSawScreen.class.getMethod("extractCustomTooltips", GuiGraphicsExtractor.class, int.class, int.class);
             renderTooltip.setAccessible(true);
             leftPos = AbstractContainerScreen.class.getDeclaredField("leftPos");
             leftPos.setAccessible(true);

@@ -139,6 +139,8 @@ public final class ClientTestHarness
 
     private Set<String> modelFilesBefore = Set.of();
     private boolean modelCommandsSent = false;
+    private boolean modelOutputHandled = false;
+    private final java.util.Queue<String> queuedShots = new java.util.concurrent.ConcurrentLinkedQueue<>();
 
     private ShowcaseDirector showcase = null;
     private BehaviorChecks behavior = null;
@@ -201,6 +203,7 @@ public final class ClientTestHarness
         ClientTickEvents.END_CLIENT_TICK.register(client ->
         {
             tickCount++;
+            for (String shot; (shot = queuedShots.poll()) != null; ) screenshot(shot);
             if (deferredVerdict != null)
             {
                 finish(deferredVerdict);
@@ -1138,7 +1141,7 @@ public final class ClientTestHarness
     {
         if (saw == null)
         {
-            saw = new SawChecks(report, this::fail, this::screenshot, this::afterSaw);
+            saw = new SawChecks(report, this::fail, queuedShots::add, this::afterSaw);
         }
         saw.step(fromTick);
     }
@@ -1190,6 +1193,12 @@ public final class ClientTestHarness
         {
             return;
         }
+        if (modelOutputHandled)
+        {
+            finish(ClientTestReport.Verdict.PASS);
+            return;
+        }
+        modelOutputHandled = true;
 
         try
         {

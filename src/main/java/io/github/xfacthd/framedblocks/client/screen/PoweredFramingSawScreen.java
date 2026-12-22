@@ -238,7 +238,7 @@ public class PoweredFramingSawScreen extends AbstractContainerScreen<PoweredFram
         return mouseX >= leftPos + x && mouseX < leftPos + x + w && mouseY >= topPos + y && mouseY < topPos + y + h;
     }
 
-    private void extractCustomTooltips(GuiGraphicsExtractor graphics, int mouseX, int mouseY)
+    public void extractCustomTooltips(GuiGraphicsExtractor graphics, int mouseX, int mouseY)
     {
         if (statusTooltipArea.contains(mouseX, mouseY))
         {

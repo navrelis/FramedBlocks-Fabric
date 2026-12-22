@@ -10,4 +10,6 @@ public interface IFramingSawScreen
     ItemStack getAdditiveStack(int slot);
 
     RecipeInput getRecipeInput();
+
+    void extractCustomTooltips(net.minecraft.client.gui.GuiGraphicsExtractor graphics, int mouseX, int mouseY);
 }
