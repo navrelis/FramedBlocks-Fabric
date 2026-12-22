@@ -28,6 +28,12 @@ public final class CapabilitySetup
 
         event.registerBlockEntity(
                 Capabilities.Item.BLOCK,
+                FBContent.BE_TYPE_FRAMED_BARREL.value(),
+                (be, side) -> be.getItemHandler()
+        );
+
+        event.registerBlockEntity(
+                Capabilities.Item.BLOCK,
                 FBContent.BE_TYPE_POWERED_FRAMING_SAW.value(),
                 (be, side) -> side != Direction.UP ? be.getExternalItemHandler() : null
         );

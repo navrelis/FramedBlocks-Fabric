@@ -19,7 +19,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import io.github.xfacthd.framedblocks.api.block.blockentity.FramedBlockEntity;
 import io.github.xfacthd.framedblocks.api.camo.block.SimpleBlockCamoContainer;
 import io.github.xfacthd.framedblocks.common.FBContent;
-import io.github.xfacthd.framedblocks.common.blockentity.doubled.FramedDoubleBlockEntity;
+import io.github.xfacthd.framedblocks.api.block.blockentity.FramedDoubleBlockEntity;
 
 import java.util.function.Consumer;
 import java.util.function.Supplier;
@@ -116,7 +116,7 @@ public final class ChunkBanTest
         }
 
         ChunkPos chunk = new ChunkPos(new BlockPos((int) player.getX(), (int) player.getY(), (int) player.getZ()));
-        int minY = player.level().getMinBuildHeight();
+        int minY = player.level().getMinY();
         startPos = placePos = SectionPos.of(chunk, SectionPos.blockToSectionCoord(minY)).origin().above();
         dimension = player.level().dimension();
         resultMsgConsumer = msg -> ctx.getSource().sendSuccess(() -> msg, true);
@@ -152,7 +152,7 @@ public final class ChunkBanTest
             if (placePos.getZ() > startPos.getZ() + 15)
             {
                 placePos = placePos.north(16).above();
-                if (placePos.getY() >= level.getMaxBuildHeight())
+                if (placePos.getY() >= level.getMaxY())
                 {
                     resultMsgConsumer.accept(Component.literal(
                             "Chunkban test preparation completed, placed " + blocksPlaced + " blocks"

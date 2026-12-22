@@ -1,13 +1,13 @@
 package io.github.xfacthd.framedblocks.gametest.tests;
 
-import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
 import net.minecraft.core.Direction;
+import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.gametest.framework.*;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.*;
 import io.github.xfacthd.framedblocks.FramedBlocks;
-import io.github.xfacthd.framedblocks.api.type.IBlockType;
+import io.github.xfacthd.framedblocks.api.block.IBlockType;
 import io.github.xfacthd.framedblocks.api.util.FramedConstants;
 import io.github.xfacthd.framedblocks.api.block.FramedProperties;
 import io.github.xfacthd.framedblocks.common.FBContent;
@@ -26,18 +26,14 @@ import java.util.stream.Collectors;
  * <ul>
  * <li>{@link OcclusionTests#testTop_SlopeSlab_BottomHalfTop(GameTestHelper)}</li>
  * <li>{@link OcclusionTests#testTop_SlopeSlab_TopHalfBottom(GameTestHelper)}</li>
- * <li>{@link OcclusionTests#testTop_SlopeSlab_TopHalfTop(GameTestHelper)}</li>
  * <li>{@link OcclusionTests#testBottom_SlopeSlab_BottomHalfTop(GameTestHelper)}</li>
  * <li>{@link OcclusionTests#testBottom_SlopeSlab_TopHalfBottom(GameTestHelper)}</li>
- * <li>{@link OcclusionTests#testBottom_SlopeSlab_TopHalfTop(GameTestHelper)}</li>
  * <li>{@link OcclusionTests#test_CompoundSlopeSlab(GameTestHelper)}</li>
  * <li>{@link OcclusionTests#test_InvDoubleSlopeSlab(GameTestHelper)}</li>
  * <li>{@link OcclusionTests#test_FlatSlopeSlabCorner_TopHalfBottom(GameTestHelper)}</li>
  * <li>{@link OcclusionTests#test_FlatSlopeSlabCorner_BottomHalfTop(GameTestHelper)}</li>
- * <li>{@link OcclusionTests#test_FlatSlopeSlabCorner_TopHalfTop(GameTestHelper)}</li>
  * <li>{@link OcclusionTests#test_FlatInnerSlopeSlabCorner_TopHalfBottom(GameTestHelper)}</li>
  * <li>{@link OcclusionTests#test_FlatInnerSlopeSlabCorner_BottomHalfTop(GameTestHelper)}</li>
- * <li>{@link OcclusionTests#test_FlatInnerSlopeSlabCorner_TopHalfTop(GameTestHelper)}</li>
  * <li>{@link OcclusionTests#test_FlatInverseDoubleSlopeSlabCorner(GameTestHelper)}</li>
  * <li>{@link OcclusionTests#test_SlopePanel_FrontHalfNorth(GameTestHelper)}</li>
  * <li>{@link OcclusionTests#test_SlopePanel_FrontHalfSouth(GameTestHelper)}</li>
@@ -56,30 +52,38 @@ import java.util.stream.Collectors;
  * <li>{@link OcclusionTests#test_CenteredPanel(GameTestHelper)}</li>
  * </ul>
  */
-public class OcclusionTests implements FabricGameTest
+public class OcclusionTests
 {
     private static final String STRUCTURE_PREFIX = FramedConstants.MOD_ID + ":occlusiontests.";
-    private static final long SETUP_TICKS = 20;
+    private static final int SETUP_TICKS = 20;
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_CUBE)
-    public static void test_Cube(GameTestHelper helper)
+    public void test_Cube(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_CUBE.value().defaultBlockState();
         TestUtils.testBlockOccludesLightBelow(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
+    @TestedType(type = BlockType.FRAMED_GLOWING_CUBE)
+    public void test_GlowingCube(GameTestHelper helper)
+    {
+        BlockState state = FBContent.BLOCK_FRAMED_GLOWING_CUBE.value().defaultBlockState();
+        TestUtils.testBlockOccludesLightBelow(helper, state);
+    }
+
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_SLOPE)
-    public static void testTop_Slope_Bottom(GameTestHelper helper)
+    public void testTop_Slope_Bottom(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_SLOPE.value().defaultBlockState();
         TestUtils.testBlockOccludesLightBelow(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_SLOPE)
-    public static void testTop_Slope_Top(GameTestHelper helper)
+    public void testTop_Slope_Top(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_SLOPE.value()
                 .defaultBlockState()
@@ -87,17 +91,17 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightBelow(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_bottom", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_bottom", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_SLOPE)
-    public static void testBottom_Slope_Bottom(GameTestHelper helper)
+    public void testBottom_Slope_Bottom(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_SLOPE.value().defaultBlockState();
         TestUtils.testBlockOccludesLightAbove(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_bottom", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_bottom", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_SLOPE)
-    public static void testBottom_Slope_Top(GameTestHelper helper)
+    public void testBottom_Slope_Top(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_SLOPE.value()
                 .defaultBlockState()
@@ -105,9 +109,9 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightAbove(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_side", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_side", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_SLOPE)
-    public static void test_Slope_NorthHorizontal(GameTestHelper helper)
+    public void test_Slope_NorthHorizontal(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_SLOPE.value()
                 .defaultBlockState()
@@ -115,9 +119,9 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightNorth(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_side", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_side", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_SLOPE)
-    public static void test_Slope_SouthHorizontal(GameTestHelper helper)
+    public void test_Slope_SouthHorizontal(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_SLOPE.value()
                 .defaultBlockState()
@@ -126,17 +130,17 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightNorth(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_CORNER_SLOPE)
-    public static void testTop_CornerSlope_Bottom(GameTestHelper helper)
+    public void testTop_CornerSlope_Bottom(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_CORNER_SLOPE.value().defaultBlockState();
         TestUtils.testBlockOccludesLightBelow(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_CORNER_SLOPE)
-    public static void testTop_CornerSlope_Top(GameTestHelper helper)
+    public void testTop_CornerSlope_Top(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_CORNER_SLOPE.value()
                 .defaultBlockState()
@@ -144,17 +148,17 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightBelow(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_bottom", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_bottom", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_CORNER_SLOPE)
-    public static void testBottom_CornerSlope_Bottom(GameTestHelper helper)
+    public void testBottom_CornerSlope_Bottom(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_CORNER_SLOPE.value().defaultBlockState();
         TestUtils.testBlockOccludesLightAbove(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_bottom", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_bottom", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_CORNER_SLOPE)
-    public static void testBottom_CornerSlope_Top(GameTestHelper helper)
+    public void testBottom_CornerSlope_Top(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_CORNER_SLOPE.value()
                 .defaultBlockState()
@@ -162,9 +166,9 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightAbove(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_side", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_side", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_CORNER_SLOPE)
-    public static void test_CornerSlope_NorthHorizontalBottomLeft(GameTestHelper helper)
+    public void test_CornerSlope_NorthHorizontalBottomLeft(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_CORNER_SLOPE.value()
                 .defaultBlockState()
@@ -172,9 +176,9 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightNorth(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_side", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_side", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_CORNER_SLOPE)
-    public static void test_CornerSlope_NorthHorizontalBottomRight(GameTestHelper helper)
+    public void test_CornerSlope_NorthHorizontalBottomRight(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_CORNER_SLOPE.value()
                 .defaultBlockState()
@@ -182,9 +186,9 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightNorth(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_side", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_side", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_CORNER_SLOPE)
-    public static void test_CornerSlope_NorthHorizontalTopLeft(GameTestHelper helper)
+    public void test_CornerSlope_NorthHorizontalTopLeft(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_CORNER_SLOPE.value()
                 .defaultBlockState()
@@ -192,9 +196,9 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightNorth(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_side", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_side", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_CORNER_SLOPE)
-    public static void test_CornerSlope_NorthHorizontalTopRight(GameTestHelper helper)
+    public void test_CornerSlope_NorthHorizontalTopRight(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_CORNER_SLOPE.value()
                 .defaultBlockState()
@@ -202,9 +206,9 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightNorth(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_side", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_side", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_CORNER_SLOPE)
-    public static void test_CornerSlope_SouthHorizontalBottomLeft(GameTestHelper helper)
+    public void test_CornerSlope_SouthHorizontalBottomLeft(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_CORNER_SLOPE.value()
                 .defaultBlockState()
@@ -213,9 +217,9 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightNorth(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_side", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_side", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_CORNER_SLOPE)
-    public static void test_CornerSlope_SouthHorizontalBottomRight(GameTestHelper helper)
+    public void test_CornerSlope_SouthHorizontalBottomRight(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_CORNER_SLOPE.value()
                 .defaultBlockState()
@@ -224,9 +228,9 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightNorth(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_side", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_side", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_CORNER_SLOPE)
-    public static void test_CornerSlope_SouthHorizontalTopLeft(GameTestHelper helper)
+    public void test_CornerSlope_SouthHorizontalTopLeft(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_CORNER_SLOPE.value()
                 .defaultBlockState()
@@ -235,9 +239,9 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightNorth(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_side", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_side", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_CORNER_SLOPE)
-    public static void test_CornerSlope_SouthHorizontalTopRight(GameTestHelper helper)
+    public void test_CornerSlope_SouthHorizontalTopRight(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_CORNER_SLOPE.value()
                 .defaultBlockState()
@@ -246,17 +250,17 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightNorth(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_INNER_CORNER_SLOPE)
-    public static void testTop_InnerCornerSlope_Bottom(GameTestHelper helper)
+    public void testTop_InnerCornerSlope_Bottom(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_INNER_CORNER_SLOPE.value().defaultBlockState();
         TestUtils.testBlockOccludesLightBelow(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_INNER_CORNER_SLOPE)
-    public static void testTop_InnerCornerSlope_Top(GameTestHelper helper)
+    public void testTop_InnerCornerSlope_Top(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_INNER_CORNER_SLOPE.value()
                 .defaultBlockState()
@@ -264,17 +268,17 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightBelow(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_bottom", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_bottom", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_INNER_CORNER_SLOPE)
-    public static void testBottom_InnerCornerSlope_Bottom(GameTestHelper helper)
+    public void testBottom_InnerCornerSlope_Bottom(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_INNER_CORNER_SLOPE.value().defaultBlockState();
         TestUtils.testBlockOccludesLightAbove(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_bottom", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_bottom", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_INNER_CORNER_SLOPE)
-    public static void testBottom_InnerCornerSlope_Top(GameTestHelper helper)
+    public void testBottom_InnerCornerSlope_Top(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_INNER_CORNER_SLOPE.value()
                 .defaultBlockState()
@@ -282,9 +286,9 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightAbove(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_INNER_CORNER_SLOPE)
-    public static void test_InnerCornerSlope_NorthHorizontalBottomLeft(GameTestHelper helper)
+    public void test_InnerCornerSlope_NorthHorizontalBottomLeft(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_INNER_CORNER_SLOPE.value()
                 .defaultBlockState()
@@ -292,9 +296,9 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightBelow(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_INNER_CORNER_SLOPE)
-    public static void test_InnerCornerSlope_NorthHorizontalBottomRight(GameTestHelper helper)
+    public void test_InnerCornerSlope_NorthHorizontalBottomRight(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_INNER_CORNER_SLOPE.value()
                 .defaultBlockState()
@@ -302,9 +306,9 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightBelow(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_INNER_CORNER_SLOPE)
-    public static void test_InnerCornerSlope_NorthHorizontalTopLeft(GameTestHelper helper)
+    public void test_InnerCornerSlope_NorthHorizontalTopLeft(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_INNER_CORNER_SLOPE.value()
                 .defaultBlockState()
@@ -312,9 +316,9 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightBelow(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_INNER_CORNER_SLOPE)
-    public static void test_InnerCornerSlope_NorthHorizontalTopRight(GameTestHelper helper)
+    public void test_InnerCornerSlope_NorthHorizontalTopRight(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_INNER_CORNER_SLOPE.value()
                 .defaultBlockState()
@@ -322,9 +326,9 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightBelow(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_INNER_CORNER_SLOPE)
-    public static void test_InnerCornerSlope_SouthHorizontalBottomLeft(GameTestHelper helper)
+    public void test_InnerCornerSlope_SouthHorizontalBottomLeft(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_INNER_CORNER_SLOPE.value()
                 .defaultBlockState()
@@ -333,9 +337,9 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightBelow(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_INNER_CORNER_SLOPE)
-    public static void test_InnerCornerSlope_SouthHorizontalBottomRight(GameTestHelper helper)
+    public void test_InnerCornerSlope_SouthHorizontalBottomRight(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_INNER_CORNER_SLOPE.value()
                 .defaultBlockState()
@@ -344,9 +348,9 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightBelow(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_INNER_CORNER_SLOPE)
-    public static void test_InnerCornerSlope_SouthHorizontalTopLeft(GameTestHelper helper)
+    public void test_InnerCornerSlope_SouthHorizontalTopLeft(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_INNER_CORNER_SLOPE.value()
                 .defaultBlockState()
@@ -355,9 +359,9 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightBelow(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_INNER_CORNER_SLOPE)
-    public static void test_InnerCornerSlope_SouthHorizontalTopRight(GameTestHelper helper)
+    public void test_InnerCornerSlope_SouthHorizontalTopRight(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_INNER_CORNER_SLOPE.value()
                 .defaultBlockState()
@@ -366,17 +370,17 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightBelow(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_INNER_PRISM_CORNER)
-    public static void testTop_InnerPrismCorner_Bottom(GameTestHelper helper)
+    public void testTop_InnerPrismCorner_Bottom(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_INNER_PRISM_CORNER.value().defaultBlockState();
         TestUtils.testBlockOccludesLightBelow(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_INNER_PRISM_CORNER)
-    public static void testTop_InnerPrismCorner_Top(GameTestHelper helper)
+    public void testTop_InnerPrismCorner_Top(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_INNER_PRISM_CORNER.value()
                 .defaultBlockState()
@@ -384,17 +388,17 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightBelow(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_bottom", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_bottom", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_INNER_PRISM_CORNER)
-    public static void testBottom_InnerPrismCorner_Bottom(GameTestHelper helper)
+    public void testBottom_InnerPrismCorner_Bottom(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_INNER_PRISM_CORNER.value().defaultBlockState();
         TestUtils.testBlockOccludesLightAbove(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_bottom", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_bottom", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_INNER_PRISM_CORNER)
-    public static void testBottom_InnerPrismCorner_Top(GameTestHelper helper)
+    public void testBottom_InnerPrismCorner_Top(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_INNER_PRISM_CORNER.value()
                 .defaultBlockState()
@@ -402,17 +406,17 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightAbove(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_INNER_THREEWAY_CORNER)
-    public static void testTop_InnerThreewayCorner_Bottom(GameTestHelper helper)
+    public void testTop_InnerThreewayCorner_Bottom(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_INNER_THREEWAY_CORNER.value().defaultBlockState();
         TestUtils.testBlockOccludesLightBelow(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_INNER_THREEWAY_CORNER)
-    public static void testTop_InnerThreewayCorner_Top(GameTestHelper helper)
+    public void testTop_InnerThreewayCorner_Top(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_INNER_THREEWAY_CORNER.value()
                 .defaultBlockState()
@@ -420,17 +424,17 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightBelow(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_bottom", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_bottom", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_INNER_THREEWAY_CORNER)
-    public static void testBottom_InnerThreewayCorner_Bottom(GameTestHelper helper)
+    public void testBottom_InnerThreewayCorner_Bottom(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_INNER_THREEWAY_CORNER.value().defaultBlockState();
         TestUtils.testBlockOccludesLightAbove(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_bottom", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_bottom", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_INNER_THREEWAY_CORNER)
-    public static void testBottom_InnerThreewayCorner_Top(GameTestHelper helper)
+    public void testBottom_InnerThreewayCorner_Top(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_INNER_THREEWAY_CORNER.value()
                 .defaultBlockState()
@@ -438,17 +442,17 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightAbove(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_SLAB)
-    public static void testTop_Slab_Bottom(GameTestHelper helper)
+    public void testTop_Slab_Bottom(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_SLAB.value().defaultBlockState();
         TestUtils.testBlockOccludesLightBelow(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_SLAB)
-    public static void testTop_Slab_Top(GameTestHelper helper)
+    public void testTop_Slab_Top(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_SLAB.value()
                 .defaultBlockState()
@@ -456,17 +460,17 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightBelow(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_bottom", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_bottom", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_SLAB)
-    public static void testBottom_Slab_Bottom(GameTestHelper helper)
+    public void testBottom_Slab_Bottom(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_SLAB.value().defaultBlockState();
         TestUtils.testBlockOccludesLightAbove(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_bottom", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_bottom", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_SLAB)
-    public static void testBottom_Slab_Top(GameTestHelper helper)
+    public void testBottom_Slab_Top(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_SLAB.value()
                 .defaultBlockState()
@@ -474,17 +478,17 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightAbove(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_DIVIDED_SLAB)
-    public static void testTop_DividedSlab_Bottom(GameTestHelper helper)
+    public void testTop_DividedSlab_Bottom(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_DIVIDED_SLAB.value().defaultBlockState();
         TestUtils.testDoubleBlockOccludesLightBelow(helper, state, List.of(Direction.NORTH, Direction.SOUTH));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_DIVIDED_SLAB)
-    public static void testTop_DividedSlab_Top(GameTestHelper helper)
+    public void testTop_DividedSlab_Top(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_DIVIDED_SLAB.value()
                 .defaultBlockState()
@@ -492,17 +496,17 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testDoubleBlockOccludesLightBelow(helper, state, List.of(Direction.NORTH, Direction.SOUTH));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_bottom", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_bottom", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_DIVIDED_SLAB)
-    public static void testBottom_DividedSlab_Bottom(GameTestHelper helper)
+    public void testBottom_DividedSlab_Bottom(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_DIVIDED_SLAB.value().defaultBlockState();
         TestUtils.testDoubleBlockOccludesLightAbove(helper, state, List.of(Direction.NORTH, Direction.SOUTH));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_bottom", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_bottom", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_DIVIDED_SLAB)
-    public static void testBottom_DividedSlab_Top(GameTestHelper helper)
+    public void testBottom_DividedSlab_Top(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_DIVIDED_SLAB.value()
                 .defaultBlockState()
@@ -510,17 +514,17 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testDoubleBlockOccludesLightAbove(helper, state, List.of(Direction.NORTH, Direction.SOUTH));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_side", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_side", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_PANEL)
-    public static void test_Panel_North(GameTestHelper helper)
+    public void test_Panel_North(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_PANEL.value().defaultBlockState();
         TestUtils.testBlockOccludesLightNorth(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_side", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_side", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_PANEL)
-    public static void test_Panel_South(GameTestHelper helper)
+    public void test_Panel_South(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_PANEL.value()
                 .defaultBlockState()
@@ -528,18 +532,18 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightNorth(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_side", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_side", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_DIVIDED_PANEL_HORIZONTAL)
-    public static void test_DividedPanelHor_North(GameTestHelper helper)
+    public void test_DividedPanelHor_North(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_DIVIDED_PANEL_HOR.value()
                 .defaultBlockState();
         TestUtils.testDoubleBlockOccludesLightNorth(helper, state, List.of(Direction.UP, Direction.DOWN));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_side", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_side", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_DIVIDED_PANEL_HORIZONTAL)
-    public static void test_DividedPanelHor_South(GameTestHelper helper)
+    public void test_DividedPanelHor_South(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_DIVIDED_PANEL_HOR.value()
                 .defaultBlockState()
@@ -547,18 +551,18 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testDoubleBlockOccludesLightNorth(helper, state, List.of(Direction.UP, Direction.DOWN));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_side", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_side", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_DIVIDED_PANEL_VERTICAL)
-    public static void test_DividedPanelVert_North(GameTestHelper helper)
+    public void test_DividedPanelVert_North(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_DIVIDED_PANEL_VERT.value()
                 .defaultBlockState();
         TestUtils.testDoubleBlockOccludesLightNorth(helper, state, List.of(Direction.EAST, Direction.WEST));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_side", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_side", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_DIVIDED_PANEL_VERTICAL)
-    public static void test_DividedPanelVert_South(GameTestHelper helper)
+    public void test_DividedPanelVert_South(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_DIVIDED_PANEL_VERT.value()
                 .defaultBlockState()
@@ -566,17 +570,17 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testDoubleBlockOccludesLightNorth(helper, state, List.of(Direction.EAST, Direction.WEST));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_STAIRS)
-    public static void test_Stairs_BottomStraight(GameTestHelper helper)
+    public void test_Stairs_BottomStraight(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_STAIRS.value().defaultBlockState();
         TestUtils.testBlockOccludesLightBelow(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_STAIRS)
-    public static void test_Stairs_TopStraight(GameTestHelper helper)
+    public void test_Stairs_TopStraight(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_STAIRS.value()
                 .defaultBlockState()
@@ -584,9 +588,9 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightBelow(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_STAIRS)
-    public static void test_Stairs_BottomInnerLeft(GameTestHelper helper)
+    public void test_Stairs_BottomInnerLeft(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_STAIRS.value()
                 .defaultBlockState()
@@ -594,9 +598,9 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightBelow(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_STAIRS)
-    public static void test_Stairs_TopInnerLeft(GameTestHelper helper)
+    public void test_Stairs_TopInnerLeft(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_STAIRS.value()
                 .defaultBlockState()
@@ -605,9 +609,9 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightBelow(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_STAIRS)
-    public static void test_Stairs_BottomInnerRight(GameTestHelper helper)
+    public void test_Stairs_BottomInnerRight(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_STAIRS.value()
                 .defaultBlockState()
@@ -615,9 +619,9 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightBelow(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_STAIRS)
-    public static void test_Stairs_TopInnerRight(GameTestHelper helper)
+    public void test_Stairs_TopInnerRight(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_STAIRS.value()
                 .defaultBlockState()
@@ -626,9 +630,9 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightBelow(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_STAIRS)
-    public static void test_Stairs_BottomOuterLeft(GameTestHelper helper)
+    public void test_Stairs_BottomOuterLeft(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_STAIRS.value()
                 .defaultBlockState()
@@ -636,9 +640,9 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightBelow(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_STAIRS)
-    public static void test_Stairs_TopOuterLeft(GameTestHelper helper)
+    public void test_Stairs_TopOuterLeft(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_STAIRS.value()
                 .defaultBlockState()
@@ -647,9 +651,9 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightBelow(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_STAIRS)
-    public static void test_Stairs_BottomOuterRight(GameTestHelper helper)
+    public void test_Stairs_BottomOuterRight(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_STAIRS.value()
                 .defaultBlockState()
@@ -657,9 +661,9 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightBelow(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_STAIRS)
-    public static void test_Stairs_TopOuterRight(GameTestHelper helper)
+    public void test_Stairs_TopOuterRight(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_STAIRS.value()
                 .defaultBlockState()
@@ -668,17 +672,17 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightBelow(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_MASONRY_CORNER)
-    public static void test_MasonryCorner(GameTestHelper helper)
+    public void test_MasonryCorner(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_MASONRY_CORNER.value().defaultBlockState();
         TestUtils.testDoubleBlockOccludesLightBelow(helper, state, List.of(Direction.UP, Direction.DOWN));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_side", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_side", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_DOOR)
-    public static void test_Door_Closed(GameTestHelper helper)
+    public void test_Door_Closed(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_DOOR.value()
                 .defaultBlockState()
@@ -686,9 +690,9 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightNorth(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_side", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_side", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_DOOR)
-    public static void test_Door_Open(GameTestHelper helper)
+    public void test_Door_Open(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_DOOR.value()
                 .defaultBlockState()
@@ -697,17 +701,17 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightNorth(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_TRAPDOOR)
-    public static void testTop_Trapdoor_BottomClosed(GameTestHelper helper)
+    public void testTop_Trapdoor_BottomClosed(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_TRAP_DOOR.value().defaultBlockState();
         TestUtils.testBlockOccludesLightBelow(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_TRAPDOOR)
-    public static void testTop_Trapdoor_TopClosed(GameTestHelper helper)
+    public void testTop_Trapdoor_TopClosed(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_TRAP_DOOR.value()
                 .defaultBlockState()
@@ -715,17 +719,17 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightBelow(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_bottom", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_bottom", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_TRAPDOOR)
-    public static void testBottom_Trapdoor_BottomClosed(GameTestHelper helper)
+    public void testBottom_Trapdoor_BottomClosed(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_TRAP_DOOR.value().defaultBlockState();
         TestUtils.testBlockOccludesLightAbove(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_bottom", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_bottom", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_TRAPDOOR)
-    public static void testBottom_Trapdoor_TopClosed(GameTestHelper helper)
+    public void testBottom_Trapdoor_TopClosed(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_TRAP_DOOR.value()
                 .defaultBlockState()
@@ -733,9 +737,9 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightAbove(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_side", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_side", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_TRAPDOOR)
-    public static void test_Trapdoor_NorthBottomOpen(GameTestHelper helper)
+    public void test_Trapdoor_NorthBottomOpen(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_TRAP_DOOR.value()
                 .defaultBlockState()
@@ -743,9 +747,9 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightNorth(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_side", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_side", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_TRAPDOOR)
-    public static void test_Trapdoor_NorthTopOpen(GameTestHelper helper)
+    public void test_Trapdoor_NorthTopOpen(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_TRAP_DOOR.value()
                 .defaultBlockState()
@@ -754,9 +758,9 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightNorth(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_side", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_side", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_TRAPDOOR)
-    public static void test_TrapdoorSouthBottomOpen(GameTestHelper helper)
+    public void test_TrapdoorSouthBottomOpen(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_TRAP_DOOR.value()
                 .defaultBlockState()
@@ -765,9 +769,9 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightNorth(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_side", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_side", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_TRAPDOOR)
-    public static void test_Trapdoor_SouthTopOpen(GameTestHelper helper)
+    public void test_Trapdoor_SouthTopOpen(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_TRAP_DOOR.value()
                 .defaultBlockState()
@@ -777,25 +781,25 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightNorth(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_DOUBLE_SLAB)
-    public static void test_DoubleSlab(GameTestHelper helper)
+    public void test_DoubleSlab(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_DOUBLE_SLAB.value().defaultBlockState();
         TestUtils.testDoubleBlockOccludesLightBelow(helper, state, List.of(Direction.UP, Direction.DOWN));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_DOUBLE_PANEL)
-    public static void test_DoublePanel_NorthSouth(GameTestHelper helper)
+    public void test_DoublePanel_NorthSouth(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_DOUBLE_PANEL.value().defaultBlockState();
         TestUtils.testDoubleBlockOccludesLightBelow(helper, state, List.of(Direction.NORTH, Direction.SOUTH));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_DOUBLE_PANEL)
-    public static void test_DoublePanel_EastWest(GameTestHelper helper)
+    public void test_DoublePanel_EastWest(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_DOUBLE_PANEL.value()
                 .defaultBlockState()
@@ -803,17 +807,17 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testDoubleBlockOccludesLightBelow(helper, state, List.of(Direction.EAST, Direction.WEST));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_DOUBLE_SLOPE)
-    public static void test_DoubleSlope_Bottom(GameTestHelper helper)
+    public void test_DoubleSlope_Bottom(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_DOUBLE_SLOPE.value().defaultBlockState();
         TestUtils.testDoubleBlockOccludesLightBelow(helper, state, List.of(Direction.UP, Direction.DOWN));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_DOUBLE_SLOPE)
-    public static void test_DoubleSlope_Top(GameTestHelper helper)
+    public void test_DoubleSlope_Top(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_DOUBLE_SLOPE.value()
                 .defaultBlockState()
@@ -821,9 +825,9 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testDoubleBlockOccludesLightBelow(helper, state, List.of(Direction.UP, Direction.DOWN));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_DOUBLE_SLOPE)
-    public static void test_DoubleSlope_Horizontal(GameTestHelper helper)
+    public void test_DoubleSlope_Horizontal(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_DOUBLE_SLOPE.value()
                 .defaultBlockState()
@@ -831,17 +835,17 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testDoubleBlockOccludesLightBelow(helper, state, List.of(Direction.NORTH, Direction.SOUTH));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_DOUBLE_CORNER)
-    public static void test_DoubleCorner_Bottom(GameTestHelper helper)
+    public void test_DoubleCorner_Bottom(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_DOUBLE_CORNER.value().defaultBlockState();
         TestUtils.testDoubleBlockOccludesLightBelow(helper, state, List.of(Direction.UP, Direction.DOWN));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_DOUBLE_CORNER)
-    public static void test_DoubleCorner_Top(GameTestHelper helper)
+    public void test_DoubleCorner_Top(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_DOUBLE_CORNER.value()
                 .defaultBlockState()
@@ -849,9 +853,9 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testDoubleBlockOccludesLightBelow(helper, state, List.of(Direction.UP, Direction.DOWN));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_DOUBLE_CORNER)
-    public static void test_DoubleCorner_HorizontalBottomLeft(GameTestHelper helper)
+    public void test_DoubleCorner_HorizontalBottomLeft(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_DOUBLE_CORNER.value()
                 .defaultBlockState()
@@ -859,9 +863,9 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testDoubleBlockOccludesLightBelow(helper, state, List.of(Direction.NORTH, Direction.SOUTH));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_DOUBLE_CORNER)
-    public static void test_DoubleCorner_HorizontalBottomRight(GameTestHelper helper)
+    public void test_DoubleCorner_HorizontalBottomRight(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_DOUBLE_CORNER.value()
                 .defaultBlockState()
@@ -869,9 +873,9 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testDoubleBlockOccludesLightBelow(helper, state, List.of(Direction.NORTH, Direction.SOUTH));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_DOUBLE_CORNER)
-    public static void test_DoubleCorner_HorizontalTopLeft(GameTestHelper helper)
+    public void test_DoubleCorner_HorizontalTopLeft(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_DOUBLE_CORNER.value()
                 .defaultBlockState()
@@ -879,9 +883,9 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testDoubleBlockOccludesLightBelow(helper, state, List.of(Direction.NORTH, Direction.SOUTH));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_DOUBLE_CORNER)
-    public static void test_DoubleCorner_HorizontalTopRight(GameTestHelper helper)
+    public void test_DoubleCorner_HorizontalTopRight(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_DOUBLE_CORNER.value()
                 .defaultBlockState()
@@ -889,17 +893,17 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testDoubleBlockOccludesLightBelow(helper, state, List.of(Direction.NORTH, Direction.SOUTH));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_DOUBLE_PRISM_CORNER)
-    public static void test_DoublePrismCorner_Bottom(GameTestHelper helper)
+    public void test_DoublePrismCorner_Bottom(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_DOUBLE_PRISM_CORNER.value().defaultBlockState();
         TestUtils.testDoubleBlockOccludesLightBelow(helper, state, List.of(Direction.DOWN, Direction.UP));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_DOUBLE_PRISM_CORNER)
-    public static void test_DoublePrismCorner_Top(GameTestHelper helper)
+    public void test_DoublePrismCorner_Top(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_DOUBLE_PRISM_CORNER.value()
                 .defaultBlockState()
@@ -907,17 +911,17 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testDoubleBlockOccludesLightBelow(helper, state, List.of(Direction.UP, Direction.DOWN));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_DOUBLE_THREEWAY_CORNER)
-    public static void test_DoubleThreewayCorner_Bottom(GameTestHelper helper)
+    public void test_DoubleThreewayCorner_Bottom(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_DOUBLE_THREEWAY_CORNER.value().defaultBlockState();
         TestUtils.testDoubleBlockOccludesLightBelow(helper, state, List.of(Direction.DOWN, Direction.UP));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_DOUBLE_THREEWAY_CORNER)
-    public static void test_DoubleThreewayCorner_Top(GameTestHelper helper)
+    public void test_DoubleThreewayCorner_Top(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_DOUBLE_THREEWAY_CORNER.value()
                 .defaultBlockState()
@@ -925,137 +929,139 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testDoubleBlockOccludesLightBelow(helper, state, List.of(Direction.UP, Direction.DOWN));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_ELEVATED_SLOPE_EDGE)
-    public static void test_ElevatedSlopeEdge(GameTestHelper helper)
+    public void test_ElevatedSlopeEdge(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_ELEVATED_SLOPE_EDGE.value().defaultBlockState();
         TestUtils.testBlockOccludesLightBelow(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_ELEVATED_DOUBLE_SLOPE_EDGE)
-    public static void test_ElevatedDoubleSlopeEdge(GameTestHelper helper)
+    public void test_ElevatedDoubleSlopeEdge(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_ELEVATED_DOUBLE_SLOPE_EDGE.value().defaultBlockState();
         TestUtils.testDoubleBlockOccludesLightBelow(helper, state, List.of(Direction.DOWN, Direction.UP));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_STACKED_SLOPE_EDGE)
-    public static void test_StackedSlopeEdge(GameTestHelper helper)
+    public void test_StackedSlopeEdge(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_STACKED_SLOPE_EDGE.value().defaultBlockState();
         TestUtils.testDoubleBlockOccludesLightBelow(helper, state, List.of(Direction.DOWN, Direction.UP));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
-    @TestedType(type = BlockType.FRAMED_FLOOR_BOARD)
-    public static void test_FloorBoard(GameTestHelper helper)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
+    @TestedType(type = BlockType.FRAMED_BOARD)
+    public void test_FloorBoard(GameTestHelper helper)
     {
-        BlockState state = FBContent.BLOCK_FRAMED_FLOOR.value().defaultBlockState();
+        BlockState state = FBContent.BLOCK_FRAMED_BOARD.value().defaultBlockState();
         TestUtils.testBlockOccludesLightBelow(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_bottom", batch = "occlusion", setupTicks = SETUP_TICKS)
-    @TestedType(type = BlockType.FRAMED_FLOOR_BOARD)
-    public static void testBottom_FloorBoard(GameTestHelper helper)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_bottom", setupTicks = SETUP_TICKS, maxTicks = 100)
+    @TestedType(type = BlockType.FRAMED_BOARD)
+    public void testBottom_FloorBoard(GameTestHelper helper)
     {
-        BlockState state = FBContent.BLOCK_FRAMED_FLOOR.value().defaultBlockState();
+        BlockState state = FBContent.BLOCK_FRAMED_BOARD.value()
+                .defaultBlockState()
+                .setValue(PropertyHolder.FACES, 1 << Direction.UP.ordinal());
         TestUtils.testBlockOccludesLightAbove(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_side", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_side", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_VERTICAL_STAIRS)
-    public static void test_VerticalStairs_Vertical(GameTestHelper helper)
+    public void test_VerticalStairs_Vertical(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_VERTICAL_STAIRS.value().defaultBlockState();
         TestUtils.testBlockOccludesLightNorth(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_RAIL_SLOPE)
-    public static void testTop_RailSlope(GameTestHelper helper)
+    public void testTop_RailSlope(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_RAIL_SLOPE.value().defaultBlockState();
         TestUtils.testBlockOccludesLightBelow(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_bottom", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_bottom", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_RAIL_SLOPE)
-    public static void testBottom_RailSlope(GameTestHelper helper)
+    public void testBottom_RailSlope(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_RAIL_SLOPE.value().defaultBlockState();
         TestUtils.testBlockOccludesLightAbove(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_POWERED_RAIL_SLOPE)
-    public static void testTop_PoweredRailSlope(GameTestHelper helper)
+    public void testTop_PoweredRailSlope(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_POWERED_RAIL_SLOPE.value().defaultBlockState();
         TestUtils.testBlockOccludesLightBelow(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_bottom", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_bottom", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_POWERED_RAIL_SLOPE)
-    public static void testBottom_PoweredRailSlope(GameTestHelper helper)
+    public void testBottom_PoweredRailSlope(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_POWERED_RAIL_SLOPE.value().defaultBlockState();
         TestUtils.testBlockOccludesLightAbove(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_DETECTOR_RAIL_SLOPE)
-    public static void testTop_DetectorRailSlope(GameTestHelper helper)
+    public void testTop_DetectorRailSlope(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_DETECTOR_RAIL_SLOPE.value().defaultBlockState();
         TestUtils.testBlockOccludesLightBelow(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_bottom", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_bottom", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_DETECTOR_RAIL_SLOPE)
-    public static void testBottom_DetectorRailSlope(GameTestHelper helper)
+    public void testBottom_DetectorRailSlope(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_DETECTOR_RAIL_SLOPE.value().defaultBlockState();
         TestUtils.testBlockOccludesLightAbove(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_ACTIVATOR_RAIL_SLOPE)
-    public static void testTop_ActivatorRailSlope(GameTestHelper helper)
+    public void testTop_ActivatorRailSlope(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_ACTIVATOR_RAIL_SLOPE.value().defaultBlockState();
         TestUtils.testBlockOccludesLightBelow(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_bottom", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_bottom", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_ACTIVATOR_RAIL_SLOPE)
-    public static void testBottom_ActivatorRailSlope(GameTestHelper helper)
+    public void testBottom_ActivatorRailSlope(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_ACTIVATOR_RAIL_SLOPE.value().defaultBlockState();
         TestUtils.testBlockOccludesLightAbove(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_BOUNCY_CUBE)
-    public static void test_BouncyCube(GameTestHelper helper)
+    public void test_BouncyCube(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_BOUNCY_CUBE.value().defaultBlockState();
         TestUtils.testBlockOccludesLightBelow(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_SECRET_STORAGE)
-    public static void test_SecretStorage(GameTestHelper helper)
+    public void test_SecretStorage(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_SECRET_STORAGE.value().defaultBlockState();
         TestUtils.testBlockOccludesLightBelow(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_PRISM)
-    public static void testTop_Prism_Bottom(GameTestHelper helper)
+    public void testTop_Prism_Bottom(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_PRISM.value()
                 .defaultBlockState()
@@ -1063,9 +1069,9 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightBelow(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_PRISM)
-    public static void testTop_Prism_Top(GameTestHelper helper)
+    public void testTop_Prism_Top(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_PRISM.value()
                 .defaultBlockState()
@@ -1073,9 +1079,9 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightBelow(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_bottom", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_bottom", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_PRISM)
-    public static void testBottom_Prism_Bottom(GameTestHelper helper)
+    public void testBottom_Prism_Bottom(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_PRISM.value()
                 .defaultBlockState()
@@ -1083,9 +1089,9 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightAbove(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_bottom", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_bottom", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_PRISM)
-    public static void testBottom_Prism_Top(GameTestHelper helper)
+    public void testBottom_Prism_Top(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_PRISM.value()
                 .defaultBlockState()
@@ -1093,9 +1099,9 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightAbove(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_side", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_side", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_PRISM)
-    public static void test_Prism_North(GameTestHelper helper)
+    public void test_Prism_North(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_PRISM.value()
                 .defaultBlockState()
@@ -1103,9 +1109,9 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightNorth(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_side", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_side", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_PRISM)
-    public static void test_Prism_South(GameTestHelper helper)
+    public void test_Prism_South(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_PRISM.value()
                 .defaultBlockState()
@@ -1113,9 +1119,9 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightNorth(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_ELEVATED_INNER_PRISM)
-    public static void testTop_ElevatedInnerPrism_Bottom(GameTestHelper helper)
+    public void testTop_ElevatedInnerPrism_Bottom(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_ELEVATED_INNER_PRISM.value()
                 .defaultBlockState()
@@ -1123,9 +1129,9 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightBelow(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_ELEVATED_INNER_PRISM)
-    public static void testTop_ElevatedInnerPrism_Top(GameTestHelper helper)
+    public void testTop_ElevatedInnerPrism_Top(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_ELEVATED_INNER_PRISM.value()
                 .defaultBlockState()
@@ -1133,9 +1139,9 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightBelow(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_bottom", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_bottom", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_ELEVATED_INNER_PRISM)
-    public static void testBottom_ElevatedInnerPrism_Bottom(GameTestHelper helper)
+    public void testBottom_ElevatedInnerPrism_Bottom(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_ELEVATED_INNER_PRISM.value()
                 .defaultBlockState()
@@ -1143,9 +1149,9 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightAbove(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_bottom", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_bottom", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_ELEVATED_INNER_PRISM)
-    public static void testBottom_ElevatedInnerPrism_Top(GameTestHelper helper)
+    public void testBottom_ElevatedInnerPrism_Top(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_ELEVATED_INNER_PRISM.value()
                 .defaultBlockState()
@@ -1153,9 +1159,9 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightAbove(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_side", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_side", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_ELEVATED_INNER_PRISM)
-    public static void test_ElevatedInnerPrism_North(GameTestHelper helper)
+    public void test_ElevatedInnerPrism_North(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_ELEVATED_INNER_PRISM.value()
                 .defaultBlockState()
@@ -1163,9 +1169,9 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightNorth(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_side", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_side", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_ELEVATED_INNER_PRISM)
-    public static void test_ElevatedInnerPrism_South(GameTestHelper helper)
+    public void test_ElevatedInnerPrism_South(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_ELEVATED_INNER_PRISM.value()
                 .defaultBlockState()
@@ -1173,17 +1179,17 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightNorth(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_ELEVATED_INNER_DOUBLE_PRISM)
-    public static void test_ElevatedInnerDoublePrism(GameTestHelper helper)
+    public void test_ElevatedInnerDoublePrism(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_ELEVATED_INNER_DOUBLE_PRISM.value().defaultBlockState();
         TestUtils.testDoubleBlockOccludesLightBelow(helper, state, List.of(Direction.UP, Direction.DOWN));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_SLOPED_PRISM)
-    public static void testTop_SlopedPrism_Bottom(GameTestHelper helper)
+    public void testTop_SlopedPrism_Bottom(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_SLOPED_PRISM.value()
                 .defaultBlockState()
@@ -1191,9 +1197,9 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightBelow(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_SLOPED_PRISM)
-    public static void testTop_SlopedPrism_Top(GameTestHelper helper)
+    public void testTop_SlopedPrism_Top(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_SLOPED_PRISM.value()
                 .defaultBlockState()
@@ -1201,9 +1207,9 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightBelow(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_bottom", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_bottom", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_SLOPED_PRISM)
-    public static void testBottom_SlopedPrism_Bottom(GameTestHelper helper)
+    public void testBottom_SlopedPrism_Bottom(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_SLOPED_PRISM.value()
                 .defaultBlockState()
@@ -1211,9 +1217,9 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightAbove(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_bottom", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_bottom", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_SLOPED_PRISM)
-    public static void testBottom_SlopedPrism_Top(GameTestHelper helper)
+    public void testBottom_SlopedPrism_Top(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_SLOPED_PRISM.value()
                 .defaultBlockState()
@@ -1221,17 +1227,17 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightAbove(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_side", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_side", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_SLOPED_PRISM)
-    public static void test_SlopedPrism_North(GameTestHelper helper)
+    public void test_SlopedPrism_North(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_SLOPED_PRISM.value().defaultBlockState();
         TestUtils.testBlockOccludesLightNorth(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_side", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_side", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_SLOPED_PRISM)
-    public static void test_SlopedPrism_South(GameTestHelper helper)
+    public void test_SlopedPrism_South(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_SLOPED_PRISM.value()
                 .defaultBlockState()
@@ -1239,9 +1245,9 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightNorth(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_ELEVATED_INNER_SLOPED_PRISM)
-    public static void testTop_ElevatedInnerSlopedPrism_Bottom(GameTestHelper helper)
+    public void testTop_ElevatedInnerSlopedPrism_Bottom(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_ELEVATED_INNER_SLOPED_PRISM.value()
                 .defaultBlockState()
@@ -1249,9 +1255,9 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightBelow(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_ELEVATED_INNER_SLOPED_PRISM)
-    public static void testTop_ElevatedInnerSlopedPrism_Top(GameTestHelper helper)
+    public void testTop_ElevatedInnerSlopedPrism_Top(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_ELEVATED_INNER_SLOPED_PRISM.value()
                 .defaultBlockState()
@@ -1259,9 +1265,9 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightBelow(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_bottom", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_bottom", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_ELEVATED_INNER_SLOPED_PRISM)
-    public static void testBottom_ElevatedInnerSlopedPrism_Bottom(GameTestHelper helper)
+    public void testBottom_ElevatedInnerSlopedPrism_Bottom(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_ELEVATED_INNER_SLOPED_PRISM.value()
                 .defaultBlockState()
@@ -1269,9 +1275,9 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightAbove(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_bottom", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_bottom", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_ELEVATED_INNER_SLOPED_PRISM)
-    public static void testBottom_ElevatedInnerSlopedPrism_Top(GameTestHelper helper)
+    public void testBottom_ElevatedInnerSlopedPrism_Top(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_ELEVATED_INNER_SLOPED_PRISM.value()
                 .defaultBlockState()
@@ -1279,17 +1285,17 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightAbove(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_side", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_side", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_ELEVATED_INNER_SLOPED_PRISM)
-    public static void test_ElevatedInnerSlopedPrism_North(GameTestHelper helper)
+    public void test_ElevatedInnerSlopedPrism_North(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_ELEVATED_INNER_SLOPED_PRISM.value().defaultBlockState();
         TestUtils.testBlockOccludesLightNorth(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_side", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_side", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_ELEVATED_INNER_SLOPED_PRISM)
-    public static void test_ElevatedInnerSlopedPrism_South(GameTestHelper helper)
+    public void test_ElevatedInnerSlopedPrism_South(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_ELEVATED_INNER_SLOPED_PRISM.value()
                 .defaultBlockState()
@@ -1297,9 +1303,9 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightNorth(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_ELEVATED_INNER_DOUBLE_SLOPED_PRISM)
-    public static void test_ElevatedInnerDoubleSlopedPrism(GameTestHelper helper)
+    public void test_ElevatedInnerDoubleSlopedPrism(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_ELEVATED_INNER_DOUBLE_SLOPED_PRISM.value()
                 .defaultBlockState()
@@ -1307,17 +1313,17 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testDoubleBlockOccludesLightBelow(helper, state, List.of(Direction.UP, Direction.DOWN));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_SLOPE_SLAB)
-    public static void testTop_SlopeSlab_BottomHalfBottom(GameTestHelper helper)
+    public void testTop_SlopeSlab_BottomHalfBottom(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_SLOPE_SLAB.value().defaultBlockState();
         TestUtils.testBlockOccludesLightBelow(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS, required = false)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, required = false, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_SLOPE_SLAB)
-    public static void testTop_SlopeSlab_BottomHalfTop(GameTestHelper helper)
+    public void testTop_SlopeSlab_BottomHalfTop(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_SLOPE_SLAB.value()
                 .defaultBlockState()
@@ -1325,9 +1331,9 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightBelow(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS, required = false)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, required = false, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_SLOPE_SLAB)
-    public static void testTop_SlopeSlab_TopHalfBottom(GameTestHelper helper)
+    public void testTop_SlopeSlab_TopHalfBottom(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_SLOPE_SLAB.value()
                 .defaultBlockState()
@@ -1335,9 +1341,9 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightBelow(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS, required = false)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_SLOPE_SLAB)
-    public static void testTop_SlopeSlab_TopHalfTop(GameTestHelper helper)
+    public void testTop_SlopeSlab_TopHalfTop(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_SLOPE_SLAB.value()
                 .defaultBlockState()
@@ -1346,17 +1352,17 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightBelow(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_bottom", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_bottom", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_SLOPE_SLAB)
-    public static void testBottom_SlopeSlab_BottomHalfBottom(GameTestHelper helper)
+    public void testBottom_SlopeSlab_BottomHalfBottom(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_SLOPE_SLAB.value().defaultBlockState();
         TestUtils.testBlockOccludesLightAbove(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_bottom", batch = "occlusion", setupTicks = SETUP_TICKS, required = false)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_bottom", setupTicks = SETUP_TICKS, required = false, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_SLOPE_SLAB)
-    public static void testBottom_SlopeSlab_BottomHalfTop(GameTestHelper helper)
+    public void testBottom_SlopeSlab_BottomHalfTop(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_SLOPE_SLAB.value()
                 .defaultBlockState()
@@ -1364,9 +1370,9 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightAbove(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_bottom", batch = "occlusion", setupTicks = SETUP_TICKS, required = false)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_bottom", setupTicks = SETUP_TICKS, required = false, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_SLOPE_SLAB)
-    public static void testBottom_SlopeSlab_TopHalfBottom(GameTestHelper helper)
+    public void testBottom_SlopeSlab_TopHalfBottom(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_SLOPE_SLAB.value()
                 .defaultBlockState()
@@ -1374,9 +1380,9 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightAbove(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_bottom", batch = "occlusion", setupTicks = SETUP_TICKS, required = false)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_bottom", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_SLOPE_SLAB)
-    public static void testBottom_SlopeSlab_TopHalfTop(GameTestHelper helper)
+    public void testBottom_SlopeSlab_TopHalfTop(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_SLOPE_SLAB.value()
                 .defaultBlockState()
@@ -1385,17 +1391,17 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightAbove(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_ELEVATED_SLOPE_SLAB)
-    public static void testTop_ElevatedSlopeSlab_Bottom(GameTestHelper helper)
+    public void testTop_ElevatedSlopeSlab_Bottom(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_ELEVATED_SLOPE_SLAB.value().defaultBlockState();
         TestUtils.testBlockOccludesLightBelow(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_ELEVATED_SLOPE_SLAB)
-    public static void testTop_ElevatedSlopeSlab_Top(GameTestHelper helper)
+    public void testTop_ElevatedSlopeSlab_Top(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_ELEVATED_SLOPE_SLAB.value()
                 .defaultBlockState()
@@ -1403,17 +1409,17 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightBelow(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_bottom", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_bottom", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_ELEVATED_SLOPE_SLAB)
-    public static void testBottom_ElevatedSlopeSlab_Bottom(GameTestHelper helper)
+    public void testBottom_ElevatedSlopeSlab_Bottom(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_ELEVATED_SLOPE_SLAB.value().defaultBlockState();
         TestUtils.testBlockOccludesLightAbove(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_bottom", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_bottom", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_ELEVATED_SLOPE_SLAB)
-    public static void testBottom_ElevatedSlopeSlab_Top(GameTestHelper helper)
+    public void testBottom_ElevatedSlopeSlab_Top(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_ELEVATED_SLOPE_SLAB.value()
                 .defaultBlockState()
@@ -1421,25 +1427,25 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightAbove(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS, required = false)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, required = false, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_COMPOUND_SLOPE_SLAB)
-    public static void test_CompoundSlopeSlab(GameTestHelper helper)
+    public void test_CompoundSlopeSlab(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_COMPOUND_SLOPE_SLAB.value().defaultBlockState();
         TestUtils.testBlockOccludesLightBelow(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_DOUBLE_SLOPE_SLAB)
-    public static void test_DoubleSlopeSlab_BottomHalf(GameTestHelper helper)
+    public void test_DoubleSlopeSlab_BottomHalf(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_DOUBLE_SLOPE_SLAB.value().defaultBlockState();
         TestUtils.testDoubleBlockOccludesLightBelow(helper, state, List.of(Direction.UP, Direction.DOWN));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_DOUBLE_SLOPE_SLAB)
-    public static void test_DoubleSlopeSlab_TopHalf(GameTestHelper helper)
+    public void test_DoubleSlopeSlab_TopHalf(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_DOUBLE_SLOPE_SLAB.value()
                 .defaultBlockState()
@@ -1447,41 +1453,41 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testDoubleBlockOccludesLightBelow(helper, state, List.of(Direction.UP, Direction.DOWN));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS, required = false)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, required = false, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_INV_DOUBLE_SLOPE_SLAB)
-    public static void test_InvDoubleSlopeSlab(GameTestHelper helper)
+    public void test_InvDoubleSlopeSlab(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_INVERSE_DOUBLE_SLOPE_SLAB.value().defaultBlockState();
         TestUtils.testDoubleBlockOccludesLightBelow(helper, state, List.of(Direction.UP, Direction.DOWN));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_ELEVATED_DOUBLE_SLOPE_SLAB)
-    public static void test_ElevatedDoubleSlopeSlab(GameTestHelper helper)
+    public void test_ElevatedDoubleSlopeSlab(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_ELEVATED_DOUBLE_SLOPE_SLAB.value().defaultBlockState();
         TestUtils.testDoubleBlockOccludesLightBelow(helper, state, List.of(Direction.UP, Direction.DOWN));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_STACKED_SLOPE_SLAB)
-    public static void test_StackedSlopeSlab(GameTestHelper helper)
+    public void test_StackedSlopeSlab(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_STACKED_SLOPE_SLAB.value().defaultBlockState();
         TestUtils.testDoubleBlockOccludesLightBelow(helper, state, List.of(Direction.UP, Direction.DOWN));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_FLAT_SLOPE_SLAB_CORNER)
-    public static void test_FlatSlopeSlabCorner_BottomHalfBottom(GameTestHelper helper)
+    public void test_FlatSlopeSlabCorner_BottomHalfBottom(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_FLAT_SLOPE_SLAB_CORNER.value().defaultBlockState();
         TestUtils.testBlockOccludesLightBelow(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS, required = false)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, required = false, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_FLAT_SLOPE_SLAB_CORNER)
-    public static void test_FlatSlopeSlabCorner_TopHalfBottom(GameTestHelper helper)
+    public void test_FlatSlopeSlabCorner_TopHalfBottom(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_FLAT_SLOPE_SLAB_CORNER.value()
                 .defaultBlockState()
@@ -1489,9 +1495,9 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightBelow(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS, required = false)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, required = false, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_FLAT_SLOPE_SLAB_CORNER)
-    public static void test_FlatSlopeSlabCorner_BottomHalfTop(GameTestHelper helper)
+    public void test_FlatSlopeSlabCorner_BottomHalfTop(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_FLAT_SLOPE_SLAB_CORNER.value()
                 .defaultBlockState()
@@ -1499,9 +1505,9 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightBelow(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS, required = false)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_FLAT_SLOPE_SLAB_CORNER)
-    public static void test_FlatSlopeSlabCorner_TopHalfTop(GameTestHelper helper)
+    public void test_FlatSlopeSlabCorner_TopHalfTop(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_FLAT_SLOPE_SLAB_CORNER.value()
                 .defaultBlockState()
@@ -1510,17 +1516,17 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightBelow(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_FLAT_INNER_SLOPE_SLAB_CORNER)
-    public static void test_FlatInnerSlopeSlabCorner_BottomHalfBottom(GameTestHelper helper)
+    public void test_FlatInnerSlopeSlabCorner_BottomHalfBottom(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_FLAT_INNER_SLOPE_SLAB_CORNER.value().defaultBlockState();
         TestUtils.testBlockOccludesLightBelow(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS, required = false)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, required = false, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_FLAT_INNER_SLOPE_SLAB_CORNER)
-    public static void test_FlatInnerSlopeSlabCorner_TopHalfBottom(GameTestHelper helper)
+    public void test_FlatInnerSlopeSlabCorner_TopHalfBottom(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_FLAT_INNER_SLOPE_SLAB_CORNER.value()
                 .defaultBlockState()
@@ -1528,9 +1534,9 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightBelow(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS, required = false)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, required = false, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_FLAT_INNER_SLOPE_SLAB_CORNER)
-    public static void test_FlatInnerSlopeSlabCorner_BottomHalfTop(GameTestHelper helper)
+    public void test_FlatInnerSlopeSlabCorner_BottomHalfTop(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_FLAT_INNER_SLOPE_SLAB_CORNER.value()
                 .defaultBlockState()
@@ -1538,9 +1544,9 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightBelow(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS, required = false)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_FLAT_INNER_SLOPE_SLAB_CORNER)
-    public static void test_FlatInnerSlopeSlabCorner_TopHalfTop(GameTestHelper helper)
+    public void test_FlatInnerSlopeSlabCorner_TopHalfTop(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_FLAT_INNER_SLOPE_SLAB_CORNER.value()
                 .defaultBlockState()
@@ -1549,17 +1555,17 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightBelow(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_FLAT_ELEV_SLOPE_SLAB_CORNER)
-    public static void test_FlatElevatedSlopeSlabCorner_Bottom(GameTestHelper helper)
+    public void test_FlatElevatedSlopeSlabCorner_Bottom(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_FLAT_ELEVATED_SLOPE_SLAB_CORNER.value().defaultBlockState();
         TestUtils.testBlockOccludesLightBelow(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_FLAT_ELEV_SLOPE_SLAB_CORNER)
-    public static void test_FlatElevatedSlopeSlabCorner_Top(GameTestHelper helper)
+    public void test_FlatElevatedSlopeSlabCorner_Top(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_FLAT_ELEVATED_SLOPE_SLAB_CORNER.value()
                 .defaultBlockState()
@@ -1567,17 +1573,17 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightBelow(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_FLAT_ELEV_INNER_SLOPE_SLAB_CORNER)
-    public static void test_FlatElevatedInnerSlopeSlabCorner_Bottom(GameTestHelper helper)
+    public void test_FlatElevatedInnerSlopeSlabCorner_Bottom(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_FLAT_ELEVATED_INNER_SLOPE_SLAB_CORNER.value().defaultBlockState();
         TestUtils.testBlockOccludesLightBelow(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_FLAT_ELEV_INNER_SLOPE_SLAB_CORNER)
-    public static void test_FlatElevatedInnerSlopeSlabCorner_Top(GameTestHelper helper)
+    public void test_FlatElevatedInnerSlopeSlabCorner_Top(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_FLAT_ELEVATED_INNER_SLOPE_SLAB_CORNER.value()
                 .defaultBlockState()
@@ -1585,17 +1591,17 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightBelow(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_FLAT_DOUBLE_SLOPE_SLAB_CORNER)
-    public static void test_FlatDoubleSlopeSlabCorner_BottomHalf(GameTestHelper helper)
+    public void test_FlatDoubleSlopeSlabCorner_BottomHalf(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_FLAT_DOUBLE_SLOPE_SLAB_CORNER.value().defaultBlockState();
         TestUtils.testDoubleBlockOccludesLightBelow(helper, state, List.of(Direction.UP, Direction.DOWN));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_FLAT_DOUBLE_SLOPE_SLAB_CORNER)
-    public static void test_FlatDoubleSlopeSlabCorner_TopHalf(GameTestHelper helper)
+    public void test_FlatDoubleSlopeSlabCorner_TopHalf(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_FLAT_DOUBLE_SLOPE_SLAB_CORNER.value()
                 .defaultBlockState()
@@ -1603,25 +1609,25 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testDoubleBlockOccludesLightBelow(helper, state, List.of(Direction.UP, Direction.DOWN));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS, required = false)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, required = false, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_FLAT_INV_DOUBLE_SLOPE_SLAB_CORNER)
-    public static void test_FlatInverseDoubleSlopeSlabCorner(GameTestHelper helper)
+    public void test_FlatInverseDoubleSlopeSlabCorner(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_FLAT_INVERSE_DOUBLE_SLOPE_SLAB_CORNER.value().defaultBlockState();
         TestUtils.testDoubleBlockOccludesLightBelow(helper, state, List.of(Direction.UP, Direction.DOWN));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_FLAT_ELEV_DOUBLE_SLOPE_SLAB_CORNER)
-    public static void test_FlatElevatedDoubleSlopeSlabCorner_Bottom(GameTestHelper helper)
+    public void test_FlatElevatedDoubleSlopeSlabCorner_Bottom(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_FLAT_ELEVATED_DOUBLE_SLOPE_SLAB_CORNER.value().defaultBlockState();
         TestUtils.testDoubleBlockOccludesLightBelow(helper, state, List.of(Direction.UP, Direction.DOWN));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_FLAT_ELEV_DOUBLE_SLOPE_SLAB_CORNER)
-    public static void test_FlatElevatedDoubleSlopeSlabCorner_Top(GameTestHelper helper)
+    public void test_FlatElevatedDoubleSlopeSlabCorner_Top(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_FLAT_ELEVATED_DOUBLE_SLOPE_SLAB_CORNER.value()
                 .defaultBlockState()
@@ -1629,17 +1635,17 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testDoubleBlockOccludesLightBelow(helper, state, List.of(Direction.UP, Direction.DOWN));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_FLAT_ELEV_INNER_DOUBLE_SLOPE_SLAB_CORNER)
-    public static void test_FlatElevatedInnerDoubleSlopeSlabCorner_Bottom(GameTestHelper helper)
+    public void test_FlatElevatedInnerDoubleSlopeSlabCorner_Bottom(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_FLAT_ELEVATED_INNER_DOUBLE_SLOPE_SLAB_CORNER.value().defaultBlockState();
         TestUtils.testDoubleBlockOccludesLightBelow(helper, state, List.of(Direction.UP, Direction.DOWN));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_FLAT_ELEV_INNER_DOUBLE_SLOPE_SLAB_CORNER)
-    public static void test_FlatElevatedInnerDoubleSlopeSlabCorner_Top(GameTestHelper helper)
+    public void test_FlatElevatedInnerDoubleSlopeSlabCorner_Top(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_FLAT_ELEVATED_INNER_DOUBLE_SLOPE_SLAB_CORNER.value()
                 .defaultBlockState()
@@ -1647,17 +1653,17 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testDoubleBlockOccludesLightBelow(helper, state, List.of(Direction.UP, Direction.DOWN));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_FLAT_STACKED_SLOPE_SLAB_CORNER)
-    public static void test_FlatStackedSlopeSlabCorner_Bottom(GameTestHelper helper)
+    public void test_FlatStackedSlopeSlabCorner_Bottom(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_FLAT_STACKED_SLOPE_SLAB_CORNER.value().defaultBlockState();
         TestUtils.testDoubleBlockOccludesLightBelow(helper, state, List.of(Direction.UP, Direction.DOWN));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_FLAT_STACKED_SLOPE_SLAB_CORNER)
-    public static void test_FlatStackedSlopeSlabCorner_Top(GameTestHelper helper)
+    public void test_FlatStackedSlopeSlabCorner_Top(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_FLAT_STACKED_SLOPE_SLAB_CORNER.value()
                 .defaultBlockState()
@@ -1665,17 +1671,17 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testDoubleBlockOccludesLightBelow(helper, state, List.of(Direction.UP, Direction.DOWN));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_FLAT_STACKED_INNER_SLOPE_SLAB_CORNER)
-    public static void test_FlatStackedInnerSlopeSlabCorner_Bottom(GameTestHelper helper)
+    public void test_FlatStackedInnerSlopeSlabCorner_Bottom(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_FLAT_STACKED_INNER_SLOPE_SLAB_CORNER.value().defaultBlockState();
         TestUtils.testDoubleBlockOccludesLightBelow(helper, state, List.of(Direction.UP, Direction.DOWN));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_FLAT_STACKED_INNER_SLOPE_SLAB_CORNER)
-    public static void test_FlatStackedInnerSlopeSlabCorner_Top(GameTestHelper helper)
+    public void test_FlatStackedInnerSlopeSlabCorner_Top(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_FLAT_STACKED_INNER_SLOPE_SLAB_CORNER.value()
                 .defaultBlockState()
@@ -1683,25 +1689,25 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testDoubleBlockOccludesLightBelow(helper, state, List.of(Direction.UP, Direction.DOWN));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_REDSTONE_BLOCK)
-    public static void test_RedstoneBlock(GameTestHelper helper)
+    public void test_RedstoneBlock(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_REDSTONE_BLOCK.value().defaultBlockState();
         TestUtils.testBlockOccludesLightBelow(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_side", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_side", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_SLOPE_PANEL)
-    public static void test_SlopePanel_BackHalfNorth(GameTestHelper helper)
+    public void test_SlopePanel_BackHalfNorth(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_SLOPE_PANEL.value().defaultBlockState();
         TestUtils.testBlockOccludesLightNorth(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_side", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_side", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_SLOPE_PANEL)
-    public static void test_SlopePanel_BackHalfSouth(GameTestHelper helper)
+    public void test_SlopePanel_BackHalfSouth(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_SLOPE_PANEL.value()
                 .defaultBlockState()
@@ -1709,9 +1715,9 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightNorth(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_side", batch = "occlusion", setupTicks = SETUP_TICKS, required = false)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_side", setupTicks = SETUP_TICKS, required = false, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_SLOPE_PANEL)
-    public static void test_SlopePanel_FrontHalfNorth(GameTestHelper helper)
+    public void test_SlopePanel_FrontHalfNorth(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_SLOPE_PANEL.value()
                 .defaultBlockState()
@@ -1719,9 +1725,9 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightNorth(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_side", batch = "occlusion", setupTicks = SETUP_TICKS, required = false)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_side", setupTicks = SETUP_TICKS, required = false, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_SLOPE_PANEL)
-    public static void test_SlopePanel_FrontHalfSouth(GameTestHelper helper)
+    public void test_SlopePanel_FrontHalfSouth(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_SLOPE_PANEL.value()
                 .defaultBlockState()
@@ -1730,33 +1736,33 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightNorth(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_side", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_side", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_EXTENDED_SLOPE_PANEL)
-    public static void test_ExtendedSlopePanel(GameTestHelper helper)
+    public void test_ExtendedSlopePanel(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_EXTENDED_SLOPE_PANEL.value().defaultBlockState();
         TestUtils.testBlockOccludesLightNorth(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_side", batch = "occlusion", setupTicks = SETUP_TICKS, required = false)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_side", setupTicks = SETUP_TICKS, required = false, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_COMPOUND_SLOPE_PANEL)
-    public static void test_CompoundSlopePanel(GameTestHelper helper)
+    public void test_CompoundSlopePanel(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_COMPOUND_SLOPE_PANEL.value().defaultBlockState();
         TestUtils.testBlockOccludesLightNorth(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_side", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_side", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_DOUBLE_SLOPE_PANEL)
-    public static void test_DoubleSlopePanel_BackHalf(GameTestHelper helper)
+    public void test_DoubleSlopePanel_BackHalf(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_DOUBLE_SLOPE_PANEL.value().defaultBlockState();
         TestUtils.testDoubleBlockOccludesLightNorth(helper, state, List.of(Direction.NORTH, Direction.SOUTH));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_side", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_side", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_DOUBLE_SLOPE_PANEL)
-    public static void test_DoubleSlopePanel_FrontHalf(GameTestHelper helper)
+    public void test_DoubleSlopePanel_FrontHalf(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_DOUBLE_SLOPE_PANEL.value()
                 .defaultBlockState()
@@ -1764,41 +1770,41 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testDoubleBlockOccludesLightNorth(helper, state, List.of(Direction.NORTH, Direction.SOUTH));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_side", batch = "occlusion", setupTicks = SETUP_TICKS, required = false)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_side", setupTicks = SETUP_TICKS, required = false, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_INV_DOUBLE_SLOPE_PANEL)
-    public static void test_InvDoubleSlopePanel(GameTestHelper helper)
+    public void test_InvDoubleSlopePanel(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_INVERSE_DOUBLE_SLOPE_PANEL.value().defaultBlockState();
         TestUtils.testDoubleBlockOccludesLightNorth(helper, state, List.of(Direction.NORTH, Direction.SOUTH));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_side", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_side", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_EXTENDED_DOUBLE_SLOPE_PANEL)
-    public static void test_ExtendedDoubleSlopePanel(GameTestHelper helper)
+    public void test_ExtendedDoubleSlopePanel(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_EXTENDED_DOUBLE_SLOPE_PANEL.value().defaultBlockState();
         TestUtils.testDoubleBlockOccludesLightNorth(helper, state, List.of(Direction.NORTH, Direction.SOUTH));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_side", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_side", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_STACKED_SLOPE_PANEL)
-    public static void test_StackedSlopePanel(GameTestHelper helper)
+    public void test_StackedSlopePanel(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_STACKED_SLOPE_PANEL.value().defaultBlockState();
         TestUtils.testDoubleBlockOccludesLightNorth(helper, state, List.of(Direction.NORTH, Direction.SOUTH));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_side", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_side", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_FLAT_SLOPE_PANEL_CORNER)
-    public static void test_FlatSlopePanelCorner_BackHalfNorth(GameTestHelper helper)
+    public void test_FlatSlopePanelCorner_BackHalfNorth(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_FLAT_SLOPE_PANEL_CORNER.value().defaultBlockState();
         TestUtils.testBlockOccludesLightNorth(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_side", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_side", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_FLAT_SLOPE_PANEL_CORNER)
-    public static void test_FlatSlopePanelCorner_BackHalfSouth(GameTestHelper helper)
+    public void test_FlatSlopePanelCorner_BackHalfSouth(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_FLAT_SLOPE_PANEL_CORNER.value()
                 .defaultBlockState()
@@ -1806,9 +1812,9 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightNorth(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_side", batch = "occlusion", setupTicks = SETUP_TICKS, required = false)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_side", setupTicks = SETUP_TICKS, required = false, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_FLAT_SLOPE_PANEL_CORNER)
-    public static void test_FlatSlopePanelCorner_FrontHalfNorth(GameTestHelper helper)
+    public void test_FlatSlopePanelCorner_FrontHalfNorth(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_FLAT_SLOPE_PANEL_CORNER.value()
                 .defaultBlockState()
@@ -1816,9 +1822,9 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightNorth(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_side", batch = "occlusion", setupTicks = SETUP_TICKS, required = false)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_side", setupTicks = SETUP_TICKS, required = false, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_FLAT_SLOPE_PANEL_CORNER)
-    public static void test_FlatSlopePanelCorner_FrontHalfSouth(GameTestHelper helper)
+    public void test_FlatSlopePanelCorner_FrontHalfSouth(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_FLAT_SLOPE_PANEL_CORNER.value()
                 .defaultBlockState()
@@ -1827,17 +1833,17 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightNorth(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_side", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_side", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_FLAT_INNER_SLOPE_PANEL_CORNER)
-    public static void test_FlatInnerSlopePanelCorner_BackHalfNorth(GameTestHelper helper)
+    public void test_FlatInnerSlopePanelCorner_BackHalfNorth(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_FLAT_INNER_SLOPE_PANEL_CORNER.value().defaultBlockState();
         TestUtils.testBlockOccludesLightNorth(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_side", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_side", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_FLAT_INNER_SLOPE_PANEL_CORNER)
-    public static void test_FlatInnerSlopePanelCorner_BackHalfSouth(GameTestHelper helper)
+    public void test_FlatInnerSlopePanelCorner_BackHalfSouth(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_FLAT_INNER_SLOPE_PANEL_CORNER.value()
                 .defaultBlockState()
@@ -1845,9 +1851,9 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightNorth(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_side", batch = "occlusion", setupTicks = SETUP_TICKS, required = false)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_side", setupTicks = SETUP_TICKS, required = false, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_FLAT_INNER_SLOPE_PANEL_CORNER)
-    public static void test_FlatInnerSlopePanelCorner_FrontHalfNorth(GameTestHelper helper)
+    public void test_FlatInnerSlopePanelCorner_FrontHalfNorth(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_FLAT_INNER_SLOPE_PANEL_CORNER.value()
                 .defaultBlockState()
@@ -1855,9 +1861,9 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightNorth(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_side", batch = "occlusion", setupTicks = SETUP_TICKS, required = false)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_side", setupTicks = SETUP_TICKS, required = false, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_FLAT_INNER_SLOPE_PANEL_CORNER)
-    public static void test_FlatInnerSlopePanelCorner_FrontHalfSouth(GameTestHelper helper)
+    public void test_FlatInnerSlopePanelCorner_FrontHalfSouth(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_FLAT_INNER_SLOPE_PANEL_CORNER.value()
                 .defaultBlockState()
@@ -1866,34 +1872,34 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightNorth(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_side", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_side", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_FLAT_EXT_SLOPE_PANEL_CORNER)
-    public static void test_FlatExtendedSlopePanelCorner(GameTestHelper helper)
+    public void test_FlatExtendedSlopePanelCorner(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_FLAT_EXTENDED_SLOPE_PANEL_CORNER.value().defaultBlockState();
         TestUtils.testBlockOccludesLightNorth(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_side", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_side", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_FLAT_EXT_INNER_SLOPE_PANEL_CORNER)
-    public static void test_FlatExtendedInnerSlopePanelCorner(GameTestHelper helper)
+    public void test_FlatExtendedInnerSlopePanelCorner(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_FLAT_EXTENDED_INNER_SLOPE_PANEL_CORNER.value().defaultBlockState();
         TestUtils.testBlockOccludesLightNorth(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_side", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_side", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_FLAT_DOUBLE_SLOPE_PANEL_CORNER)
-    public static void test_FlatDoubleSlopePanelCorner_BackHalf(GameTestHelper helper)
+    public void test_FlatDoubleSlopePanelCorner_BackHalf(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_FLAT_DOUBLE_SLOPE_PANEL_CORNER.value()
                 .defaultBlockState();
         TestUtils.testDoubleBlockOccludesLightNorth(helper, state, List.of(Direction.NORTH, Direction.SOUTH));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_side", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_side", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_FLAT_DOUBLE_SLOPE_PANEL_CORNER)
-    public static void test_FlatDoubleSlopePanelCorner_FrontHalf(GameTestHelper helper)
+    public void test_FlatDoubleSlopePanelCorner_FrontHalf(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_FLAT_DOUBLE_SLOPE_PANEL_CORNER.value()
                 .defaultBlockState()
@@ -1901,57 +1907,57 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testDoubleBlockOccludesLightNorth(helper, state, List.of(Direction.NORTH, Direction.SOUTH));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_side", batch = "occlusion", setupTicks = SETUP_TICKS, required = false)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_side", setupTicks = SETUP_TICKS, required = false, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_FLAT_INV_DOUBLE_SLOPE_PANEL_CORNER)
-    public static void test_FlatInverseDoubleSlopePanelCorner(GameTestHelper helper)
+    public void test_FlatInverseDoubleSlopePanelCorner(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_FLAT_INVERSE_DOUBLE_SLOPE_PANEL_CORNER.value().defaultBlockState();
         TestUtils.testDoubleBlockOccludesLightNorth(helper, state, List.of(Direction.NORTH, Direction.SOUTH));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_side", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_side", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_FLAT_EXT_DOUBLE_SLOPE_PANEL_CORNER)
-    public static void test_FlatExtendedDoubleSlopePanelCorner(GameTestHelper helper)
+    public void test_FlatExtendedDoubleSlopePanelCorner(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_FLAT_EXTENDED_DOUBLE_SLOPE_PANEL_CORNER.value().defaultBlockState();
         TestUtils.testDoubleBlockOccludesLightNorth(helper, state, List.of(Direction.NORTH, Direction.SOUTH));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_side", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_side", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_FLAT_EXT_INNER_DOUBLE_SLOPE_PANEL_CORNER)
-    public static void test_FlatExtendedInnerDoubleSlopePanelCorner(GameTestHelper helper)
+    public void test_FlatExtendedInnerDoubleSlopePanelCorner(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_FLAT_EXTENDED_INNER_DOUBLE_SLOPE_PANEL_CORNER.value().defaultBlockState();
         TestUtils.testDoubleBlockOccludesLightNorth(helper, state, List.of(Direction.NORTH, Direction.SOUTH));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_side", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_side", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_FLAT_STACKED_SLOPE_PANEL_CORNER)
-    public static void test_FlatStackedSlopePanelCorner(GameTestHelper helper)
+    public void test_FlatStackedSlopePanelCorner(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_FLAT_STACKED_SLOPE_PANEL_CORNER.value().defaultBlockState();
         TestUtils.testDoubleBlockOccludesLightNorth(helper, state, List.of(Direction.NORTH, Direction.SOUTH));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_side", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_side", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_FLAT_STACKED_INNER_SLOPE_PANEL_CORNER)
-    public static void test_FlatStackedInnerSlopePanelCorner(GameTestHelper helper)
+    public void test_FlatStackedInnerSlopePanelCorner(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_FLAT_STACKED_INNER_SLOPE_PANEL_CORNER.value().defaultBlockState();
         TestUtils.testDoubleBlockOccludesLightNorth(helper, state, List.of(Direction.NORTH, Direction.SOUTH));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_side", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_side", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_LARGE_INNER_CORNER_SLOPE_PANEL)
-    public static void test_LargeInnerCornerSlopePanel_Bottom(GameTestHelper helper)
+    public void test_LargeInnerCornerSlopePanel_Bottom(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_LARGE_INNER_CORNER_SLOPE_PANEL.value().defaultBlockState();
         TestUtils.testBlockOccludesLightNorth(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_side", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_side", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_LARGE_INNER_CORNER_SLOPE_PANEL)
-    public static void test_LargeInnerCornerSlopePanel_Top(GameTestHelper helper)
+    public void test_LargeInnerCornerSlopePanel_Top(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_LARGE_INNER_CORNER_SLOPE_PANEL.value()
                 .defaultBlockState()
@@ -1959,25 +1965,25 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightNorth(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_LARGE_INNER_CORNER_SLOPE_PANEL_W)
-    public static void test_LargeInnerCornerSlopePanelWall(GameTestHelper helper)
+    public void test_LargeInnerCornerSlopePanelWall(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_LARGE_INNER_CORNER_SLOPE_PANEL_WALL.value().defaultBlockState();
         TestUtils.testBlockOccludesLightBelow(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_EXT_CORNER_SLOPE_PANEL)
-    public static void test_ExtendedCornerSlopePanel_Bottom(GameTestHelper helper)
+    public void test_ExtendedCornerSlopePanel_Bottom(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_EXTENDED_CORNER_SLOPE_PANEL.value().defaultBlockState();
         TestUtils.testBlockOccludesLightBelow(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_EXT_CORNER_SLOPE_PANEL)
-    public static void test_ExtendedCornerSlopePanel_Top(GameTestHelper helper)
+    public void test_ExtendedCornerSlopePanel_Top(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_EXTENDED_CORNER_SLOPE_PANEL.value()
                 .defaultBlockState()
@@ -1985,25 +1991,25 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightBelow(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_side", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_side", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_EXT_CORNER_SLOPE_PANEL_W)
-    public static void test_ExtendedCornerSlopePanelWall(GameTestHelper helper)
+    public void test_ExtendedCornerSlopePanelWall(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_EXTENDED_CORNER_SLOPE_PANEL_WALL.value().defaultBlockState();
         TestUtils.testBlockOccludesLightNorth(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_EXT_INNER_CORNER_SLOPE_PANEL)
-    public static void test_ExtendedInnerCornerSlopePanel_Bottom(GameTestHelper helper)
+    public void test_ExtendedInnerCornerSlopePanel_Bottom(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_EXTENDED_INNER_CORNER_SLOPE_PANEL.value().defaultBlockState();
         TestUtils.testBlockOccludesLightBelow(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_EXT_INNER_CORNER_SLOPE_PANEL)
-    public static void test_ExtendedInnerCornerSlopePanel_Top(GameTestHelper helper)
+    public void test_ExtendedInnerCornerSlopePanel_Top(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_EXTENDED_INNER_CORNER_SLOPE_PANEL.value()
                 .defaultBlockState()
@@ -2011,17 +2017,17 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightBelow(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_side", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_side", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_EXT_INNER_CORNER_SLOPE_PANEL_W)
-    public static void test_ExtendedInnerCornerSlopePanelWall(GameTestHelper helper)
+    public void test_ExtendedInnerCornerSlopePanelWall(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_EXTENDED_INNER_CORNER_SLOPE_PANEL_WALL.value().defaultBlockState();
         TestUtils.testBlockOccludesLightNorth(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_side", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_side", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_LARGE_DOUBLE_CORNER_SLOPE_PANEL)
-    public static void test_LargeDoubleCornerSlopePanel_Bottom(GameTestHelper helper)
+    public void test_LargeDoubleCornerSlopePanel_Bottom(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_LARGE_DOUBLE_CORNER_SLOPE_PANEL.value()
                 .defaultBlockState()
@@ -2029,33 +2035,33 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testDoubleBlockOccludesLightNorth(helper, state, List.of(Direction.NORTH, Direction.SOUTH));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_side", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_side", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_LARGE_DOUBLE_CORNER_SLOPE_PANEL)
-    public static void test_LargeDoubleCornerSlopePanel_Top(GameTestHelper helper)
+    public void test_LargeDoubleCornerSlopePanel_Top(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_LARGE_DOUBLE_CORNER_SLOPE_PANEL.value().defaultBlockState();
         TestUtils.testDoubleBlockOccludesLightNorth(helper, state, List.of(Direction.NORTH, Direction.SOUTH));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_LARGE_DOUBLE_CORNER_SLOPE_PANEL_W)
-    public static void test_LargeDoubleCornerSlopePanelWall(GameTestHelper helper)
+    public void test_LargeDoubleCornerSlopePanelWall(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_LARGE_DOUBLE_CORNER_SLOPE_PANEL_WALL.value().defaultBlockState();
         TestUtils.testDoubleBlockOccludesLightBelow(helper, state, List.of(Direction.DOWN, Direction.UP));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS, required = false)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, required = false, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_INV_DOUBLE_CORNER_SLOPE_PANEL)
-    public static void test_InverseDoubleCornerSlopePanel_Bottom(GameTestHelper helper)
+    public void test_InverseDoubleCornerSlopePanel_Bottom(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_INVERSE_DOUBLE_CORNER_SLOPE_PANEL.value().defaultBlockState();
         TestUtils.testDoubleBlockOccludesLightBelow(helper, state, List.of(Direction.DOWN, Direction.UP));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS, required = false)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, required = false, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_INV_DOUBLE_CORNER_SLOPE_PANEL)
-    public static void test_InverseDoubleCornerSlopePanel_Top(GameTestHelper helper)
+    public void test_InverseDoubleCornerSlopePanel_Top(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_INVERSE_DOUBLE_CORNER_SLOPE_PANEL.value()
                 .defaultBlockState()
@@ -2063,9 +2069,9 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testDoubleBlockOccludesLightBelow(helper, state, List.of(Direction.DOWN, Direction.UP));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_side", batch = "occlusion", setupTicks = SETUP_TICKS, required = false)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_side", setupTicks = SETUP_TICKS, required = false, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_INV_DOUBLE_CORNER_SLOPE_PANEL_W)
-    public static void test_InverseDoubleCornerSlopePanelWall(GameTestHelper helper)
+    public void test_InverseDoubleCornerSlopePanelWall(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_INVERSE_DOUBLE_CORNER_SLOPE_PANEL_WALL.value()
                 .defaultBlockState()
@@ -2073,17 +2079,17 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testDoubleBlockOccludesLightNorth(helper, state, List.of(Direction.NORTH, Direction.SOUTH));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_EXT_DOUBLE_CORNER_SLOPE_PANEL)
-    public static void test_ExtendedDoubleCornerSlopePanel_Bottom(GameTestHelper helper)
+    public void test_ExtendedDoubleCornerSlopePanel_Bottom(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_EXTENDED_DOUBLE_CORNER_SLOPE_PANEL.value().defaultBlockState();
         TestUtils.testDoubleBlockOccludesLightBelow(helper, state, List.of(Direction.NORTH, Direction.SOUTH));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_EXT_DOUBLE_CORNER_SLOPE_PANEL)
-    public static void test_ExtendedDoubleCornerSlopePanel_Top(GameTestHelper helper)
+    public void test_ExtendedDoubleCornerSlopePanel_Top(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_EXTENDED_DOUBLE_CORNER_SLOPE_PANEL.value()
                 .defaultBlockState()
@@ -2091,25 +2097,25 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testDoubleBlockOccludesLightBelow(helper, state, List.of(Direction.NORTH, Direction.SOUTH));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_side", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_side", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_EXT_DOUBLE_CORNER_SLOPE_PANEL_W)
-    public static void test_ExtendedDoubleCornerSlopePanelWall(GameTestHelper helper)
+    public void test_ExtendedDoubleCornerSlopePanelWall(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_EXTENDED_DOUBLE_CORNER_SLOPE_PANEL_WALL.value().defaultBlockState();
         TestUtils.testDoubleBlockOccludesLightNorth(helper, state, List.of(Direction.DOWN, Direction.UP));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_EXT_INNER_DOUBLE_CORNER_SLOPE_PANEL)
-    public static void test_ExtendedInnerDoubleCornerSlopePanel_Bottom(GameTestHelper helper)
+    public void test_ExtendedInnerDoubleCornerSlopePanel_Bottom(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_EXTENDED_INNER_DOUBLE_CORNER_SLOPE_PANEL.value().defaultBlockState();
         TestUtils.testDoubleBlockOccludesLightBelow(helper, state, List.of(Direction.UP, Direction.DOWN));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_EXT_INNER_DOUBLE_CORNER_SLOPE_PANEL)
-    public static void test_ExtendedInnerDoubleCornerSlopePanel_Top(GameTestHelper helper)
+    public void test_ExtendedInnerDoubleCornerSlopePanel_Top(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_EXTENDED_INNER_DOUBLE_CORNER_SLOPE_PANEL.value()
                 .defaultBlockState()
@@ -2117,9 +2123,9 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testDoubleBlockOccludesLightBelow(helper, state, List.of(Direction.DOWN, Direction.UP));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_side", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_side", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_EXT_INNER_DOUBLE_CORNER_SLOPE_PANEL_W)
-    public static void test_ExtendedInnerDoubleCornerSlopePanelWall(GameTestHelper helper)
+    public void test_ExtendedInnerDoubleCornerSlopePanelWall(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_EXTENDED_INNER_DOUBLE_CORNER_SLOPE_PANEL_WALL.value()
                 .defaultBlockState()
@@ -2127,17 +2133,17 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testDoubleBlockOccludesLightNorth(helper, state, List.of(Direction.NORTH, Direction.SOUTH));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_STACKED_CORNER_SLOPE_PANEL)
-    public static void test_StackedCornerSlopePanel_Bottom(GameTestHelper helper)
+    public void test_StackedCornerSlopePanel_Bottom(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_STACKED_CORNER_SLOPE_PANEL.value().defaultBlockState();
         TestUtils.testDoubleBlockOccludesLightBelow(helper, state, List.of(Direction.NORTH, Direction.SOUTH));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_STACKED_CORNER_SLOPE_PANEL)
-    public static void test_StackedCornerSlopePanel_Top(GameTestHelper helper)
+    public void test_StackedCornerSlopePanel_Top(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_STACKED_CORNER_SLOPE_PANEL.value()
                 .defaultBlockState()
@@ -2145,9 +2151,9 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testDoubleBlockOccludesLightBelow(helper, state, List.of(Direction.NORTH, Direction.SOUTH));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_side", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_side", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_STACKED_CORNER_SLOPE_PANEL_W)
-    public static void test_StackedCornerSlopePanelWall(GameTestHelper helper)
+    public void test_StackedCornerSlopePanelWall(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_STACKED_CORNER_SLOPE_PANEL_WALL.value()
                 .defaultBlockState()
@@ -2155,17 +2161,17 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testDoubleBlockOccludesLightNorth(helper, state, List.of(Direction.DOWN, Direction.UP));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_STACKED_INNER_CORNER_SLOPE_PANEL)
-    public static void test_StackedInnerCornerSlopePanel_Bottom(GameTestHelper helper)
+    public void test_StackedInnerCornerSlopePanel_Bottom(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_STACKED_INNER_CORNER_SLOPE_PANEL.value().defaultBlockState();
         TestUtils.testDoubleBlockOccludesLightBelow(helper, state, List.of(Direction.NORTH, Direction.SOUTH));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_STACKED_INNER_CORNER_SLOPE_PANEL)
-    public static void test_StackedInnerCornerSlopePanel_Top(GameTestHelper helper)
+    public void test_StackedInnerCornerSlopePanel_Top(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_STACKED_INNER_CORNER_SLOPE_PANEL.value()
                 .defaultBlockState()
@@ -2173,9 +2179,9 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testDoubleBlockOccludesLightBelow(helper, state, List.of(Direction.NORTH, Direction.SOUTH));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_side", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_side", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_STACKED_INNER_CORNER_SLOPE_PANEL_W)
-    public static void test_StackedInnerCornerSlopePanelWall(GameTestHelper helper)
+    public void test_StackedInnerCornerSlopePanelWall(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_STACKED_INNER_CORNER_SLOPE_PANEL_WALL.value()
                 .defaultBlockState()
@@ -2183,17 +2189,17 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testDoubleBlockOccludesLightNorth(helper, state, List.of(Direction.DOWN, Direction.UP));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_DOUBLE_STAIRS)
-    public static void test_DoubleStairs_Bottom(GameTestHelper helper)
+    public void test_DoubleStairs_Bottom(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_DOUBLE_STAIRS.value().defaultBlockState();
         TestUtils.testDoubleBlockOccludesLightBelow(helper, state, List.of(Direction.DOWN, Direction.UP));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_DOUBLE_STAIRS)
-    public static void test_DoubleStairs_Top(GameTestHelper helper)
+    public void test_DoubleStairs_Top(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_DOUBLE_STAIRS.value()
                 .defaultBlockState()
@@ -2202,17 +2208,17 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testDoubleBlockOccludesLightBelow(helper, state, List.of(Direction.DOWN, Direction.UP));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_DIVIDED_STAIRS)
-    public static void test_DividedStairs_Bottom(GameTestHelper helper)
+    public void test_DividedStairs_Bottom(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_DIVIDED_STAIRS.value().defaultBlockState();
         TestUtils.testDoubleBlockOccludesLightBelow(helper, state, List.of(Direction.EAST, Direction.WEST));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_DIVIDED_STAIRS)
-    public static void test_DividedStairs_Top(GameTestHelper helper)
+    public void test_DividedStairs_Top(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_DIVIDED_STAIRS.value()
                 .defaultBlockState()
@@ -2220,9 +2226,9 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testDoubleBlockOccludesLightBelow(helper, state, List.of(Direction.EAST, Direction.WEST));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_side", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_side", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_DOUBLE_HALF_STAIRS)
-    public static void test_DoubleHalfStairs(GameTestHelper helper)
+    public void test_DoubleHalfStairs(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_DOUBLE_HALF_STAIRS.value()
                 .defaultBlockState()
@@ -2230,65 +2236,65 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testDoubleBlockOccludesLightNorth(helper, state, List.of(Direction.DOWN, Direction.UP));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_SLICED_STAIRS_SLAB)
-    public static void test_SlicedStairsSlab_BottomStraight(GameTestHelper helper)
+    public void test_SlicedStairsSlab_BottomStraight(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_SLICED_STAIRS_SLAB.value().defaultBlockState();
         TestUtils.testDoubleBlockOccludesLightBelow(helper, state, List.of(Direction.UP, Direction.DOWN));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_SLICED_STAIRS_PANEL)
-    public static void test_SlicedStairsPanel_BottomStraight(GameTestHelper helper)
+    public void test_SlicedStairsPanel_BottomStraight(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_SLICED_STAIRS_PANEL.value().defaultBlockState();
         TestUtils.testDoubleBlockOccludesLightBelow(helper, state, List.of(Direction.SOUTH, Direction.NORTH));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_VERTICAL_DOUBLE_STAIRS)
-    public static void test_VerticalDoubleStairs(GameTestHelper helper)
+    public void test_VerticalDoubleStairs(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_VERTICAL_DOUBLE_STAIRS.value().defaultBlockState();
         TestUtils.testDoubleBlockOccludesLightBelow(helper, state, List.of(Direction.NORTH, Direction.SOUTH));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_side", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_side", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_VERTICAL_DIVIDED_STAIRS)
-    public static void test_VerticalDividedStairs(GameTestHelper helper)
+    public void test_VerticalDividedStairs(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_VERTICAL_DIVIDED_STAIRS.value().defaultBlockState();
         TestUtils.testDoubleBlockOccludesLightNorth(helper, state, List.of(Direction.UP, Direction.DOWN));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_VERTICAL_DOUBLE_HALF_STAIRS)
-    public static void test_VerticalDoubleHalfStairs(GameTestHelper helper)
+    public void test_VerticalDoubleHalfStairs(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_VERTICAL_DOUBLE_HALF_STAIRS.value().defaultBlockState();
         TestUtils.testDoubleBlockOccludesLightBelow(helper, state, List.of(Direction.DOWN, Direction.UP));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_side", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_side", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_VERTICAL_SLICED_STAIRS)
-    public static void test_VerticalSlicedStairs(GameTestHelper helper)
+    public void test_VerticalSlicedStairs(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_VERTICAL_SLICED_STAIRS.value().defaultBlockState();
         TestUtils.testDoubleBlockOccludesLightNorth(helper, state, List.of(Direction.EAST, Direction.WEST));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_DOUBLE_THREEWAY_CORNER_PILLAR)
-    public static void test_DoubleThreewayCornerPillar(GameTestHelper helper)
+    public void test_DoubleThreewayCornerPillar(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_DOUBLE_THREEWAY_CORNER_PILLAR.value().defaultBlockState();
         TestUtils.testDoubleBlockOccludesLightBelow(helper, state, List.of(Direction.DOWN, Direction.UP));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_side", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_side", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_IRON_DOOR)
-    public static void test_IronDoor_Closed(GameTestHelper helper)
+    public void test_IronDoor_Closed(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_IRON_DOOR.value()
                 .defaultBlockState()
@@ -2296,9 +2302,9 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightNorth(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_side", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_side", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_IRON_DOOR)
-    public static void test_IronDoor_Open(GameTestHelper helper)
+    public void test_IronDoor_Open(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_IRON_DOOR.value()
                 .defaultBlockState()
@@ -2307,17 +2313,17 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightNorth(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_IRON_TRAPDOOR)
-    public static void testTop_IronTrapdoor_BottomClosed(GameTestHelper helper)
+    public void testTop_IronTrapdoor_BottomClosed(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_IRON_TRAP_DOOR.value().defaultBlockState();
         TestUtils.testBlockOccludesLightBelow(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_IRON_TRAPDOOR)
-    public static void testTop_IronTrapdoor_TopClosed(GameTestHelper helper)
+    public void testTop_IronTrapdoor_TopClosed(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_IRON_TRAP_DOOR.value()
                 .defaultBlockState()
@@ -2325,17 +2331,17 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightBelow(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_bottom", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_bottom", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_IRON_TRAPDOOR)
-    public static void testBottom_IronTrapdoor_BottomClosed(GameTestHelper helper)
+    public void testBottom_IronTrapdoor_BottomClosed(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_IRON_TRAP_DOOR.value().defaultBlockState();
         TestUtils.testBlockOccludesLightAbove(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_bottom", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_bottom", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_IRON_TRAPDOOR)
-    public static void testBottom_IronTrapdoor_TopClosed(GameTestHelper helper)
+    public void testBottom_IronTrapdoor_TopClosed(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_IRON_TRAP_DOOR.value()
                 .defaultBlockState()
@@ -2343,9 +2349,9 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightAbove(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_side", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_side", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_IRON_TRAPDOOR)
-    public static void test_IronTrapdoor_NorthBottomOpen(GameTestHelper helper)
+    public void test_IronTrapdoor_NorthBottomOpen(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_IRON_TRAP_DOOR.value()
                 .defaultBlockState()
@@ -2353,9 +2359,9 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightNorth(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_side", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_side", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_IRON_TRAPDOOR)
-    public static void test_IronTrapdoor_NorthTopOpen(GameTestHelper helper)
+    public void test_IronTrapdoor_NorthTopOpen(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_IRON_TRAP_DOOR.value()
                 .defaultBlockState()
@@ -2364,9 +2370,9 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightNorth(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_side", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_side", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_IRON_TRAPDOOR)
-    public static void test_IronTrapdoorSouthBottomOpen(GameTestHelper helper)
+    public void test_IronTrapdoorSouthBottomOpen(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_IRON_TRAP_DOOR.value()
                 .defaultBlockState()
@@ -2375,9 +2381,9 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightNorth(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_side", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_side", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_IRON_TRAPDOOR)
-    public static void test_IronTrapdoor_SouthTopOpen(GameTestHelper helper)
+    public void test_IronTrapdoor_SouthTopOpen(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_IRON_TRAP_DOOR.value()
                 .defaultBlockState()
@@ -2387,155 +2393,181 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightNorth(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_side", batch = "occlusion", setupTicks = SETUP_TICKS)
-    @TestedType(type = BlockType.FRAMED_WALL_BOARD)
-    public static void test_WallBoard_North(GameTestHelper helper)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_side", setupTicks = SETUP_TICKS, maxTicks = 100)
+    @TestedType(type = BlockType.FRAMED_BOARD)
+    public void test_WallBoard_North(GameTestHelper helper)
     {
-        BlockState state = FBContent.BLOCK_FRAMED_WALL_BOARD.value().defaultBlockState();
-        TestUtils.testBlockOccludesLightNorth(helper, state);
-    }
-
-    @GameTest(template = STRUCTURE_PREFIX + "box_side", batch = "occlusion", setupTicks = SETUP_TICKS)
-    @TestedType(type = BlockType.FRAMED_WALL_BOARD)
-    public static void test_WallBoard_South(GameTestHelper helper)
-    {
-        BlockState state = FBContent.BLOCK_FRAMED_WALL_BOARD.value()
+        BlockState state = FBContent.BLOCK_FRAMED_BOARD.value()
                 .defaultBlockState()
-                .setValue(FramedProperties.FACING_HOR, Direction.SOUTH);
+                .setValue(PropertyHolder.FACES, 1 << Direction.NORTH.ordinal());
         TestUtils.testBlockOccludesLightNorth(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
-    @TestedType(type = BlockType.FRAMED_GLOWING_CUBE)
-    public static void test_GlowingCube(GameTestHelper helper)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_side", setupTicks = SETUP_TICKS, maxTicks = 100)
+    @TestedType(type = BlockType.FRAMED_BOARD)
+    public void test_WallBoard_South(GameTestHelper helper)
     {
-        BlockState state = FBContent.BLOCK_FRAMED_GLOWING_CUBE.value().defaultBlockState();
-        TestUtils.testBlockOccludesLightBelow(helper, state);
+        BlockState state = FBContent.BLOCK_FRAMED_BOARD.value()
+                .defaultBlockState()
+                .setValue(PropertyHolder.FACES, 1 << Direction.SOUTH.ordinal());
+        TestUtils.testBlockOccludesLightNorth(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_PYRAMID)
-    public static void test_Pyramid(GameTestHelper helper)
+    public void test_Pyramid(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_PYRAMID.value().defaultBlockState();
         TestUtils.testBlockOccludesLightBelow(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_PYRAMID_SLAB)
-    public static void test_PyramidSlab(GameTestHelper helper)
+    public void test_PyramidSlab(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_PYRAMID_SLAB.value().defaultBlockState();
         TestUtils.testBlockOccludesLightBelow(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS, required = false)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, required = false, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_HORIZONTAL_PANE)
-    public static void test_HorizontalPane(GameTestHelper helper)
+    public void test_HorizontalPane(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_HORIZONTAL_PANE.value().defaultBlockState();
         TestUtils.testBlockOccludesLightBelow(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_TARGET)
-    public static void test_Target(GameTestHelper helper)
+    public void test_Target(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_TARGET.value().defaultBlockState();
         TestUtils.testBlockOccludesLightBelow(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_side", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_side", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_GATE)
-    public static void test_Gate(GameTestHelper helper)
+    public void test_Gate(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_GATE.value().defaultBlockState();
         TestUtils.testBlockOccludesLightNorth(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_side", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_side", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_IRON_GATE)
-    public static void test_IronGate(GameTestHelper helper)
+    public void test_IronGate(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_IRON_GATE.value().defaultBlockState();
         TestUtils.testBlockOccludesLightNorth(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_FANCY_RAIL_SLOPE)
-    public static void testTop_FancyRailSlope(GameTestHelper helper)
+    public void testTop_FancyRailSlope(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_FANCY_RAIL_SLOPE.value().defaultBlockState();
         TestUtils.testDoubleBlockOccludesLightBelow(helper, state, List.of(Direction.DOWN));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_bottom", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_bottom", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_FANCY_RAIL_SLOPE)
-    public static void testBottom_FancyRailSlope(GameTestHelper helper)
+    public void testBottom_FancyRailSlope(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_FANCY_RAIL_SLOPE.value().defaultBlockState();
         TestUtils.testDoubleBlockOccludesLightAbove(helper, state, List.of(Direction.DOWN));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_FANCY_POWERED_RAIL_SLOPE)
-    public static void testTop_FancyPoweredRailSlope(GameTestHelper helper)
+    public void testTop_FancyPoweredRailSlope(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_FANCY_POWERED_RAIL_SLOPE.value().defaultBlockState();
         TestUtils.testDoubleBlockOccludesLightBelow(helper, state, List.of(Direction.DOWN));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_bottom", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_bottom", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_FANCY_POWERED_RAIL_SLOPE)
-    public static void testBottom_FancyPoweredRailSlope(GameTestHelper helper)
+    public void testBottom_FancyPoweredRailSlope(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_FANCY_POWERED_RAIL_SLOPE.value().defaultBlockState();
         TestUtils.testDoubleBlockOccludesLightAbove(helper, state, List.of(Direction.DOWN));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_FANCY_DETECTOR_RAIL_SLOPE)
-    public static void testTop_FancyDetectorRailSlope(GameTestHelper helper)
+    public void testTop_FancyDetectorRailSlope(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_FANCY_DETECTOR_RAIL_SLOPE.value().defaultBlockState();
         TestUtils.testDoubleBlockOccludesLightBelow(helper, state, List.of(Direction.DOWN));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_bottom", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_bottom", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_FANCY_DETECTOR_RAIL_SLOPE)
-    public static void testBottom_FancyDetectorRailSlope(GameTestHelper helper)
+    public void testBottom_FancyDetectorRailSlope(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_FANCY_DETECTOR_RAIL_SLOPE.value().defaultBlockState();
         TestUtils.testDoubleBlockOccludesLightAbove(helper, state, List.of(Direction.DOWN));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_FANCY_ACTIVATOR_RAIL_SLOPE)
-    public static void testTop_FancyActivatorRailSlope(GameTestHelper helper)
+    public void testTop_FancyActivatorRailSlope(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_FANCY_ACTIVATOR_RAIL_SLOPE.value().defaultBlockState();
         TestUtils.testDoubleBlockOccludesLightBelow(helper, state, List.of(Direction.DOWN));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_bottom", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_bottom", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_FANCY_ACTIVATOR_RAIL_SLOPE)
-    public static void testBottom_FancyActivatorRailSlope(GameTestHelper helper)
+    public void testBottom_FancyActivatorRailSlope(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_FANCY_ACTIVATOR_RAIL_SLOPE.value().defaultBlockState();
         TestUtils.testDoubleBlockOccludesLightAbove(helper, state, List.of(Direction.DOWN));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
+    @TestedType(type = BlockType.FRAMED_DIVIDED_BOARD)
+    public void testTop_DividedBoard(GameTestHelper helper)
+    {
+        BlockState state = FBContent.BLOCK_FRAMED_DIVIDED_BOARD.value().defaultBlockState();
+        TestUtils.testDoubleBlockOccludesLightBelow(helper, state, List.of(Direction.NORTH, Direction.SOUTH));
+    }
+
+    @GameTest(structure = STRUCTURE_PREFIX + "box_bottom", setupTicks = SETUP_TICKS, maxTicks = 100)
+    @TestedType(type = BlockType.FRAMED_DIVIDED_BOARD)
+    public void testBottom_DividedBoard(GameTestHelper helper)
+    {
+        BlockState state = FBContent.BLOCK_FRAMED_DIVIDED_BOARD.value().defaultBlockState();
+        TestUtils.testDoubleBlockOccludesLightAbove(helper, state, List.of(Direction.NORTH, Direction.SOUTH));
+    }
+
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
+    @TestedType(type = BlockType.FRAMED_DOUBLE_CORNER_BOARD)
+    public void testTop_DoubleCornerBoard(GameTestHelper helper)
+    {
+        BlockState state = FBContent.BLOCK_FRAMED_DOUBLE_CORNER_BOARD.value().defaultBlockState();
+        TestUtils.testDoubleBlockOccludesLightBelow(helper, state, List.of(Direction.DOWN, Direction.UP));
+    }
+
+    @GameTest(structure = STRUCTURE_PREFIX + "box_bottom", setupTicks = SETUP_TICKS, maxTicks = 100)
+    @TestedType(type = BlockType.FRAMED_DOUBLE_CORNER_BOARD)
+    public void testBottom_DoubleCornerBoard(GameTestHelper helper)
+    {
+        BlockState state = FBContent.BLOCK_FRAMED_DOUBLE_CORNER_BOARD.value().defaultBlockState();
+        TestUtils.testDoubleBlockOccludesLightAbove(helper, state, List.of(Direction.DOWN, Direction.UP));
+    }
+
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_DIVIDED_SLOPE)
-    public static void testTop_DividedSlope_Bottom(GameTestHelper helper)
+    public void testTop_DividedSlope_Bottom(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_DIVIDED_SLOPE.value().defaultBlockState();
         TestUtils.testDoubleBlockOccludesLightBelow(helper, state, List.of(Direction.EAST, Direction.WEST));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_DIVIDED_SLOPE)
-    public static void testTop_DividedSlope_Top(GameTestHelper helper)
+    public void testTop_DividedSlope_Top(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_DIVIDED_SLOPE.value()
                 .defaultBlockState()
@@ -2543,17 +2575,17 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testDoubleBlockOccludesLightBelow(helper, state, List.of(Direction.EAST, Direction.WEST));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_bottom", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_bottom", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_DIVIDED_SLOPE)
-    public static void testBottom_DividedSlope_Bottom(GameTestHelper helper)
+    public void testBottom_DividedSlope_Bottom(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_DIVIDED_SLOPE.value().defaultBlockState();
         TestUtils.testDoubleBlockOccludesLightAbove(helper, state, List.of(Direction.EAST, Direction.WEST));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_bottom", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_bottom", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_DIVIDED_SLOPE)
-    public static void testBottom_DividedSlope_Top(GameTestHelper helper)
+    public void testBottom_DividedSlope_Top(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_DIVIDED_SLOPE.value()
                 .defaultBlockState()
@@ -2561,9 +2593,9 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testDoubleBlockOccludesLightAbove(helper, state, List.of(Direction.EAST, Direction.WEST));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_side", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_side", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_DIVIDED_SLOPE)
-    public static void test_DividedSlope_NorthHorizontal(GameTestHelper helper)
+    public void test_DividedSlope_NorthHorizontal(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_DIVIDED_SLOPE.value()
                 .defaultBlockState()
@@ -2571,9 +2603,9 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testDoubleBlockOccludesLightNorth(helper, state, List.of(Direction.UP, Direction.DOWN));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_side", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_side", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_DIVIDED_SLOPE)
-    public static void test_DividedSlope_SouthHorizontal(GameTestHelper helper)
+    public void test_DividedSlope_SouthHorizontal(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_DIVIDED_SLOPE.value()
                 .defaultBlockState()
@@ -2582,18 +2614,18 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testDoubleBlockOccludesLightNorth(helper, state, List.of(Direction.UP, Direction.DOWN));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_VERTICAL_DOUBLE_HALF_SLOPE)
-    public static void testTop_VerticalDoubleHalfSlope_Bottom(GameTestHelper helper)
+    public void testTop_VerticalDoubleHalfSlope_Bottom(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_VERTICAL_DOUBLE_HALF_SLOPE.value()
                 .defaultBlockState();
         TestUtils.testDoubleBlockOccludesLightBelow(helper, state, List.of(Direction.NORTH, Direction.SOUTH));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_VERTICAL_DOUBLE_HALF_SLOPE)
-    public static void testTop_VerticalDoubleHalfSlope_Top(GameTestHelper helper)
+    public void testTop_VerticalDoubleHalfSlope_Top(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_VERTICAL_DOUBLE_HALF_SLOPE.value()
                 .defaultBlockState()
@@ -2601,18 +2633,18 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testDoubleBlockOccludesLightBelow(helper, state, List.of(Direction.NORTH, Direction.SOUTH));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_bottom", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_bottom", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_VERTICAL_DOUBLE_HALF_SLOPE)
-    public static void testBottom_VerticalDoubleHalfSlope_Bottom(GameTestHelper helper)
+    public void testBottom_VerticalDoubleHalfSlope_Bottom(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_VERTICAL_DOUBLE_HALF_SLOPE.value()
                 .defaultBlockState();
         TestUtils.testDoubleBlockOccludesLightAbove(helper, state, List.of(Direction.NORTH, Direction.SOUTH));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_bottom", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_bottom", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_VERTICAL_DOUBLE_HALF_SLOPE)
-    public static void testBottom_VerticalDoubleHalfSlope_Top(GameTestHelper helper)
+    public void testBottom_VerticalDoubleHalfSlope_Top(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_VERTICAL_DOUBLE_HALF_SLOPE.value()
                 .defaultBlockState()
@@ -2620,9 +2652,9 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testDoubleBlockOccludesLightAbove(helper, state, List.of(Direction.NORTH, Direction.SOUTH));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_side", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_side", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_DOUBLE_HALF_SLOPE)
-    public static void test_DoubleHalfSlope_North(GameTestHelper helper)
+    public void test_DoubleHalfSlope_North(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_DOUBLE_HALF_SLOPE.value()
                 .defaultBlockState()
@@ -2630,9 +2662,9 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testDoubleBlockOccludesLightNorth(helper, state, List.of(Direction.UP, Direction.DOWN));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_side", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_side", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_DOUBLE_HALF_SLOPE)
-    public static void test_DoubleHalfSlope_South(GameTestHelper helper)
+    public void test_DoubleHalfSlope_South(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_DOUBLE_HALF_SLOPE.value()
                 .defaultBlockState()
@@ -2640,18 +2672,18 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testDoubleBlockOccludesLightNorth(helper, state, List.of(Direction.UP, Direction.DOWN));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_SLOPED_STAIRS)
-    public static void test_SlopedStairs_BottomStraight(GameTestHelper helper)
+    public void test_SlopedStairs_BottomStraight(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_STAIRS.value()
                 .defaultBlockState();
         TestUtils.testBlockOccludesLightBelow(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_SLOPED_STAIRS)
-    public static void test_SlopedStairs_TopStraight(GameTestHelper helper)
+    public void test_SlopedStairs_TopStraight(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_SLOPED_STAIRS.value()
                 .defaultBlockState()
@@ -2659,66 +2691,66 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testBlockOccludesLightBelow(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_side", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_side", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_VERTICAL_SLOPED_STAIRS)
-    public static void test_VerticalSlopedStairs_Vertical(GameTestHelper helper)
+    public void test_VerticalSlopedStairs_Vertical(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_VERTICAL_SLOPED_STAIRS.value()
                 .defaultBlockState();
         TestUtils.testBlockOccludesLightNorth(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_BOOKSHELF)
-    public static void test_Bookshelf(GameTestHelper helper)
+    public void test_Bookshelf(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_BOOKSHELF.value().defaultBlockState();
         TestUtils.testBlockOccludesLightBelow(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_CHISELED_BOOKSHELF)
-    public static void test_ChiseledBookshelf(GameTestHelper helper)
+    public void test_ChiseledBookshelf(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_CHISELED_BOOKSHELF.value().defaultBlockState();
         TestUtils.testBlockOccludesLightBelow(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS, required = false)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, required = false, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_CENTERED_SLAB)
-    public static void test_CenteredSlab(GameTestHelper helper)
+    public void test_CenteredSlab(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_CENTERED_SLAB.value().defaultBlockState();
         TestUtils.testBlockOccludesLightBelow(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_side", batch = "occlusion", setupTicks = SETUP_TICKS, required = false)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_side", setupTicks = SETUP_TICKS, required = false, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_CENTERED_PANEL)
-    public static void test_CenteredPanel(GameTestHelper helper)
+    public void test_CenteredPanel(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_CENTERED_PANEL.value().defaultBlockState();
         TestUtils.testBlockOccludesLightNorth(helper, state);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_CHECKERED_CUBE)
-    public static void test_CheckeredCube(GameTestHelper helper)
+    public void test_CheckeredCube(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_CHECKERED_CUBE.value().defaultBlockState();
         TestUtils.testDoubleBlockOccludesLightBelow(helper, state, List.of(Direction.DOWN, Direction.UP));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_top", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_top", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_CHECKERED_SLAB)
-    public static void test_CheckeredSlab_Bottom(GameTestHelper helper)
+    public void test_CheckeredSlab_Bottom(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_CHECKERED_SLAB.value().defaultBlockState();
         TestUtils.testDoubleBlockOccludesLightBelow(helper, state, List.of(Direction.NORTH, Direction.WEST));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_bottom", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_bottom", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_CHECKERED_SLAB)
-    public static void test_CheckeredSlab_Top(GameTestHelper helper)
+    public void test_CheckeredSlab_Top(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_CHECKERED_SLAB.value()
                 .defaultBlockState()
@@ -2726,9 +2758,9 @@ public class OcclusionTests implements FabricGameTest
         TestUtils.testDoubleBlockOccludesLightAbove(helper, state, List.of(Direction.SOUTH, Direction.UP));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "box_side", batch = "occlusion", setupTicks = SETUP_TICKS)
+    @GameTest(structure = STRUCTURE_PREFIX + "box_side", setupTicks = SETUP_TICKS, maxTicks = 100)
     @TestedType(type = BlockType.FRAMED_CHECKERED_PANEL)
-    public static void test_CheckeredPanel(GameTestHelper helper)
+    public void test_CheckeredPanel(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_CHECKERED_PANEL.value().defaultBlockState();
         TestUtils.testDoubleBlockOccludesLightNorth(helper, state, List.of(Direction.DOWN, Direction.WEST));
@@ -2736,14 +2768,9 @@ public class OcclusionTests implements FabricGameTest
 
 
 
-    private static boolean firstBatch = true;
-
-    @BeforeBatch(batch = "occlusion")
-    public static void validateAllBlocksHaveTest(ServerLevel level)
+    @GameTest(maxTicks = 100)
+    public void validateAllBlocksHaveTest(GameTestHelper helper)
     {
-        if (!firstBatch) { return; }
-        firstBatch = false;
-
         Set<BlockType> types = Arrays.stream(OcclusionTests.class.getMethods())
                 .map(mth -> mth.getAnnotation(TestedType.class))
                 .filter(Objects::nonNull)
@@ -2759,5 +2786,6 @@ public class OcclusionTests implements FabricGameTest
         {
             FramedBlocks.LOGGER.warn("Found blocks missing occlusion test {}", missing);
         }
+        helper.succeed();
     }
 }

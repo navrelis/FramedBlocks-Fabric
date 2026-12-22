@@ -2,7 +2,6 @@ package io.github.xfacthd.framedblocks.gametest.selftest;
 
 import com.mojang.logging.LogUtils;
 import net.minecraft.core.Holder;
-import net.minecraft.core.RegistryAccess;
 import net.minecraft.gametest.framework.GameTestServer;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.item.crafting.RecipeManager;
@@ -32,13 +31,13 @@ public final class SelfTest
 
         if (server instanceof GameTestServer)
         {
-            runRecipeSelfTest(server.getRecipeManager(), server.registryAccess());
+            runRecipeSelfTest(server.getRecipeManager());
         }
     }
 
     public static void onFirstPlayerJoin(MinecraftServer server)
     {
-        runRecipeSelfTest(server.getRecipeManager(), server.registryAccess());
+        runRecipeSelfTest(server.getRecipeManager());
     }
 
     /**
@@ -81,6 +80,7 @@ public final class SelfTest
                 JadeRenderStateErrors.checkJadeRenderStateErrors(reporter, blocks);
             }
             BlockEntityPresence.checkBlockEntityTypePresent(reporter, blocks);
+            HorizontalOrientationValidity.checkHorizontalOrientations(reporter, blocks);
 
             reporter.finish();
         }
@@ -94,7 +94,7 @@ public final class SelfTest
         }
     }
 
-    private static void runRecipeSelfTest(RecipeManager recipeManager, RegistryAccess registryAccess)
+    private static void runRecipeSelfTest(RecipeManager recipeManager)
     {
         if (!RECIPES_DONE.compareAndSet(false, true)) return;
 
@@ -103,7 +103,7 @@ public final class SelfTest
         {
             reporter = new SelfTestReporter();
 
-            RecipePresence.checkRecipePresence(reporter, recipeManager, registryAccess);
+            RecipePresence.checkRecipePresence(reporter, recipeManager);
 
             reporter.finish();
         }

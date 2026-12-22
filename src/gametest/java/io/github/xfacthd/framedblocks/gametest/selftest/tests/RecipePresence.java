@@ -2,17 +2,21 @@ package io.github.xfacthd.framedblocks.gametest.selftest.tests;
 
 import com.google.common.collect.Sets;
 import net.minecraft.core.Holder;
-import net.minecraft.core.RegistryAccess;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.*;
+import net.minecraft.world.item.crafting.CraftingRecipe;
+import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.item.crafting.RecipeManager;
+import net.minecraft.world.item.crafting.ShapedRecipe;
+import net.minecraft.world.item.crafting.ShapelessRecipe;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import org.apache.commons.lang3.mutable.MutableInt;
 import io.github.xfacthd.framedblocks.api.block.IFramedBlock;
 import io.github.xfacthd.framedblocks.api.util.FramedConstants;
 import io.github.xfacthd.framedblocks.common.FBContent;
-import io.github.xfacthd.framedblocks.common.crafting.FramingSawRecipe;
+import io.github.xfacthd.framedblocks.common.crafting.saw.FramingSawRecipe;
 import io.github.xfacthd.framedblocks.common.data.BlockType;
 import io.github.xfacthd.framedblocks.gametest.selftest.SelfTestReporter;
 import io.github.xfacthd.framedblocks.platform.util.Lazy;
@@ -27,18 +31,16 @@ public final class RecipePresence
             FBContent.BLOCK_FRAMED_DOUBLE_PANEL.value().asItem()
     ));
 
-    public static void checkRecipePresence(SelfTestReporter reporter, RecipeManager recipeManager, RegistryAccess registryAccess)
+    public static void checkRecipePresence(SelfTestReporter reporter, RecipeManager recipeManager)
     {
         reporter.startTest("recipe presence");
 
         MutableInt craftCount = new MutableInt(0);
         MutableInt sawCount = new MutableInt(0);
 
-        List<? extends Recipe<?>> fbRecipes = recipeManager.getRecipeIds()
-                .filter(id -> id.getNamespace().equals(FramedConstants.MOD_ID))
-                .map(recipeManager::byKey)
-                .filter(Optional::isPresent)
-                .map(Optional::get)
+        List<? extends Recipe<?>> fbRecipes = recipeManager.getRecipes()
+                .stream()
+                .filter(holder -> holder.id().location().getNamespace().equals(FramedConstants.MOD_ID))
                 .map(RecipeHolder::value)
                 .toList();
 
@@ -46,7 +48,9 @@ public final class RecipePresence
                 .filter(CraftingRecipe.class::isInstance)
                 .map(CraftingRecipe.class::cast)
                 .peek(r -> craftCount.increment())
-                .map(r -> r.getResultItem(registryAccess))
+                .map(RecipePresence::unpackResult)
+                .filter(Optional::isPresent)
+                .map(Optional::get)
                 .map(ItemStack::getItem)
                 .map(ItemLike.class::cast)
                 .collect(Collectors.toSet());
@@ -88,6 +92,16 @@ public final class RecipePresence
         }
 
         reporter.endTest();
+    }
+
+    private static Optional<ItemStack> unpackResult(CraftingRecipe recipe)
+    {
+        return switch (recipe)
+        {
+            case ShapedRecipe shaped -> Optional.of(shaped.result);
+            case ShapelessRecipe shapeless -> Optional.of(shapeless.result);
+            default -> Optional.empty();
+        };
     }
 
     private static Set<ItemLike> collectMiscItems()

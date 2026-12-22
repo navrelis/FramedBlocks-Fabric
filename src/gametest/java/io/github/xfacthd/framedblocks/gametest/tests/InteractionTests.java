@@ -1,7 +1,7 @@
 package io.github.xfacthd.framedblocks.gametest.tests;
 
-import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
 import net.minecraft.core.*;
+import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.gametest.framework.*;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.DyeColor;
@@ -20,14 +20,14 @@ import io.github.xfacthd.framedblocks.common.data.PropertyHolder;
 
 import java.util.List;
 
-public class InteractionTests implements FabricGameTest
+public class InteractionTests
 {
     private static final String STRUCTURE_PREFIX = FramedConstants.MOD_ID + ":interactiontests.";
     private static final BlockPos POS_ABOVE_FLOOR = new BlockPos(0, 2, 0);
 
     // Known to fail: the final step expects an axe to remove the wax, but a waxed sign passes on every item interaction
-    @GameTest(template = STRUCTURE_PREFIX + "floor_1x1", batch = "interaction", required = false)
-    public static void testSignDying(GameTestHelper helper)
+    @GameTest(structure = STRUCTURE_PREFIX + "floor_1x1", required = false, maxTicks = 100)
+    public void testSignDying(GameTestHelper helper)
     {
         TestUtils.chainTasks(helper, List.of(
                 () -> helper.setBlock(POS_ABOVE_FLOOR, FBContent.BLOCK_FRAMED_SIGN.value()),
@@ -152,8 +152,8 @@ public class InteractionTests implements FabricGameTest
         ));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "floor_1x1", batch = "interaction")
-    public static void testButtonPress(GameTestHelper helper)
+    @GameTest(structure = STRUCTURE_PREFIX + "floor_1x1", maxTicks = 100)
+    public void testButtonPress(GameTestHelper helper)
     {
         TestUtils.chainTasks(helper, List.of(
                 () -> helper.setBlock(POS_ABOVE_FLOOR, FBContent.BLOCK_FRAMED_BUTTON.value()),
@@ -166,8 +166,8 @@ public class InteractionTests implements FabricGameTest
         helper.runAfterDelay(34, helper::succeed);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "floor_1x1", batch = "interaction")
-    public static void testStoneButtonPress(GameTestHelper helper)
+    @GameTest(structure = STRUCTURE_PREFIX + "floor_1x1", maxTicks = 100)
+    public void testStoneButtonPress(GameTestHelper helper)
     {
         TestUtils.chainTasks(helper, List.of(
                 () -> helper.setBlock(POS_ABOVE_FLOOR, FBContent.BLOCK_FRAMED_STONE_BUTTON.value()),
@@ -180,8 +180,8 @@ public class InteractionTests implements FabricGameTest
         helper.runAfterDelay(24, helper::succeed);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "floor_1x1", batch = "interaction")
-    public static void testLeverFlip(GameTestHelper helper)
+    @GameTest(structure = STRUCTURE_PREFIX + "floor_1x1", maxTicks = 100)
+    public void testLeverFlip(GameTestHelper helper)
     {
         TestUtils.chainTasks(helper, List.of(
                 () -> helper.setBlock(POS_ABOVE_FLOOR, FBContent.BLOCK_FRAMED_LEVER.value()),
@@ -194,8 +194,8 @@ public class InteractionTests implements FabricGameTest
         ));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "floor_1x1", batch = "interaction")
-    public static void testDoorInteract(GameTestHelper helper)
+    @GameTest(structure = STRUCTURE_PREFIX + "floor_1x1", maxTicks = 100)
+    public void testDoorInteract(GameTestHelper helper)
     {
         TestUtils.chainTasks(helper, List.of(
                 () -> helper.setBlock(POS_ABOVE_FLOOR, FBContent.BLOCK_FRAMED_DOOR.value()),
@@ -208,8 +208,8 @@ public class InteractionTests implements FabricGameTest
         ));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "floor_1x1", batch = "interaction")
-    public static void testTrapDoorInteract(GameTestHelper helper)
+    @GameTest(structure = STRUCTURE_PREFIX + "floor_1x1", maxTicks = 100)
+    public void testTrapDoorInteract(GameTestHelper helper)
     {
         TestUtils.chainTasks(helper, List.of(
                 () -> helper.setBlock(POS_ABOVE_FLOOR, FBContent.BLOCK_FRAMED_TRAP_DOOR.value()),
@@ -222,8 +222,8 @@ public class InteractionTests implements FabricGameTest
         ));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "floor_1x1", batch = "interaction")
-    public static void testFenceGateInteract(GameTestHelper helper)
+    @GameTest(structure = STRUCTURE_PREFIX + "floor_1x1", maxTicks = 100)
+    public void testFenceGateInteract(GameTestHelper helper)
     {
         TestUtils.chainTasks(helper, List.of(
                 () -> helper.setBlock(POS_ABOVE_FLOOR, FBContent.BLOCK_FRAMED_FENCE_GATE.value()),
@@ -236,8 +236,8 @@ public class InteractionTests implements FabricGameTest
         ));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "floor_slab_1x1", batch = "interaction")
-    public static void testPressurePlateInteract(GameTestHelper helper)
+    @GameTest(structure = STRUCTURE_PREFIX + "floor_slab_1x1", maxTicks = 100)
+    public void testPressurePlateInteract(GameTestHelper helper)
     {
         int delay = TestUtils.chainTasks(helper, List.of(
                 () -> helper.setBlock(POS_ABOVE_FLOOR, FBContent.BLOCK_FRAMED_PRESSURE_PLATE.value()),
@@ -251,8 +251,8 @@ public class InteractionTests implements FabricGameTest
         helper.runAfterDelay(delay + 21, helper::succeed);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "floor_1x1", batch = "interaction")
-    public static void testBuildDoubleSlab(GameTestHelper helper)
+    @GameTest(structure = STRUCTURE_PREFIX + "floor_1x1", maxTicks = 100)
+    public void testBuildDoubleSlab(GameTestHelper helper)
     {
         TestUtils.chainTasks(helper, List.of(
                 () -> helper.setBlock(POS_ABOVE_FLOOR, FBContent.BLOCK_FRAMED_SLAB.value()),
@@ -261,8 +261,8 @@ public class InteractionTests implements FabricGameTest
         ));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "floor_1x1", batch = "interaction")
-    public static void testBuildDoublePanelNorthSouth(GameTestHelper helper)
+    @GameTest(structure = STRUCTURE_PREFIX + "floor_1x1", maxTicks = 100)
+    public void testBuildDoublePanelNorthSouth(GameTestHelper helper)
     {
         TestUtils.chainTasks(helper, List.of(
                 () -> helper.setBlock(POS_ABOVE_FLOOR, FBContent.BLOCK_FRAMED_PANEL.value()),
@@ -273,8 +273,8 @@ public class InteractionTests implements FabricGameTest
         ));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "floor_1x1", batch = "interaction")
-    public static void testBuildDoublePanelEastWest(GameTestHelper helper)
+    @GameTest(structure = STRUCTURE_PREFIX + "floor_1x1", maxTicks = 100)
+    public void testBuildDoublePanelEastWest(GameTestHelper helper)
     {
         BlockState state = FBContent.BLOCK_FRAMED_PANEL.value()
                 .defaultBlockState()
@@ -289,8 +289,8 @@ public class InteractionTests implements FabricGameTest
         ));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "floor_1x2", batch = "interaction")
-    public static void testBuildRailSlope(GameTestHelper helper)
+    @GameTest(structure = STRUCTURE_PREFIX + "floor_1x2", maxTicks = 100)
+    public void testBuildRailSlope(GameTestHelper helper)
     {
         helper.setBlock(POS_ABOVE_FLOOR, Blocks.STONE);
 
@@ -303,8 +303,8 @@ public class InteractionTests implements FabricGameTest
         ));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "floor_1x2", batch = "interaction")
-    public static void testBuildPoweredRailSlope(GameTestHelper helper)
+    @GameTest(structure = STRUCTURE_PREFIX + "floor_1x2", maxTicks = 100)
+    public void testBuildPoweredRailSlope(GameTestHelper helper)
     {
         helper.setBlock(POS_ABOVE_FLOOR, Blocks.STONE);
 
@@ -317,8 +317,8 @@ public class InteractionTests implements FabricGameTest
         ));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "floor_1x2", batch = "interaction")
-    public static void testBuildDetectorRailSlope(GameTestHelper helper)
+    @GameTest(structure = STRUCTURE_PREFIX + "floor_1x2", maxTicks = 100)
+    public void testBuildDetectorRailSlope(GameTestHelper helper)
     {
         helper.setBlock(POS_ABOVE_FLOOR, Blocks.STONE);
 
@@ -331,8 +331,8 @@ public class InteractionTests implements FabricGameTest
         ));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "floor_1x2", batch = "interaction")
-    public static void testBuildActivatorRailSlope(GameTestHelper helper)
+    @GameTest(structure = STRUCTURE_PREFIX + "floor_1x2", maxTicks = 100)
+    public void testBuildActivatorRailSlope(GameTestHelper helper)
     {
         helper.setBlock(POS_ABOVE_FLOOR, Blocks.STONE);
 
@@ -345,8 +345,8 @@ public class InteractionTests implements FabricGameTest
         ));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "floor_1x1", batch = "interaction")
-    public static void testRotateCamo(GameTestHelper helper)
+    @GameTest(structure = STRUCTURE_PREFIX + "floor_1x1", maxTicks = 100)
+    public void testRotateCamo(GameTestHelper helper)
     {
         TestUtils.chainTasks(helper, List.of(
                 () -> helper.setBlock(POS_ABOVE_FLOOR, FBContent.BLOCK_FRAMED_CUBE.value()),
@@ -376,8 +376,8 @@ public class InteractionTests implements FabricGameTest
         ));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "floor_1x1", batch = "interaction")
-    public static void testSwitchChestLock(GameTestHelper helper)
+    @GameTest(structure = STRUCTURE_PREFIX + "floor_1x1", maxTicks = 100)
+    public void testSwitchChestLock(GameTestHelper helper)
     {
         TestUtils.chainTasks(helper, List.of(
                 () -> helper.setBlock(POS_ABOVE_FLOOR, FBContent.BLOCK_FRAMED_CHEST.value()),
@@ -392,20 +392,20 @@ public class InteractionTests implements FabricGameTest
         ));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "floor_1x1", batch = "interaction")
-    public static void testSwitchOffsetPrism(GameTestHelper helper)
+    @GameTest(structure = STRUCTURE_PREFIX + "floor_1x1", maxTicks = 100)
+    public void testSwitchOffsetPrism(GameTestHelper helper)
     {
         testSwitchOffset(helper, FBContent.BLOCK_FRAMED_PRISM_CORNER);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "floor_1x1", batch = "interaction")
-    public static void testSwitchOffsetInnerPrism(GameTestHelper helper)
+    @GameTest(structure = STRUCTURE_PREFIX + "floor_1x1", maxTicks = 100)
+    public void testSwitchOffsetInnerPrism(GameTestHelper helper)
     {
         testSwitchOffset(helper, FBContent.BLOCK_FRAMED_INNER_PRISM_CORNER);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "floor_1x1", batch = "interaction")
-    public static void testSwitchOffsetDoublePrism(GameTestHelper helper)
+    @GameTest(structure = STRUCTURE_PREFIX + "floor_1x1", maxTicks = 100)
+    public void testSwitchOffsetDoublePrism(GameTestHelper helper)
     {
         testSwitchOffset(helper, FBContent.BLOCK_FRAMED_DOUBLE_PRISM_CORNER);
     }
@@ -423,8 +423,8 @@ public class InteractionTests implements FabricGameTest
         ));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "floor_1x1", batch = "interaction")
-    public static void testFlowerPotInteract(GameTestHelper helper)
+    @GameTest(structure = STRUCTURE_PREFIX + "floor_1x1", maxTicks = 100)
+    public void testFlowerPotInteract(GameTestHelper helper)
     {
         TestUtils.chainTasks(helper, List.of(
                 () -> helper.setBlock(POS_ABOVE_FLOOR, FBContent.BLOCK_FRAMED_FLOWER_POT.value()),
@@ -475,8 +475,8 @@ public class InteractionTests implements FabricGameTest
         ));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "floor_1x1", batch = "interaction")
-    public static void testIronDoorInteract(GameTestHelper helper)
+    @GameTest(structure = STRUCTURE_PREFIX + "floor_1x1", maxTicks = 100)
+    public void testIronDoorInteract(GameTestHelper helper)
     {
         TestUtils.chainTasks(helper, List.of(
                 () -> helper.setBlock(POS_ABOVE_FLOOR, FBContent.BLOCK_FRAMED_IRON_DOOR.value()),
@@ -488,8 +488,8 @@ public class InteractionTests implements FabricGameTest
         ));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "floor_1x1", batch = "interaction")
-    public static void testIronTrapDoorInteract(GameTestHelper helper)
+    @GameTest(structure = STRUCTURE_PREFIX + "floor_1x1", maxTicks = 100)
+    public void testIronTrapDoorInteract(GameTestHelper helper)
     {
         TestUtils.chainTasks(helper, List.of(
                 () -> helper.setBlock(POS_ABOVE_FLOOR, FBContent.BLOCK_FRAMED_IRON_TRAP_DOOR.value()),
@@ -501,8 +501,8 @@ public class InteractionTests implements FabricGameTest
         ));
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "floor_1x1", batch = "interaction")
-    public static void testLargeButtonPress(GameTestHelper helper)
+    @GameTest(structure = STRUCTURE_PREFIX + "floor_1x1", maxTicks = 100)
+    public void testLargeButtonPress(GameTestHelper helper)
     {
         TestUtils.chainTasks(helper, List.of(
                 () -> helper.setBlock(POS_ABOVE_FLOOR, FBContent.BLOCK_FRAMED_LARGE_BUTTON.value()),
@@ -515,8 +515,8 @@ public class InteractionTests implements FabricGameTest
         helper.runAfterDelay(34, helper::succeed);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "floor_1x1", batch = "interaction")
-    public static void testLargeStoneButtonPress(GameTestHelper helper)
+    @GameTest(structure = STRUCTURE_PREFIX + "floor_1x1", maxTicks = 100)
+    public void testLargeStoneButtonPress(GameTestHelper helper)
     {
         TestUtils.chainTasks(helper, List.of(
                 () -> helper.setBlock(POS_ABOVE_FLOOR, FBContent.BLOCK_FRAMED_LARGE_STONE_BUTTON.value()),
@@ -529,8 +529,8 @@ public class InteractionTests implements FabricGameTest
         helper.runAfterDelay(24, helper::succeed);
     }
 
-    @GameTest(template = STRUCTURE_PREFIX + "floor_1x1", batch = "interaction")
-    public static void testTargetColoring(GameTestHelper helper)
+    @GameTest(structure = STRUCTURE_PREFIX + "floor_1x1", maxTicks = 100)
+    public void testTargetColoring(GameTestHelper helper)
     {
         TestUtils.chainTasks(helper, List.of(
                 () -> helper.setBlock(POS_ABOVE_FLOOR, FBContent.BLOCK_FRAMED_TARGET.value()),

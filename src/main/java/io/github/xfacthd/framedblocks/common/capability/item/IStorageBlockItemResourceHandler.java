@@ -17,5 +17,13 @@ public interface IStorageBlockItemResourceHandler extends ResourceHandler<ItemRe
 
     void close();
 
+    /**
+     * Called when a menu on this handler is closed by the given player, defaults to {@link #close()}
+     */
+    default void close(Player player)
+    {
+        close();
+    }
+
     IndexModifier<ItemResource> getIndexModifier();
 }

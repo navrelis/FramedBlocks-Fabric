@@ -11,6 +11,7 @@ public final class SelfTestClient
         {
             ClientBlockEffectsPresence.checkClientEffectsPresent(reporter, blocks);
             SpecialShapeRendererPresence.checkSpecialShapePresent(reporter, blocks);
+            DoubleBlockPartModelStateConsistency.checkBlockPartConsistency(reporter, blocks);
         });
     }
 

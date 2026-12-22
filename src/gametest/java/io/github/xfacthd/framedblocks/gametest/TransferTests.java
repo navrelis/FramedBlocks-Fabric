@@ -1,5 +1,6 @@
 package io.github.xfacthd.framedblocks.gametest;
 
+import net.minecraft.network.chat.Component;
 import io.github.xfacthd.framedblocks.common.FBContent;
 import io.github.xfacthd.framedblocks.common.blockentity.special.FramedChestBlockEntity;
 import io.github.xfacthd.framedblocks.common.blockentity.special.FramedHopperBlockEntity;
@@ -213,7 +214,7 @@ public class TransferTests
         // Consuming a Fabric storage which moves a fraction of a millibucket must not destroy or create fluid
         ItemStack bottle = PotionContents.createItemStack(Items.POTION, Potions.WATER);
         Storage<FluidVariant> bottleStorage = ContainerItemContext.withConstant(bottle).find(FluidStorage.ITEM);
-        helper.assertTrue(bottleStorage != null, "Water bottle has no fluid storage");
+        helper.assertTrue(bottleStorage != null, Component.literal("Water bottle has no fluid storage"));
         FabricFluidStorageHandler bottleHandler = new FabricFluidStorageHandler(bottleStorage);
         check(helper, bottleHandler.getResource(0), WATER, "resource in a water bottle");
         check(helper, bottleHandler.getAmountAsLong(0), 333L, "amount in a water bottle");
@@ -223,15 +224,15 @@ public class TransferTests
             check(helper, bottleHandler.extract(0, WATER, 333, tx), 0, "extracted 333 mB from a water bottle");
             tx.commit();
         }
-        helper.assertTrue(bottleHandler.size() >= 1, "A wrapped Fabric storage has to expose at least one tank");
+        helper.assertTrue(bottleHandler.size() >= 1, Component.literal("A wrapped Fabric storage has to expose at least one tank"));
 
         // An empty bucket exposes an empty tank and never a blank variant
         ItemStack emptyBucket = new ItemStack(Items.BUCKET);
         Storage<FluidVariant> bucketStorage = ContainerItemContext.withConstant(emptyBucket).find(FluidStorage.ITEM);
-        helper.assertTrue(bucketStorage != null, "Empty bucket has no fluid storage");
+        helper.assertTrue(bucketStorage != null, Component.literal("Empty bucket has no fluid storage"));
         FabricFluidStorageHandler bucketHandler = new FabricFluidStorageHandler(bucketStorage);
-        helper.assertTrue(bucketHandler.size() >= 1, "Empty bucket exposes no tank");
-        helper.assertTrue(bucketHandler.getResource(0).isEmpty(), "Empty bucket exposes a non-empty resource");
+        helper.assertTrue(bucketHandler.size() >= 1, Component.literal("Empty bucket exposes no tank"));
+        helper.assertTrue(bucketHandler.getResource(0).isEmpty(), Component.literal("Empty bucket exposes a non-empty resource"));
         check(helper, bucketHandler.getAmountAsLong(0), 0L, "amount in an empty bucket");
 
         helper.succeed();
@@ -246,18 +247,18 @@ public class TransferTests
         Player player = helper.makeMockPlayer(GameType.SURVIVAL);
 
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BUCKET));
-        helper.assertFalse(FluidUtil.interactWithFluidHandler(player, InteractionHand.MAIN_HAND, pos, handler), "Empty bucket on empty tank moved fluid");
+        helper.assertFalse(FluidUtil.interactWithFluidHandler(player, InteractionHand.MAIN_HAND, pos, handler), Component.literal("Empty bucket on empty tank moved fluid"));
         check(helper, tank.notifications, 0, "notifications after failed bucket fill");
 
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.WATER_BUCKET));
-        helper.assertTrue(FluidUtil.interactWithFluidHandler(player, InteractionHand.MAIN_HAND, pos, handler), "Water bucket was not emptied into tank");
+        helper.assertTrue(FluidUtil.interactWithFluidHandler(player, InteractionHand.MAIN_HAND, pos, handler), Component.literal("Water bucket was not emptied into tank"));
         check(helper, tank.notifications, 1, "notifications after emptying bucket");
         check(helper, tank.amount(), 1000, "amount after emptying bucket");
         check(helper, player.getItemInHand(InteractionHand.MAIN_HAND).getItem(), Items.BUCKET, "hand item after emptying bucket");
         check(helper, player.getItemInHand(InteractionHand.MAIN_HAND).getCount(), 1, "hand count after emptying bucket");
 
         tank.notifications = 0;
-        helper.assertTrue(FluidUtil.interactWithFluidHandler(player, InteractionHand.MAIN_HAND, pos, handler), "Empty bucket was not filled from tank");
+        helper.assertTrue(FluidUtil.interactWithFluidHandler(player, InteractionHand.MAIN_HAND, pos, handler), Component.literal("Empty bucket was not filled from tank"));
         check(helper, tank.notifications, 1, "notifications after filling bucket");
         check(helper, tank.amount(), 0, "amount after filling bucket");
         check(helper, player.getItemInHand(InteractionHand.MAIN_HAND).getItem(), Items.WATER_BUCKET, "hand item after filling bucket");
@@ -265,7 +266,7 @@ public class TransferTests
         tank.setFluid(new FluidStack(Fluids.WATER, TankFluidResourceHandler.CAPACITY));
         tank.notifications = 0;
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.LAVA_BUCKET));
-        helper.assertFalse(FluidUtil.interactWithFluidHandler(player, InteractionHand.MAIN_HAND, pos, handler), "Lava bucket was emptied into full water tank");
+        helper.assertFalse(FluidUtil.interactWithFluidHandler(player, InteractionHand.MAIN_HAND, pos, handler), Component.literal("Lava bucket was emptied into full water tank"));
         check(helper, tank.notifications, 0, "notifications after failed bucket emptying");
         check(helper, tank.amount(), TankFluidResourceHandler.CAPACITY, "amount after failed bucket emptying");
         check(helper, player.getItemInHand(InteractionHand.MAIN_HAND).getItem(), Items.LAVA_BUCKET, "hand item after failed bucket emptying");
@@ -273,23 +274,23 @@ public class TransferTests
         // Taking one bucket from a tank with 1500 mB leaves exactly 500 mB
         tank.setFluid(new FluidStack(Fluids.WATER, 1500));
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BUCKET));
-        helper.assertTrue(FluidUtil.interactWithFluidHandler(player, InteractionHand.MAIN_HAND, pos, handler), "Empty bucket was not filled from a tank with 1500 mB");
+        helper.assertTrue(FluidUtil.interactWithFluidHandler(player, InteractionHand.MAIN_HAND, pos, handler), Component.literal("Empty bucket was not filled from a tank with 1500 mB"));
         check(helper, tank.amount(), 500, "amount after taking a bucket from 1500 mB");
         check(helper, player.getItemInHand(InteractionHand.MAIN_HAND).getItem(), Items.WATER_BUCKET, "hand item after taking a bucket from 1500 mB");
 
         // A bucket needs a whole bucket: 999 mB are not enough
         tank.setFluid(new FluidStack(Fluids.WATER, 999));
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BUCKET));
-        helper.assertFalse(FluidUtil.interactWithFluidHandler(player, InteractionHand.MAIN_HAND, pos, handler), "Empty bucket was filled from a tank with 999 mB");
+        helper.assertFalse(FluidUtil.interactWithFluidHandler(player, InteractionHand.MAIN_HAND, pos, handler), Component.literal("Empty bucket was filled from a tank with 999 mB"));
         check(helper, tank.amount(), 999, "amount after the failed bucket fill");
 
         // A water bottle holds 333.33 mB, it can neither be filled from nor be emptied into a millibucket tank
         tank.setFluid(new FluidStack(Fluids.WATER, 500));
         ItemStack bottle = PotionContents.createItemStack(Items.POTION, Potions.WATER);
         player.setItemInHand(InteractionHand.MAIN_HAND, bottle.copy());
-        helper.assertFalse(FluidUtil.interactWithFluidHandler(player, InteractionHand.MAIN_HAND, pos, handler), "A water bottle was emptied into the tank");
+        helper.assertFalse(FluidUtil.interactWithFluidHandler(player, InteractionHand.MAIN_HAND, pos, handler), Component.literal("A water bottle was emptied into the tank"));
         check(helper, tank.amount(), 500, "amount after the bottle interaction");
-        helper.assertTrue(ItemStack.isSameItemSameComponents(bottle, player.getItemInHand(InteractionHand.MAIN_HAND)), "The water bottle was modified");
+        helper.assertTrue(ItemStack.isSameItemSameComponents(bottle, player.getItemInHand(InteractionHand.MAIN_HAND)), Component.literal("The water bottle was modified"));
 
         helper.succeed();
     }
@@ -307,18 +308,18 @@ public class TransferTests
         player.setItemInHand(InteractionHand.MAIN_HAND, tankItem);
 
         // Item to block: the tank item is the source
-        helper.assertTrue(FluidUtil.interactWithFluidHandler(player, InteractionHand.MAIN_HAND, pos, handler), "Tank item was not emptied into the tank");
+        helper.assertTrue(FluidUtil.interactWithFluidHandler(player, InteractionHand.MAIN_HAND, pos, handler), Component.literal("Tank item was not emptied into the tank"));
         int fromItem = tank.amount();
         int left = tankContent(player.getItemInHand(InteractionHand.MAIN_HAND));
         check(helper, fromItem + left, 5000, "fluid in tank and item after the interaction");
-        helper.assertTrue(fromItem > 0, "No fluid reached the tank");
+        helper.assertTrue(fromItem > 0, Component.literal("No fluid reached the tank"));
         check(helper, tank.notifications, 1, "notifications after moving fluid from the item");
         check(helper, player.getItemInHand(InteractionHand.MAIN_HAND).getCount(), 1, "tank item count");
 
         // The capability on the item behaves like a regular fluid handler
         ItemAccess access = ItemAccess.forPlayerInteraction(player, InteractionHand.MAIN_HAND);
         ResourceHandler<FluidResource> itemHandler = ItemCapabilityHelper.getCapability(player.getItemInHand(InteractionHand.MAIN_HAND), Capabilities.Fluid.ITEM, access);
-        helper.assertTrue(itemHandler != null, "Tank item has no fluid capability");
+        helper.assertTrue(itemHandler != null, Component.literal("Tank item has no fluid capability"));
         check(helper, itemHandler.size(), 1, "tank count of the tank item");
         check(helper, itemHandler.getAmountAsInt(0), left, "amount in the tank item");
         try (Transaction tx = Transaction.openRoot())
@@ -341,7 +342,7 @@ public class TransferTests
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(FBContent.BLOCK_FRAMED_TANK.value()));
         tank.setFluid(new FluidStack(Fluids.WATER, 3000));
         tank.notifications = 0;
-        helper.assertTrue(FluidUtil.interactWithFluidHandler(player, InteractionHand.MAIN_HAND, pos, handler), "Tank item was not filled from the tank");
+        helper.assertTrue(FluidUtil.interactWithFluidHandler(player, InteractionHand.MAIN_HAND, pos, handler), Component.literal("Tank item was not filled from the tank"));
         int inItem = tankContent(player.getItemInHand(InteractionHand.MAIN_HAND));
         check(helper, inItem + tank.amount(), 3000, "fluid in tank and item after filling the item");
 
@@ -352,7 +353,7 @@ public class TransferTests
         ResourceHandler<FluidResource> drainHandler = ItemCapabilityHelper.getCapability(
                 drained, Capabilities.Fluid.ITEM, ItemAccess.forPlayerInteraction(player, InteractionHand.MAIN_HAND)
         );
-        helper.assertTrue(drainHandler != null, "Tank item has no fluid capability");
+        helper.assertTrue(drainHandler != null, Component.literal("Tank item has no fluid capability"));
         try (Transaction tx = Transaction.openRoot())
         {
             check(helper, drainHandler.extract(0, WATER, 5000, tx), 1000, "extracted from the tank item");
@@ -360,7 +361,7 @@ public class TransferTests
         }
         ItemStack fresh = new ItemStack(FBContent.BLOCK_FRAMED_TANK.value());
         ItemStack inHand = player.getItemInHand(InteractionHand.MAIN_HAND);
-        helper.assertTrue(ItemStack.isSameItemSameComponents(inHand, fresh), "A drained tank item differs from a fresh tank item: " + inHand);
+        helper.assertTrue(ItemStack.isSameItemSameComponents(inHand, fresh), Component.literal("A drained tank item differs from a fresh tank item: " + inHand));
 
         helper.succeed();
     }
@@ -374,41 +375,41 @@ public class TransferTests
 
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.WATER_BUCKET));
         FluidCamoContainer camo = factory.applyCamo(helper.getLevel(), pos, player, ItemAccess.forPlayerInteraction(player, InteractionHand.MAIN_HAND));
-        helper.assertTrue(camo != null, "No camo was created from a water bucket");
+        helper.assertTrue(camo != null, Component.literal("No camo was created from a water bucket"));
         check(helper, camo.getFluid(), Fluids.WATER, "camo fluid");
         check(helper, player.getItemInHand(InteractionHand.MAIN_HAND).getItem(), Items.BUCKET, "hand item after applying the camo");
         check(helper, player.getItemInHand(InteractionHand.MAIN_HAND).getCount(), 1, "hand count after applying the camo");
         check(helper, countItems(player.getInventory(), Items.WATER_BUCKET), 0, "water buckets in the inventory after applying the camo");
 
         boolean removed = factory.removeCamo(helper.getLevel(), pos, player, ItemAccess.forPlayerInteraction(player, InteractionHand.MAIN_HAND), camo);
-        helper.assertTrue(removed, "Camo was not removed into an empty bucket");
+        helper.assertTrue(removed, Component.literal("Camo was not removed into an empty bucket"));
         check(helper, player.getItemInHand(InteractionHand.MAIN_HAND).getItem(), Items.WATER_BUCKET, "hand item after removing the camo");
         check(helper, countItems(player.getInventory(), Items.BUCKET), 0, "empty buckets in the inventory after removing the camo");
 
         // Not enough fluid for a camo: nothing is consumed and nothing is created
         player.setItemInHand(InteractionHand.MAIN_HAND, PotionContents.createItemStack(Items.POTION, Potions.WATER));
         ItemStack bottle = player.getItemInHand(InteractionHand.MAIN_HAND).copy();
-        helper.assertTrue(factory.applyCamo(helper.getLevel(), pos, player, ItemAccess.forPlayerInteraction(player, InteractionHand.MAIN_HAND)) == null, "A camo was created from a water bottle");
-        helper.assertTrue(ItemStack.isSameItemSameComponents(bottle, player.getItemInHand(InteractionHand.MAIN_HAND)), "The water bottle was modified");
+        helper.assertTrue(factory.applyCamo(helper.getLevel(), pos, player, ItemAccess.forPlayerInteraction(player, InteractionHand.MAIN_HAND)) == null, Component.literal("A camo was created from a water bottle"));
+        helper.assertTrue(ItemStack.isSameItemSameComponents(bottle, player.getItemInHand(InteractionHand.MAIN_HAND)), Component.literal("The water bottle was modified"));
 
         ItemStack smallTank = new ItemStack(FBContent.BLOCK_FRAMED_TANK.value());
         smallTank.set(FBContent.DC_TYPE_TANK_CONTENTS.value(), SimpleFluidContent.copyOf(new FluidStack(Fluids.WATER, 999)));
         player.setItemInHand(InteractionHand.MAIN_HAND, smallTank.copy());
-        helper.assertTrue(factory.applyCamo(helper.getLevel(), pos, player, ItemAccess.forPlayerInteraction(player, InteractionHand.MAIN_HAND)) == null, "A camo was created from 999 mB");
-        helper.assertTrue(ItemStack.isSameItemSameComponents(smallTank, player.getItemInHand(InteractionHand.MAIN_HAND)), "The tank item with 999 mB was modified");
+        helper.assertTrue(factory.applyCamo(helper.getLevel(), pos, player, ItemAccess.forPlayerInteraction(player, InteractionHand.MAIN_HAND)) == null, Component.literal("A camo was created from 999 mB"));
+        helper.assertTrue(ItemStack.isSameItemSameComponents(smallTank, player.getItemInHand(InteractionHand.MAIN_HAND)), Component.literal("The tank item with 999 mB was modified"));
 
         // Enough fluid: exactly one bucket is taken from the tank item
         ItemStack bigTank = new ItemStack(FBContent.BLOCK_FRAMED_TANK.value());
         bigTank.set(FBContent.DC_TYPE_TANK_CONTENTS.value(), SimpleFluidContent.copyOf(new FluidStack(Fluids.WATER, 2500)));
         player.setItemInHand(InteractionHand.MAIN_HAND, bigTank);
-        helper.assertTrue(factory.applyCamo(helper.getLevel(), pos, player, ItemAccess.forPlayerInteraction(player, InteractionHand.MAIN_HAND)) != null, "No camo was created from 2500 mB");
+        helper.assertTrue(factory.applyCamo(helper.getLevel(), pos, player, ItemAccess.forPlayerInteraction(player, InteractionHand.MAIN_HAND)) != null, Component.literal("No camo was created from 2500 mB"));
         check(helper, tankContent(player.getItemInHand(InteractionHand.MAIN_HAND)), 1500, "fluid in the tank item after applying the camo");
         check(helper, player.getItemInHand(InteractionHand.MAIN_HAND).getCount(), 1, "tank item count after applying the camo");
 
         // Creative players never consume anything
         Player creative = helper.makeMockPlayer(GameType.CREATIVE);
         creative.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.WATER_BUCKET));
-        helper.assertTrue(factory.applyCamo(helper.getLevel(), pos, creative, ItemAccess.forPlayerInteraction(creative, InteractionHand.MAIN_HAND)) != null, "No camo was created for a creative player");
+        helper.assertTrue(factory.applyCamo(helper.getLevel(), pos, creative, ItemAccess.forPlayerInteraction(creative, InteractionHand.MAIN_HAND)) != null, Component.literal("No camo was created for a creative player"));
         check(helper, creative.getItemInHand(InteractionHand.MAIN_HAND).getItem(), Items.WATER_BUCKET, "creative hand item after applying the camo");
 
         helper.succeed();
@@ -422,7 +423,7 @@ public class TransferTests
         stack.set(FBContent.DC_TYPE_TANK_CONTENTS.value(), SimpleFluidContent.copyOf(new FluidStack(Fluids.WATER, 1000)));
         ItemAccess access = ItemAccess.forStack(stack);
         ResourceHandler<FluidResource> handler = ItemCapabilityHelper.getCapability(stack, Capabilities.Fluid.ITEM, access);
-        helper.assertTrue(handler != null, "Tank item has no fluid capability");
+        helper.assertTrue(handler != null, Component.literal("Tank item has no fluid capability"));
 
         // Aborted drain: the stack is empty (count 0) when the snapshot is restored and has to get its fluid back
         try (Transaction tx = Transaction.openRoot())
@@ -441,7 +442,7 @@ public class TransferTests
         }
         check(helper, stack.getCount(), 1, "stack count after the drain");
         check(helper, tankContent(stack), 0, "fluid in the stack after draining it completely");
-        helper.assertTrue(ItemStack.isSameItemSameComponents(stack, fresh), "A drained tank item differs from a fresh tank item: " + stack);
+        helper.assertTrue(ItemStack.isSameItemSameComponents(stack, fresh), Component.literal("A drained tank item differs from a fresh tank item: " + stack));
 
         // And back: filling the empty item again works on the same in-place stack
         try (Transaction tx = Transaction.openRoot())
@@ -464,11 +465,11 @@ public class TransferTests
         ItemStack exact = new ItemStack(FBContent.BLOCK_FRAMED_TANK.value());
         exact.set(FBContent.DC_TYPE_TANK_CONTENTS.value(), SimpleFluidContent.copyOf(new FluidStack(Fluids.WATER, 1000)));
         ItemStack exactCopy = exact.copy();
-        helper.assertTrue(crafting.canApply(exact, true), "A tank item with 1000 mB cannot be used as camo in crafting");
+        helper.assertTrue(crafting.canApply(exact, true), Component.literal("A tank item with 1000 mB cannot be used as camo in crafting"));
         ItemStack remainder = crafting.getRemainder(exact, true);
-        helper.assertTrue(ItemStack.isSameItemSameComponents(remainder, fresh), "The remainder of a tank item with exactly 1000 mB is not an empty tank: " + remainder);
+        helper.assertTrue(ItemStack.isSameItemSameComponents(remainder, fresh), Component.literal("The remainder of a tank item with exactly 1000 mB is not an empty tank: " + remainder));
         check(helper, remainder.getCount(), 1, "remainder count");
-        helper.assertTrue(ItemStack.isSameItemSameComponents(exact, exactCopy) && exact.getCount() == 1, "The crafting input stack was modified");
+        helper.assertTrue(ItemStack.isSameItemSameComponents(exact, exactCopy) && exact.getCount() == 1, Component.literal("The crafting input stack was modified"));
 
         ItemStack big = new ItemStack(FBContent.BLOCK_FRAMED_TANK.value());
         big.set(FBContent.DC_TYPE_TANK_CONTENTS.value(), SimpleFluidContent.copyOf(new FluidStack(Fluids.WATER, 2500)));
@@ -477,10 +478,10 @@ public class TransferTests
 
         ItemStack small = new ItemStack(FBContent.BLOCK_FRAMED_TANK.value());
         small.set(FBContent.DC_TYPE_TANK_CONTENTS.value(), SimpleFluidContent.copyOf(new FluidStack(Fluids.WATER, 999)));
-        helper.assertFalse(crafting.canApply(small, true), "A tank item with 999 mB can be used as camo in crafting");
+        helper.assertFalse(crafting.canApply(small, true), Component.literal("A tank item with 999 mB can be used as camo in crafting"));
 
         ItemStack bucket = new ItemStack(Items.WATER_BUCKET);
-        helper.assertTrue(crafting.canApply(bucket, true), "A water bucket cannot be used as camo in crafting");
+        helper.assertTrue(crafting.canApply(bucket, true), Component.literal("A water bucket cannot be used as camo in crafting"));
         check(helper, crafting.getRemainder(bucket, true).getItem(), Items.BUCKET, "remainder of a water bucket");
 
         helper.succeed();
@@ -501,8 +502,8 @@ public class TransferTests
             check(helper, wrapper.insert(0, STONE, 5, tx), 5, "inserted into north slot 0");
             tx.commit();
         }
-        helper.assertTrue(container.getItem(2).is(Items.STONE) && container.getItem(2).getCount() == 5, "Item did not land in container slot 2: " + container.getItem(2));
-        helper.assertTrue(container.getItem(0).isEmpty(), "Item landed in container slot 0: " + container.getItem(0));
+        helper.assertTrue(container.getItem(2).is(Items.STONE) && container.getItem(2).getCount() == 5, Component.literal("Item did not land in container slot 2: " + container.getItem(2)));
+        helper.assertTrue(container.getItem(0).isEmpty(), Component.literal("Item landed in container slot 0: " + container.getItem(0)));
         check(helper, wrapper.getAmountAsLong(0), 5L, "amount in north slot 0");
 
         VanillaContainerWrapper unsided = VanillaContainerWrapper.of(container);
@@ -603,7 +604,7 @@ public class TransferTests
         stack.shrink(15);
         slot.setChanged();
         check(helper, handler.getAmountAsInt(0), 0, "handler count after in-place shrink and setChanged");
-        helper.assertTrue(!slot.hasItem(), "Slot still has an item");
+        helper.assertTrue(!slot.hasItem(), Component.literal("Slot still has an item"));
 
         // Changes made to the handler from elsewhere are visible and are not overwritten by an unmodified cached stack
         slot.set(new ItemStack(Items.STONE, 4));
@@ -696,7 +697,7 @@ public class TransferTests
             outer.abort();
         }
         check(helper, chestB.getItemHandler().getAmountAsInt(3), 0, "item count in slot after outer abort");
-        helper.assertFalse(hasChanges(chunks), "Aborted transaction marked the chest as changed");
+        helper.assertFalse(hasChanges(chunks), Component.literal("Aborted transaction marked the chest as changed"));
 
         // Extract through both halves from the same slot of the first half, commit nested, abort outer
         chestA.getItemHandler().getIndexModifier().set(5, DIAMOND, 20);
@@ -712,7 +713,7 @@ public class TransferTests
             outer.abort();
         }
         check(helper, chestA.getItemHandler().getAmountAsInt(5), 20, "item count in slot after outer abort");
-        helper.assertFalse(hasChanges(chunks), "Aborted transaction marked the chest as changed");
+        helper.assertFalse(hasChanges(chunks), Component.literal("Aborted transaction marked the chest as changed"));
 
         // Nested abort inside a committed outer transaction leaves everything untouched
         try (var outer = outer())
@@ -727,7 +728,7 @@ public class TransferTests
         }
         check(helper, chestA.getItemHandler().getAmountAsInt(5), 20, "item count after nested abort");
         check(helper, countItems(storageA, STONE_VARIANT), 0L, "stone count after nested abort");
-        helper.assertFalse(hasChanges(chunks), "Nested abort marked the chest as changed");
+        helper.assertFalse(hasChanges(chunks), Component.literal("Nested abort marked the chest as changed"));
 
         // Committed insertion and extraction spanning both halves
         try (var tx = outer())
@@ -735,7 +736,7 @@ public class TransferTests
             check(helper, storageB.insert(STONE_VARIANT, 64 * 30, tx), 64L * 30, "inserted across both halves");
             tx.commit();
         }
-        helper.assertTrue(hasChanges(chunks), "Committed transaction did not mark the chest as changed");
+        helper.assertTrue(hasChanges(chunks), Component.literal("Committed transaction did not mark the chest as changed"));
         check(helper, countItems(storageA, STONE_VARIANT), 64L * 30, "stone count after commit");
         // 26 free slots in the first half (slot 5 holds diamonds), the remaining 4 stacks go to the second half
         check(helper, chestA.getItemHandler().getAmountAsInt(26), 64, "item count in last slot of first half");
@@ -761,42 +762,42 @@ public class TransferTests
         BlockPos abs = helper.absolutePos(pos);
 
         helper.setBlock(pos, FBContent.BLOCK_FRAMED_SECRET_STORAGE.value().defaultBlockState());
-        helper.assertTrue(ItemStorage.SIDED.find(helper.getLevel(), abs, null) != null, "Secret storage has no item storage");
-        helper.assertTrue(ItemStorage.SIDED.find(helper.getLevel(), abs, Direction.NORTH) != null, "Secret storage has no item storage on a side");
+        helper.assertTrue(ItemStorage.SIDED.find(helper.getLevel(), abs, null) != null, Component.literal("Secret storage has no item storage"));
+        helper.assertTrue(ItemStorage.SIDED.find(helper.getLevel(), abs, Direction.NORTH) != null, Component.literal("Secret storage has no item storage on a side"));
 
         helper.setBlock(pos, FBContent.BLOCK_FRAMED_CHEST.value().defaultBlockState());
-        helper.assertTrue(ItemStorage.SIDED.find(helper.getLevel(), abs, Direction.UP) != null, "Chest has no item storage");
+        helper.assertTrue(ItemStorage.SIDED.find(helper.getLevel(), abs, Direction.UP) != null, Component.literal("Chest has no item storage"));
 
         helper.setBlock(pos, FBContent.BLOCK_FRAMED_HOPPER.value().defaultBlockState());
-        helper.assertTrue(ItemStorage.SIDED.find(helper.getLevel(), abs, Direction.UP) != null, "Hopper has no item storage");
+        helper.assertTrue(ItemStorage.SIDED.find(helper.getLevel(), abs, Direction.UP) != null, Component.literal("Hopper has no item storage"));
 
         helper.setBlock(pos, FBContent.BLOCK_FRAMED_CHISELED_BOOKSHELF.value().defaultBlockState());
-        helper.assertTrue(ItemStorage.SIDED.find(helper.getLevel(), abs, Direction.UP) != null, "Chiseled bookshelf has no item storage");
+        helper.assertTrue(ItemStorage.SIDED.find(helper.getLevel(), abs, Direction.UP) != null, Component.literal("Chiseled bookshelf has no item storage"));
 
         helper.setBlock(pos, FBContent.BLOCK_FRAMED_TANK.value().defaultBlockState());
-        helper.assertTrue(FluidStorage.SIDED.find(helper.getLevel(), abs, Direction.UP) != null, "Tank has no fluid storage");
-        helper.assertTrue(ItemStorage.SIDED.find(helper.getLevel(), abs, Direction.UP) == null, "Tank has an item storage");
+        helper.assertTrue(FluidStorage.SIDED.find(helper.getLevel(), abs, Direction.UP) != null, Component.literal("Tank has no fluid storage"));
+        helper.assertTrue(ItemStorage.SIDED.find(helper.getLevel(), abs, Direction.UP) == null, Component.literal("Tank has an item storage"));
 
         helper.setBlock(pos, FBContent.BLOCK_POWERED_FRAMING_SAW.value().defaultBlockState());
-        helper.assertTrue(ItemStorage.SIDED.find(helper.getLevel(), abs, Direction.UP) == null, "Powered saw has an item storage on top");
+        helper.assertTrue(ItemStorage.SIDED.find(helper.getLevel(), abs, Direction.UP) == null, Component.literal("Powered saw has an item storage on top"));
         for (Direction side : Direction.values())
         {
             if (side != Direction.UP)
             {
-                helper.assertTrue(ItemStorage.SIDED.find(helper.getLevel(), abs, side) != null, "Powered saw has no item storage on side " + side);
+                helper.assertTrue(ItemStorage.SIDED.find(helper.getLevel(), abs, side) != null, Component.literal("Powered saw has no item storage on side " + side));
             }
         }
 
         ItemStack tankStack = new ItemStack(FBContent.BLOCK_FRAMED_TANK.value());
-        helper.assertTrue(ContainerItemContext.withConstant(tankStack).find(FluidStorage.ITEM) != null, "Tank item has no fluid storage");
-        helper.assertTrue(ContainerItemContext.withConstant(new ItemStack(Items.WATER_BUCKET)).find(FluidStorage.ITEM) != null, "Bucket has no fluid storage");
+        helper.assertTrue(ContainerItemContext.withConstant(tankStack).find(FluidStorage.ITEM) != null, Component.literal("Tank item has no fluid storage"));
+        helper.assertTrue(ContainerItemContext.withConstant(new ItemStack(Items.WATER_BUCKET)).find(FluidStorage.ITEM) != null, Component.literal("Bucket has no fluid storage"));
 
         // Lookups of a removed block entity return nothing
         helper.setBlock(pos, FBContent.BLOCK_FRAMED_SECRET_STORAGE.value().defaultBlockState());
         FramedStorageBlockEntity be = helper.getBlockEntity(pos, FramedStorageBlockEntity.class);
         helper.setBlock(pos, Blocks.AIR.defaultBlockState());
-        helper.assertTrue(be.isRemoved(), "Block entity was not removed");
-        helper.assertTrue(ItemStorage.SIDED.find(helper.getLevel(), abs, null) == null, "Removed storage still has an item storage");
+        helper.assertTrue(be.isRemoved(), Component.literal("Block entity was not removed"));
+        helper.assertTrue(ItemStorage.SIDED.find(helper.getLevel(), abs, null) == null, Component.literal("Removed storage still has an item storage"));
 
         helper.succeed();
     }
@@ -850,7 +851,7 @@ public class TransferTests
         BlockPos pos = new BlockPos(1, 1, 1);
         helper.setBlock(pos, FBContent.BLOCK_FRAMED_CHISELED_BOOKSHELF.value().defaultBlockState());
         Storage<ItemVariant> shelf = ItemStorage.SIDED.find(helper.getLevel(), helper.absolutePos(pos), Direction.NORTH);
-        helper.assertTrue(shelf != null, "Bookshelf has no item storage");
+        helper.assertTrue(shelf != null, Component.literal("Bookshelf has no item storage"));
         ItemVariant book = ItemVariant.of(Items.BOOK);
 
         try (var tx = outer())
@@ -876,7 +877,7 @@ public class TransferTests
         BlockPos hopperPos = new BlockPos(3, 1, 1);
         helper.setBlock(hopperPos, FBContent.BLOCK_FRAMED_HOPPER.value().defaultBlockState().setValue(HopperBlock.FACING, Direction.DOWN));
         Storage<ItemVariant> hopper = ItemStorage.SIDED.find(helper.getLevel(), helper.absolutePos(hopperPos), null);
-        helper.assertTrue(hopper != null, "Hopper has no item storage");
+        helper.assertTrue(hopper != null, Component.literal("Hopper has no item storage"));
         try (var outer = outer())
         {
             try (var nested = outer.openNested())
@@ -925,7 +926,7 @@ public class TransferTests
             int diamond = countItems(top.getItemHandler(), Items.DIAMOND) + countItems(bottom.getItemHandler(), Items.DIAMOND) + countItems(hopper, Items.DIAMOND);
             if (stone != expectedStone || diamond != expectedDiamond)
             {
-                helper.fail("Items were lost or duplicated: " + stone + " stone, " + diamond + " diamonds");
+                helper.fail(Component.literal("Items were lost or duplicated: " + stone + " stone, " + diamond + " diamonds"));
             }
             if (countItems(bottom.getItemHandler(), Items.STONE) == expectedStone && countItems(bottom.getItemHandler(), Items.DIAMOND) == expectedDiamond)
             {
@@ -971,7 +972,7 @@ public class TransferTests
         Storage<ItemVariant> storage = ItemStorage.SIDED.find(helper.getLevel(), helper.absolutePos(pos), side);
         if (!(storage instanceof SlottedStorage<ItemVariant> slotted))
         {
-            helper.fail("Item storage at " + pos + " is missing or not slotted: " + storage);
+            helper.fail(Component.literal("Item storage at " + pos + " is missing or not slotted: " + storage));
             throw new IllegalStateException();
         }
         return slotted;
@@ -1038,7 +1039,7 @@ public class TransferTests
     {
         if (!Objects.equals(actual, expected))
         {
-            helper.fail("Expected " + name + " to be " + expected + " but was " + actual);
+            helper.fail(Component.literal("Expected " + name + " to be " + expected + " but was " + actual));
         }
     }
 

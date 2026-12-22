@@ -1,5 +1,6 @@
 package io.github.xfacthd.framedblocks.common.capability.item;
 
+import io.github.xfacthd.framedblocks.common.blockentity.special.FramedBarrelBlockEntity;
 import io.github.xfacthd.framedblocks.common.blockentity.special.FramedChestBlockEntity;
 import io.github.xfacthd.framedblocks.common.blockentity.special.FramedStorageBlockEntity;
 import io.github.xfacthd.framedblocks.common.menu.FramedStorageMenu;
@@ -58,6 +59,19 @@ public final class StorageBlockItemResourceHandler extends ItemStacksResourceHan
         if (be instanceof FramedChestBlockEntity chest)
         {
             chest.close();
+        }
+    }
+
+    @Override
+    public void close(Player player)
+    {
+        if (be instanceof FramedBarrelBlockEntity barrel)
+        {
+            barrel.stopOpen(player);
+        }
+        else
+        {
+            close();
         }
     }
 

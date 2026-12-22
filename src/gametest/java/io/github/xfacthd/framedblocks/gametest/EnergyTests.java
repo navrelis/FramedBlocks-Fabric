@@ -1,5 +1,6 @@
 package io.github.xfacthd.framedblocks.gametest;
 
+import net.minecraft.network.chat.Component;
 import io.github.xfacthd.framedblocks.common.FBContent;
 import io.github.xfacthd.framedblocks.common.blockentity.special.PoweredFramingSawBlockEntity;
 import io.github.xfacthd.framedblocks.common.capability.energy.EntityAwareEnergyHandler;
@@ -31,18 +32,18 @@ public class EnergyTests
             EnergyStorage storage = EnergyStorage.SIDED.find(helper.getLevel(), pos, side);
             if (side == Direction.UP)
             {
-                helper.assertTrue(storage == null, "Energy storage present on top side");
+                helper.assertTrue(storage == null, Component.literal("Energy storage present on top side"));
             }
             else
             {
-                helper.assertTrue(storage != null, "Energy storage missing on side " + side);
+                helper.assertTrue(storage != null, Component.literal("Energy storage missing on side " + side));
             }
         }
-        helper.assertTrue(EnergyStorage.SIDED.find(helper.getLevel(), pos, null) != null, "Energy storage missing for null side");
+        helper.assertTrue(EnergyStorage.SIDED.find(helper.getLevel(), pos, null) != null, Component.literal("Energy storage missing for null side"));
 
         EnergyStorage storage = lookup(helper, saw);
-        helper.assertTrue(storage.supportsInsertion(), "Storage does not support insertion");
-        helper.assertFalse(storage.supportsExtraction(), "Storage supports extraction");
+        helper.assertTrue(storage.supportsInsertion(), Component.literal("Storage does not support insertion"));
+        helper.assertFalse(storage.supportsExtraction(), Component.literal("Storage supports extraction"));
         check(helper, storage.getCapacity(), (long) saw.getEnergyCapacity(), "capacity");
 
         helper.succeed();
@@ -54,7 +55,7 @@ public class EnergyTests
         PoweredFramingSawBlockEntity saw = placeSaw(helper);
         EntityAwareEnergyHandler internal = internal(saw);
         int maxReceive = internal.getMaxReceive();
-        helper.assertTrue(maxReceive > 1 && internal.getCapacity() >= 3 * maxReceive, "Unexpected default energy configuration");
+        helper.assertTrue(maxReceive > 1 && internal.getCapacity() >= 3 * maxReceive, Component.literal("Unexpected default energy configuration"));
         int half = maxReceive / 2;
         EnergyStorage storage = lookup(helper, saw);
 
@@ -228,7 +229,7 @@ public class EnergyTests
     public void sawDoesNotRequireEnergyByDefault(GameTestHelper helper)
     {
         PoweredFramingSawBlockEntity saw = placeSaw(helper);
-        helper.assertFalse(ServerConfig.VIEW.doesPoweredSawRequireEnergy(), "poweredSawRequiresEnergy is true by default");
+        helper.assertFalse(ServerConfig.VIEW.doesPoweredSawRequireEnergy(), Component.literal("poweredSawRequiresEnergy is true by default"));
         check(helper, saw.getEnergy(), saw.getEnergyCapacity(), "displayed energy of a saw without energy");
         helper.succeed();
     }
@@ -252,7 +253,7 @@ public class EnergyTests
         EnergyStorage storage = EnergyStorage.SIDED.find(helper.getLevel(), saw.getBlockPos(), Direction.NORTH);
         if (storage == null)
         {
-            helper.fail("Energy storage lookup returned null");
+            helper.fail(Component.literal("Energy storage lookup returned null"));
             throw new IllegalStateException();
         }
         return storage;
@@ -262,7 +263,7 @@ public class EnergyTests
     {
         if (!Objects.equals(actual, expected))
         {
-            helper.fail("Expected " + name + " to be " + expected + " but was " + actual);
+            helper.fail(Component.literal("Expected " + name + " to be " + expected + " but was " + actual));
         }
     }
 }

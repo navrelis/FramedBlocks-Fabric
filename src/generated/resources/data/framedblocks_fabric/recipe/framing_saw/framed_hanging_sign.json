@@ -3,7 +3,7 @@
   "additives": [
     {
       "count": 1,
-      "ingredient": "minecraft:iron_chain"
+      "ingredient": "minecraft:chain"
     }
   ],
   "material": 3072,

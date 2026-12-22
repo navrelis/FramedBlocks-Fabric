@@ -2,11 +2,11 @@ package io.github.xfacthd.framedblocks.gametest.cmdtests;
 
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.CommandDispatcher;
+import com.mojang.brigadier.arguments.BoolArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import net.minecraft.ChatFormatting;
-import net.minecraft.Util;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -14,7 +14,9 @@ import net.minecraft.commands.arguments.blocks.BlockStateArgument;
 import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.HoverEvent;
+import net.minecraft.Util;
 import io.github.xfacthd.framedblocks.FramedBlocks;
+import io.github.xfacthd.framedblocks.common.data.shapes.ShapeReloader;
 import io.github.xfacthd.framedblocks.gametest.cmdtests.client.ModelPerformanceTest;
 import io.github.xfacthd.framedblocks.gametest.cmdtests.tests.*;
 import io.github.xfacthd.framedblocks.platform.Platform;
@@ -68,6 +70,16 @@ public final class SpecialTestCommand
                 )
                 .then(Commands.literal("stateinfo")
                         .executes(BlockStateInfo::dumpBlockStateInfo)
+                )
+                .then(Commands.literal("benchmark_cube")
+                        .then(Commands.argument("overlays", BoolArgumentType.bool())
+                                .then(Commands.argument("confirm", StringArgumentType.string())
+                                        .executes(ModelBenchmarkCube::buildBenchmarkCube)
+                                )
+                        )
+                )
+                .then(Commands.literal("reload_shapes")
+                        .executes(SpecialTestCommand::reloadShapes)
                 );
 
         if (Platform.isClient())
@@ -78,6 +90,18 @@ public final class SpecialTestCommand
         }
 
         dispatcher.register(root);
+    }
+
+    private static int reloadShapes(CommandContext<CommandSourceStack> ctx)
+    {
+        if (ShapeReloader.reload())
+        {
+            ctx.getSource().sendSuccess(() -> Component.literal("Shapes reloaded"), false);
+            return Command.SINGLE_SUCCESS;
+        }
+
+        ctx.getSource().sendFailure(Component.literal("Shape reload failed, see log for details"));
+        return 0;
     }
 
     private static Command<CommandSourceStack> async(String testName, AsyncCommand cmd)
@@ -97,7 +121,7 @@ public final class SpecialTestCommand
 
     public static void runGuardedOffThread(String testName, Consumer<Component> msgQueueAppender, Runnable test)
     {
-        Util.backgroundExecutor().submit(() ->
+        Util.backgroundExecutor().execute(() ->
         {
             try
             {
@@ -138,8 +162,8 @@ public final class SpecialTestCommand
 
             String pathText = path.toAbsolutePath().normalize().toString();
             Component pathComponent = Component.literal(pathText).withStyle(style ->
-                    style.withClickEvent(new ClickEvent(ClickEvent.Action.COPY_TO_CLIPBOARD, pathText))
-                            .withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, Component.literal("Click to copy the path")))
+                    style.withClickEvent(new ClickEvent.CopyToClipboard(pathText))
+                            .withHoverEvent(new HoverEvent.ShowText(Component.literal("Click to copy the path")))
                             .applyFormat(ChatFormatting.UNDERLINE)
             );
             return Component.literal("Tests results exported to ").append(pathComponent);

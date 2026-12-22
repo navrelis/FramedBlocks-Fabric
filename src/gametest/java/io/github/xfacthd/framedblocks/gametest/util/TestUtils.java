@@ -8,9 +8,10 @@ import net.minecraft.core.*;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.*;
 import net.minecraft.server.level.ThreadedLevelLightEngine;
-import net.minecraft.util.FastColor;
+import net.minecraft.network.chat.Component;
+import net.minecraft.util.ARGB;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.context.UseOnContext;
@@ -30,23 +31,25 @@ import org.jetbrains.annotations.Nullable;
 import org.slf4j.Logger;
 import io.github.xfacthd.framedblocks.api.block.*;
 import io.github.xfacthd.framedblocks.api.block.blockentity.FramedBlockEntity;
-import io.github.xfacthd.framedblocks.api.block.render.FramedBlockRenderProperties;
-import io.github.xfacthd.framedblocks.api.block.render.IClientBlockEffects;
+import io.github.xfacthd.framedblocks.api.block.blockentity.FramedDoubleBlockEntity;
+import io.github.xfacthd.framedblocks.api.block.blockentity.IFramedBlockEntity;
+import io.github.xfacthd.framedblocks.api.block.render.FramedClientBlockExtensions;
 import io.github.xfacthd.framedblocks.api.util.*;
-import io.github.xfacthd.framedblocks.api.test.TestRunnable;
-import io.github.xfacthd.framedblocks.client.render.particle.ClientBlockEffects;
-import io.github.xfacthd.framedblocks.common.blockentity.doubled.FramedDoubleBlockEntity;
+import io.github.xfacthd.framedblocks.platform.client.ClientBlockEffects;
+import io.github.xfacthd.framedblocks.platform.client.IClientBlockEffects;
 import io.github.xfacthd.framedblocks.common.util.EventHandler;
 
 import java.util.*;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.locks.LockSupport;
 import java.util.function.*;
 
 public final class TestUtils
 {
     private static final Logger LOGGER = LogUtils.getLogger();
+    private static final AtomicBoolean PARTICLE_OVERRIDE_WARNED = new AtomicBoolean();
     private static final BlockPos OCCLUSION_BLOCK_TOP_BOTTOM = new BlockPos(1, 3, 1);
     private static final BlockPos OCCLUSION_BLOCK_SIDE = new BlockPos(1, 2, 2);
     private static final BlockPos OCCLUSION_LIGHT_TOP = new BlockPos(1, 4, 1);
@@ -58,8 +61,8 @@ public final class TestUtils
     private static final BlockPos BEACON_TINT_BLOCK = new BlockPos(0, 2, 0);
     private static final BlockPos BEACON_TINT_BEACON = new BlockPos(0, 0, 0);
     private static final int BEACON_COLOR_RED = DyeColor.RED.getTextureDiffuseColor();
-    // Double blocks multiply the tints of both of their components
-    private static final int BEACON_COLOR_RED_DOUBLE = FastColor.ARGB32.multiply(BEACON_COLOR_RED, BEACON_COLOR_RED);
+    // Double blocks average the tints of both of their components (they multiplied them before 1.21.11)
+    private static final int BEACON_COLOR_RED_DOUBLE = ARGB.average(BEACON_COLOR_RED, BEACON_COLOR_RED);
     private static final long LIGHT_TIMEOUT_SECONDS = 10;
     private static final long LIGHT_TIMEOUT_NANOS = TimeUnit.SECONDS.toNanos(LIGHT_TIMEOUT_SECONDS);
     private static final long LIGHT_POLL_INTERVAL_NANOS = TimeUnit.MICROSECONDS.toNanos(100);
@@ -68,7 +71,7 @@ public final class TestUtils
     {
         if (!(block instanceof IFramedBlock))
         {
-            helper.fail(String.format("Expected instance of IFramedBlock, got %s", BuiltInRegistries.BLOCK.getKey(block)));
+            helper.fail(Component.literal(String.format("Expected instance of IFramedBlock, got %s", BuiltInRegistries.BLOCK.getKey(block))));
             return false;
         }
         return true;
@@ -102,7 +105,7 @@ public final class TestUtils
                 case 1 -> Vec3.atCenterOf(absPos).add(.1, .1, .1);
                 default -> Vec3.atCenterOf(absPos);
             };
-            if (count < 2 && helper.getBlockEntity(pos) instanceof FramedDoubleBlockEntity doubleBe)
+            if (count < 2 && helper.getLevel().getBlockEntity(absPos) instanceof FramedDoubleBlockEntity doubleBe)
             {
                 HitTarget target = findComponentTarget(absPos, doubleBe, player, side, count == 1, hitVec);
                 hitVec = target.location();
@@ -113,7 +116,7 @@ public final class TestUtils
                 aim(player, absPos, side, hitVec);
             }
 
-            ItemInteractionResult result = helper.getBlockState(pos).useItemOn(
+            InteractionResult result = helper.getBlockState(pos).useItemOn(
                     stack,
                     helper.getLevel(),
                     player,
@@ -124,9 +127,9 @@ public final class TestUtils
 
             if (!result.consumesAction())
             {
-                helper.fail(String.format(
+                helper.fail(Component.literal(String.format(
                         "Camo application on side '%s' of block '%s' failed", side, helper.getBlockState(pos)
-                ), pos);
+                )), pos);
             }
         }
     }
@@ -215,7 +218,7 @@ public final class TestUtils
         player.setItemInHand(InteractionHand.MAIN_HAND, stack);
 
         BlockHitResult hit = new BlockHitResult(Vec3.atCenterOf(absPos), side, absPos, true);
-        ItemInteractionResult result = helper.getBlockState(pos).useItemOn(
+        InteractionResult result = helper.getBlockState(pos).useItemOn(
                 stack,
                 helper.getLevel(),
                 player,
@@ -223,17 +226,17 @@ public final class TestUtils
                 hit
         );
 
-        // Server-side results of a successful interaction are CONSUME, SUCCESS is only returned on the client.
+        // Server-side results of a successful interaction are CONSUME or SUCCESS_SERVER, SUCCESS is only returned on the client.
         // If the block passes, the item is used on the block like it would be by ServerPlayerGameMode
-        boolean success = result == ItemInteractionResult.SUCCESS || result == ItemInteractionResult.CONSUME;
-        if (result == ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION)
+        boolean success = result.consumesAction();
+        if (result == InteractionResult.TRY_WITH_EMPTY_HAND)
         {
             success = stack.useOn(new UseOnContext(player, InteractionHand.MAIN_HAND, hit)).consumesAction();
         }
 
         if (!success)
         {
-            helper.fail(String.format("Interaction with block %s failed", helper.getBlockState(pos)), pos);
+            helper.fail(Component.literal(String.format("Interaction with block %s failed", helper.getBlockState(pos))), pos);
         }
     }
 
@@ -290,25 +293,44 @@ public final class TestUtils
 
     public static <T extends BlockEntity> T getBlockEntity(GameTestHelper helper, BlockPos relPos, Class<T> beClass)
     {
-        BlockEntity be = helper.getBlockEntity(relPos);
+        BlockEntity be = helper.getLevel().getBlockEntity(helper.absolutePos(relPos));
         if (!beClass.isInstance(be))
         {
             throw new GameTestAssertPosException(
-                    String.format("Expected %s, got %s", beClass.getSimpleName(), be.getClass().getSimpleName()),
+                    Component.literal(String.format("Expected %s, got %s", beClass.getSimpleName(), be == null ? "no block entity" : be.getClass().getSimpleName())),
                     helper.absolutePos(relPos),
                     relPos,
-                    helper.getTick()
+                    (int) helper.getTick()
             );
         }
 
         return beClass.cast(be);
     }
 
+    /**
+     * Same as {@link #getBlockEntity(GameTestHelper, BlockPos, Class)} but also accepts the block entities which only
+     * delegate to a framed block entity (sign, hopper, chiseled bookshelf, ...)
+     */
+    public static IFramedBlockEntity getFramedBlockEntity(GameTestHelper helper, BlockPos relPos)
+    {
+        BlockEntity be = helper.getLevel().getBlockEntity(helper.absolutePos(relPos));
+        if (!(be instanceof IFramedBlockEntity framedBe))
+        {
+            throw new GameTestAssertPosException(
+                    Component.literal("Expected IFramedBlockEntity, got " + (be == null ? "no block entity" : be.getClass().getSimpleName())),
+                    helper.absolutePos(relPos),
+                    relPos,
+                    (int) helper.getTick()
+            );
+        }
+        return framedBe;
+    }
+
     public static void assertTrue(GameTestHelper helper, BlockPos relPos, boolean value, Supplier<String> message)
     {
         if (!value)
         {
-            throw new GameTestAssertPosException(message.get(), helper.absolutePos(relPos), relPos, helper.getTick());
+            throw new GameTestAssertPosException(Component.literal(message.get()), helper.absolutePos(relPos), relPos, (int) helper.getTick());
         }
     }
 
@@ -328,7 +350,7 @@ public final class TestUtils
 
         if (!((IFramedBlock) block).getBlockType().canOccludeWithSolidCamo())
         {
-            helper.fail(String.format("Block %s can not occlude with a solid camo", BuiltInRegistries.BLOCK.getKey(block)));
+            helper.fail(Component.literal(String.format("Block %s can not occlude with a solid camo", BuiltInRegistries.BLOCK.getKey(block))));
             return false;
         }
         return true;
@@ -473,10 +495,10 @@ public final class TestUtils
         {
             BlockState state = helper.getBlockState(blockPos);
             throw new GameTestAssertPosException(
-                    String.format("Incorrect light emission for %s, expected %d, got %d", state, light, emission),
+                    Component.literal(String.format("Incorrect light emission for %s, expected %d, got %d", state, light, emission)),
                     helper.absolutePos(lightPos),
                     lightPos,
-                    helper.getTick()
+                    (int) helper.getTick()
             );
         }
 
@@ -490,10 +512,10 @@ public final class TestUtils
         {
             BlockState state = helper.getBlockState(blockPos);
             throw new GameTestAssertPosException(
-                    String.format("Incorrect light level for %s, expected %d, got %d", state, light, actualLight),
+                    Component.literal(String.format("Incorrect light level for %s, expected %d, got %d", state, light, actualLight)),
                     helper.absolutePos(lightPos),
                     lightPos,
-                    helper.getTick()
+                    (int) helper.getTick()
             );
         }
     }
@@ -504,14 +526,14 @@ public final class TestUtils
     {
         if (!ConfigView.Server.INSTANCE.enableIntangibility())
         {
-            helper.fail("Intangibility is not enabled in the ServerConfig");
+            helper.fail(Component.literal("Intangibility is not enabled in the ServerConfig"));
         }
 
         chainTasks(helper, List.of(
                 () -> helper.setBlock(INTANGIBILITY_BLOCK, state),
                 () ->
                 {
-                    FramedBlockEntity be = getBlockEntity(helper, INTANGIBILITY_BLOCK, FramedBlockEntity.class);
+                    IFramedBlockEntity be = getFramedBlockEntity(helper, INTANGIBILITY_BLOCK);
                     assertTrue(
                             helper,
                             INTANGIBILITY_BLOCK,
@@ -531,7 +553,7 @@ public final class TestUtils
                 () -> clickWithItem(helper, INTANGIBILITY_BLOCK, Utils.PHANTOM_PASTE.value()),
                 () ->
                 {
-                    FramedBlockEntity be = getBlockEntity(helper, INTANGIBILITY_BLOCK, FramedBlockEntity.class);
+                    IFramedBlockEntity be = getFramedBlockEntity(helper, INTANGIBILITY_BLOCK);
                     assertTrue(
                             helper,
                             INTANGIBILITY_BLOCK,
@@ -550,9 +572,7 @@ public final class TestUtils
 
                     Player player = helper.makeMockPlayer(GameType.SURVIVAL);
                     CollisionContext ctx = CollisionContext.of(player);
-                    BuiltInRegistries.ITEM.getTag(Utils.DISABLE_INTANGIBLE)
-                            .stream()
-                            .flatMap(HolderSet::stream)
+                    BuiltInRegistries.ITEM.getTagOrEmpty(Utils.DISABLE_INTANGIBLE)
                             .forEach(item ->
                             {
                                 player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(item));
@@ -586,13 +606,16 @@ public final class TestUtils
                     }
                     else
                     {
-                        LOGGER.warn("Can't test particle override of block '{}', running on dedicated server", state.getBlock());
+                        if (PARTICLE_OVERRIDE_WARNED.compareAndSet(false, true))
+                        {
+                            LOGGER.warn("Can't test the particle overrides of the framed blocks, running on dedicated server");
+                        }
                     }
                 },
                 () -> clickWithItem(helper, INTANGIBILITY_BLOCK, Utils.FRAMED_SCREWDRIVER.value(), true),
                 () ->
                 {
-                    FramedBlockEntity be = getBlockEntity(helper, INTANGIBILITY_BLOCK, FramedBlockEntity.class);
+                    IFramedBlockEntity be = getFramedBlockEntity(helper, INTANGIBILITY_BLOCK);
                     assertTrue(
                             helper,
                             INTANGIBILITY_BLOCK,
@@ -621,7 +644,7 @@ public final class TestUtils
             assertTrue(
                     helper,
                     INTANGIBILITY_BLOCK,
-                    blockExt instanceof FramedBlockRenderProperties,
+                    blockExt instanceof FramedClientBlockExtensions,
                     () -> String.format("Block '%s' doesn't have required client block effects", state.getBlock())
             );
 
@@ -638,7 +661,7 @@ public final class TestUtils
             }
             catch (Throwable e)
             {
-                helper.fail(String.format("Error while testing particle overrides, likely caused by a misconfigured particle override:\n%s", e));
+                helper.fail(Component.literal(String.format("Error while testing particle overrides, likely caused by a misconfigured particle override:\n%s", e)));
             }
 
             assertTrue(helper, INTANGIBILITY_BLOCK, hit, () -> String.format("Block '%s' doesn't handle hit particles", state.getBlock()));
@@ -663,6 +686,25 @@ public final class TestUtils
         ));
     }
 
+    public static String describeCamos(GameTestHelper helper, BlockPos relPos)
+    {
+        BlockEntity be = helper.getLevel().getBlockEntity(helper.absolutePos(relPos));
+        String info = "";
+        if (be instanceof FramedBlockEntity framedBe)
+        {
+            info = ", glowing flag: " + framedBe.isGlowing() + ", BE light value: " + framedBe.getAuxLightEmission();
+        }
+        if (be instanceof FramedDoubleBlockEntity doubleBe)
+        {
+            return doubleBe.getCamo() + " / " + doubleBe.getCamoTwo() + info;
+        }
+        if (be instanceof IFramedBlockEntity framedBe)
+        {
+            return framedBe.getCamo() + info;
+        }
+        return String.valueOf(be);
+    }
+
     private static void assertBeaconTint(GameTestHelper helper, Block camo, Predicate<Integer> predicate, String expected)
     {
         BlockState state = helper.getBlockState(BEACON_TINT_BLOCK);
@@ -675,8 +717,8 @@ public final class TestUtils
                 helper.absolutePos(BEACON_TINT_BEACON)
         );
         assertTrue(helper, BEACON_TINT_BLOCK, predicate.test(tint), () -> String.format(
-                "Block '%s' applies incorrect beacon color multiplier for camo '%s', expected %s, got %s",
-                state.getBlock(), camo, expected, tint
+                "Block '%s' applies incorrect beacon color multiplier for camo '%s', expected %s, got %s (applied camos: %s)",
+                state.getBlock(), camo, expected, tint, describeCamos(helper, BEACON_TINT_BLOCK)
         ));
     }
 
@@ -758,10 +800,10 @@ public final class TestUtils
                 if (System.nanoTime() - start > LIGHT_TIMEOUT_NANOS)
                 {
                     throw new GameTestAssertPosException(
-                            String.format("Light engine did not process the pending light updates within %d seconds", LIGHT_TIMEOUT_SECONDS),
+                            Component.literal(String.format("Light engine did not process the pending light updates within %d seconds", LIGHT_TIMEOUT_SECONDS)),
                             pos,
                             relPos,
-                            helper.getTick()
+                            (int) helper.getTick()
                     );
                 }
                 // Queued light tasks are only processed once an update is scheduled, which is otherwise done by the server thread

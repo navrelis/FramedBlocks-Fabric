@@ -1,21 +1,20 @@
 package io.github.xfacthd.framedblocks.gametest.tests;
 
 import com.google.common.base.Preconditions;
-import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.gametest.framework.GameTestAssertException;
-import net.minecraft.gametest.framework.GameTestGenerator;
-import net.minecraft.gametest.framework.TestFunction;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.AttachFace;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import io.github.xfacthd.framedblocks.api.block.IFramedBlock;
-import io.github.xfacthd.framedblocks.api.type.IBlockType;
+import io.github.xfacthd.framedblocks.api.block.IBlockType;
 import io.github.xfacthd.framedblocks.api.util.FramedConstants;
 import io.github.xfacthd.framedblocks.api.block.FramedProperties;
+import io.github.xfacthd.framedblocks.gametest.util.GeneratedTests;
 import io.github.xfacthd.framedblocks.gametest.util.TestUtils;
 import io.github.xfacthd.framedblocks.api.util.Utils;
 import io.github.xfacthd.framedblocks.common.data.BlockType;
@@ -24,14 +23,14 @@ import io.github.xfacthd.framedblocks.common.data.property.*;
 
 import java.util.*;
 
-public class BeaconTintTests implements FabricGameTest
+public final class BeaconTintTests
 {
-    private static final String BATCH_NAME = "beacon_tint";
     private static final String STRUCTURE_NAME = FramedConstants.MOD_ID + ":floor_slab_1x1";
 
     // All blocks that are completely unable to apply a tint to the beacon beam
     private static final Set<BlockType> NON_TINTING = Set.of(
             BlockType.FRAMED_SLOPE_EDGE,
+            BlockType.FRAMED_SLOPE_EDGE_PANEL,
             BlockType.FRAMED_SLAB_EDGE,
             BlockType.FRAMED_SLAB_CORNER,
             BlockType.FRAMED_PANEL,
@@ -50,6 +49,7 @@ public class BeaconTintTests implements FabricGameTest
             BlockType.FRAMED_WALL_SIGN,
             BlockType.FRAMED_HANGING_SIGN,
             BlockType.FRAMED_WALL_HANGING_SIGN,
+            BlockType.FRAMED_WALL_BANNER,
             BlockType.FRAMED_TORCH,
             BlockType.FRAMED_WALL_TORCH,
             BlockType.FRAMED_SOUL_TORCH,
@@ -63,6 +63,15 @@ public class BeaconTintTests implements FabricGameTest
             BlockType.FRAMED_PANE,
             BlockType.FRAMED_FLOWER_POT,
             BlockType.FRAMED_POST,
+            BlockType.FRAMED_DIAGONAL_BRACE,
+            BlockType.FRAMED_WALL_SHELF,
+            BlockType.FRAMED_HALF_BOARD,
+            BlockType.FRAMED_CORNER_BOARD,
+            BlockType.FRAMED_INNER_CORNER_BOARD,
+            BlockType.FRAMED_WALL_BOARD,
+            BlockType.FRAMED_WINDOW_FRAME,
+            BlockType.FRAMED_CROWN_MOLDING,
+            BlockType.FRAMED_OUTER_CROWN_MOLDING_CORNER,
             BlockType.FRAMED_HALF_STAIRS,
             BlockType.FRAMED_DOUBLE_HALF_STAIRS,
             BlockType.FRAMED_SLOPE_PANEL,
@@ -71,13 +80,14 @@ public class BeaconTintTests implements FabricGameTest
             BlockType.FRAMED_FLAT_INNER_SLOPE_PANEL_CORNER,
             BlockType.FRAMED_FLAT_DOUBLE_SLOPE_PANEL_CORNER,
             BlockType.FRAMED_FLAT_INV_DOUBLE_SLOPE_PANEL_CORNER,
+            BlockType.FRAMED_SMALL_PRISM_CORNER_SLOPE_PANEL,
+            BlockType.FRAMED_SMALL_PRISM_CORNER_SLOPE_PANEL_W,
             BlockType.FRAMED_SMALL_CORNER_SLOPE_PANEL,
             BlockType.FRAMED_SMALL_CORNER_SLOPE_PANEL_W,
             BlockType.FRAMED_SMALL_INNER_CORNER_SLOPE_PANEL,
             BlockType.FRAMED_SMALL_INNER_CORNER_SLOPE_PANEL_W,
             BlockType.FRAMED_SMALL_DOUBLE_CORNER_SLOPE_PANEL,
             BlockType.FRAMED_SMALL_DOUBLE_CORNER_SLOPE_PANEL_W,
-            BlockType.FRAMED_WALL_BOARD,
             BlockType.FRAMED_CORNER_STRIP,
             BlockType.FRAMED_GATE,
             BlockType.FRAMED_IRON_GATE,
@@ -99,33 +109,33 @@ public class BeaconTintTests implements FabricGameTest
             BlockType.FRAMED_LIGHTNING_ROD
     );
 
-    @GameTestGenerator
-    public static Collection<TestFunction> generateBeaconTintTests()
+    /**
+     * Generates one test per block type that is able to tint the beacon beam
+     */
+    public static List<GeneratedTests.Entry> generateTests(String modId)
     {
         return Arrays.stream(BlockType.values())
                 .filter(type -> !NON_TINTING.contains(type))
-                .map(type -> new TestFunction(
-                        BATCH_NAME,
-                        getTestName(type),
-                        STRUCTURE_NAME,
+                .map(type -> new GeneratedTests.Entry(
+                        GeneratedTests.id(modId, getTestName(type)),
+                        ResourceLocation.parse(STRUCTURE_NAME),
                         100,
-                        0,
                         true,
                         helper ->
                         {
-                            BlockState state = resolveTestState(type);
+                            BlockState state = resolveTestState(helper, type);
                             TestUtils.testBeaconBeamTinting(helper, state, getCamoSides(state.getBlock()));
                         }
                 ))
                 .toList();
     }
 
-    private static BlockState resolveTestState(BlockType type)
+    private static BlockState resolveTestState(GameTestHelper helper, BlockType type)
     {
-        Block block = BuiltInRegistries.BLOCK.get(Utils.rl(type.getName()));
+        Block block = BuiltInRegistries.BLOCK.getValue(Utils.id(type.getName()));
         if (block == Blocks.AIR)
         {
-            throw new GameTestAssertException("Block for type '" + type.getName() + "' is not registered");
+            throw helper.assertionException("Block for type '" + type.getName() + "' is not registered");
         }
         return getTestState(block);
     }
@@ -179,6 +189,7 @@ public class BeaconTintTests implements FabricGameTest
         return switch ((BlockType) type)
         {
             case FRAMED_DIVIDED_SLAB,
+                 FRAMED_DIVIDED_BOARD,
                  FRAMED_DOUBLE_PANEL,
                  FRAMED_DOUBLE_SLOPE_PANEL,
                  FRAMED_INV_DOUBLE_SLOPE_PANEL,

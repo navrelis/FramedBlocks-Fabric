@@ -1,16 +1,16 @@
 package io.github.xfacthd.framedblocks.gametest;
 
+import net.minecraft.network.chat.Component;
 import com.mojang.brigadier.tree.CommandNode;
-import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
 import net.minecraft.commands.CommandSourceStack;
-import net.minecraft.gametest.framework.GameTest;
+import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import io.github.xfacthd.framedblocks.gametest.cmdtests.SpecialTestCommand;
 import io.github.xfacthd.framedblocks.platform.Platform;
 
-public class TestCommandTests implements FabricGameTest
+public class TestCommandTests
 {
-    @GameTest(template = EMPTY_STRUCTURE)
+    @GameTest(maxTicks = 100)
     public void commandRegistered(GameTestHelper helper)
     {
         CommandNode<CommandSourceStack> root = helper.getLevel()
@@ -19,7 +19,7 @@ public class TestCommandTests implements FabricGameTest
                 .getDispatcher()
                 .getRoot()
                 .getChild(SpecialTestCommand.ROOT_NAME);
-        helper.assertTrue(root != null, "Command '/" + SpecialTestCommand.ROOT_NAME + "' is not registered");
+        helper.assertTrue(root != null, Component.literal("Command '/" + SpecialTestCommand.ROOT_NAME + "' is not registered"));
 
         assertChild(helper, root, "skippredicates", "errors");
         assertChild(helper, root, "skippredicates", "consistency");
@@ -31,7 +31,7 @@ public class TestCommandTests implements FabricGameTest
         boolean modelPerf = root.getChild("modelperf") != null;
         helper.assertTrue(
                 modelPerf == Platform.isClient(),
-                "Subcommand 'modelperf' must be registered only in a client environment, registered: " + modelPerf
+                Component.literal("Subcommand 'modelperf' must be registered only in a client environment, registered: " + modelPerf)
         );
 
         helper.succeed();
@@ -43,7 +43,7 @@ public class TestCommandTests implements FabricGameTest
         for (String name : path)
         {
             current = current.getChild(name);
-            helper.assertTrue(current != null, "Missing command node '" + name + "' in path " + String.join(" ", path));
+            helper.assertTrue(current != null, Component.literal("Missing command node '" + name + "' in path " + String.join(" ", path)));
         }
     }
 }
