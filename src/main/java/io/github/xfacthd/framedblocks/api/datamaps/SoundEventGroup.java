@@ -4,7 +4,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.github.xfacthd.framedblocks.api.util.sound.SoundEventType;
 import io.github.xfacthd.framedblocks.platform.datamap.DataMapAccess;
-import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.Holder;
 import net.minecraft.sounds.SoundEvent;
 import org.jspecify.annotations.Nullable;
 
@@ -16,8 +16,12 @@ public record SoundEventGroup(SoundEventType type, String group)
     ).apply(inst, SoundEventGroup::new));
 
     @Nullable
-    public static SoundEventGroup getGroup(SoundEvent event)
+    public static SoundEventGroup getGroup(@Nullable Holder<SoundEvent> event)
     {
-        return DataMapAccess.getData(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(event), FramedDataMaps.INSTANCE.soundEventGroups());
+        if (event == null)
+        {
+            return null;
+        }
+        return DataMapAccess.getData(event, FramedDataMaps.INSTANCE.soundEventGroups());
     }
 }

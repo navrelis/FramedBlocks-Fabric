@@ -127,14 +127,14 @@ public final class FramedUtils
         {
             for (int col = 0; col < 9; ++col)
             {
-                slotConsumer.accept(new Slot(playerInv, col + row * 9 + 9, x + col * 18, y));
+                slotConsumer.accept(new Slot(playerInv, col + row * 9 + 9, x + col * 18, y, Slot.Section.INVENTORY));
             }
             y += 18;
         }
 
         for (int col = 0; col < 9; ++col)
         {
-            slotConsumer.accept(new Slot(playerInv, col, x + col * 18, y + 4));
+            slotConsumer.accept(new Slot(playerInv, col, x + col * 18, y + 4, Slot.Section.HOTBAR));
         }
     }
 

@@ -21,7 +21,6 @@ import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
@@ -78,7 +77,7 @@ public class FramedTankRenderer implements BlockEntityRenderer<FramedTankBlockEn
     {
         TextureAtlasSprite stillTex = fluidModel.stillMaterial().sprite();
         TextureAtlasSprite flowTex = fluidModel.flowingMaterial().sprite();
-        float height = Mth.clamp(fluidAmount / (float) TankFluidResourceHandler.CAPACITY, OFFSET, 1F - OFFSET);
+        float height = Math.clamp(fluidAmount / (float) TankFluidResourceHandler.CAPACITY, OFFSET, 1F - OFFSET);
         boolean sameTex = stillTex == flowTex;
 
         RenderType bufferType = ClientUtils.getEntityRenderType(fluidModel.layer());

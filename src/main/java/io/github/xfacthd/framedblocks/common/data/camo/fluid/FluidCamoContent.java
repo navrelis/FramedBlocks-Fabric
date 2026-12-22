@@ -17,15 +17,20 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.MapColor;
 import org.jspecify.annotations.Nullable;
+import java.util.Optional;
+import net.minecraft.resources.ResourceKey;
 
 public final class FluidCamoContent extends CamoContent<FluidCamoContent>
 {
+    private static final Optional<ResourceKey<BlockSoundSet>> SOUND_SET = Optional.of(BlockSoundSets.WET_GRASS);
+
     private final Fluid fluid;
     private final Direction flowDirection;
 
@@ -100,9 +105,9 @@ public final class FluidCamoContent extends CamoContent<FluidCamoContent>
     }
 
     @Override
-    public SoundType getSoundType()
+    public Optional<ResourceKey<BlockSoundSet>> getSounds()
     {
-        return SoundType.WET_GRASS;
+        return SOUND_SET;
     }
 
     @Override

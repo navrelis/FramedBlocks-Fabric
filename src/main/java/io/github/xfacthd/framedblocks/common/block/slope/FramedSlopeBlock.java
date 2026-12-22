@@ -20,7 +20,6 @@ import io.github.xfacthd.framedblocks.common.data.property.SlopeType;
 import io.github.xfacthd.framedblocks.common.util.FramedUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -31,12 +30,15 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.Rotation;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.BlockHitResult;
 import org.jspecify.annotations.Nullable;
+import java.util.Optional;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
+import io.github.xfacthd.framedblocks.api.util.sound.SoundUtils;
 
 public class FramedSlopeBlock extends FramedBlock implements ISlopeBlock, SlopeToggleBlock
 {
@@ -98,8 +100,8 @@ public class FramedSlopeBlock extends FramedBlock implements ISlopeBlock, SlopeT
                         be.setCamo(camo, true);
                     }
 
-                    SoundType sound = fancy ? camo.getContent().getSoundType() : Blocks.RAIL.defaultBlockState().getSoundType();
-                    level.playSound(null, pos, sound.getPlaceSound(), SoundSource.BLOCKS, (sound.getVolume() + 1.0F) / 2.0F, sound.getPitch() * 0.8F);
+                    Optional<ResourceKey<BlockSoundSet>> soundKey = fancy ? camo.getContent().getSounds() : Blocks.RAIL.defaultBlockState().getSounds();
+                    SoundUtils.playPlaceSound(level, pos, null, SoundUtils.resolve(level, soundKey));
                 }
 
                 return InteractionResult.SUCCESS;

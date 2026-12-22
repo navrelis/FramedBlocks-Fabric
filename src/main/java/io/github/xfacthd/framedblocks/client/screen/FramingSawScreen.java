@@ -33,7 +33,6 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.ARGB;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import net.minecraft.world.item.Item;
@@ -239,7 +238,7 @@ public class FramingSawScreen extends AbstractContainerScreen<FramingSawMenu> im
             int row = (idx / RECIPE_COLS) - 2; // Center the selected recipe if possible
             int hidden = getHiddenRows();
             scrollOffset = (float) row / (float) hidden;
-            scrollOffset = Mth.clamp(scrollOffset, 0, 1);
+            scrollOffset = Math.clamp(scrollOffset, 0, 1);
             firstIndex = calculateFirstIndex(hidden);
         }
         else if (idx == -1)
@@ -616,7 +615,7 @@ public class FramingSawScreen extends AbstractContainerScreen<FramingSawMenu> im
             float freeScrollHeight = botY - topY - SCROLL_BTN_HEIGHT;
 
             scrollOffset = ((float) event.y() - topY - (SCROLL_BTN_HEIGHT / 2F)) / freeScrollHeight;
-            scrollOffset = Mth.clamp(scrollOffset, 0F, 1F);
+            scrollOffset = Math.clamp(scrollOffset, 0F, 1F);
             firstIndex = calculateFirstIndex(getHiddenRows());
 
             return true;
@@ -632,7 +631,7 @@ public class FramingSawScreen extends AbstractContainerScreen<FramingSawMenu> im
         {
             int hiddenRows = getHiddenRows();
             float offset = (float) deltaY / (float) hiddenRows;
-            scrollOffset = Mth.clamp(scrollOffset - offset, 0F, 1F);
+            scrollOffset = Math.clamp(scrollOffset - offset, 0F, 1F);
             firstIndex = calculateFirstIndex(hiddenRows);
         }
 
@@ -718,7 +717,7 @@ public class FramingSawScreen extends AbstractContainerScreen<FramingSawMenu> im
     private int calculateFirstIndex(int hiddenRows)
     {
         int idx = (int) ((double) (scrollOffset * (float) hiddenRows) + .5D) * RECIPE_COLS;
-        return Mth.clamp(idx, 0, filteredRecipes.size() - 1);
+        return Math.clamp(idx, 0, filteredRecipes.size() - 1);
     }
 
     public static FramingSawScreen create(FramingSawMenu menu, Inventory inv, Component title)

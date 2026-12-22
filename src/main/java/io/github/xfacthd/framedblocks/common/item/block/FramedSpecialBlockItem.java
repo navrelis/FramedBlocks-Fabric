@@ -57,7 +57,7 @@ public abstract class FramedSpecialBlockItem extends FramedBlockItem
                         camo = camos.getCamo(0);
                         be.setCamo(camo, !writeToCamoTwo);
                     }
-                    SoundUtils.playPlaceSound(ctx, camo.getContent().getSoundType(), true);
+                    SoundUtils.playPlaceSound(ctx, camo.getContent().getSounds(level), true);
                 }
                 return InteractionResult.SUCCESS;
             }

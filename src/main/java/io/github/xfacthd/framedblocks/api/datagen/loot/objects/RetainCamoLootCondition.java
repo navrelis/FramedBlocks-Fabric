@@ -10,6 +10,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
+import org.jspecify.annotations.Nullable;
 
 public final class RetainCamoLootCondition implements LootItemCondition
 {
@@ -18,6 +19,13 @@ public final class RetainCamoLootCondition implements LootItemCondition
     public static final LootItemCondition.Builder BUILDER = () -> INSTANCE;
 
     private RetainCamoLootCondition() { }
+
+    @Override
+    @Nullable
+    public Boolean constantValue(ConstantConditionEvaluationContext context)
+    {
+        return null;
+    }
 
     @Override
     public boolean test(LootContext ctx)

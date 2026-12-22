@@ -77,7 +77,7 @@ public class FramedClientBlockExtensions implements IClientBlockEffects
     {
         if (level.getBlockEntity(pos) instanceof IFramedBlockEntity be)
         {
-            SoundUtils.Client.playHitSound(soundManager, pos, be.getCamo().getContent().getSoundType());
+            SoundUtils.Client.playHitSound(soundManager, pos, be.getCamo().getContent().getSounds(level));
             return true;
         }
         return false;
@@ -88,7 +88,7 @@ public class FramedClientBlockExtensions implements IClientBlockEffects
     {
         if (level.getBlockEntity(pos) instanceof IFramedBlockEntity be)
         {
-            SoundUtils.Client.playBreakSound(level, pos, be.getCamo().getContent().getSoundType());
+            SoundUtils.Client.playBreakSound(level, pos, be.getCamo().getContent().getSounds(level));
             return true;
         }
         return false;

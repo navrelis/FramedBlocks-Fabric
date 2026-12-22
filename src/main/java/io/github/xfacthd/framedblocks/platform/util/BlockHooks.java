@@ -8,6 +8,7 @@ import net.minecraft.world.level.BlockAndLightGetter;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.core.Holder;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.TriState;
@@ -29,7 +30,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.HalfTransparentBlock;
 import net.minecraft.world.level.block.LadderBlock;
 import net.minecraft.world.level.block.LeavesBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.TrapDoorBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.FluidState;
@@ -46,13 +47,14 @@ import org.jspecify.annotations.Nullable;
  */
 public final class BlockHooks
 {
-    public static SoundType getSoundType(BlockState state, LevelReader level, BlockPos pos, @Nullable Entity entity)
+    public static BlockSoundSet getSounds(BlockState state, LevelReader level, BlockPos pos, @Nullable Entity entity)
     {
         if (state.getBlock() instanceof IFramedBlock block)
         {
-            return block.getSoundType(state, level, pos, entity);
+            BlockSoundSet sounds = SoundUtils.resolve(level, block.getSounds(state, level, pos, entity));
+            return sounds != null ? sounds : BlockSoundSet.EMPTY;
         }
-        return state.getSoundType();
+        return state.getSounds(level);
     }
 
     public static float getFriction(BlockState state, LevelReader level, BlockPos pos, @Nullable Entity entity)
@@ -231,7 +233,7 @@ public final class BlockHooks
             block.playStepSound(state, level, pos, entity, volumeMult, pitchMult);
             return;
         }
-        SoundUtils.playStepSound(entity, state.getSoundType(), volumeMult, pitchMult);
+        SoundUtils.playStepSound(entity, state.getSounds(level), volumeMult, pitchMult);
     }
 
     public static void playFallSound(BlockState state, Level level, BlockPos pos, LivingEntity entity)
@@ -241,7 +243,7 @@ public final class BlockHooks
             block.playFallSound(state, level, pos, entity);
             return;
         }
-        SoundUtils.playFallSound(entity, state.getSoundType());
+        SoundUtils.playFallSound(entity, state.getSounds(level));
     }
 
     public static boolean isLadder(BlockState state, LevelReader level, BlockPos pos, @Nullable LivingEntity entity)
@@ -268,7 +270,8 @@ public final class BlockHooks
      * Replacement for NeoForge's {@code BlockItem#getPlaceSound(BlockState, Level, BlockPos, Player)}
      * @param vanillaSound Supplies the result of the original call
      */
-    public static SoundEvent getPlaceSound(
+    @Nullable
+    public static Holder<SoundEvent> getPlaceSound(
             BlockItem item,
             BlockState state,
             Level level,

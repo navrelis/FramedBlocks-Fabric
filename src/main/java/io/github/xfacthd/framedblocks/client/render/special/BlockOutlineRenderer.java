@@ -104,7 +104,7 @@ public final class BlockOutlineRenderer
                 boolean translucent = renderState.isTranslucent();
                 if (highContrast)
                 {
-                    submitLineDraw(collector, poseStack, RenderTypes.secondaryBlockOutline(), CommonColors.BLACK, 7F, translucent, lines);
+                    submitLineDraw(collector, poseStack, RenderTypes.lines(), CommonColors.BLACK, 7F, translucent, lines);
                     submitLineDraw(collector, poseStack, RenderTypes.lines(), CommonColors.HIGH_CONTRAST_DIAMOND, lineWidth, translucent, lines);
                 }
                 else

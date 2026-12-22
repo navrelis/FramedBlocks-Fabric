@@ -15,7 +15,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 import net.minecraft.util.Util;
 import net.minecraft.world.level.block.SignBlock;
-import org.joml.Vector3fc;
 
 public final class FramedSignScreen extends AbstractSignEditScreen
 {
@@ -45,8 +44,8 @@ public final class FramedSignScreen extends AbstractSignEditScreen
     private final int signTopY;
     private final int signBottomY;
     private final float signScale;
-    private final float signYOffset;
-    private final Vector3fc signTextScale;
+    private final int textYOffset;
+    private final int textSpacing;
 
     private FramedSignScreen(
             FramedSignBlockEntity sign,
@@ -55,8 +54,8 @@ public final class FramedSignScreen extends AbstractSignEditScreen
             int signTopY,
             int signBottomY,
             float signScale,
-            float signYOffset,
-            Vector3fc signTextScale
+            int textYOffset,
+            int textSpacing
     )
     {
         super(sign, textSlot, Minecraft.getInstance().isTextFilteringEnabled(), title);
@@ -64,8 +63,8 @@ public final class FramedSignScreen extends AbstractSignEditScreen
         this.signTopY = signTopY;
         this.signBottomY = signBottomY;
         this.signScale = signScale;
-        this.signYOffset = signYOffset;
-        this.signTextScale = signTextScale;
+        this.textYOffset = textYOffset;
+        this.textSpacing = textSpacing;
     }
 
     @Override
@@ -82,34 +81,34 @@ public final class FramedSignScreen extends AbstractSignEditScreen
     }
 
     @Override
-    public float getSignYOffset()
+    public int getSignTextYOffset()
     {
-        return signYOffset;
+        return textYOffset;
     }
 
     @Override
-    public Vector3fc getSignTextScale()
+    protected int getSignTextSpacing()
     {
-        return signTextScale;
+        return textSpacing;
     }
 
     private static FramedSignScreen normal(FramedSignBlockEntity sign, SignTextSlot textSlot, int signTopY, int signBottomY)
     {
-        return new FramedSignScreen(sign, textSlot, TITLE_NORMAL, signTopY, signBottomY, 62.5F * 1.5F, 90, SignEditScreen.TEXT_SCALE);
+        return new FramedSignScreen(sign, textSlot, TITLE_NORMAL, signTopY, signBottomY, 62.5F * 1.5F, SignEditScreen.TEXT_Y_OFFSET, SignEditScreen.TEXT_SPACING);
     }
 
     public static FramedSignScreen standing(FramedSignBlockEntity sign, SignTextSlot textSlot)
     {
-        return normal(sign, textSlot, 66, 170);
+        return normal(sign, textSlot, 121, 225);
     }
 
     public static FramedSignScreen wall(FramedSignBlockEntity sign, SignTextSlot textSlot)
     {
-        return normal(sign, textSlot, 65, 139);
+        return normal(sign, textSlot, 120, 194);
     }
 
     public static FramedSignScreen hanging(FramedSignBlockEntity sign, SignTextSlot textSlot)
     {
-        return new FramedSignScreen(sign, textSlot, TITLE_HANGING, 70, 147, 62.5F * 1.15F, 125, HangingSignEditScreen.TEXT_SCALE);
+        return new FramedSignScreen(sign, textSlot, TITLE_HANGING, 92, 170, 62.5F * 1.15F, HangingSignEditScreen.TEXT_Y_OFFSET, HangingSignEditScreen.TEXT_SPACING);
     }
 }

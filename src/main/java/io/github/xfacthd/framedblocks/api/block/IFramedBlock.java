@@ -45,9 +45,10 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.SupportType;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
@@ -61,6 +62,8 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.Nullable;
+import java.util.Optional;
+import net.minecraft.resources.ResourceKey;
 
 public interface IFramedBlock extends EntityBlock, FabricBlock
 {
@@ -79,7 +82,7 @@ public interface IFramedBlock extends EntityBlock, FabricBlock
                 .ignitedByLava()
                 .instrument(NoteBlockInstrument.BASS)
                 .strength(2F)
-                .sound(SoundType.WOOD)
+                .sound(BlockSoundSets.WOOD)
                 .isViewBlocking(FramedBlockInternals::isViewBlocking)
                 .isSuffocating(FramedBlockInternals::isSuffocating);
 
@@ -177,17 +180,17 @@ public interface IFramedBlock extends EntityBlock, FabricBlock
     }
 
     /**
-     * Replacement for NeoForge's {@code IBlockExtension#getSoundType(BlockState, LevelReader, BlockPos, Entity)}, called through
-     * {@link BlockHooks#getSoundType(BlockState, LevelReader, BlockPos, Entity)}.
+     * Replacement for NeoForge's {@code IBlockExtension#getSoundsKey(BlockState, LevelReader, BlockPos, Entity)}, called through
+     * {@link BlockHooks#getSounds(BlockState, LevelReader, BlockPos, Entity)}.
      * <p>
      * Like the other NeoForge {@code IBlockExtension} replacements in this interface (friction, fire and lava behaviour,
      * plant survival, entity destruction, running/landing effects, step/fall sounds, climbing), this method is not an
      * override: vanilla never calls it, the call sites are patched by mixins which dispatch through {@link BlockHooks}
      * (see {@code docs/port/contracts/n-c4a.md})
      */
-    default SoundType getSoundType(BlockState state, LevelReader level, BlockPos pos, @Nullable Entity entity)
+    default Optional<ResourceKey<BlockSoundSet>> getSounds(BlockState state, LevelReader level, BlockPos pos, @Nullable Entity entity)
     {
-        return state.getSoundType();
+        return state.getSounds();
     }
 
     default LootParams.Builder getCamoDrops(LootParams.Builder builder)
@@ -450,13 +453,13 @@ public interface IFramedBlock extends EntityBlock, FabricBlock
     default void playStepSound(BlockState state, Level level, BlockPos pos, Entity entity, float volumeMult, float pitchMult)
     {
         CamoContainer<?, ?> camo = level.getBlockEntity(pos) instanceof IFramedBlockEntity be ? be.getCamo() : EmptyCamoContainer.EMPTY;
-        SoundUtils.playStepSound(entity, camo.getContent().getSoundType(), volumeMult, pitchMult);
+        SoundUtils.playStepSound(entity, camo.getContent().getSounds(level), volumeMult, pitchMult);
     }
 
     default void playFallSound(BlockState state, Level level, BlockPos pos, LivingEntity entity)
     {
         CamoContainer<?, ?> camo = level.getBlockEntity(pos) instanceof IFramedBlockEntity be ? be.getCamo() : EmptyCamoContainer.EMPTY;
-        SoundUtils.playFallSound(entity, camo.getContent().getSoundType());
+        SoundUtils.playFallSound(entity, camo.getContent().getSounds(level));
     }
 
     default boolean hidesNeighborFace(BlockGetter level, BlockPos pos, BlockState state, BlockState adjState, Direction side)

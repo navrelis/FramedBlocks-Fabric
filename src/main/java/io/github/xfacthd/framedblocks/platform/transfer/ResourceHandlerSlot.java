@@ -29,9 +29,9 @@ public class ResourceHandlerSlot extends Slot
     private ItemResource cachedResource = ItemResource.EMPTY;
     private int cachedAmount = 0;
 
-    public ResourceHandlerSlot(ResourceHandler<ItemResource> handler, IndexModifier<ItemResource> indexModifier, int index, int x, int y)
+    public ResourceHandlerSlot(ResourceHandler<ItemResource> handler, IndexModifier<ItemResource> indexModifier, int index, int x, int y, Slot.Section section)
     {
-        super(EMPTY_CONTAINER, index, x, y);
+        super(EMPTY_CONTAINER, index, x, y, section);
         this.handler = handler;
         this.indexModifier = indexModifier;
         this.index = index;

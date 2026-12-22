@@ -12,12 +12,15 @@ import net.minecraft.world.level.BlockAndLightGetter;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.LevelReader;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.MapColor;
 import org.jspecify.annotations.Nullable;
+import java.util.Optional;
+import net.minecraft.resources.ResourceKey;
+import io.github.xfacthd.framedblocks.api.util.sound.SoundUtils;
 
 public abstract class CamoContent<C extends CamoContent<C>>
 {
@@ -78,9 +81,15 @@ public abstract class CamoContent<C extends CamoContent<C>>
 
     /**
      * {@return the sound type of this camo}
-     * @see BlockHooks#getSoundType(LevelReader, BlockPos, Entity)
+     * @see BlockHooks#getSounds(BlockState, LevelReader, BlockPos, Entity)
      */
-    public abstract SoundType getSoundType();
+    public abstract Optional<ResourceKey<BlockSoundSet>> getSounds();
+
+    @Nullable
+    public final BlockSoundSet getSounds(LevelReader level)
+    {
+        return SoundUtils.resolve(level, getSounds());
+    }
 
     /**
      * {@return whether fluids rendered next to this camo should display a fluid overlay}

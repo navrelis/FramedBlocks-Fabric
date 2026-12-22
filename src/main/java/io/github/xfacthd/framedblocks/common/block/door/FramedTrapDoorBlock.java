@@ -180,7 +180,7 @@ public class FramedTrapDoorBlock extends TrapDoorBlock implements IFramedBlockIn
     {
         return new FramedTrapDoorBlock(
                 BlockType.FRAMED_TRAPDOOR,
-                BlockSetType.OAK,
+                BlockSetType.DEFAULT_WOOD,
                 IFramedBlock.applyDefaultProperties(props, BlockType.FRAMED_TRAPDOOR)
         );
     }

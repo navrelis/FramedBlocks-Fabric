@@ -10,6 +10,8 @@ import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
+import net.minecraft.core.Holder;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 
 /**
  * Stand-in for the NeoForge patch to {@link BlockItem#place(BlockPlaceContext)} which asks the item for the place
@@ -24,20 +26,20 @@ public class MixinBlockItem
             method = "place(Lnet/minecraft/world/item/context/BlockPlaceContext;)Lnet/minecraft/world/InteractionResult;",
             at = @At(
                     value = "INVOKE",
-                    target = "Lnet/minecraft/world/item/BlockItem;getPlaceSound(Lnet/minecraft/world/level/block/state/BlockState;)Lnet/minecraft/sounds/SoundEvent;"
+                    target = "Lnet/minecraft/world/item/BlockItem;getPlaceSound(Lnet/minecraft/world/level/block/sounds/BlockSoundSet;)Lnet/minecraft/core/Holder;"
             )
     )
-    private SoundEvent framedblocks$getPositionalPlaceSound(
-            BlockItem self, BlockState state, Operation<SoundEvent> original, @Local(argsOnly = true) BlockPlaceContext context
+    private Holder<SoundEvent> framedblocks$getPositionalPlaceSound(
+            BlockItem self, BlockSoundSet soundSet, Operation<Holder<SoundEvent>> original, @Local(argsOnly = true) BlockPlaceContext context
     )
     {
         return BlockHooks.getPlaceSound(
                 self,
-                state,
+                context.getLevel().getBlockState(context.getClickedPos()),
                 context.getLevel(),
                 context.getClickedPos(),
                 context.getPlayer(),
-                (s, l, p, e) -> original.call(self, s)
+                (s, l, p, e) -> original.call(self, soundSet)
         );
     }
 }

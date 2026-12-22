@@ -20,7 +20,7 @@ import net.minecraft.world.level.BlockAndLightGetter;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.LevelReader;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.MapColor;
@@ -29,6 +29,8 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 import java.util.function.Function;
+import java.util.Optional;
+import net.minecraft.resources.ResourceKey;
 
 public final class BlockCamoContent extends CamoContent<BlockCamoContent> implements BlockTintSourceCache
 {
@@ -103,9 +105,9 @@ public final class BlockCamoContent extends CamoContent<BlockCamoContent> implem
 
     @Override
     @SuppressWarnings("deprecation")
-    public SoundType getSoundType()
+    public Optional<ResourceKey<BlockSoundSet>> getSounds()
     {
-        return state.getSoundType();
+        return state.getSounds();
     }
 
     @Override

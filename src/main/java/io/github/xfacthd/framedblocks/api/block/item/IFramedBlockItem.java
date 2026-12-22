@@ -9,21 +9,23 @@ import io.github.xfacthd.framedblocks.api.util.sound.SoundEventType;
 import io.github.xfacthd.framedblocks.api.util.sound.SoundUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.core.Holder;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.Nullable;
 
 import java.util.function.Consumer;
 import java.util.function.Function;
+import java.util.Optional;
 
 public interface IFramedBlockItem
 {
@@ -45,13 +47,13 @@ public interface IFramedBlockItem
         BlockPos pos = context.getClickedPos();
         if (!(level.getBlockEntity(pos) instanceof IFramedBlockEntity be)) return;
 
-        SoundType soundOne = resolveSound(be.getCamo().getContent());
+        BlockSoundSet soundOne = SoundUtils.resolve(level, resolveSound(be.getCamo().getContent()));
         SoundUtils.playPlaceSound(context, soundOne, false);
 
         if (!(be instanceof FramedDoubleBlockEntity dbe)) return;
 
-        SoundType soundTwo = resolveSound(dbe.getCamoTwo().getContent());
-        if (!SoundUtils.isSameSound(soundOne, soundTwo, SoundEventType.PLACE))
+        BlockSoundSet soundTwo = SoundUtils.resolve(level, resolveSound(dbe.getCamoTwo().getContent()));
+        if (soundTwo != null && !SoundUtils.isSameSound(soundOne, soundTwo, SoundEventType.PLACE))
         {
             SoundUtils.playPlaceSound(context, soundTwo, false);
         }
@@ -63,13 +65,13 @@ public interface IFramedBlockItem
     }
 
     @SuppressWarnings("deprecation")
-    private SoundType resolveSound(CamoContent<?> camo)
+    private Optional<ResourceKey<BlockSoundSet>> resolveSound(CamoContent<?> camo)
     {
         if (useCustomEmptyPlaceSound() && camo.isEmpty())
         {
-            return ((BlockItem) this).getBlock().defaultBlockState().getSoundType();
+            return ((BlockItem) this).getBlock().defaultBlockState().getSounds();
         }
-        return camo.getSoundType();
+        return camo.getSounds();
     }
 
     /**
@@ -78,12 +80,13 @@ public interface IFramedBlockItem
      * by {@code MixinBlockItem} (through {@link io.github.xfacthd.framedblocks.platform.util.BlockHooks#getPlaceSound})
      */
     @ApiStatus.NonExtendable
-    default SoundEvent getCamoPlaceSound(BlockState state, Level level, BlockPos pos, @Nullable Player player, PlaceSoundGetter superGetter)
+    @Nullable
+    default Holder<SoundEvent> getCamoPlaceSound(BlockState state, Level level, BlockPos pos, @Nullable Player player, PlaceSoundGetter superGetter)
     {
         if (level.getBlockEntity(pos) instanceof IFramedBlockEntity)
         {
             // Dummy out the automatically played place sound
-            return SoundEvents.EMPTY;
+            return null;
         }
         return superGetter.get(state, level, pos, player);
     }
@@ -95,6 +98,7 @@ public interface IFramedBlockItem
 
     interface PlaceSoundGetter
     {
-        SoundEvent get(BlockState state, Level level, BlockPos pos, @Nullable Player player);
+        @Nullable
+        Holder<SoundEvent> get(BlockState state, Level level, BlockPos pos, @Nullable Player player);
     }
 }

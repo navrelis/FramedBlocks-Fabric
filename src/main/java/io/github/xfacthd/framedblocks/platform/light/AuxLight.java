@@ -9,7 +9,6 @@ import it.unimi.dsi.fastutil.longs.LongList;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.SectionPos;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.util.Mth;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
@@ -104,7 +103,7 @@ public final class AuxLight
             return false;
         }
 
-        int light = Mth.clamp(value, 0, 15);
+        int light = Math.clamp(value, 0, 15);
         AuxLightMap lights = holder.framedblocks$getAuxLight();
         if (lights == null)
         {
@@ -201,7 +200,7 @@ public final class AuxLight
                 continue;
             }
 
-            int light = Mth.clamp(framedBe.getAuxLightEmission(), 0, 15);
+            int light = Math.clamp(framedBe.getAuxLightEmission(), 0, 15);
             if (light > 0)
             {
                 if (newLights == null)

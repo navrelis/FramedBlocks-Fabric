@@ -164,7 +164,7 @@ public final class FramedBlocks implements ModInitializer
 
     private static void extendPoiTypes()
     {
-        Holder<PoiType> holder = BuiltInRegistries.POINT_OF_INTEREST_TYPE.getOrThrow(PoiTypes.LIGHTNING_ROD);
+        Holder<PoiType> holder = PoiTypes.LIGHTNING_ROD;
         Set<BlockState> addedStates = ImmutableSet.copyOf(
                 FBContent.BLOCK_FRAMED_LIGHTNING_ROD.value().getStateDefinition().getPossibleStates()
         );

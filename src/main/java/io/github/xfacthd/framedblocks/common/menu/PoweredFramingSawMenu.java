@@ -80,7 +80,13 @@ public class PoweredFramingSawMenu extends AbstractContainerMenu implements IFra
             }
             else
             {
-                addSlot(new ResourceHandlerSlot(itemHandler, indexModifier, i, x, 46));
+                Slot.Section section = switch (i)
+                {
+                    case FramingSawMenu.SLOT_INPUT -> Slot.Section.INPUT;
+                    case FramingSawMenu.SLOT_RESULT -> Slot.Section.RESULT;
+                    default -> throw new IllegalArgumentException("Invalid slot index: " + i);
+                };
+                addSlot(new ResourceHandlerSlot(itemHandler, indexModifier, i, x, 46, section));
             }
         }
         FramedUtils.addPlayerInvSlots(this::addSlot, inv, 8, 100);
@@ -274,7 +280,7 @@ public class PoweredFramingSawMenu extends AbstractContainerMenu implements IFra
 
         public AdditiveSlot(ResourceHandler<ItemResource> handler, IndexModifier<ItemResource> indexModifier, int idx, int x, int y)
         {
-            super(handler, indexModifier, idx, x, y);
+            super(handler, indexModifier, idx, x, y, Section.SECOND_INPUT);
         }
 
         @Override

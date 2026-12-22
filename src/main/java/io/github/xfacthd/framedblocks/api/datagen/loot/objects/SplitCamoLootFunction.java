@@ -13,6 +13,7 @@ import io.github.xfacthd.framedblocks.platform.registry.DeferredHolder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.ValidationContext;
 import net.minecraft.world.level.storage.loot.functions.LootItemConditionalFunction;
 import net.minecraft.world.level.storage.loot.functions.LootItemFunction;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
@@ -34,6 +35,9 @@ public final class SplitCamoLootFunction extends LootItemConditionalFunction
     }
 
     @Override
+    protected void validateCustom(ValidationContext context) { }
+
+    @Override
     protected ItemStack run(ItemStack stack, LootContext ctx)
     {
         CamoList camoList = stack.remove(Utils.DC_TYPE_CAMO_LIST.value());
@@ -47,6 +51,9 @@ public final class SplitCamoLootFunction extends LootItemConditionalFunction
         }
         return stack;
     }
+
+    @Override
+    protected void validateCustom(ValidationContext context) { }
 
     @Override
     public MapCodec<SplitCamoLootFunction> codec()
@@ -69,6 +76,9 @@ public final class SplitCamoLootFunction extends LootItemConditionalFunction
         }
 
         @Override
+    protected void validateCustom(ValidationContext context) { }
+
+    @Override
         protected Builder getThis()
         {
             return this;

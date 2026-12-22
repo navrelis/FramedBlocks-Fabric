@@ -12,7 +12,6 @@ import net.minecraft.client.gui.screens.inventory.tooltip.TooltipRenderUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.tags.FluidTags;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -161,7 +160,7 @@ final class BlockInteractOverlayWrapper
 
             int rightHeight = HudStatusBarHeightRegistry.getHeight(VanillaHudElements.AIR_BAR);
             int maxAir = player.getMaxAirSupply();
-            if (player.isEyeInFluid(FluidTags.WATER) || Mth.clamp(player.getAirSupply(), 0, maxAir) < maxAir)
+            if (player.isEyeInFluid(FluidTags.WATER) || Math.clamp(player.getAirSupply(), 0, maxAir) < maxAir)
             {
                 rightHeight += STATUS_BAR_HEIGHT;
             }

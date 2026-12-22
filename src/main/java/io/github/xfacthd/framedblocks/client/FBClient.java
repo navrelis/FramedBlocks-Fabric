@@ -74,7 +74,6 @@ import io.github.xfacthd.framedblocks.client.render.special.CollapsibleBlockIndi
 import io.github.xfacthd.framedblocks.client.render.special.GhostBlockRenderer;
 import io.github.xfacthd.framedblocks.client.render.util.AnimationSplitterSource;
 import io.github.xfacthd.framedblocks.client.render.util.AreaMaskSource;
-import io.github.xfacthd.framedblocks.client.render.util.FramedRenderPipelines;
 import io.github.xfacthd.framedblocks.client.screen.FramedStorageScreen;
 import io.github.xfacthd.framedblocks.client.screen.FramingSawScreen;
 import io.github.xfacthd.framedblocks.client.screen.PoweredFramingSawScreen;
@@ -165,7 +164,6 @@ public final class FBClient implements ClientModInitializer
         BlockInteractOverlayLayer.register();
         ResourceLoader.get(PackType.CLIENT_RESOURCES).registerReloadListener(RuntimeMaterialBaker.LISTENER_ID, (PreparableReloadListener) RuntimeMaterialBaker::reload);
         BuiltInBlockModelsCallback.EVENT.register(ModelWrappingManager::onRegisterBlockModels);
-        FramedRenderPipelines.register();
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> ClientTaskQueue.onClientTick());
         ClientTickEvents.START_CLIENT_TICK.register(client -> KeyMappings.onClientTick());

@@ -15,7 +15,6 @@ import io.github.xfacthd.framedblocks.common.data.PropertyHolder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -33,7 +32,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.Rotation;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -42,17 +41,15 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.BlockHitResult;
 import org.jspecify.annotations.Nullable;
+import java.util.Optional;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.core.registries.Registries;
+import io.github.xfacthd.framedblocks.api.util.Utils;
 
 public class FramedItemFrameBlock extends FramedBlock
 {
-    @SuppressWarnings("deprecation")
-    private static final SoundType NORMAL_SOUND = new SoundType(
-            1F, 1F, SoundEvents.ITEM_FRAME_BREAK, SoundEvents.EMPTY, SoundEvents.ITEM_FRAME_PLACE, SoundEvents.SCAFFOLDING_HIT, SoundEvents.EMPTY
-    );
-    @SuppressWarnings("deprecation")
-    private static final SoundType GLOWING_SOUND = new SoundType(
-            1F, 1F, SoundEvents.GLOW_ITEM_FRAME_BREAK, SoundEvents.EMPTY, SoundEvents.GLOW_ITEM_FRAME_PLACE, SoundEvents.SCAFFOLDING_HIT, SoundEvents.EMPTY
-    );
+    public static final ResourceKey<BlockSoundSet> NORMAL_SOUND = ResourceKey.create(Registries.BLOCK_SOUND_SET, Utils.id("framed_item_frame"));
+    public static final ResourceKey<BlockSoundSet> GLOWING_SOUND = ResourceKey.create(Registries.BLOCK_SOUND_SET, Utils.id("framed_glow_item_frame"));
 
     public FramedItemFrameBlock(BlockType type, Properties props)
     {
@@ -150,10 +147,10 @@ public class FramedItemFrameBlock extends FramedBlock
     }
 
     @Override
-    public SoundType getSoundType(BlockState state, LevelReader level, BlockPos pos, @Nullable Entity entity)
+    public Optional<ResourceKey<BlockSoundSet>> getSounds(BlockState state, LevelReader level, BlockPos pos, @Nullable Entity entity)
     {
         //No camo sounds here
-        return state.getSoundType();
+        return state.getSounds();
     }
 
     @Override

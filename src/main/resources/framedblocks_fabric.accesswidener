@@ -4,12 +4,6 @@ accessWidener	v2	official
 # (AW "accessible" makes a formerly private method final, "extendable" makes it overridable again), "protected" methods that are overridden only get "extendable".
 # Nothing was dropped. NbtUtils#setValueHelper and ServerGamePacketListenerImpl#filterTextPacket are not referenced by any upstream source anymore, kept to stay close to upstream.
 
-# --- Item model type registries (private static final ExtraCodecs.LateBoundIdMapper), written to at client init, there is no Fabric API for them
-accessible	field	net/minecraft/client/renderer/item/ItemModels	ID_MAPPER	Lnet/minecraft/util/ExtraCodecs$LateBoundIdMapper;
-accessible	field	net/minecraft/client/renderer/item/properties/conditional/ConditionalItemModelProperties	ID_MAPPER	Lnet/minecraft/util/ExtraCodecs$LateBoundIdMapper;
-accessible	field	net/minecraft/client/renderer/special/SpecialModelRenderers	ID_MAPPER	Lnet/minecraft/util/ExtraCodecs$LateBoundIdMapper;
-accessible	field	net/minecraft/client/color/item/ItemTintSources	ID_MAPPER	Lnet/minecraft/util/ExtraCodecs$LateBoundIdMapper;
-accessible	field	net/minecraft/client/renderer/item/properties/select/SelectItemModelProperties	ID_MAPPER	Lnet/minecraft/util/ExtraCodecs$LateBoundIdMapper;
 
 # --- Converted from accesstransformer.cfg
 accessible	class	net/minecraft/client/resources/model/ModelBakery$ModelBakerImpl
@@ -37,7 +31,6 @@ accessible	method	net/minecraft/world/level/block/WallBlock	connectsTo	(Lnet/min
 extendable	method	net/minecraft/world/level/block/WallBlock	connectsTo	(Lnet/minecraft/world/level/block/state/BlockState;ZLnet/minecraft/core/Direction;)Z
 accessible	method	net/minecraft/world/level/block/IronBarsBlock	attachsTo	(Lnet/minecraft/world/level/block/state/BlockState;Z)Z
 extendable	method	net/minecraft/world/level/block/IronBarsBlock	attachsTo	(Lnet/minecraft/world/level/block/state/BlockState;Z)Z
-accessible	method	net/minecraft/world/level/block/Block	copyProperty	(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/properties/Property;)Lnet/minecraft/world/level/block/state/BlockState;
 accessible	method	net/minecraft/world/level/block/StairBlock	getStairsShape	(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/properties/StairsShape;
 accessible	method	net/minecraft/client/renderer/blockentity/AbstractSignRenderer	isOutlineVisible	(Lnet/minecraft/core/BlockPos;)Z
 accessible	field	net/minecraft/world/item/crafting/ShapedRecipe	result	Lnet/minecraft/world/item/ItemStackTemplate;
@@ -47,12 +40,13 @@ accessible	field	net/minecraft/data/recipes/ShapelessRecipeBuilder	group	Ljava/l
 accessible	method	net/minecraft/world/level/storage/TagValueOutput	<init>	(Lnet/minecraft/util/ProblemReporter;Lcom/mojang/serialization/DynamicOps;Lnet/minecraft/nbt/CompoundTag;)V
 accessible	field	net/minecraft/world/level/block/entity/HangingSignBlockEntity	MAX_TEXT_LINE_WIDTH	I
 accessible	field	net/minecraft/world/level/block/entity/HangingSignBlockEntity	TEXT_LINE_HEIGHT	I
-accessible	field	net/minecraft/client/gui/screens/inventory/SignEditScreen	TEXT_SCALE	Lorg/joml/Vector3fc;
-accessible	field	net/minecraft/client/gui/screens/inventory/HangingSignEditScreen	TEXT_SCALE	Lorg/joml/Vector3fc;
+accessible	field	net/minecraft/client/gui/screens/inventory/SignEditScreen	TEXT_Y_OFFSET	I
+accessible	field	net/minecraft/client/gui/screens/inventory/SignEditScreen	TEXT_SPACING	I
+accessible	field	net/minecraft/client/gui/screens/inventory/HangingSignEditScreen	TEXT_Y_OFFSET	I
+accessible	field	net/minecraft/client/gui/screens/inventory/HangingSignEditScreen	TEXT_SPACING	I
 
 # --- Access that NeoForge's own access transformers provide and the upstream sources rely on (found by the first compile; append further entries here)
 accessible	class	net/minecraft/world/level/block/entity/BlockEntityType$BlockEntitySupplier
-accessible	method	net/minecraft/world/level/block/state/properties/BlockSetType	register	(Lnet/minecraft/world/level/block/state/properties/BlockSetType;)Lnet/minecraft/world/level/block/state/properties/BlockSetType;
 accessible	field	net/minecraft/world/level/block/FlowerPotBlock	POTTED_BY_CONTENT	Ljava/util/Map;
 accessible	field	net/minecraft/world/entity/ai/village/poi/PoiType	matchingStates	Ljava/util/Set;
 mutable	field	net/minecraft/world/entity/ai/village/poi/PoiType	matchingStates	Ljava/util/Set;
