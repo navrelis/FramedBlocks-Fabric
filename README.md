@@ -6,7 +6,7 @@
 
 > **Unofficial port. Not affiliated with or endorsed by XFactHD. Do not report issues with this port to the original FramedBlocks project.** Report them in [this repository](https://github.com/navrelis/FramedBlocks-Fabric/issues).
 
-FramedBlocks Fabric is a port of [FramedBlocks](https://github.com/XFactHD/FramedBlocks) by XFactHD (upstream branch `1.21.11`, version 11.0.0 work in progress, commit `8c38a156c`, NeoForge) to the Fabric mod loader for Minecraft 26.3. FramedBlocks adds "framed" versions of many block shapes. A framed block starts out as an empty wooden frame and can be given the appearance of almost any other block, which makes it useful for building with shapes that vanilla Minecraft does not offer in every material.
+FramedBlocks Fabric is a port of [FramedBlocks](https://github.com/XFactHD/FramedBlocks) by XFactHD (upstream branch `1.21.11`, version 11.0.0 work in progress, commit `8c38a156c`, NeoForge) to the Fabric mod loader for Minecraft 26.4. FramedBlocks adds "framed" versions of many block shapes. A framed block starts out as an empty wooden frame and can be given the appearance of almost any other block, which makes it useful for building with shapes that vanilla Minecraft does not offer in every material.
 
 ## Features
 
@@ -22,7 +22,7 @@ The following is taken from the registered content of this port.
 
 ## Requirements
 
-- Minecraft 26.3
+- Minecraft 26.4
 - Java 25
 - [Fabric Loader](https://fabricmc.net/use/) 0.19.5 or newer
 - [Fabric API](https://modrinth.com/mod/fabric-api)
@@ -33,7 +33,7 @@ The mod has to be installed on both the client and the server.
 
 ## Installation
 
-1. Install Fabric Loader for Minecraft 26.3 and Fabric API.
+1. Install Fabric Loader for Minecraft 26.4 and Fabric API.
 2. Download the mod jar and place it in the `mods` folder of the client and, for multiplayer, of the server.
 3. Start the game.
 
@@ -43,7 +43,7 @@ Integrations with the following mods are optional and only active if the respect
 
 JEI, Jade, Diagonal Blocks, Searchables, AtlasViewer, Team Reborn Energy.
 
-All integrations compile against the respective mod's API for Minecraft 26.3 on Fabric. They have not been tested in game yet. Please report problems on the issue tracker.
+All integrations compile against the respective mod's API for Minecraft 26.4 on Fabric. They have not been tested in game yet. Please report problems on the issue tracker.
 
 Not included: Create, Applied Energistics 2, Building Gadgets and Amendments (no Fabric build for this version) as well as EMI, REI, Athena and Additional Placements (integrations of the 1.21.1 port that are not part of this version).
 
