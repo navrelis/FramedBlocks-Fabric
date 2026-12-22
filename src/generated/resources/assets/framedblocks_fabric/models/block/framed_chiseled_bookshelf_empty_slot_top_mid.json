@@ -1,6 +1,7 @@
 {
   "parent": "framedblocks_fabric:block/template_framed_chiseled_bookshelf_slot_top_mid",
   "textures": {
-    "texture": "minecraft:block/chiseled_bookshelf_empty"
+    "texture": "minecraft:block/chiseled_bookshelf_empty",
+    "particle": "minecraft:block/chiseled_bookshelf_empty"
   }
 }

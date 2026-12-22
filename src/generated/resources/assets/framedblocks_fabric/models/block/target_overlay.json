@@ -50,7 +50,8 @@
     ],
     "render_type": "minecraft:cutout",
     "textures": {
-      "overlay": "framedblocks_fabric:block/target_overlay"
+      "overlay": "framedblocks_fabric:block/target_overlay",
+      "particle": "framedblocks_fabric:block/target_overlay"
     }
   }
 }

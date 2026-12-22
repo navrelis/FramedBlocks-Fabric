@@ -2,7 +2,7 @@
   "parent": "minecraft:block/block",
   "textures": {
     "all": "minecraft:block/water_still",
-    "particle": "#end"
+    "particle": "#all"
   },
   "elements": [
     {

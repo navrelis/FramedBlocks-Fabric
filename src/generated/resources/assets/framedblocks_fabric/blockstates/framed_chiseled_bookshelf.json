@@ -2,7 +2,7 @@
   "multipart": [
     {
       "apply": {
-        "model": "minecraft:block/block"
+        "model": "framedblocks_fabric:block/framed_chiseled_bookshelf_base"
       }
     },
     {
