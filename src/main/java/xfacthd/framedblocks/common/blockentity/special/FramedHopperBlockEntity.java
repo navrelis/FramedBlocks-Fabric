@@ -258,7 +258,7 @@ public class FramedHopperBlockEntity extends FramedBlockEntity implements Hopper
     @Override
     public boolean stillValid(Player player)
     {
-        return Container.stillValidBlockEntity(this, player);
+        return level != null && level.getBlockEntity(worldPosition) == this && player.distanceToSqr(worldPosition.getX() + 0.5D, worldPosition.getY() + 0.5D, worldPosition.getZ() + 0.5D) <= 64D;
     }
 
     @Override
@@ -346,12 +346,6 @@ public class FramedHopperBlockEntity extends FramedBlockEntity implements Hopper
         public Iterator<StorageView<ItemVariant>> iterator()
         {
             return inner.iterator();
-        }
-
-        @Override
-        public Iterator<StorageView<ItemVariant>> nonEmptyIterator()
-        {
-            return inner.nonEmptyIterator();
         }
 
         @Override

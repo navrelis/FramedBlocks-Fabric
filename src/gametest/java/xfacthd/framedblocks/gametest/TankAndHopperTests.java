@@ -49,7 +49,7 @@ public class TankAndHopperTests implements FabricGameTest
         CountingTank tank = new CountingTank(helper.absolutePos(new BlockPos(1, 1, 1)));
         Storage<FluidVariant> storage = tank.getFluidStorage();
 
-        long simulated = StorageUtil.simulateInsert(storage, WATER, FluidConstants.BUCKET, null);
+        long simulated = simulateInsert(storage, WATER, FluidConstants.BUCKET, null);
         check(helper, simulated, FluidConstants.BUCKET, "simulated insert amount");
         check(helper, tank.notifications, 0, "notifications after simulation");
         check(helper, tank.amount(), 0, "amount after simulation");
@@ -227,7 +227,7 @@ public class TankAndHopperTests implements FabricGameTest
                 check(helper, storage.insert(STONE, 1, nested), 1L, "inserted amount");
                 nested.abort();
             }
-            check(helper, StorageUtil.simulateInsert(storage, STONE, 1, outer), 1L, "simulated insert amount");
+            check(helper, simulateInsert(storage, STONE, 1, outer), 1L, "simulated insert amount");
             outer.commit();
         }
         check(helper, cooldown(hopper), initialCooldown, "cooldown after rolled back inserts");
@@ -322,6 +322,14 @@ public class TankAndHopperTests implements FabricGameTest
         private TankFluidHandler getFluidHandlerModifiable()
         {
             return (TankFluidHandler) getFluidHandler();
+        }
+    }
+
+    private static <T extends net.fabricmc.fabric.api.transfer.v1.storage.TransferVariant<?>> long simulateInsert(net.fabricmc.fabric.api.transfer.v1.storage.Storage<T> storage, T variant, long amount, Transaction outer)
+    {
+        try (Transaction tx = outer != null ? outer.openNested() : Transaction.openOuter())
+        {
+            return storage.insert(variant, amount, tx);
         }
     }
 }

@@ -10,7 +10,7 @@ import net.minecraft.client.renderer.*;
 import net.minecraft.client.renderer.entity.ItemRenderer;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.BakedModel;
-import net.minecraft.world.item.ItemDisplayContext;
+import net.minecraft.client.renderer.block.model.ItemTransforms;
 import net.minecraft.world.item.ItemStack;
 import xfacthd.framedblocks.client.model.FramedTankItemModel;
 import xfacthd.framedblocks.client.render.block.FramedTankRenderer;
@@ -23,7 +23,7 @@ import xfacthd.framedblocks.platform.transfer.FluidUnits;
 public final class TankItemRenderer implements BuiltinItemRendererRegistry.DynamicItemRenderer
 {
     @Override
-    public void render(ItemStack stack, ItemDisplayContext ctx, PoseStack poseStack, MultiBufferSource buffer, int light, int overlay)
+    public void render(ItemStack stack, ItemTransforms.TransformType ctx, PoseStack poseStack, MultiBufferSource buffer, int light, int overlay)
     {
         Minecraft mc = Minecraft.getInstance();
         ItemRenderer renderer = mc.getItemRenderer();
@@ -44,7 +44,7 @@ public final class TankItemRenderer implements BuiltinItemRendererRegistry.Dynam
             validModel = false;
         }
 
-        boolean leftHand = ctx == ItemDisplayContext.FIRST_PERSON_LEFT_HAND || ctx == ItemDisplayContext.THIRD_PERSON_LEFT_HAND;
+        boolean leftHand = ctx == ItemTransforms.TransformType.FIRST_PERSON_LEFT_HAND || ctx == ItemTransforms.TransformType.THIRD_PERSON_LEFT_HAND;
         model = ModelBridge.applyTransform(model, ctx, poseStack, leftHand);
         poseStack.translate(-.5, -.5, -.5); // Replicate ItemRenderer's translation
 

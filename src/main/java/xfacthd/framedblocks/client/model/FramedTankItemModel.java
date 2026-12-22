@@ -4,7 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.block.model.ItemTransforms;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.client.resources.model.ModelResourceLocation;
-import net.minecraft.world.item.ItemDisplayContext;
+import net.minecraft.client.renderer.block.model.ItemTransforms;
 import xfacthd.framedblocks.platform.model.BakedModelWrapper;
 import xfacthd.framedblocks.common.FBContent;
 
@@ -16,13 +16,13 @@ public final class FramedTankItemModel extends BakedModelWrapper<BakedModel>
     }
 
     @Override
-    public BakedModel applyTransform(ItemDisplayContext ctx, PoseStack poseStack, boolean leftHand)
+    public BakedModel applyTransform(ItemTransforms.TransformType ctx, PoseStack poseStack, boolean leftHand)
     {
         return this;
     }
 
     @Override
-    public void applyAdditionalTransform(ItemDisplayContext ctx, PoseStack poseStack, boolean leftHand) { }
+    public void applyAdditionalTransform(ItemTransforms.TransformType ctx, PoseStack poseStack, boolean leftHand) { }
 
     /**
      * The item renderer must not apply any transforms, the transforms of the base model are applied
