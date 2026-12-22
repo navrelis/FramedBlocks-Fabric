@@ -68,25 +68,25 @@ public class FunctionalBlockTests implements FabricGameTest
         FramedBarrelBlockEntity barrel = (FramedBarrelBlockEntity) helper.getBlockEntity(POS);
 
         BlockState state = helper.getBlockState(POS);
-        helper.assertTrue(state.hasAnalogOutputSignal(), "Barrel has no analog output");
-        helper.assertTrue(barrel.getItemHandler().getSlots() == 27, "Barrel does not have 27 slots");
-        helper.assertTrue(
+        xfacthd.framedblocks.gametest.util.TestUtils.assertTrue(helper, state.hasAnalogOutputSignal(), "Barrel has no analog output");
+        xfacthd.framedblocks.gametest.util.TestUtils.assertTrue(helper, barrel.getItemHandler().getSlots() == 27, "Barrel does not have 27 slots");
+        xfacthd.framedblocks.gametest.util.TestUtils.assertTrue(helper, 
                 state.getAnalogOutputSignal(helper.getLevel(), helper.absolutePos(POS)) == 0,
                 "Empty barrel has analog output"
         );
 
         Storage<ItemVariant> storage = ItemStorage.SIDED.find(helper.getLevel(), helper.absolutePos(POS), Direction.UP);
-        helper.assertTrue(storage != null, "Barrel does not expose an item storage");
+        xfacthd.framedblocks.gametest.util.TestUtils.assertTrue(helper, storage != null, "Barrel does not expose an item storage");
         try (Transaction tx = Transaction.openOuter())
         {
-            helper.assertTrue(storage.insert(ItemVariant.of(Items.STONE), 64, tx) == 64, "Could not insert into barrel");
+            xfacthd.framedblocks.gametest.util.TestUtils.assertTrue(helper, storage.insert(ItemVariant.of(Items.STONE), 64, tx) == 64, "Could not insert into barrel");
             tx.commit();
         }
-        helper.assertTrue(
+        xfacthd.framedblocks.gametest.util.TestUtils.assertTrue(helper, 
                 barrel.getItemHandler().getStackInSlot(0).is(Items.STONE),
                 "Inserted item did not end up in the barrel"
         );
-        helper.assertTrue(
+        xfacthd.framedblocks.gametest.util.TestUtils.assertTrue(helper, 
                 state.getAnalogOutputSignal(helper.getLevel(), helper.absolutePos(POS)) == 1,
                 "Barrel with one stack has wrong analog output"
         );
@@ -105,18 +105,18 @@ public class FunctionalBlockTests implements FabricGameTest
         AbstractContainerMenu menu = state
                 .getMenuProvider(helper.getLevel(), absPos)
                 .createMenu(1, player.getInventory(), player);
-        helper.assertTrue(menu instanceof FramedCraftingMenu, "Menu is not a FramedCraftingMenu");
-        helper.assertTrue(menu.getType() == MenuType.CRAFTING, "Menu does not use the vanilla menu type");
-        helper.assertTrue(menu.stillValid(player), "Menu is not valid next to the framed crafting table");
+        xfacthd.framedblocks.gametest.util.TestUtils.assertTrue(helper, menu instanceof FramedCraftingMenu, "Menu is not a FramedCraftingMenu");
+        xfacthd.framedblocks.gametest.util.TestUtils.assertTrue(helper, menu.getType() == MenuType.CRAFTING, "Menu does not use the vanilla menu type");
+        xfacthd.framedblocks.gametest.util.TestUtils.assertTrue(helper, menu.stillValid(player), "Menu is not valid next to the framed crafting table");
 
         helper.setBlock(POS, Blocks.CRAFTING_TABLE);
-        helper.assertTrue(!menu.stillValid(player), "Menu is valid next to a vanilla crafting table");
+        xfacthd.framedblocks.gametest.util.TestUtils.assertTrue(helper, !menu.stillValid(player), "Menu is valid next to a vanilla crafting table");
 
         helper.setBlock(POS, Blocks.AIR);
-        helper.assertTrue(!menu.stillValid(player), "Menu is valid without the framed crafting table");
+        xfacthd.framedblocks.gametest.util.TestUtils.assertTrue(helper, !menu.stillValid(player), "Menu is valid without the framed crafting table");
 
         AbstractContainerMenu direct = new FramedCraftingMenu(2, player.getInventory(), ContainerLevelAccess.create(helper.getLevel(), absPos));
-        helper.assertTrue(!direct.stillValid(player), "Menu is valid without the framed crafting table");
+        xfacthd.framedblocks.gametest.util.TestUtils.assertTrue(helper, !direct.stillValid(player), "Menu is valid without the framed crafting table");
         helper.succeed();
     }
 
@@ -126,11 +126,11 @@ public class FunctionalBlockTests implements FabricGameTest
         BlockPos powerPos = POS.east();
         helper.setBlock(POS, FBContent.BLOCK_FRAMED_REDSTONE_LAMP.get().defaultBlockState());
         helper.assertBlockProperty(POS, BlockStateProperties.LIT, false);
-        helper.assertTrue(getLight(helper) == 0, "Unlit lamp emits light");
+        xfacthd.framedblocks.gametest.util.TestUtils.assertTrue(helper, getLight(helper) == 0, "Unlit lamp emits light");
 
         helper.setBlock(powerPos, Blocks.REDSTONE_BLOCK);
         helper.assertBlockProperty(POS, BlockStateProperties.LIT, true);
-        helper.assertTrue(getLight(helper) == 15, "Lit lamp does not emit light");
+        xfacthd.framedblocks.gametest.util.TestUtils.assertTrue(helper, getLight(helper) == 15, "Lit lamp does not emit light");
 
         helper.setBlock(powerPos, Blocks.AIR);
         // Vanilla delays turning off by four ticks
@@ -139,7 +139,7 @@ public class FunctionalBlockTests implements FabricGameTest
         helper.runAfterDelay(7, () ->
         {
             helper.assertBlockProperty(POS, BlockStateProperties.LIT, false);
-            helper.assertTrue(getLight(helper) == 0, "Lamp still emits light after turning off");
+            xfacthd.framedblocks.gametest.util.TestUtils.assertTrue(helper, getLight(helper) == 0, "Lamp still emits light after turning off");
             helper.succeed();
         });
     }

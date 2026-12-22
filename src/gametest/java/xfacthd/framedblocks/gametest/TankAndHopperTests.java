@@ -14,7 +14,6 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtUtils;
-import net.minecraft.core.registries.Registries;
 import xfacthd.framedblocks.common.data.PropertyHolder;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
@@ -124,17 +123,17 @@ public class TankAndHopperTests implements FabricGameTest
         Player player = helper.makeMockPlayer();
 
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BUCKET));
-        helper.assertTrue(!(FluidStorageUtil.interactWithFluidStorage(storage, player, InteractionHand.MAIN_HAND)), "Empty bucket on empty tank moved fluid");
+        xfacthd.framedblocks.gametest.util.TestUtils.assertTrue(helper, !(FluidStorageUtil.interactWithFluidStorage(storage, player, InteractionHand.MAIN_HAND)), "Empty bucket on empty tank moved fluid");
         check(helper, tank.notifications, 0, "notifications after failed bucket fill");
 
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.WATER_BUCKET));
-        helper.assertTrue(FluidStorageUtil.interactWithFluidStorage(storage, player, InteractionHand.MAIN_HAND), "Water bucket was not emptied into tank");
+        xfacthd.framedblocks.gametest.util.TestUtils.assertTrue(helper, FluidStorageUtil.interactWithFluidStorage(storage, player, InteractionHand.MAIN_HAND), "Water bucket was not emptied into tank");
         check(helper, tank.notifications, 1, "notifications after emptying bucket");
         check(helper, tank.amount(), 1000, "amount after emptying bucket");
         check(helper, player.getItemInHand(InteractionHand.MAIN_HAND).getItem(), Items.BUCKET, "hand item after emptying bucket");
 
         tank.notifications = 0;
-        helper.assertTrue(FluidStorageUtil.interactWithFluidStorage(storage, player, InteractionHand.MAIN_HAND), "Empty bucket was not filled from tank");
+        xfacthd.framedblocks.gametest.util.TestUtils.assertTrue(helper, FluidStorageUtil.interactWithFluidStorage(storage, player, InteractionHand.MAIN_HAND), "Empty bucket was not filled from tank");
         check(helper, tank.notifications, 1, "notifications after filling bucket");
         check(helper, tank.amount(), 0, "amount after filling bucket");
         check(helper, player.getItemInHand(InteractionHand.MAIN_HAND).getItem(), Items.WATER_BUCKET, "hand item after filling bucket");
@@ -142,7 +141,7 @@ public class TankAndHopperTests implements FabricGameTest
         tank.getFluidHandlerModifiable().setFluid(new FluidStack(Fluids.WATER, TankFluidHandler.CAPACITY));
         tank.notifications = 0;
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.LAVA_BUCKET));
-        helper.assertTrue(!(FluidStorageUtil.interactWithFluidStorage(storage, player, InteractionHand.MAIN_HAND)), "Lava bucket was emptied into full water tank");
+        xfacthd.framedblocks.gametest.util.TestUtils.assertTrue(helper, !(FluidStorageUtil.interactWithFluidStorage(storage, player, InteractionHand.MAIN_HAND)), "Lava bucket was emptied into full water tank");
         check(helper, tank.notifications, 0, "notifications after failed bucket emptying");
         check(helper, tank.amount(), TankFluidHandler.CAPACITY, "amount after failed bucket emptying");
 
@@ -192,7 +191,7 @@ public class TankAndHopperTests implements FabricGameTest
         List<ItemStack> drops = net.minecraft.world.level.block.Block.getDrops(state, level, abs, tank);
         check(helper, drops.size(), 1, "number of drops");
         ItemStack drop = drops.get(0);
-        helper.assertTrue(drop.getItem() == FBContent.BLOCK_FRAMED_TANK.get().asItem(), "Drop is not a framed tank");
+        xfacthd.framedblocks.gametest.util.TestUtils.assertTrue(helper, drop.getItem() == FBContent.BLOCK_FRAMED_TANK.get().asItem(), "Drop is not a framed tank");
 
         helper.setBlock(pos, Blocks.AIR);
         helper.setBlock(other, FBContent.BLOCK_FRAMED_TANK.get());
@@ -218,7 +217,7 @@ public class TankAndHopperTests implements FabricGameTest
         FramedHopperBlockEntity hopper = (FramedHopperBlockEntity) helper.getBlockEntity(pos);
         Storage<ItemVariant> storage = hopper.getItemStorage();
         int initialCooldown = cooldown(hopper);
-        helper.assertTrue(initialCooldown <= 0, "Hopper starts on cooldown");
+        xfacthd.framedblocks.gametest.util.TestUtils.assertTrue(helper, initialCooldown <= 0, "Hopper starts on cooldown");
 
         try (Transaction outer = Transaction.openOuter())
         {
@@ -231,7 +230,7 @@ public class TankAndHopperTests implements FabricGameTest
             outer.commit();
         }
         check(helper, cooldown(hopper), initialCooldown, "cooldown after rolled back inserts");
-        helper.assertTrue(hopper.isEmpty(), "Hopper is not empty after rolled back inserts");
+        xfacthd.framedblocks.gametest.util.TestUtils.assertTrue(helper, hopper.isEmpty(), "Hopper is not empty after rolled back inserts");
 
         try (Transaction outer = Transaction.openOuter())
         {
@@ -277,7 +276,7 @@ public class TankAndHopperTests implements FabricGameTest
             CompoundTag tag = new CompoundTag();
             tag.putString("Name", FBContent.BLOCK_FRAMED_VERTICAL_STAIRS.getId().toString());
             tag.put("Properties", props);
-            BlockState state = NbtUtils.readBlockState(helper.getLevel().holderLookup(Registries.BLOCK), tag);
+            BlockState state = NbtUtils.readBlockState(tag);
             check(helper, state.getValue(PropertyHolder.STAIRS_TYPE).getSerializedName(), pair[1], "type read from " + pair[0]);
         }
         helper.succeed();

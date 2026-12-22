@@ -141,7 +141,7 @@ public class PredicateMapTests implements FabricGameTest
         {
             assertCulls(helper, culledPairs, type, type);
         }
-        helper.assertTrue(culled > 0, "No culling at all between the curved blocks");
+        xfacthd.framedblocks.gametest.util.TestUtils.assertTrue(helper, culled > 0, "No culling at all between the curved blocks");
         helper.succeed();
     }
 
@@ -169,7 +169,7 @@ public class PredicateMapTests implements FabricGameTest
             GameTestHelper helper, Map<BlockType, Set<BlockType>> culledPairs, BlockType type, BlockType adjType
     )
     {
-        helper.assertTrue(
+        xfacthd.framedblocks.gametest.util.TestUtils.assertTrue(helper, 
                 culledPairs.getOrDefault(type, Set.of()).contains(adjType),
                 "Type " + type + " never culls against " + adjType
         );
