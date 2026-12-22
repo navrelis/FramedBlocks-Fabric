@@ -5,8 +5,7 @@
     "mixins": [],
     "client": [
         "MixinClientLevelBlockEffects",
-        "MixinLevelEventHandlerBreakSound",
-        "MixinMultiPlayerGameModeHitSound"
+        "MixinLevelEventHandlerBreakSound"
     ],
     "injectors": {
         "defaultRequire": 1
