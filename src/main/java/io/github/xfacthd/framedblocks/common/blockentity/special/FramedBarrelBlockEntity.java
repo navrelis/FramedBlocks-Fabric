@@ -59,7 +59,7 @@ public class FramedBarrelBlockEntity extends FramedStorageBlockEntity
         AbstractContainerMenu menu = super.createMenu(windowId, inv, player);
         if (!isRemoved() && !player.isSpectator())
         {
-            openersCounter.incrementOpeners(player, level(), worldPosition, getBlockState(), player.blockInteractionRange());
+            openersCounter.incrementOpeners(player, level(), worldPosition, getBlockState());
         }
         return menu;
     }

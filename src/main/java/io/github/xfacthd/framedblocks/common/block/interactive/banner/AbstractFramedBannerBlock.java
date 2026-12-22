@@ -19,7 +19,7 @@ abstract class AbstractFramedBannerBlock extends FramedBlock
     {
         super(blockType, props, p -> p
                 .forceSolidOn()
-                .noCollision()
+                .noCollission()
                 .strength(1F)
         );
     }

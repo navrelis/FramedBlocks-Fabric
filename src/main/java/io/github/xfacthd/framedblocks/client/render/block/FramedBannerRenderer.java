@@ -8,7 +8,6 @@ import io.github.xfacthd.framedblocks.api.render.RenderUtils;
 import io.github.xfacthd.framedblocks.api.util.SingleBlockFakeLevel;
 import io.github.xfacthd.framedblocks.api.util.Utils;
 import io.github.xfacthd.framedblocks.client.model.special.FramedBannerFlagModel;
-import io.github.xfacthd.framedblocks.client.render.block.state.FramedBannerRenderState;
 import io.github.xfacthd.framedblocks.common.FBContent;
 import io.github.xfacthd.framedblocks.common.block.interactive.banner.FramedBannerBlock;
 import io.github.xfacthd.framedblocks.common.blockentity.special.FramedBannerBlockEntity;
@@ -16,27 +15,23 @@ import io.github.xfacthd.framedblocks.platform.model.ModelDataHelper;
 import io.github.xfacthd.framedblocks.platform.model.ModelHelper;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.BannerModel;
-import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
-import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
+import net.minecraft.client.model.geom.ModelLayers;
+import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.state.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.resources.model.Material;
-import net.minecraft.client.resources.model.MaterialSet;
 import net.minecraft.client.resources.model.ModelBakery;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
-import net.minecraft.util.Unit;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.RotationSegment;
 import net.minecraft.world.phys.Vec3;
-import org.jspecify.annotations.Nullable;
 
 import java.util.Objects;
 
@@ -45,7 +40,7 @@ import java.util.Objects;
  * vanilla {@code BannerRenderer} does it, and the swaying flag made from the camo. The flag consists of two standalone
  * framed models (top and bottom half) per horizontal direction, which select the face of the camo shown on the front
  */
-public final class FramedBannerRenderer implements BlockEntityRenderer<FramedBannerBlockEntity, FramedBannerRenderState>
+public final class FramedBannerRenderer implements BlockEntityRenderer<FramedBannerBlockEntity>
 {
     public static final StandaloneWrapperKey<FramedBannerFlagModel> TOP_KEY =
             new StandaloneWrapperKey<>(FBContent.BLOCK_FRAMED_WALL_BANNER, Utils.id("framed_banner_flag_top"));
@@ -60,47 +55,28 @@ public final class FramedBannerRenderer implements BlockEntityRenderer<FramedBan
 
     public FramedBannerRenderer(BlockEntityRendererProvider.Context ctx)
     {
-        this.models = Models.bake(ctx.entityModelSet(), ctx.materials());
+        this.models = Models.bake(ctx::bakeLayer);
     }
 
     @Override
-    public FramedBannerRenderState createRenderState()
-    {
-        return new FramedBannerRenderState();
-    }
-
-    @Override
-    public void extractRenderState(
-            FramedBannerBlockEntity blockEntity,
-            FramedBannerRenderState renderState,
+    public void render(
+            FramedBannerBlockEntity be,
             float partialTick,
-            Vec3 cameraPos,
-            ModelFeatureRenderer.@Nullable CrumblingOverlay crumblingOverlay
+            PoseStack poseStack,
+            MultiBufferSource buffer,
+            int light,
+            int overlay,
+            Vec3 cameraPos
     )
     {
-        BlockEntityRenderer.super.extractRenderState(blockEntity, renderState, partialTick, cameraPos, crumblingOverlay);
+        Level level = be.getLevel();
+        if (level == null) return;
 
-        Level level = Objects.requireNonNull(blockEntity.getLevel());
-        BlockPos pos = blockEntity.getBlockPos();
-        renderState.level = SingleBlockFakeLevel.atPos(level, pos, blockEntity.getBlockState(), ModelDataHelper.get(level, pos));
-        renderState.phase = ((float) Math.floorMod(pos.getX() * 7L + pos.getY() * 9L + pos.getZ() * 13L + level.getGameTime(), 100L) + partialTick) / 100F;
-    }
-
-    @Override
-    public void submit(FramedBannerRenderState renderState, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState camera)
-    {
-        submitBanner(
-                models,
-                Objects.requireNonNull(renderState.level),
-                renderState.blockState,
-                renderState.blockPos,
-                renderState.phase,
-                poseStack,
-                collector,
-                renderState.lightCoords,
-                OverlayTexture.NO_OVERLAY,
-                0
-        );
+        BlockPos pos = be.getBlockPos();
+        BlockState state = be.getBlockState();
+        SingleBlockFakeLevel fakeLevel = SingleBlockFakeLevel.atPos(level, pos, state, ModelDataHelper.get(level, pos));
+        float phase = ((float) Math.floorMod(pos.getX() * 7L + pos.getY() * 9L + pos.getZ() * 13L + level.getGameTime(), 100L) + partialTick) / 100F;
+        renderBanner(models, fakeLevel, state, pos, phase, poseStack, buffer, light, OverlayTexture.NO_OVERLAY);
     }
 
     @Override
@@ -112,17 +88,16 @@ public final class FramedBannerRenderer implements BlockEntityRenderer<FramedBan
     /**
      * Render the full banner (pole, bar and camo flag) of the given standing or wall banner state
      */
-    public static void submitBanner(
+    public static void renderBanner(
             Models models,
             SingleBlockFakeLevel level,
             BlockState state,
             BlockPos pos,
             float phase,
             PoseStack poseStack,
-            SubmitNodeCollector collector,
+            MultiBufferSource buffer,
             int light,
-            int overlay,
-            int outlineColor
+            int overlay
     )
     {
         boolean standing = state.getBlock() instanceof FramedBannerBlock;
@@ -137,17 +112,8 @@ public final class FramedBannerRenderer implements BlockEntityRenderer<FramedBan
         poseStack.scale(POLE_SCALE, -POLE_SCALE, -POLE_SCALE);
 
         Material material = ModelBakery.BANNER_BASE;
-        collector.submitModel(
-                standing ? models.standing : models.wall,
-                Unit.INSTANCE,
-                poseStack,
-                material.renderType(RenderType::entitySolid),
-                light,
-                overlay,
-                -1,
-                models.materials.get(material),
-                outlineColor,
-                null
+        (standing ? models.standing : models.wall).renderToBuffer(
+                poseStack, material.buffer(buffer, RenderType::entitySolid), light, overlay
         );
 
         // Flag pivot and sway, see vanilla BannerFlagModel
@@ -157,18 +123,18 @@ public final class FramedBannerRenderer implements BlockEntityRenderer<FramedBan
         poseStack.scale(1F, -1F, -1F);
         poseStack.translate(-10F / 16F, 0F, 1F / 16F);
         poseStack.scale(FLAG_SCALE, FLAG_SCALE, FLAG_SCALE);
-        submitFlag(TOP_KEY, level, pos, modelDir, poseStack, collector, light, overlay);
-        submitFlag(BOTTOM_KEY, level, pos, modelDir, poseStack, collector, light, overlay);
+        renderFlag(TOP_KEY, level, pos, modelDir, poseStack, buffer, light, overlay);
+        renderFlag(BOTTOM_KEY, level, pos, modelDir, poseStack, buffer, light, overlay);
         poseStack.popPose();
     }
 
-    private static void submitFlag(
+    private static void renderFlag(
             StandaloneWrapperKey<FramedBannerFlagModel> key,
             SingleBlockFakeLevel level,
             BlockPos pos,
             Direction dir,
             PoseStack poseStack,
-            SubmitNodeCollector collector,
+            MultiBufferSource buffer,
             int light,
             int overlay
     )
@@ -183,17 +149,16 @@ public final class FramedBannerRenderer implements BlockEntityRenderer<FramedBan
                 .defaultBlockState()
                 .setValue(FramedProperties.FACING_HOR, dir);
         RANDOM.setSeed(42);
-        RenderUtils.submitModel(state, level, pos, poseStack, collector, model.getModel(dir), RANDOM, light, overlay);
+        RenderUtils.renderModel(state, level, pos, poseStack.last(), buffer, model.getModel(dir), RANDOM, light, overlay);
     }
 
-    public record Models(BannerModel standing, BannerModel wall, MaterialSet materials)
+    public record Models(BannerModel standing, BannerModel wall)
     {
-        public static Models bake(net.minecraft.client.model.geom.EntityModelSet modelSet, MaterialSet materials)
+        public static Models bake(java.util.function.Function<net.minecraft.client.model.geom.ModelLayerLocation, net.minecraft.client.model.geom.ModelPart> baker)
         {
             return new Models(
-                    new BannerModel(modelSet.bakeLayer(net.minecraft.client.model.geom.ModelLayers.STANDING_BANNER)),
-                    new BannerModel(modelSet.bakeLayer(net.minecraft.client.model.geom.ModelLayers.WALL_BANNER)),
-                    materials
+                    new BannerModel(baker.apply(ModelLayers.STANDING_BANNER)),
+                    new BannerModel(baker.apply(ModelLayers.WALL_BANNER))
             );
         }
     }

@@ -53,7 +53,7 @@ public class PredicateMapTests
         checkComplete(ConnectionPredicates.PREDICATES, errors);
         if (!errors.isEmpty())
         {
-            helper.fail(String.join("; ", errors));
+            helper.fail(Component.literal(String.join("; ", errors)));
         }
         helper.succeed();
     }
@@ -126,7 +126,7 @@ public class PredicateMapTests
         {
             // The failure message ends up in a book in the test structure, which limits its length: details go to the log
             mismatches.forEach(msg -> LOGGER.error("Curved skip predicate mismatch: {}", msg));
-            helper.fail(mismatchCount + " curved skip predicate mismatch(es), see log for the first " + mismatches.size());
+            helper.fail(Component.literal(mismatchCount + " curved skip predicate mismatch(es), see log for the first " + mismatches.size()));
         }
 
         // Every pair of the molding family and every arch type against itself must actually cull somewhere

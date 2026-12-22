@@ -12,7 +12,7 @@ import io.github.xfacthd.framedblocks.client.render.block.FramedBannerRenderer;
 import io.github.xfacthd.framedblocks.common.FBContent;
 import io.github.xfacthd.framedblocks.platform.model.ModelData;
 import net.minecraft.client.model.geom.EntityModelSet;
-import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.special.SpecialModelRenderer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
@@ -38,15 +38,14 @@ public final class BannerItemRenderer implements SpecialModelRenderer<CamoContai
     }
 
     @Override
-    public void submit(
+    public void render(
             @Nullable CamoContainer<?, ?> camo,
             ItemDisplayContext ctx,
             PoseStack poseStack,
-            SubmitNodeCollector submitNodeCollector,
+            MultiBufferSource buffer,
             int light,
             int overlay,
-            boolean hasGlint,
-            int outlineColor
+            boolean hasGlint
     )
     {
         if (camo == null) return;
@@ -56,8 +55,8 @@ public final class BannerItemRenderer implements SpecialModelRenderer<CamoContai
                 .with(AbstractFramedBlockData.PROPERTY, new FramedBlockData(state, camo, false, null))
                 .build();
         SingleBlockFakeLevel level = SingleBlockFakeLevel.withoutRealLevel(state, data);
-        FramedBannerRenderer.submitBanner(
-                models, level, state, BlockPos.ZERO, 0F, poseStack, submitNodeCollector, light, overlay, outlineColor
+        FramedBannerRenderer.renderBanner(
+                models, level, state, BlockPos.ZERO, 0F, poseStack, buffer, light, overlay
         );
     }
 
@@ -84,10 +83,9 @@ public final class BannerItemRenderer implements SpecialModelRenderer<CamoContai
         private Unbaked() { }
 
         @Override
-        public SpecialModelRenderer<?> bake(BakingContext ctx)
+        public SpecialModelRenderer<?> bake(EntityModelSet modelSet)
         {
-            EntityModelSet modelSet = ctx.entityModelSet();
-            return new BannerItemRenderer(FramedBannerRenderer.Models.bake(modelSet, ctx.materials()));
+            return new BannerItemRenderer(FramedBannerRenderer.Models.bake(modelSet::bakeLayer));
         }
 
         @Override
