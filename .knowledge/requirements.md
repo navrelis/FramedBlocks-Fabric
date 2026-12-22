@@ -74,3 +74,4 @@ Defaults taken without asking (from earlier answers): one branch `mc/<ver>` per 
 - 2026-12-22 (user): add the missing blocks to the seven unreleased versions (1.19.3, 1.19.4, 1.20.1, 1.20.2, 1.20.4, 1.21.10, 1.21.11) and upload 2.0.0 of each to CurseForge once working.
 - 2026-12-22 (user): resume the paused ports 26.3 and 26.4.
 - 2026-12-22 (user): also resume 1.19.2, 1.21.4, 1.21.5 and 1.21.8.
+- 2026-12-22 (user): go ahead with everything, upload each version once it works and is finished.
