@@ -37,6 +37,7 @@ The complete list of changes is the git history of this repository compared with
 - Forge Config API Port by Fuzs, licensed under the Mozilla Public License 2.0 (MPL-2.0). It is bundled unmodified and used for the configuration files. Source: https://github.com/Fuzss/forgeconfigapiport
 - Night Config by TheElectronWill, licensed under the GNU Lesser General Public License v3.0. It is bundled inside Forge Config API Port. Source: https://github.com/TheElectronWill/night-config
 - Forge Config API Port contains classes from Forge / NeoForge, licensed under the GNU Lesser General Public License v2.1. Its jar includes the license texts.
+- JOML 1.10.5, Copyright (c) 2015-2022 JOML, licensed under the MIT License. It is bundled unmodified (nested jar META-INF/jars/joml-1.10.5.jar, which contains the MIT license text in its META-INF/LICENSE) and used for vector math in the quad models. Source: https://github.com/JOML-CI/JOML
 
 ## Not affiliated
 
