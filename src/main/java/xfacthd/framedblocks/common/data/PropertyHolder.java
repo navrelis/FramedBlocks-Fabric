@@ -1,5 +1,9 @@
 package xfacthd.framedblocks.common.data;
 
+import xfacthd.framedblocks.common.data.property.PillarConnection;
+import xfacthd.framedblocks.common.data.property.StairsTypeProperty;
+import xfacthd.framedblocks.common.data.property.CornerTubeOrientation;
+import xfacthd.framedblocks.common.data.property.ChainType;
 import net.minecraft.world.level.block.state.properties.*;
 import xfacthd.framedblocks.common.data.property.*;
 
@@ -7,7 +11,7 @@ public final class PropertyHolder
 {
     public static final EnumProperty<SlopeType> SLOPE_TYPE = EnumProperty.create("type", SlopeType.class);
     public static final EnumProperty<CornerType> CORNER_TYPE = EnumProperty.create("type", CornerType.class);
-    public static final EnumProperty<StairsType> STAIRS_TYPE = EnumProperty.create("type", StairsType.class);
+    public static final EnumProperty<StairsType> STAIRS_TYPE = StairsTypeProperty.create("type");
     public static final EnumProperty<ChestState> CHEST_STATE = EnumProperty.create("state", ChestState.class);
     public static final EnumProperty<RailShape> ASCENDING_RAIL_SHAPE = EnumProperty.create("shape", RailShape.class, RailShape::isAscending);
     public static final EnumProperty<NullableDirection> NULLABLE_FACE = EnumProperty.create("face", NullableDirection.class);
@@ -32,4 +36,9 @@ public final class PropertyHolder
 
 
     private PropertyHolder() { }
+
+    public static final EnumProperty<ChainType> CHAIN_TYPE = EnumProperty.create("chain", ChainType.class);
+    public static final EnumProperty<CornerTubeOrientation> CORNER_TYPE_ORIENTATION = EnumProperty.create("orientation", CornerTubeOrientation.class);
+    public static final EnumProperty<PillarConnection> PILLAR_CONNECTION = EnumProperty.create("pillar", PillarConnection.class);
+    public static final BooleanProperty THICK = BooleanProperty.create("thick");
 }

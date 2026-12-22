@@ -1,5 +1,36 @@
 package xfacthd.framedblocks.common;
 
+import xfacthd.framedblocks.common.blockentity.FramedRayDoubleBlockEntity;
+import xfacthd.framedblocks.common.blockentity.doubled.slopeedge.FramedElevatedDoubleCornerSlopeEdgeBlockEntity;
+import xfacthd.framedblocks.common.blockentity.doubled.slopeedge.FramedElevatedDoubleInnerCornerSlopeEdgeBlockEntity;
+import xfacthd.framedblocks.common.blockentity.doubled.stairs.FramedSlicedSlopedStairsSlabBlockEntity;
+import xfacthd.framedblocks.common.blockentity.doubled.stairs.FramedSlicedSlopedStairsSlopeBlockEntity;
+import xfacthd.framedblocks.common.blockentity.doubled.stairs.FramedVerticalSlicedSlopedStairsPanelBlockEntity;
+import xfacthd.framedblocks.common.blockentity.doubled.stairs.FramedVerticalSlicedSlopedStairsSlopeBlockEntity;
+import xfacthd.framedblocks.common.block.cube.FramedPathBlock;
+import xfacthd.framedblocks.common.block.pillar.FramedLightningRodBlock;
+import xfacthd.framedblocks.common.block.cube.FramedLayeredCubeBlock;
+import xfacthd.framedblocks.common.block.torch.FramedLanternBlock;
+import xfacthd.framedblocks.common.block.pillar.FramedChainBlock;
+import xfacthd.framedblocks.common.block.cube.FramedCornerTubeBlock;
+import xfacthd.framedblocks.common.block.slope.FramedStackedPyramidSlabBlock;
+import xfacthd.framedblocks.common.block.slope.FramedConnectingPyramidBlock;
+import xfacthd.framedblocks.common.block.pillar.FramedSplitPillarSocketBlock;
+import xfacthd.framedblocks.common.block.pillar.FramedPillarSocketBlock;
+import xfacthd.framedblocks.common.block.slopeedge.FramedThreewayCornerSlopeEdgeBlock;
+import xfacthd.framedblocks.common.block.slopeedge.FramedStackedCornerSlopeEdgeBlock;
+import xfacthd.framedblocks.common.block.slopeedge.FramedStackedInnerCornerSlopeEdgeBlock;
+import xfacthd.framedblocks.common.block.slopeedge.FramedElevatedCornerSlopeEdgeBlock;
+import xfacthd.framedblocks.common.block.slopeedge.FramedCornerSlopeEdgeBlock;
+import xfacthd.framedblocks.common.blockentity.FramedRayDoubleBlockEntity;
+import xfacthd.framedblocks.common.block.stairs.standard.FramedSlopedDoubleStairsBlock;
+import xfacthd.framedblocks.common.block.stairs.standard.FramedSlicedSlopedStairsSlabBlock;
+import xfacthd.framedblocks.common.block.stairs.standard.FramedSlicedSlopedStairsSlopeBlock;
+import xfacthd.framedblocks.common.block.stairs.vertical.FramedVerticalSlopedDoubleStairsBlock;
+import xfacthd.framedblocks.common.block.stairs.vertical.FramedVerticalSlicedSlopedStairsPanelBlock;
+import xfacthd.framedblocks.common.block.stairs.vertical.FramedVerticalSlicedSlopedStairsSlopeBlock;
+import xfacthd.framedblocks.common.blockentity.doubled.stairs.FramedSlopedDoubleStairsBlockEntity;
+import xfacthd.framedblocks.common.blockentity.doubled.stairs.FramedVerticalSlopedDoubleStairsBlockEntity;
 import com.google.common.base.Preconditions;
 import net.fabricmc.fabric.api.screenhandler.v1.ExtendedScreenHandlerType;
 import net.minecraft.core.Registry;
@@ -24,11 +55,14 @@ import xfacthd.framedblocks.common.block.slopeedge.*;
 import xfacthd.framedblocks.common.block.special.FramingSawBlock;
 import xfacthd.framedblocks.common.block.special.PoweredFramingSawBlock;
 import xfacthd.framedblocks.common.block.cube.*;
+import xfacthd.framedblocks.common.block.curved.*;
 import xfacthd.framedblocks.common.block.door.*;
 import xfacthd.framedblocks.common.block.interactive.*;
+import xfacthd.framedblocks.common.block.interactive.banner.*;
 import xfacthd.framedblocks.common.block.pane.*;
 import xfacthd.framedblocks.common.block.pillar.*;
 import xfacthd.framedblocks.common.block.prism.*;
+import xfacthd.framedblocks.common.block.rect.*;
 import xfacthd.framedblocks.common.block.rail.*;
 import xfacthd.framedblocks.common.block.slab.*;
 import xfacthd.framedblocks.common.block.slope.*;
@@ -93,6 +127,18 @@ public final class FBContent
     public static final RegistryObject<Block> BLOCK_FRAMED_ELEVATED_SLOPE_EDGE = registerBlock(FramedElevatedSlopeEdgeBlock::new, BlockType.FRAMED_ELEVATED_SLOPE_EDGE);
     public static final RegistryObject<Block> BLOCK_FRAMED_ELEVATED_DOUBLE_SLOPE_EDGE = registerBlock(FramedElevatedDoubleSlopeEdgeBlock::new, BlockType.FRAMED_ELEVATED_DOUBLE_SLOPE_EDGE);
     public static final RegistryObject<Block> BLOCK_FRAMED_STACKED_SLOPE_EDGE = registerBlock(FramedStackedSlopeEdgeBlock::new, BlockType.FRAMED_STACKED_SLOPE_EDGE);
+    public static final RegistryObject<Block> BLOCK_FRAMED_CORNER_SLOPE_EDGE = registerBlock(FramedCornerSlopeEdgeBlock::new, BlockType.FRAMED_CORNER_SLOPE_EDGE);
+    public static final RegistryObject<Block> BLOCK_FRAMED_INNER_CORNER_SLOPE_EDGE = registerBlock(FramedCornerSlopeEdgeBlock::new, BlockType.FRAMED_INNER_CORNER_SLOPE_EDGE);
+    public static final RegistryObject<Block> BLOCK_FRAMED_ELEVATED_CORNER_SLOPE_EDGE = registerBlock(FramedElevatedCornerSlopeEdgeBlock::new, BlockType.FRAMED_ELEVATED_CORNER_SLOPE_EDGE);
+    public static final RegistryObject<Block> BLOCK_FRAMED_ELEVATED_INNER_CORNER_SLOPE_EDGE = registerBlock(FramedElevatedCornerSlopeEdgeBlock::new, BlockType.FRAMED_ELEVATED_INNER_CORNER_SLOPE_EDGE);
+    public static final RegistryObject<Block> BLOCK_FRAMED_ELEVATED_DOUBLE_CORNER_SLOPE_EDGE = registerBlock(FramedElevatedDoubleCornerSlopeEdgeBlock::new, BlockType.FRAMED_ELEV_DOUBLE_CORNER_SLOPE_EDGE);
+    public static final RegistryObject<Block> BLOCK_FRAMED_ELEVATED_DOUBLE_INNER_CORNER_SLOPE_EDGE = registerBlock(FramedElevatedDoubleInnerCornerSlopeEdgeBlock::new, BlockType.FRAMED_ELEV_DOUBLE_INNER_CORNER_SLOPE_EDGE);
+    public static final RegistryObject<Block> BLOCK_FRAMED_STACKED_CORNER_SLOPE_EDGE = registerBlock(FramedStackedCornerSlopeEdgeBlock::new, BlockType.FRAMED_STACKED_CORNER_SLOPE_EDGE);
+    public static final RegistryObject<Block> BLOCK_FRAMED_STACKED_INNER_CORNER_SLOPE_EDGE = registerBlock(FramedStackedInnerCornerSlopeEdgeBlock::new, BlockType.FRAMED_STACKED_INNER_CORNER_SLOPE_EDGE);
+    public static final RegistryObject<Block> BLOCK_FRAMED_THREEWAY_CORNER_SLOPE_EDGE = registerBlock(FramedThreewayCornerSlopeEdgeBlock::new, BlockType.FRAMED_THREEWAY_CORNER_SLOPE_EDGE);
+    public static final RegistryObject<Block> BLOCK_FRAMED_INNER_THREEWAY_CORNER_SLOPE_EDGE = registerBlock(FramedThreewayCornerSlopeEdgeBlock::new, BlockType.FRAMED_INNER_THREEWAY_CORNER_SLOPE_EDGE);
+    public static final RegistryObject<Block> BLOCK_FRAMED_SLOPE_EDGE_SLAB = registerBlock(FramedSlopeEdgeSlabBlock::new, BlockType.FRAMED_SLOPE_EDGE_SLAB);
+    public static final RegistryObject<Block> BLOCK_FRAMED_SLOPE_EDGE_PANEL = registerBlock(FramedSlopeEdgePanelBlock::new, BlockType.FRAMED_SLOPE_EDGE_PANEL);
     public static final RegistryObject<Block> BLOCK_FRAMED_SLAB = registerBlock(FramedSlabBlock::new, BlockType.FRAMED_SLAB);
     public static final RegistryObject<Block> BLOCK_FRAMED_SLAB_EDGE = registerBlock(FramedSlabEdgeBlock::new, BlockType.FRAMED_SLAB_EDGE);
     public static final RegistryObject<Block> BLOCK_FRAMED_SLAB_CORNER = registerBlock(FramedSlabCornerBlock::new, BlockType.FRAMED_SLAB_CORNER);
@@ -150,6 +196,7 @@ public final class FBContent
     public static final RegistryObject<Block> BLOCK_FRAMED_THICK_LATTICE = registerBlock(FramedLatticeBlock::new, BlockType.FRAMED_THICK_LATTICE);
     public static final RegistryObject<Block> BLOCK_FRAMED_VERTICAL_STAIRS = registerBlock(FramedVerticalStairsBlock::new, BlockType.FRAMED_VERTICAL_STAIRS);
     public static final RegistryObject<Block> BLOCK_FRAMED_CHEST = registerBlock(FramedChestBlock::new, BlockType.FRAMED_CHEST);
+    public static final RegistryObject<Block> BLOCK_FRAMED_TANK = registerBlock(FramedTankBlock::new, BlockType.FRAMED_TANK);
     public static final RegistryObject<Block> BLOCK_FRAMED_BARS = registerBlock(FramedPaneBlock::new, BlockType.FRAMED_BARS);
     public static final RegistryObject<Block> BLOCK_FRAMED_PANE = registerBlock(FramedPaneBlock::new, BlockType.FRAMED_PANE);
     public static final RegistryObject<Block> BLOCK_FRAMED_RAIL_SLOPE = registerBlock(FramedRailSlopeBlock::normal, BlockType.FRAMED_RAIL_SLOPE);
@@ -159,6 +206,8 @@ public final class FBContent
     public static final RegistryObject<Block> BLOCK_FRAMED_FLOWER_POT = registerBlock(FramedFlowerPotBlock::new, BlockType.FRAMED_FLOWER_POT);
     public static final RegistryObject<Block> BLOCK_FRAMED_PILLAR = registerBlock(FramedPillarBlock::new, BlockType.FRAMED_PILLAR);
     public static final RegistryObject<Block> BLOCK_FRAMED_HALF_PILLAR = registerBlock(FramedHalfPillarBlock::new, BlockType.FRAMED_HALF_PILLAR);
+    public static final RegistryObject<Block> BLOCK_FRAMED_PILLAR_SOCKET = registerBlock(FramedPillarSocketBlock::new, BlockType.FRAMED_PILLAR_SOCKET);
+    public static final RegistryObject<Block> BLOCK_FRAMED_SPLIT_PILLAR_SOCKET = registerBlock(FramedSplitPillarSocketBlock::new, BlockType.FRAMED_SPLIT_PILLAR_SOCKET);
     public static final RegistryObject<Block> BLOCK_FRAMED_POST = registerBlock(FramedPillarBlock::new, BlockType.FRAMED_POST);
     public static final RegistryObject<Block> BLOCK_FRAMED_COLLAPSIBLE_BLOCK = registerBlock(FramedCollapsibleBlock::new, BlockType.FRAMED_COLLAPSIBLE_BLOCK);
     public static final RegistryObject<Block> BLOCK_FRAMED_COLLAPSIBLE_COPYCAT_BLOCK = registerBlock(FramedCollapsibleCopycatBlock::new, BlockType.FRAMED_COLLAPSIBLE_COPYCAT_BLOCK);
@@ -240,6 +289,14 @@ public final class FBContent
     public static final RegistryObject<Block> BLOCK_FRAMED_STACKED_CORNER_SLOPE_PANEL_WALL = registerBlock(FramedStackedCornerSlopePanelWallBlock::new, BlockType.FRAMED_STACKED_CORNER_SLOPE_PANEL_W);
     public static final RegistryObject<Block> BLOCK_FRAMED_STACKED_INNER_CORNER_SLOPE_PANEL = registerBlock(FramedStackedCornerSlopePanelBlock::new, BlockType.FRAMED_STACKED_INNER_CORNER_SLOPE_PANEL);
     public static final RegistryObject<Block> BLOCK_FRAMED_STACKED_INNER_CORNER_SLOPE_PANEL_WALL = registerBlock(FramedStackedCornerSlopePanelWallBlock::new, BlockType.FRAMED_STACKED_INNER_CORNER_SLOPE_PANEL_W);
+    public static final RegistryObject<Block> BLOCK_FRAMED_SMALL_PRISM_SLOPE_PANEL_CORNER = registerBlock(FramedPrismSlopePanelCornerBlock::new, BlockType.FRAMED_SMALL_PRISM_CORNER_SLOPE_PANEL);
+    public static final RegistryObject<Block> BLOCK_FRAMED_SMALL_PRISM_SLOPE_PANEL_CORNER_WALL = registerBlock(FramedPrismSlopePanelCornerWallBlock::new, BlockType.FRAMED_SMALL_PRISM_CORNER_SLOPE_PANEL_W);
+    public static final RegistryObject<Block> BLOCK_FRAMED_LARGE_PRISM_SLOPE_PANEL_CORNER = registerBlock(FramedSolidPrismSlopePanelCornerBlock::new, BlockType.FRAMED_LARGE_PRISM_CORNER_SLOPE_PANEL);
+    public static final RegistryObject<Block> BLOCK_FRAMED_LARGE_PRISM_SLOPE_PANEL_CORNER_WALL = registerBlock(FramedSolidPrismSlopePanelCornerWallBlock::new, BlockType.FRAMED_LARGE_PRISM_CORNER_SLOPE_PANEL_W);
+    public static final RegistryObject<Block> BLOCK_FRAMED_SMALL_INNER_PRISM_SLOPE_PANEL_CORNER = registerBlock(FramedSolidPrismSlopePanelCornerBlock::new, BlockType.FRAMED_SMALL_INNER_PRISM_CORNER_SLOPE_PANEL);
+    public static final RegistryObject<Block> BLOCK_FRAMED_SMALL_INNER_PRISM_SLOPE_PANEL_CORNER_WALL = registerBlock(FramedSolidPrismSlopePanelCornerWallBlock::new, BlockType.FRAMED_SMALL_INNER_PRISM_CORNER_SLOPE_PANEL_W);
+    public static final RegistryObject<Block> BLOCK_FRAMED_LARGE_INNER_PRISM_SLOPE_PANEL_CORNER = registerBlock(FramedSolidPrismSlopePanelCornerBlock::new, BlockType.FRAMED_LARGE_INNER_PRISM_CORNER_SLOPE_PANEL);
+    public static final RegistryObject<Block> BLOCK_FRAMED_LARGE_INNER_PRISM_SLOPE_PANEL_CORNER_WALL = registerBlock(FramedSolidPrismSlopePanelCornerWallBlock::new, BlockType.FRAMED_LARGE_INNER_PRISM_CORNER_SLOPE_PANEL_W);
     public static final RegistryObject<Block> BLOCK_FRAMED_DOUBLE_STAIRS = registerBlock(FramedDoubleStairsBlock::new, BlockType.FRAMED_DOUBLE_STAIRS);
     public static final RegistryObject<Block> BLOCK_FRAMED_VERTICAL_DOUBLE_STAIRS = registerBlock(FramedVerticalDoubleStairsBlock::new, BlockType.FRAMED_VERTICAL_DOUBLE_STAIRS);
     public static final RegistryObject<Block> BLOCK_FRAMED_WALL_BOARD = registerBlock(FramedWallBoardBlock::new, BlockType.FRAMED_WALL_BOARD);
@@ -247,6 +304,9 @@ public final class FBContent
     public static final RegistryObject<Block> BLOCK_FRAMED_GLOWING_CUBE = registerBlock(FramedGlowingCube::new, BlockType.FRAMED_GLOWING_CUBE);
     public static final RegistryObject<Block> BLOCK_FRAMED_PYRAMID = registerBlock(FramedPyramidBlock::new, BlockType.FRAMED_PYRAMID);
     public static final RegistryObject<Block> BLOCK_FRAMED_PYRAMID_SLAB = registerBlock(FramedPyramidBlock::new, BlockType.FRAMED_PYRAMID_SLAB);
+    public static final RegistryObject<Block> BLOCK_FRAMED_ELEVATED_PYRAMID_SLAB = registerBlock(FramedConnectingPyramidBlock::new, BlockType.FRAMED_ELEVATED_PYRAMID_SLAB);
+    public static final RegistryObject<Block> BLOCK_FRAMED_UPPER_PYRAMID_SLAB = registerBlock(FramedConnectingPyramidBlock::new, BlockType.FRAMED_UPPER_PYRAMID_SLAB);
+    public static final RegistryObject<Block> BLOCK_FRAMED_STACKED_PYRAMID_SLAB = registerBlock(FramedStackedPyramidSlabBlock::new, BlockType.FRAMED_STACKED_PYRAMID_SLAB);
     public static final RegistryObject<Block> BLOCK_FRAMED_HORIZONTAL_PANE = registerBlock(FramedHorizontalPaneBlock::new, BlockType.FRAMED_HORIZONTAL_PANE);
     public static final RegistryObject<Block> BLOCK_FRAMED_LARGE_BUTTON = registerBlock(FramedLargeButtonBlock::wood, BlockType.FRAMED_LARGE_BUTTON);
     public static final RegistryObject<Block> BLOCK_FRAMED_LARGE_STONE_BUTTON = registerBlock(FramedLargeButtonBlock::stone, BlockType.FRAMED_LARGE_STONE_BUTTON);
@@ -269,7 +329,13 @@ public final class FBContent
     public static final RegistryObject<Block> BLOCK_FRAMED_DOUBLE_HALF_SLOPE = registerBlock(FramedDoubleHalfSlopeBlock::new, BlockType.FRAMED_DOUBLE_HALF_SLOPE);
     public static final RegistryObject<Block> BLOCK_FRAMED_VERTICAL_DOUBLE_HALF_SLOPE = registerBlock(FramedVerticalDoubleHalfSlopeBlock::new, BlockType.FRAMED_VERTICAL_DOUBLE_HALF_SLOPE);
     public static final RegistryObject<Block> BLOCK_FRAMED_SLOPED_STAIRS = registerBlock(FramedSlopedStairsBlock::new, BlockType.FRAMED_SLOPED_STAIRS);
+    public static final RegistryObject<Block> BLOCK_FRAMED_SLOPED_DOUBLE_STAIRS = registerBlock(FramedSlopedDoubleStairsBlock::new, BlockType.FRAMED_SLOPED_DOUBLE_STAIRS);
+    public static final RegistryObject<Block> BLOCK_FRAMED_SLICED_SLOPED_STAIRS_SLAB = registerBlock(FramedSlicedSlopedStairsSlabBlock::new, BlockType.FRAMED_SLICED_SLOPED_STAIRS_SLAB);
+    public static final RegistryObject<Block> BLOCK_FRAMED_SLICED_SLOPED_STAIRS_SLOPE = registerBlock(FramedSlicedSlopedStairsSlopeBlock::new, BlockType.FRAMED_SLICED_SLOPED_STAIRS_SLOPE);
     public static final RegistryObject<Block> BLOCK_FRAMED_VERTICAL_SLOPED_STAIRS = registerBlock(FramedVerticalSlopedStairsBlock::new, BlockType.FRAMED_VERTICAL_SLOPED_STAIRS);
+    public static final RegistryObject<Block> BLOCK_FRAMED_VERTICAL_SLOPED_DOUBLE_STAIRS = registerBlock(FramedVerticalSlopedDoubleStairsBlock::new, BlockType.FRAMED_VERTICAL_SLOPED_DOUBLE_STAIRS);
+    public static final RegistryObject<Block> BLOCK_FRAMED_VERTICAL_SLICED_SLOPED_STAIRS_PANEL = registerBlock(FramedVerticalSlicedSlopedStairsPanelBlock::new, BlockType.FRAMED_VERTICAL_SLICED_SLOPED_STAIRS_PANEL);
+    public static final RegistryObject<Block> BLOCK_FRAMED_VERTICAL_SLICED_SLOPED_STAIRS_SLOPE = registerBlock(FramedVerticalSlicedSlopedStairsSlopeBlock::new, BlockType.FRAMED_VERTICAL_SLICED_SLOPED_STAIRS_SLOPE);
     public static final RegistryObject<Block> BLOCK_FRAMED_MINI_CUBE = registerBlock(FramedMiniCubeBlock::new, BlockType.FRAMED_MINI_CUBE);
     public static final RegistryObject<Block> BLOCK_FRAMED_ONE_WAY_WINDOW = registerBlock(FramedOneWayWindowBlock::new, BlockType.FRAMED_ONE_WAY_WINDOW);
     public static final RegistryObject<Block> BLOCK_FRAMED_BOOKSHELF = registerBlock(FramedBookshelfBlock::new, BlockType.FRAMED_BOOKSHELF);
@@ -282,11 +348,42 @@ public final class FBContent
     public static final RegistryObject<Block> BLOCK_FRAMED_CHECKERED_PANEL_SEGMENT = registerBlock(FramedCheckeredPanelSegmentBlock::new, BlockType.FRAMED_CHECKERED_PANEL_SEGMENT);
     public static final RegistryObject<Block> BLOCK_FRAMED_CHECKERED_PANEL = registerBlock(FramedCheckeredPanelBlock::new, BlockType.FRAMED_CHECKERED_PANEL);
     public static final RegistryObject<Block> BLOCK_FRAMED_TUBE = registerBlock(FramedTubeBlock::new, BlockType.FRAMED_TUBE);
+    public static final RegistryObject<Block> BLOCK_FRAMED_CORNER_TUBE = registerBlock(FramedCornerTubeBlock::new, BlockType.FRAMED_CORNER_TUBE);
+    public static final RegistryObject<Block> BLOCK_FRAMED_CHAIN = registerBlock(FramedChainBlock::new, BlockType.FRAMED_CHAIN);
+    public static final RegistryObject<Block> BLOCK_FRAMED_LANTERN = registerBlock(FramedLanternBlock::new, BlockType.FRAMED_LANTERN);
+    public static final RegistryObject<Block> BLOCK_FRAMED_SOUL_LANTERN = registerBlock(FramedLanternBlock::new, BlockType.FRAMED_SOUL_LANTERN);
+    public static final RegistryObject<Block> BLOCK_FRAMED_HOPPER = registerBlock(FramedHopperBlock::new, BlockType.FRAMED_HOPPER);
+    public static final RegistryObject<Block> BLOCK_FRAMED_LAYERED_CUBE = registerBlock(FramedLayeredCubeBlock::new, BlockType.FRAMED_LAYERED_CUBE);
+    public static final RegistryObject<Block> BLOCK_FRAMED_LIGHTNING_ROD = registerBlock(FramedLightningRodBlock::new, BlockType.FRAMED_LIGHTNING_ROD);
+    public static final RegistryObject<Block> BLOCK_FRAMED_PATH = registerBlock(FramedPathBlock::new, BlockType.FRAMED_PATH);
     // endregion
 
     // region Special Blocks
     public static final RegistryObject<Block> BLOCK_FRAMING_SAW = registerBlock("framing_saw", FramingSawBlock::new);
     public static final RegistryObject<Block> BLOCK_POWERED_FRAMING_SAW = registerBlock("powered_framing_saw", PoweredFramingSawBlock::new);
+    public static final RegistryObject<Block> BLOCK_FRAMED_WALL_SHELF = registerBlock(FramedWallMountedBlock::new, BlockType.FRAMED_WALL_SHELF);
+    public static final RegistryObject<Block> BLOCK_FRAMED_WINDOW_FRAME = registerBlock(FramedWindowFrameBlock::new, BlockType.FRAMED_WINDOW_FRAME);
+    public static final RegistryObject<Block> BLOCK_FRAMED_TABLE = registerBlock(FramedTableBlock::new, BlockType.FRAMED_TABLE);
+    public static final RegistryObject<Block> BLOCK_FRAMED_CHAIR = registerBlock(FramedChairBlock::new, BlockType.FRAMED_CHAIR);
+    public static final RegistryObject<Block> BLOCK_FRAMED_STOOL = registerBlock(FramedStoolBlock::new, BlockType.FRAMED_STOOL);
+    public static final RegistryObject<Block> BLOCK_FRAMED_CORBEL = registerBlock(FramedWallMountedBlock::new, BlockType.FRAMED_CORBEL);
+    public static final RegistryObject<Block> BLOCK_FRAMED_BARREL = registerBlock(FramedBarrelBlock::new, BlockType.FRAMED_BARREL);
+    public static final RegistryObject<Block> BLOCK_FRAMED_CRAFTING_TABLE = registerBlock(FramedCraftingTableBlock::new, BlockType.FRAMED_CRAFTING_TABLE);
+    public static final RegistryObject<Block> BLOCK_FRAMED_REDSTONE_LAMP = registerBlock(FramedRedstoneLampBlock::new, BlockType.FRAMED_REDSTONE_LAMP);
+    public static final RegistryObject<Block> BLOCK_FRAMED_HALF_BOARD = registerBlock(FramedPartialBoardBlock::new, BlockType.FRAMED_HALF_BOARD);
+    public static final RegistryObject<Block> BLOCK_FRAMED_DIVIDED_BOARD = registerBlock(FramedDividedBoardBlock::new, BlockType.FRAMED_DIVIDED_BOARD);
+    public static final RegistryObject<Block> BLOCK_FRAMED_CORNER_BOARD = registerBlock(FramedPartialBoardBlock::new, BlockType.FRAMED_CORNER_BOARD);
+    public static final RegistryObject<Block> BLOCK_FRAMED_INNER_CORNER_BOARD = registerBlock(FramedPartialBoardBlock::new, BlockType.FRAMED_INNER_CORNER_BOARD);
+    public static final RegistryObject<Block> BLOCK_FRAMED_DOUBLE_CORNER_BOARD = registerBlock(FramedDoubleCornerBoardBlock::new, BlockType.FRAMED_DOUBLE_CORNER_BOARD);
+    public static final RegistryObject<Block> BLOCK_FRAMED_CROWN_MOLDING = registerBlock(FramedCurvedBlock::new, BlockType.FRAMED_CROWN_MOLDING);
+    public static final RegistryObject<Block> BLOCK_FRAMED_INNER_CROWN_MOLDING_CORNER = registerBlock(FramedCrownMoldingCornerBlock::new, BlockType.FRAMED_INNER_CROWN_MOLDING_CORNER);
+    public static final RegistryObject<Block> BLOCK_FRAMED_OUTER_CROWN_MOLDING_CORNER = registerBlock(FramedCrownMoldingCornerBlock::new, BlockType.FRAMED_OUTER_CROWN_MOLDING_CORNER);
+    public static final RegistryObject<Block> BLOCK_FRAMED_ARCH = registerBlock(FramedCurvedBlock::new, BlockType.FRAMED_ARCH);
+    public static final RegistryObject<Block> BLOCK_FRAMED_INNER_ARCH = registerBlock(FramedCurvedBlock::new, BlockType.FRAMED_INNER_ARCH);
+    public static final RegistryObject<Block> BLOCK_FRAMED_BANNER = registerBlock(FramedBannerBlock::new, BlockType.FRAMED_BANNER);
+    public static final RegistryObject<Block> BLOCK_FRAMED_WALL_BANNER = registerBlock(FramedWallBannerBlock::new, BlockType.FRAMED_WALL_BANNER);
+    public static final RegistryObject<Block> BLOCK_FRAMED_OCTAGONAL_PILLAR = registerBlock(FramedOctagonalPillarBlock::new, BlockType.FRAMED_OCTAGONAL_PILLAR);
+    public static final RegistryObject<Block> BLOCK_FRAMED_DIAGONAL_BRACE = registerBlock(FramedDiagonalBraceBlock::new, BlockType.FRAMED_DIAGONAL_BRACE);
     // endregion
 
     // region Items
@@ -307,9 +404,39 @@ public final class FBContent
             getDefaultEntityBlocks(),
             true
     );
-    public static final RegisteredBE<FramedElevatedDoubleSlopeEdgeBlockEntity> BE_TYPE_FRAMED_ELEVATED_DOUBLE_SLOPE_EDGE = createBlockEntityType(
+    public static final RegisteredBE<FramedRayDoubleBlockEntity> BE_TYPE_FRAMED_DOUBLE_BLOCK = createBlockEntityType(
+            FramedRayDoubleBlockEntity::new,
+            BlockType.FRAMED_STACKED_CORNER_SLOPE_EDGE,
+            BlockType.FRAMED_STACKED_INNER_CORNER_SLOPE_EDGE,
+            BlockType.FRAMED_STACKED_PYRAMID_SLAB,
+            BlockType.FRAMED_SPLIT_PILLAR_SOCKET
+    );
+    public static final RegisteredBE<FramedSlicedSlopedStairsSlabBlockEntity> BE_TYPE_FRAMED_SLICED_SLOPED_DOUBLE_STAIRS_SLAB = createBlockEntityType(
+            FramedSlicedSlopedStairsSlabBlockEntity::new,
+            BlockType.FRAMED_SLICED_SLOPED_STAIRS_SLAB
+    );
+    public static final RegisteredBE<FramedSlicedSlopedStairsSlopeBlockEntity> BE_TYPE_FRAMED_SLICED_SLOPED_DOUBLE_STAIRS_SLOPE = createBlockEntityType(
+            FramedSlicedSlopedStairsSlopeBlockEntity::new,
+            BlockType.FRAMED_SLICED_SLOPED_STAIRS_SLOPE
+    );
+    public static final RegisteredBE<FramedVerticalSlicedSlopedStairsPanelBlockEntity> BE_TYPE_FRAMED_VERTICAL_SLICED_SLOPED_DOUBLE_STAIRS_PANEL = createBlockEntityType(
+            FramedVerticalSlicedSlopedStairsPanelBlockEntity::new,
+            BlockType.FRAMED_VERTICAL_SLICED_SLOPED_STAIRS_PANEL
+    );
+    public static final RegisteredBE<FramedVerticalSlicedSlopedStairsSlopeBlockEntity> BE_TYPE_FRAMED_VERTICAL_SLICED_SLOPED_DOUBLE_STAIRS_SLOPE = createBlockEntityType(
+            FramedVerticalSlicedSlopedStairsSlopeBlockEntity::new,
+            BlockType.FRAMED_VERTICAL_SLICED_SLOPED_STAIRS_SLOPE
+    );    public static final RegisteredBE<FramedElevatedDoubleSlopeEdgeBlockEntity> BE_TYPE_FRAMED_ELEVATED_DOUBLE_SLOPE_EDGE = createBlockEntityType(
             FramedElevatedDoubleSlopeEdgeBlockEntity::new,
             BlockType.FRAMED_ELEVATED_DOUBLE_SLOPE_EDGE
+    );
+    public static final RegisteredBE<FramedElevatedDoubleCornerSlopeEdgeBlockEntity> BE_TYPE_FRAMED_ELEVATED_DOUBLE_CORNER_SLOPE_EDGE = createBlockEntityType(
+            FramedElevatedDoubleCornerSlopeEdgeBlockEntity::new,
+            BlockType.FRAMED_ELEV_DOUBLE_CORNER_SLOPE_EDGE
+    );
+    public static final RegisteredBE<FramedElevatedDoubleInnerCornerSlopeEdgeBlockEntity> BE_TYPE_FRAMED_ELEVATED_DOUBLE_INNER_CORNER_SLOPE_EDGE = createBlockEntityType(
+            FramedElevatedDoubleInnerCornerSlopeEdgeBlockEntity::new,
+            BlockType.FRAMED_ELEV_DOUBLE_INNER_CORNER_SLOPE_EDGE
     );
     public static final RegisteredBE<FramedStackedSlopeEdgeBlockEntity> BE_TYPE_FRAMED_STACKED_SLOPE_EDGE = createBlockEntityType(
             FramedStackedSlopeEdgeBlockEntity::new,
@@ -318,6 +445,14 @@ public final class FBContent
     public static final RegisteredBE<FramedDividedSlabBlockEntity> BE_TYPE_FRAMED_DIVIDED_SLAB = createBlockEntityType(
             FramedDividedSlabBlockEntity::new,
             BlockType.FRAMED_DIVIDED_SLAB
+    );
+    public static final RegisteredBE<FramedDividedBoardBlockEntity> BE_TYPE_FRAMED_DIVIDED_BOARD = createBlockEntityType(
+            FramedDividedBoardBlockEntity::new,
+            BlockType.FRAMED_DIVIDED_BOARD
+    );
+    public static final RegisteredBE<FramedDoubleCornerBoardBlockEntity> BE_TYPE_FRAMED_DOUBLE_CORNER_BOARD = createBlockEntityType(
+            FramedDoubleCornerBoardBlockEntity::new,
+            BlockType.FRAMED_DOUBLE_CORNER_BOARD
     );
     public static final RegisteredBE<FramedDividedPanelBlockEntity> BE_TYPE_FRAMED_DIVIDED_PANEL = createBlockEntityType(
             FramedDividedPanelBlockEntity::new,
@@ -347,6 +482,14 @@ public final class FBContent
             FramedAdjustableDoubleBlockEntity::copycat,
             BlockType.FRAMED_ADJ_DOUBLE_COPYCAT_SLAB, BlockType.FRAMED_ADJ_DOUBLE_COPYCAT_PANEL
     );
+    public static final RegisteredBE<FramedSlopedDoubleStairsBlockEntity> BE_TYPE_FRAMED_SLOPED_DOUBLE_STAIRS = createBlockEntityType(
+            FramedSlopedDoubleStairsBlockEntity::new,
+            BlockType.FRAMED_SLOPED_DOUBLE_STAIRS
+    );
+    public static final RegisteredBE<FramedVerticalSlopedDoubleStairsBlockEntity> BE_TYPE_FRAMED_VERTICAL_SLOPED_DOUBLE_STAIRS = createBlockEntityType(
+            FramedVerticalSlopedDoubleStairsBlockEntity::new,
+            BlockType.FRAMED_VERTICAL_SLOPED_DOUBLE_STAIRS
+    );
     public static final RegisteredBE<FramedDoubleSlopeBlockEntity> BE_TYPE_DOUBLE_FRAMED_SLOPE = createBlockEntityType(
             FramedDoubleSlopeBlockEntity::new,
             BlockType.FRAMED_DOUBLE_SLOPE
@@ -362,6 +505,18 @@ public final class FBContent
     public static final RegisteredBE<FramedChestBlockEntity> blockEntityTypeFramedChest = createBlockEntityType(
             FramedChestBlockEntity::new,
             BlockType.FRAMED_CHEST
+    );
+    public static final RegisteredBE<FramedBarrelBlockEntity> BE_TYPE_FRAMED_BARREL = createBlockEntityType(
+            FramedBarrelBlockEntity::new,
+            BlockType.FRAMED_BARREL
+    );
+    public static final RegisteredBE<FramedHopperBlockEntity> BE_TYPE_FRAMED_HOPPER = createBlockEntityType(
+            FramedHopperBlockEntity::new,
+            BlockType.FRAMED_HOPPER
+    );
+    public static final RegisteredBE<FramedTankBlockEntity> BE_TYPE_FRAMED_TANK = createBlockEntityType(
+            FramedTankBlockEntity::new,
+            BlockType.FRAMED_TANK
     );
     public static final RegisteredBE<FramedFlowerPotBlockEntity> BE_TYPE_FRAMED_FLOWER_POT = createBlockEntityType(
             FramedFlowerPotBlockEntity::new,
@@ -565,6 +720,10 @@ public final class FBContent
     public static final RegisteredBE<FramedOwnableBlockEntity> BE_TYPE_FRAMED_OWNABLE_BLOCK = createBlockEntityType(
             FramedOwnableBlockEntity::new,
             BlockType.FRAMED_ONE_WAY_WINDOW
+    );
+    public static final RegisteredBE<FramedBannerBlockEntity> BE_TYPE_FRAMED_BANNER = createBlockEntityType(
+            FramedBannerBlockEntity::new,
+            BlockType.FRAMED_BANNER, BlockType.FRAMED_WALL_BANNER
     );
     public static final RegisteredBE<FramedCheckeredCubeBlockEntity> BE_TYPE_FRAMED_CHECKERED_CUBE = createBlockEntityType(
             FramedCheckeredCubeBlockEntity::new,

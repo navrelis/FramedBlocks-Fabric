@@ -65,7 +65,11 @@ public final class GhostRenderBehaviours
                 FBContent.BLOCK_FRAMED_SMALL_INNER_CORNER_SLOPE_PANEL.get(),
                 FBContent.BLOCK_FRAMED_LARGE_INNER_CORNER_SLOPE_PANEL.get(),
                 FBContent.BLOCK_FRAMED_EXTENDED_CORNER_SLOPE_PANEL.get(),
-                FBContent.BLOCK_FRAMED_EXTENDED_INNER_CORNER_SLOPE_PANEL.get()
+                FBContent.BLOCK_FRAMED_EXTENDED_INNER_CORNER_SLOPE_PANEL.get(),
+                FBContent.BLOCK_FRAMED_SMALL_PRISM_SLOPE_PANEL_CORNER.get(),
+                FBContent.BLOCK_FRAMED_LARGE_PRISM_SLOPE_PANEL_CORNER.get(),
+                FBContent.BLOCK_FRAMED_SMALL_INNER_PRISM_SLOPE_PANEL_CORNER.get(),
+                FBContent.BLOCK_FRAMED_LARGE_INNER_PRISM_SLOPE_PANEL_CORNER.get()
         );
 
         GhostBlockRenderer.registerBehaviour(

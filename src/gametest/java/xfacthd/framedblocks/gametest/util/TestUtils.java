@@ -91,6 +91,7 @@ public final class TestUtils
         Player player = helper.makeMockPlayer();
 
         int count = 0;
+        boolean firstSecondary = false;
         for (Map.Entry<Direction, Block> entry : camos.entrySet())
         {
             Direction side = entry.getKey();
@@ -105,6 +106,15 @@ public final class TestUtils
                 case 1 -> Vec3.atCenterOf(absPos).add(.1, .1, .1);
                 default -> Vec3.atCenterOf(absPos);
             };
+            // ray based double blocks: the fixed points can both hit the same half, search one that hits the other half
+            if (count == 1 && helper.getLevel().getBlockEntity(absPos) instanceof xfacthd.framedblocks.common.blockentity.FramedRayDoubleBlockEntity be)
+            {
+                hitVec = findHit(be, absPos, side, !firstSecondary, hitVec);
+            }
+            else if (count == 0 && helper.getLevel().getBlockEntity(absPos) instanceof xfacthd.framedblocks.common.blockentity.FramedRayDoubleBlockEntity be)
+            {
+                firstSecondary = be.debugHitSecondary(new BlockHitResult(hitVec, side, absPos, true));
+            }
             InteractionResult result = helper.getBlockState(pos).use(
                     helper.getLevel(),
                     player,
@@ -625,4 +635,19 @@ public final class TestUtils
 
 
     private TestUtils() { }
+
+    private static Vec3 findHit(
+            xfacthd.framedblocks.common.blockentity.FramedDoubleBlockEntity be, BlockPos pos, Direction side, boolean secondary, Vec3 fallback
+    )
+    {
+        for (int i = 0; i < 1000; i++)
+        {
+            Vec3 vec = Vec3.atLowerCornerOf(pos).add((i % 10 + .5) / 10, (i / 10 % 10 + .5) / 10, (i / 100 + .5) / 10);
+            if (be.debugHitSecondary(new BlockHitResult(vec, side, pos, true)) == secondary)
+            {
+                return vec;
+            }
+        }
+        return fallback;
+    }
 }
