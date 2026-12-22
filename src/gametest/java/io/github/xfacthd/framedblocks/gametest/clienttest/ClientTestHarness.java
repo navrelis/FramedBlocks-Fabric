@@ -4,7 +4,7 @@ import com.mojang.blaze3d.platform.NativeImage;
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
 import net.fabricmc.fabric.api.client.renderer.v1.Renderer;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.SharedConstants;
@@ -25,6 +25,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.clock.WorldClocks;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.LevelSettings;
 import net.minecraft.world.level.WorldDataConfiguration;
@@ -75,7 +76,7 @@ public final class ClientTestHarness
     private static final Logger LOGGER = LoggerFactory.getLogger(LogCapture.HARNESS_LOGGER);
     private static final String JEI_ID = "jei";
     private static final long SECOND = 1_000_000_000L;
-    private static final long STABLE_TIME = SECOND;
+    private static final long STABLE_TIME = ClientTestConfig.isPerf() ? SECOND : SECOND / 4;
     private static final long DEFAULT_PHASE_TIMEOUT = 120 * SECOND;
     private static final long VIEW_TIMEOUT = 40 * SECOND;
     private static final long MODEL_COMMAND_TIMEOUT = 300 * SECOND;
@@ -192,7 +193,10 @@ public final class ClientTestHarness
                 .filter(id -> id.startsWith("framedblocks"))
                 .collect(Collectors.joining(", ")));
 
-        report.note("Mesh and frame times vary by several times from run to run on a grid this small, use them for order-of-magnitude comparison only");
+        if (ClientTestConfig.isPerf())
+        {
+            report.note("Mesh and frame times vary by several times from run to run on a grid this small, use them for order-of-magnitude comparison only");
+        }
 
         ClientTickEvents.END_CLIENT_TICK.register(client ->
         {
@@ -204,7 +208,7 @@ public final class ClientTestHarness
             }
             step(true);
         });
-        WorldRenderEvents.END_MAIN.register(ctx -> onFrame());
+        LevelRenderEvents.END_MAIN.register(ctx -> onFrame());
 
         Thread watchdog = new Thread(this::watchdog, "FBClientTest-Watchdog");
         watchdog.setDaemon(true);
@@ -396,7 +400,7 @@ public final class ClientTestHarness
             case BASELINE_WARM_MESH -> meshWait(Phase.CLEAR_BASELINE, Phase.BASELINE_WARM);
             case CLEAR_BASELINE -> clearBaseline();
             case FRAMED_PLACE -> place(true);
-            case FRAMED_MESH -> meshWait(Phase.FRAMED_FRAMES, null);
+            case FRAMED_MESH -> meshWait(ClientTestConfig.isPerf() ? Phase.FRAMED_FRAMES : Phase.VIEWPOINTS, null);
             case FRAMED_FRAMES -> frames(Phase.FRAMED_WARM);
             case FRAMED_WARM -> remesh(Phase.FRAMED_WARM_MESH);
             case FRAMED_WARM_MESH -> meshWait(Phase.FRAMED_COLD_CACHE, Phase.FRAMED_WARM);
@@ -415,22 +419,22 @@ public final class ClientTestHarness
 
     private void waitTitle()
     {
-        Screen screen = mc.screen;
+        Screen screen = mc.gui.screen();
         if (screen instanceof AccessibilityOnboardingScreen)
         {
             mc.options.onboardAccessibility = false;
             mc.options.save();
-            mc.setScreen(new TitleScreen());
+            mc.gui.setScreen(new TitleScreen());
             return;
         }
-        if (!(screen instanceof TitleScreen) || mc.getOverlay() != null)
+        if (!(screen instanceof TitleScreen) || mc.gui.overlay() != null)
         {
             return;
         }
 
         applyOptions();
-        report.environment("GL renderer", RenderSystem.getDevice().getRenderer());
-        report.environment("GL version", RenderSystem.getDevice().getBackendName() + " " + RenderSystem.getDevice().getVersion());
+        report.environment("GL renderer", RenderSystem.getDevice().getDeviceInfo().name());
+        report.environment("GL version", RenderSystem.getDevice().getDeviceInfo().backendName() + " " + RenderSystem.getDevice().getDeviceInfo().driverInfo());
         report.environment("Window", mc.getWindow().getWidth() + "x" + mc.getWindow().getHeight());
 
         deleteRecursively(mc.getLevelSource().getBaseDir().resolve(ClientTestConfig.WORLD_NAME));
@@ -442,7 +446,7 @@ public final class ClientTestHarness
                 .build();
         GameRules rules = new GameRules(FeatureFlags.DEFAULT_FLAGS, ruleMap);
         LevelSettings settings = new LevelSettings(
-                ClientTestConfig.WORLD_NAME, GameType.CREATIVE, false, Difficulty.PEACEFUL, true, rules, WorldDataConfiguration.DEFAULT
+                ClientTestConfig.WORLD_NAME, GameType.CREATIVE, new LevelSettings.DifficultySettings(Difficulty.PEACEFUL, false, false), true, WorldDataConfiguration.DEFAULT
         );
         WorldOptions options = new WorldOptions(0L, false, false);
         mc.createWorldOpenFlows().createFreshLevel(
@@ -471,7 +475,7 @@ public final class ClientTestHarness
 
     private void waitJoin()
     {
-        if (mc.level == null || mc.player == null || mc.screen != null || mc.getSingleplayerServer() == null)
+        if (mc.level == null || mc.player == null || mc.gui.screen() != null || mc.getSingleplayerServer() == null)
         {
             return;
         }
@@ -505,8 +509,8 @@ public final class ClientTestHarness
             pending = onServer(() ->
             {
                 ServerLevel level = mc.getSingleplayerServer().overworld();
-                level.setDayTime(6000);
-                level.setWeatherParameters(6000, 0, false, false);
+                setClockTime(level, 6000);
+                level.getServer().setWeatherParameters(6000, 0, false, false);
 
                 BlockPos spawn = level.getRespawnData().pos();
                 int surface = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, spawn.getX(), spawn.getZ());
@@ -534,7 +538,7 @@ public final class ClientTestHarness
         report.environment("Grid origin", grid.origin().toShortString());
         report.environment("Grid size (blocks)", grid.sizeX() + " x " + grid.sizeZ());
         report.environment("Grid cells", String.valueOf(grid.cells().size()));
-        mc.options.hideGui = true;
+        setHudHidden(true);
         enter(Phase.SETUP_SETTLE);
     }
 
@@ -545,7 +549,7 @@ public final class ClientTestHarness
         if (System.nanoTime() - phaseStartNs > SETTLE_SOFT_TIMEOUT)
         {
             report.note("The world did not settle within " + (SETTLE_SOFT_TIMEOUT / SECOND) + " s after joining, continuing anyway: " + waitDetail);
-            enter(Phase.BASELINE_PLACE);
+            enter(firstPlacePhase());
             return;
         }
         if (frameCount - phaseStartFrame < 30 || !atViewpoint(view))
@@ -554,8 +558,13 @@ public final class ClientTestHarness
         }
         if (stable(mc.levelRenderer.hasRenderedAllSections(), STABLE_TIME))
         {
-            enter(Phase.BASELINE_PLACE);
+            enter(firstPlacePhase());
         }
+    }
+
+    private static Phase firstPlacePhase()
+    {
+        return ClientTestConfig.isPerf() ? Phase.BASELINE_PLACE : Phase.FRAMED_PLACE;
     }
 
     private void place(boolean framed)
@@ -629,12 +638,15 @@ public final class ClientTestHarness
             }
 
             report.timing("Mesh time, " + meshLabel, describeRuns(runs) + String.format(
-                    " (from block placement until all sections stayed compiled for 1 s; of the last run, %.0f ms were spent until the client had received all blocks)", syncMs
+                    " (from block placement until all sections stayed compiled; of the last run, %.0f ms were spent until the client had received all blocks)", syncMs
             ));
             enter(next);
             if (next == Phase.VIEWPOINTS)
             {
-                reportMeshRatios();
+                if (ClientTestConfig.isPerf())
+                {
+                    reportMeshRatios();
+                }
                 checkExternalFaceHiding();
             }
             if (next == Phase.BASELINE_FRAMES || next == Phase.FRAMED_FRAMES)
@@ -706,7 +718,7 @@ public final class ClientTestHarness
         }
         BlockPos min = grid.origin().offset(-1, -1, -1);
         BlockPos max = grid.origin().offset(grid.sizeX() + 1, 4, grid.sizeZ() + 1);
-        mc.levelRenderer.setBlocksDirty(min.getX(), min.getY(), min.getZ(), max.getX(), max.getY(), max.getZ());
+        mc.levelExtractor.setBlocksDirty(min.getX(), min.getY(), min.getZ(), max.getX(), max.getY(), max.getZ());
         meshAllSeen = true;
         meshSeenFrame = frameCount;
         meshStartNs = System.nanoTime();
@@ -844,7 +856,7 @@ public final class ClientTestHarness
     {
         if (viewIndex >= viewpoints.size())
         {
-            mc.options.hideGui = false;
+            setHudHidden(false);
             prepareItemPages();
             enter(Phase.ITEMS);
             return;
@@ -860,7 +872,7 @@ public final class ClientTestHarness
                 {
                     pending = onServer(() ->
                     {
-                        mc.getSingleplayerServer().overworld().setDayTime(view.dayTime);
+                        ClientTestHarness.setClockTime(mc.getSingleplayerServer().overworld(), view.dayTime);
                         teleport(view);
                         return Boolean.TRUE;
                     });
@@ -935,7 +947,7 @@ public final class ClientTestHarness
         return String.format(
                 "target %s yaw %s pitch %s, player %s, frames %d, all sections rendered: %s (%s)",
                 view.pos, view.yaw, view.pitch, player, frameCount - phaseStartFrame,
-                mc.levelRenderer.hasRenderedAllSections(), mc.levelRenderer.getSectionStatistics()
+                mc.levelRenderer.hasRenderedAllSections(), mc.levelExtractor.sectionStatistics()
         );
     }
 
@@ -969,6 +981,12 @@ public final class ClientTestHarness
 
         points.add(lookAt("overview", new Vec3(centerX, baseY + 40, centerZ + 46), new Vec3(centerX, baseY, centerZ), 6000));
 
+        if (!ClientTestConfig.isPerf())
+        {
+            points.add(closeUp("tile_r0_c0", testGrid, 0, 0, baseY, 6000));
+            points.add(lookAt("night_overview", new Vec3(centerX, baseY + 40, centerZ + 46), new Vec3(centerX, baseY, centerZ), 18000));
+            return points;
+        }
         int bands = (testGrid.rowCount() + GRID_BAND_ROWS - 1) / GRID_BAND_ROWS;
         for (int band = 0; band < bands; band++)
         {
@@ -1041,14 +1059,14 @@ public final class ClientTestHarness
     {
         if (itemIndex >= itemPages.size())
         {
-            mc.setScreen(null);
+            mc.gui.setScreen(null);
             enter(Phase.CREATIVE);
             return;
         }
         if (!itemShown)
         {
             String heading = itemPageNames.get(itemIndex);
-            mc.setScreen(new ItemGridScreen(heading, itemPages.get(itemIndex)));
+            mc.gui.setScreen(new ItemGridScreen(heading, itemPages.get(itemIndex)));
             itemShown = true;
             phaseStartFrame = frameCount;
             return;
@@ -1073,7 +1091,7 @@ public final class ClientTestHarness
             CreativeModeInventoryScreen screen = new CreativeModeInventoryScreen(
                     mc.player, mc.player.connection.enabledFeatures(), true
             );
-            mc.setScreen(screen);
+            mc.gui.setScreen(screen);
             selectCreativeTab(screen);
             creativeShown = true;
             phaseStartFrame = frameCount;
@@ -1082,14 +1100,19 @@ public final class ClientTestHarness
         if (fromTick && frameCount - phaseStartFrame >= 20)
         {
             screenshot("creative_framedblocks_tab");
-            mc.setScreen(null);
+            mc.gui.setScreen(null);
             enter(Phase.BEHAVIOR);
         }
     }
 
+    static void setClockTime(ServerLevel level, long ticks)
+    {
+        level.getServer().clockManager().setTotalTicks(level.registryAccess().getOrThrow(WorldClocks.OVERWORLD), ticks);
+    }
+
     private void selectCreativeTab(CreativeModeInventoryScreen screen)
     {
-        if (!screen.setSelectedItemGroup(FBContent.MAIN_TAB.value()))
+        if (!screen.setSelectedTab(FBContent.MAIN_TAB.value()))
         {
             report.note("The FramedBlocks creative tab could not be selected");
         }
@@ -1148,7 +1171,10 @@ public final class ClientTestHarness
                 var commands = server.getCommands();
                 var source = server.createCommandSourceStack();
                 commands.performPrefixedCommand(source, "fbtest stateinfo");
-                commands.performPrefixedCommand(source, "fbtest modelperf");
+                if (ClientTestConfig.isPerf())
+                {
+                    commands.performPrefixedCommand(source, "fbtest modelperf");
+                }
             });
             modelCommandsSent = true;
             phaseStartNs = System.nanoTime();
@@ -1158,7 +1184,7 @@ public final class ClientTestHarness
         Set<String> now = new HashSet<>(listModelOutputs());
         now.removeAll(modelFilesBefore);
         boolean stateInfo = now.stream().anyMatch(name -> name.startsWith("blockstate_info"));
-        boolean modelPerf = now.stream().anyMatch(name -> name.startsWith("modelperf"));
+        boolean modelPerf = !ClientTestConfig.isPerf() || now.stream().anyMatch(name -> name.startsWith("modelperf"));
         boolean timedOut = System.nanoTime() - phaseStartNs > MODEL_COMMAND_TIMEOUT - SECOND;
         if (!(stateInfo && modelPerf) && !timedOut)
         {
@@ -1236,7 +1262,7 @@ public final class ClientTestHarness
             String fileName = String.format("%02d_%s.png", ++shotCounter, name);
             Path target = dir.resolve(fileName);
             pendingShots.incrementAndGet();
-            Screenshot.takeScreenshot(mc.getMainRenderTarget(), image ->
+            Screenshot.takeScreenshot(mc.gameRenderer.mainRenderTarget(), image ->
             {
                 try (image)
                 {
@@ -1359,4 +1385,13 @@ public final class ClientTestHarness
     private record SetupResult(TestGrid grid, int floorY, List<Viewpoint> viewpoints) { }
 
     private record PlaceOutcome(GridBuilder.PlaceResult result, long endNs) { }
+
+    static void setHudHidden(boolean hidden)
+    {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.gui.hud.isHidden() != hidden)
+        {
+            mc.gui.hud.toggle();
+        }
+    }
 }

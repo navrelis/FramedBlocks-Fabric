@@ -1,0 +1,9 @@
+{
+  "neoforge:definition_type": "framedblocks_fabric:wrapper",
+  "variants": {
+    "": {
+      "model": "framedblocks_fabric:block/framed_cube"
+    }
+  },
+  "wrapper_key": "framedblocks_fabric:framed_banner_flag"
+}

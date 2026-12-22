@@ -1,5 +1,6 @@
 package io.github.xfacthd.framedblocks.gametest.clienttest;
 
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -91,10 +92,10 @@ public final class GridBuilder
             Block block = switch (cell.variant())
             {
                 case NONE, STONE -> Blocks.STONE;
-                case GLASS -> Blocks.RED_STAINED_GLASS;
+                case GLASS -> Blocks.STAINED_GLASS.pick(DyeColor.RED);
                 case GLOWSTONE -> Blocks.GLOWSTONE;
                 case DOUBLE -> Blocks.BRICKS;
-                case WATER -> Blocks.LIGHT_BLUE_STAINED_GLASS;
+                case WATER -> Blocks.STAINED_GLASS.pick(DyeColor.LIGHT_BLUE);
             };
             BlockState state = block.defaultBlockState();
             level.setBlock(cell.pos(), state, 3);
@@ -120,7 +121,7 @@ public final class GridBuilder
         {
             case NONE -> { }
             case STONE -> applyBoth(be, blockCamo(Blocks.STONE), doubleBe);
-            case GLASS -> applyBoth(be, blockCamo(Blocks.RED_STAINED_GLASS), doubleBe);
+            case GLASS -> applyBoth(be, blockCamo(Blocks.STAINED_GLASS.pick(DyeColor.RED)), doubleBe);
             case GLOWSTONE -> applyBoth(be, blockCamo(Blocks.GLOWSTONE), doubleBe);
             case DOUBLE ->
             {

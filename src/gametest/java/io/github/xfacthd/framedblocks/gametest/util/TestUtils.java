@@ -1,6 +1,7 @@
 package io.github.xfacthd.framedblocks.gametest.util;
 
 import com.mojang.logging.LogUtils;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.particle.ParticleEngine;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
@@ -212,7 +213,7 @@ public final class TestUtils
         BlockPos absPos = helper.absolutePos(pos);
 
         Player player = helper.makeMockPlayer(GameType.SURVIVAL);
-        player.setPos(absPos.relative(side).getCenter());
+        player.setPos(Vec3.atCenterOf(absPos.relative(side)));
         player.setShiftKeyDown(sneak);
         ItemStack stack = new ItemStack(item);
         player.setItemInHand(InteractionHand.MAIN_HAND, stack);
@@ -676,11 +677,11 @@ public final class TestUtils
         chainTasks(helper, List.of(
                 () -> helper.setBlock(BEACON_TINT_BLOCK, state),
                 () -> assertBeaconTint(helper, Blocks.AIR, Objects::isNull, "null"),
-                () -> applyCamo(helper, BEACON_TINT_BLOCK, Blocks.RED_STAINED_GLASS, camoSides),
+                () -> applyCamo(helper, BEACON_TINT_BLOCK, Blocks.STAINED_GLASS.pick(DyeColor.RED), camoSides),
                 () ->
                 {
                     int expected = camoSides.size() > 1 ? BEACON_COLOR_RED_DOUBLE : BEACON_COLOR_RED;
-                    assertBeaconTint(helper, Blocks.RED_STAINED_GLASS, color -> Objects.equals(color, expected), Objects.toString(expected));
+                    assertBeaconTint(helper, Blocks.STAINED_GLASS.pick(DyeColor.RED), color -> Objects.equals(color, expected), Objects.toString(expected));
                 },
                 helper::succeed
         ));

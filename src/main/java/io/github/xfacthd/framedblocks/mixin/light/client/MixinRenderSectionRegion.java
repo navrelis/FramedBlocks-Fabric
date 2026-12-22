@@ -3,7 +3,7 @@ package io.github.xfacthd.framedblocks.mixin.light.client;
 import io.github.xfacthd.framedblocks.platform.light.AuxLightLevelSource;
 import net.minecraft.client.renderer.chunk.RenderSectionRegion;
 import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.Level;
+import net.minecraft.client.multiplayer.ClientLevel;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -18,7 +18,7 @@ public abstract class MixinRenderSectionRegion implements AuxLightLevelSource
 {
     @Shadow
     @Final
-    private Level level;
+    private ClientLevel level;
 
     @Override
     public BlockGetter framedblocks$getAuxLightSource()

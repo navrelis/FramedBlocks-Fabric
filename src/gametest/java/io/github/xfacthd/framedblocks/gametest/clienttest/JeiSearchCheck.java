@@ -174,12 +174,12 @@ public final class JeiSearchCheck
         if (stateTicks == 1)
         {
             screen = new InventoryScreen(mc.player);
-            mc.setScreen(screen);
+            mc.gui.setScreen(screen);
             return;
         }
-        if (mc.screen != screen)
+        if (mc.gui.screen() != screen)
         {
-            throw new IllegalStateException("The inventory screen was replaced by " + mc.screen + " while waiting for the JEI overlay");
+            throw new IllegalStateException("The inventory screen was replaced by " + mc.gui.screen() + " while waiting for the JEI overlay");
         }
         if (overlay.isListDisplayed())
         {
@@ -385,7 +385,7 @@ public final class JeiSearchCheck
 
         scanLog();
         filter.setFilterText("");
-        mc.setScreen(null);
+        mc.gui.setScreen(null);
         mc.getSingleplayerServer().execute(() ->
                 mc.getSingleplayerServer().getPlayerList().getPlayers().get(0).setGameMode(GameType.CREATIVE));
         state = State.DONE;

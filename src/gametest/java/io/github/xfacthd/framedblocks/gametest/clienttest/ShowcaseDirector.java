@@ -318,7 +318,7 @@ public final class ShowcaseDirector
         Viewpoint view = cameraOf(cam);
         if (pending == null)
         {
-            mc.options.hideGui = shot.kind() != ShowcaseScenes.Kind.SAW_GUI;
+            ClientTestHarness.setHudHidden(shot.kind() != ShowcaseScenes.Kind.SAW_GUI);
             setGuiScale(shot.kind() == ShowcaseScenes.Kind.SAW_GUI ? 3 : DEFAULT_GUI_SCALE);
             pending = onServer(() ->
             {
@@ -343,9 +343,9 @@ public final class ShowcaseDirector
         {
             if (!toolsShown)
             {
-                mc.options.hideGui = true;
+                ClientTestHarness.setHudHidden(true);
                 setGuiScale(1);
-                mc.setScreen(new ShowcaseItemsScreen(ShowcaseScenes.toolStacks()));
+                mc.gui.setScreen(new ShowcaseItemsScreen(ShowcaseScenes.toolStacks()));
                 toolsShown = true;
                 stateStartFrame = frames;
                 return;
@@ -359,7 +359,7 @@ public final class ShowcaseDirector
 
         Viewpoint view = cameraOf(camsOf(shot).get(camIndex));
         boolean ready = atViewpoint(view) && clientMatches() && dayTimeMatches(shot.dayTime())
-                && mc.screen == null && now - stateStartNs > MIN_WAIT;
+                && mc.gui.screen() == null && now - stateStartNs > MIN_WAIT;
         waitDetail = describeWait(view);
         if (!ready && !timedOut)
         {
@@ -400,7 +400,7 @@ public final class ShowcaseDirector
 
     private void waitOpen()
     {
-        if (mc.screen instanceof AbstractContainerScreen<?>)
+        if (mc.gui.screen() instanceof AbstractContainerScreen<?>)
         {
             moveMouseAway();
             if (frames - stateStartFrame >= 40)
@@ -439,8 +439,8 @@ public final class ShowcaseDirector
 
         if (shotFuture == null)
         {
-            mc.gui.getChat().clearMessages(true);
-            mc.getToastManager().clear();
+            mc.gui.hud.getChat().clearMessages(true);
+            mc.gui.toastManager().clear();
 
             String name = stripExtension(shot.file());
             Path target = variant ? outDir.resolve("debug").resolve(name + "_v" + camIndex + ".png") : outDir.resolve(shot.file());
@@ -463,13 +463,13 @@ public final class ShowcaseDirector
             addManifestEntry(scene, shot, size);
         }
 
-        if (mc.screen != null)
+        if (mc.gui.screen() != null)
         {
-            if (mc.screen instanceof AbstractContainerScreen<?> && mc.player != null)
+            if (mc.gui.screen() instanceof AbstractContainerScreen<?> && mc.player != null)
             {
                 mc.player.closeContainer();
             }
-            mc.setScreen(null);
+            mc.gui.setScreen(null);
         }
         if (shot.kind() == ShowcaseScenes.Kind.TOOLS)
         {
@@ -491,7 +491,7 @@ public final class ShowcaseDirector
     private void finishAll()
     {
         state = State.DONE;
-        mc.options.hideGui = false;
+        ClientTestHarness.setHudHidden(false);
         try
         {
             Files.createDirectories(outDir);
@@ -568,8 +568,8 @@ public final class ShowcaseDirector
     private void setupWorld(int dayTime)
     {
         ServerLevel level = mc.getSingleplayerServer().overworld();
-        level.setDayTime(dayTime);
-        level.setWeatherParameters(6000, 0, false, false);
+        ClientTestHarness.setClockTime(level, dayTime);
+        level.getServer().setWeatherParameters(6000, 0, false, false);
     }
 
     private void teleport(Viewpoint view)
@@ -638,7 +638,7 @@ public final class ShowcaseDirector
 
     private boolean dayTimeMatches(int dayTime)
     {
-        return mc.level != null && Math.floorMod(Math.abs(mc.level.getDayTime()), 24000) == dayTime;
+        return mc.level != null && Math.floorMod(Math.abs(mc.level.getOverworldClockTime()), 24000) == dayTime;
     }
 
     private String describeWait(Viewpoint view)
@@ -648,8 +648,8 @@ public final class ShowcaseDirector
                 : "no player";
         return String.format(
                 "target %s yaw %s pitch %s, player %s, day time %s, screen %s, all sections rendered: %s, %s",
-                view.pos, view.yaw, view.pitch, player, mc.level != null ? mc.level.getDayTime() : "n/a",
-                mc.screen, mc.levelRenderer.hasRenderedAllSections(), waitDetail
+                view.pos, view.yaw, view.pitch, player, mc.level != null ? mc.level.getOverworldClockTime() : "n/a",
+                mc.gui.screen(), mc.levelRenderer.hasRenderedAllSections(), waitDetail
         );
     }
 
@@ -671,7 +671,7 @@ public final class ShowcaseDirector
     private void applyOptions()
     {
         Options options = mc.options;
-        options.hideGui = true;
+        ClientTestHarness.setHudHidden(true);
         options.fov().set(FOV);
         options.renderDistance().set(RENDER_DISTANCE);
         options.bobView().set(false);
@@ -721,7 +721,7 @@ public final class ShowcaseDirector
         try
         {
             Files.createDirectories(target.getParent());
-            Screenshot.takeScreenshot(mc.getMainRenderTarget(), image ->
+            Screenshot.takeScreenshot(mc.gameRenderer.mainRenderTarget(), image ->
             {
                 try (image)
                 {

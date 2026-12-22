@@ -1,0 +1,7 @@
+{
+  "type": "framedblocks_fabric:frame",
+  "material": 512,
+  "result": {
+    "id": "framedblocks_fabric:framed_wall_shelf"
+  }
+}

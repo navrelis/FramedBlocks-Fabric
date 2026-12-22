@@ -56,7 +56,7 @@ public class InteractionTests
                 // Vanilla signs can only be dyed if they have text on the interacted side
                 () -> TestUtils.getBlockEntity(helper, POS_ABOVE_FLOOR, FramedSignBlockEntity.class)
                         .updateText(text -> text.setMessage(0, Component.literal("Test")), true),
-                () -> TestUtils.clickWithItem(helper, POS_ABOVE_FLOOR, Items.RED_DYE, Direction.SOUTH),
+                () -> TestUtils.clickWithItem(helper, POS_ABOVE_FLOOR, Items.DYE.pick(DyeColor.RED), Direction.SOUTH),
                 () ->
                 {
                     FramedSignBlockEntity be = TestUtils.getBlockEntity(helper, POS_ABOVE_FLOOR, FramedSignBlockEntity.class);
@@ -544,7 +544,7 @@ public class InteractionTests
                             () -> String.format("Expected target color to be '16711680' (red), got '%s'", be.getOverlayColor())
                     );
                 },
-                () -> TestUtils.clickWithItem(helper, POS_ABOVE_FLOOR, Items.LIME_DYE),
+                () -> TestUtils.clickWithItem(helper, POS_ABOVE_FLOOR, Items.DYE.pick(DyeColor.LIME)),
                 () ->
                 {
                     FramedTargetBlockEntity be = TestUtils.getBlockEntity(helper, POS_ABOVE_FLOOR, FramedTargetBlockEntity.class);

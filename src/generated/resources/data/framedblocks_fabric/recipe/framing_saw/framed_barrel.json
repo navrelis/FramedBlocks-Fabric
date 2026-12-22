@@ -1,0 +1,13 @@
+{
+  "type": "framedblocks_fabric:frame",
+  "additives": [
+    {
+      "count": 1,
+      "ingredient": "minecraft:barrel"
+    }
+  ],
+  "material": 6144,
+  "result": {
+    "id": "framedblocks_fabric:framed_barrel"
+  }
+}

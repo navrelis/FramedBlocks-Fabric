@@ -1,9 +1,11 @@
 package io.github.xfacthd.framedblocks.gametest.clienttest;
 
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.RecipeHolder;
@@ -525,7 +527,7 @@ public final class ShowcaseScenes
     // region camo before/after
     private static final Block[] CAMO_BLOCKS = {
             Blocks.OAK_PLANKS, Blocks.STONE_BRICKS, Blocks.QUARTZ_BLOCK, Blocks.CHERRY_PLANKS,
-            Blocks.MOSSY_COBBLESTONE, Blocks.COPPER_BLOCK, Blocks.DEEPSLATE_TILES, Blocks.SANDSTONE
+            Blocks.MOSSY_COBBLESTONE, Blocks.COPPER_BLOCK.weathering().unaffected(), Blocks.DEEPSLATE_TILES, Blocks.SANDSTONE
     };
 
     private record Piece(BlockType type, int x, int z, String[] props) { }
@@ -555,7 +557,7 @@ public final class ShowcaseScenes
                 4000, Kind.WORLD, cam, variants,
                 b -> placeCamoPieces(b, true), null
         );
-        return new Scene("camo", 40, b -> padFloor(b, 3, 1, Blocks.LIGHT_GRAY_CONCRETE), List.of(before, after));
+        return new Scene("camo", 40, b -> padFloor(b, 3, 1, Blocks.CONCRETE.pick(DyeColor.LIGHT_GRAY)), List.of(before, after));
     }
 
     private static void placeCamoPieces(ShowcaseBuilder b, boolean withCamo)
@@ -638,7 +640,7 @@ public final class ShowcaseScenes
             new DoublePiece(BlockType.FRAMED_CHECKERED_SLAB, Blocks.QUARTZ_BLOCK, Blocks.PRISMARINE_BRICKS, new String[0]),
             new DoublePiece(BlockType.FRAMED_MASONRY_CORNER, Blocks.BRICKS, Blocks.SMOOTH_STONE, new String[] { "facing=north" }),
             new DoublePiece(BlockType.FRAMED_DIVIDED_SLAB, Blocks.CHERRY_PLANKS, Blocks.SPRUCE_PLANKS, new String[0]),
-            new DoublePiece(BlockType.FRAMED_DIVIDED_PANEL_HORIZONTAL, Blocks.COPPER_BLOCK, Blocks.OXIDIZED_COPPER, new String[] { "facing=south" }),
+            new DoublePiece(BlockType.FRAMED_DIVIDED_PANEL_HORIZONTAL, Blocks.COPPER_BLOCK.weathering().unaffected(), Blocks.COPPER_BLOCK.weathering().oxidized(), new String[] { "facing=south" }),
             new DoublePiece(BlockType.FRAMED_DIVIDED_STAIRS, Blocks.SANDSTONE, Blocks.RED_SANDSTONE, new String[] { "facing=north" }),
             new DoublePiece(BlockType.FRAMED_DOUBLE_PANEL, Blocks.CRIMSON_PLANKS, Blocks.WARPED_PLANKS, new String[] { "facing=north" })
     );
@@ -700,7 +702,7 @@ public final class ShowcaseScenes
 
     private static void buildFluids(ShowcaseBuilder b)
     {
-        padFloor(b, 5, 2, Blocks.LIGHT_GRAY_CONCRETE);
+        padFloor(b, 5, 2, Blocks.CONCRETE.pick(DyeColor.LIGHT_GRAY));
         BlockType[] types = { BlockType.FRAMED_SLAB, BlockType.FRAMED_SLOPE, BlockType.FRAMED_STAIRS, BlockType.FRAMED_PANEL, BlockType.FRAMED_CORNER_SLOPE, BlockType.FRAMED_CUBE };
         String[][] props = {
                 { "top=false" }, { "facing=north", "type=bottom" }, { "facing=north" }, { "facing=south" }, { "facing=north", "type=bottom" }, {}
@@ -850,7 +852,7 @@ public final class ShowcaseScenes
         net.minecraft.world.item.Item slope = FBContent.byType(BlockType.FRAMED_SLOPE).asItem();
         for (int i = 0; i < recipes.size(); i++)
         {
-            if (recipes.get(i).value().getResult().getItem() == slope)
+            if (recipes.get(i).value().assemble(new SingleRecipeInput(ItemStack.EMPTY)).getItem() == slope)
             {
                 menu.clickMenuButton(player, i);
                 break;

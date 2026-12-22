@@ -8,7 +8,7 @@ import io.github.xfacthd.framedblocks.platform.util.BlockHooks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.tags.TagKey;
+import net.minecraft.core.HolderSet;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -212,12 +212,12 @@ public class MixinFireBlock
             method = "tick",
             at = @At(
                     value = "INVOKE",
-                    target = "Lnet/minecraft/world/level/block/state/BlockState;is(Lnet/minecraft/tags/TagKey;)Z"
+                    target = "Lnet/minecraft/world/level/block/state/BlockState;is(Lnet/minecraft/core/HolderSet;)Z"
             )
     )
     private boolean framedblocks$isFireSourceBelow(
             BlockState state,
-            TagKey<Block> tag,
+            HolderSet<Block> tag,
             Operation<Boolean> original,
             @Local(argsOnly = true) ServerLevel level,
             @Local(argsOnly = true) BlockPos pos

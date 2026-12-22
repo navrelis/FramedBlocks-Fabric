@@ -1,5 +1,6 @@
 package io.github.xfacthd.framedblocks.gametest.clienttest;
 
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -57,7 +58,7 @@ public final class BehaviorChecks
     private static final int ORIGIN_OFFSET_Z = -40;
     private static final int AREA_RADIUS = 10;
     private static final int AREA_HEIGHT = 14;
-    private static final int MIN_WAIT_TICKS = 20;
+    private static final int MIN_WAIT_TICKS = 5;
     private static final int WAIT_TIMEOUT_TICKS = 600;
     private static final CamoContainer<?, ?> NO_CAMO = null;
     private static final int TANK_AMOUNT = 4000;
@@ -303,7 +304,7 @@ public final class BehaviorChecks
             mc.player.getInventory().setItem(mc.player.getInventory().getSelectedSlot(), ItemStack.EMPTY);
             mc.player.getAbilities().flying = true;
         }
-        mc.setScreen(null);
+        mc.gui.setScreen(null);
         LOGGER.info("Behaviour checks finished, {} checks run", checks.size());
         doneHandler.run();
     }
@@ -440,8 +441,8 @@ public final class BehaviorChecks
                 {
                     b.fill(-1, -1, -1, 1, -1, 1, Blocks.IRON_BLOCK);
                     b.vanilla(0, 0, 0, Blocks.BEACON);
-                    b.framed(0, 3, 0, cube, Blocks.RED_STAINED_GLASS);
-                    b.framed(0, 6, 0, cube, Blocks.BLUE_STAINED_GLASS);
+                    b.framed(0, 3, 0, cube, Blocks.STAINED_GLASS.pick(DyeColor.RED));
+                    b.framed(0, 6, 0, cube, Blocks.STAINED_GLASS.pick(DyeColor.BLUE));
                 },
                 new Pose(0.5, 1, 9.5, 180, -12), true, 60, this::beacon, this::verifyBeacon, true
         ));
@@ -558,7 +559,7 @@ public final class BehaviorChecks
         if (tick == 0)
         {
             mc.player.getInventory().setItem(mc.player.getInventory().getSelectedSlot(), tankStack(Blocks.GLASS, Fluids.WATER));
-            mc.options.hideGui = false;
+            ClientTestHarness.setHudHidden(false);
         }
         else if (tick == 30)
         {
@@ -571,10 +572,10 @@ public final class BehaviorChecks
         if (tick == 0)
         {
             mc.player.getInventory().setItem(mc.player.getInventory().getSelectedSlot(), ItemStack.EMPTY);
-            mc.setScreen(new ItemGridScreen("tank_items", List.of(
+            mc.gui.setScreen(new ItemGridScreen("tank_items", List.of(
                     tankStack(Blocks.GLASS, Fluids.WATER),
                     tankStack(Blocks.GLASS, Fluids.LAVA),
-                    tankStack(Blocks.RED_STAINED_GLASS, Fluids.WATER),
+                    tankStack(Blocks.STAINED_GLASS.pick(DyeColor.RED), Fluids.WATER),
                     tankStack(null, Fluids.WATER),
                     tankStack(Blocks.STONE, Fluids.WATER),
                     tankStack(Blocks.GLASS, Fluids.EMPTY),
@@ -587,7 +588,7 @@ public final class BehaviorChecks
         }
         else if (tick == 25)
         {
-            mc.setScreen(null);
+            mc.gui.setScreen(null);
         }
     }
 
@@ -647,7 +648,7 @@ public final class BehaviorChecks
 
     private String verifyGlassWall()
     {
-        LOGGER.info("Behaviour check glass_camo_wall: camo model of glass is {}", mc.getBlockRenderer().getBlockModel(Blocks.GLASS.defaultBlockState()).getClass().getName());
+        LOGGER.info("Behaviour check glass_camo_wall: camo model of glass is {}", mc.getModelManager().getBlockStateModelSet().get(Blocks.GLASS.defaultBlockState()).getClass().getName());
         return null;
     }
 
@@ -733,7 +734,9 @@ public final class BehaviorChecks
 
     private int particleCount()
     {
-        return Integer.parseInt(mc.particleEngine.countParticles());
+        // "<group> <count> ... T <total>"
+        String counts = mc.particleEngine.countParticles();
+        return Integer.parseInt(counts.substring(counts.lastIndexOf(' ') + 1));
     }
 
     /**
