@@ -55,11 +55,11 @@ public final class RenderingSetup
      */
     private static void initItemModels()
     {
-        ItemModels.ID_MAPPER.put(FramedBlockItemModel.Unbaked.ID, FramedBlockItemModel.Unbaked.CODEC);
-        ItemModels.ID_MAPPER.put(TankItemModel.Unbaked.ID, TankItemModel.Unbaked.CODEC);
-        ConditionalItemModelProperties.ID_MAPPER.put(BlueprintProperty.HAS_DATA, BlueprintProperty.TYPE);
-        SpecialModelRenderers.ID_MAPPER.put(TankItemRenderer.Unbaked.ID, TankItemRenderer.Unbaked.CODEC);
-        SpecialModelRenderers.ID_MAPPER.put(BannerItemRenderer.Unbaked.ID, BannerItemRenderer.Unbaked.CODEC);
+        net.minecraft.core.Registry.register(net.minecraft.client.core.registries.BuiltInClientRegistries.ITEM_MODEL_TYPE, FramedBlockItemModel.Unbaked.ID, FramedBlockItemModel.Unbaked.CODEC);
+        net.minecraft.core.Registry.register(net.minecraft.client.core.registries.BuiltInClientRegistries.ITEM_MODEL_TYPE, TankItemModel.Unbaked.ID, TankItemModel.Unbaked.CODEC);
+        net.minecraft.core.Registry.register(net.minecraft.client.core.registries.BuiltInClientRegistries.CONDITIONAL_ITEM_MODEL_PROPERTY_TYPE, BlueprintProperty.HAS_DATA, BlueprintProperty.TYPE);
+        net.minecraft.core.Registry.register(net.minecraft.client.core.registries.BuiltInClientRegistries.SPECIAL_MODEL_RENDERER_TYPE, TankItemRenderer.Unbaked.ID, TankItemRenderer.Unbaked.CODEC);
+        net.minecraft.core.Registry.register(net.minecraft.client.core.registries.BuiltInClientRegistries.SPECIAL_MODEL_RENDERER_TYPE, BannerItemRenderer.Unbaked.ID, BannerItemRenderer.Unbaked.CODEC);
     }
 
     /**

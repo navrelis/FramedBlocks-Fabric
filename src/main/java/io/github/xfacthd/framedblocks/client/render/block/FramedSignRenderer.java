@@ -149,14 +149,14 @@ public sealed class FramedSignRenderer implements BlockEntityRenderer<FramedSign
         poseStack.pushPose();
         applyTextTransforms(poseStack, textOffset, front);
 
-        int darkColor = AbstractSignRenderer.getDarkColor(text);
+        int darkColor = AbstractSignRenderer.DARK_TEXT_COLORS.pick(text.getColor());
         int textColor;
         boolean outline;
         int textLight;
         if (text.hasGlowingText())
         {
-            textColor = text.getColor().getTextColor();
-            outline = textColor == DyeColor.BLACK.getTextColor() || outlineVisible;
+            textColor = AbstractSignRenderer.BRIGHT_TEXT_COLORS.pick(text.getColor());
+            outline = text.getColor() == DyeColor.BLACK || outlineVisible;
             textLight = LightCoordsUtil.FULL_BRIGHT;
         }
         else

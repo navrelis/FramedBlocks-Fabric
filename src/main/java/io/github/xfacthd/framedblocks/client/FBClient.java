@@ -1,7 +1,7 @@
 package io.github.xfacthd.framedblocks.client;
 
-import net.neoforged.neoforge.client.gui.ConfigurationScreen;
-import fuzs.forgeconfigapiport.fabric.api.v5.client.ConfigScreenFactoryRegistry;
+import fuzs.forgeconfigapiport.fabric.neoforge.client.gui.ConfigurationScreen;
+import fuzs.forgeconfigapiport.fabric.api.v6.client.ConfigScreenFactoryRegistry;
 import io.github.xfacthd.framedblocks.api.block.IBlockType;
 import com.mojang.datafixers.util.Pair;
 import io.github.xfacthd.framedblocks.api.block.IFramedBlock;
@@ -178,22 +178,34 @@ public final class FBClient implements ClientModInitializer
         onInitClientRegistries();
     }
 
+    @SuppressWarnings("unchecked")
+    private static net.minecraft.core.WritableRegistry<MenuScreens.ScreenConstructor<?, ?>> menuScreens()
+    {
+        return (net.minecraft.core.WritableRegistry<MenuScreens.ScreenConstructor<?, ?>>) net.minecraft.client.core.registries.BuiltInClientRegistries.MENU_SCREEN;
+    }
+
+    @SuppressWarnings("unchecked")
+    private static net.minecraft.core.WritableRegistry<net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider<?, ?>> beRenderers()
+    {
+        return (net.minecraft.core.WritableRegistry<net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider<?, ?>>) net.minecraft.client.core.registries.BuiltInClientRegistries.BLOCK_ENTITY_RENDERER;
+    }
+
     private static void registerMenuScreens()
     {
-        MenuScreens.register(FBContent.MENU_TYPE_FRAMED_STORAGE.value(), FramedStorageScreen::new);
-        MenuScreens.register(FBContent.MENU_TYPE_FRAMED_DOUBLE_CHEST.value(), FramedStorageScreen::new);
-        MenuScreens.register(FBContent.MENU_TYPE_FRAMING_SAW.value(), FramingSawScreen::create);
-        MenuScreens.register(FBContent.MENU_TYPE_POWERED_FRAMING_SAW.value(), PoweredFramingSawScreen::new);
+        MenuScreens.register(menuScreens(), FBContent.MENU_TYPE_FRAMED_STORAGE.value(), FramedStorageScreen::new);
+        MenuScreens.register(menuScreens(), FBContent.MENU_TYPE_FRAMED_DOUBLE_CHEST.value(), FramedStorageScreen::new);
+        MenuScreens.register(menuScreens(), FBContent.MENU_TYPE_FRAMING_SAW.value(), FramingSawScreen::create);
+        MenuScreens.register(menuScreens(), FBContent.MENU_TYPE_POWERED_FRAMING_SAW.value(), PoweredFramingSawScreen::new);
     }
 
     private static void registerBlockEntityRenderers()
     {
-        BlockEntityRenderers.register(FBContent.BE_TYPE_FRAMED_SIGN.value(), FramedSignRenderer::new);
-        BlockEntityRenderers.register(FBContent.BE_TYPE_FRAMED_HANGING_SIGN.value(), FramedHangingSignRenderer::new);
-        BlockEntityRenderers.register(FBContent.BE_TYPE_FRAMED_CHEST.value(), FramedChestRenderer::new);
-        BlockEntityRenderers.register(FBContent.BE_TYPE_FRAMED_ITEM_FRAME.value(), FramedItemFrameRenderer::new);
-        BlockEntityRenderers.register(FBContent.BE_TYPE_FRAMED_TANK.value(), FramedTankRenderer::new);
-        BlockEntityRenderers.register(FBContent.BE_TYPE_FRAMED_BANNER.value(), FramedBannerRenderer::new);
+        BlockEntityRenderers.register(beRenderers(), FBContent.BE_TYPE_FRAMED_SIGN.value(), FramedSignRenderer::new);
+        BlockEntityRenderers.register(beRenderers(), FBContent.BE_TYPE_FRAMED_HANGING_SIGN.value(), FramedHangingSignRenderer::new);
+        BlockEntityRenderers.register(beRenderers(), FBContent.BE_TYPE_FRAMED_CHEST.value(), FramedChestRenderer::new);
+        BlockEntityRenderers.register(beRenderers(), FBContent.BE_TYPE_FRAMED_ITEM_FRAME.value(), FramedItemFrameRenderer::new);
+        BlockEntityRenderers.register(beRenderers(), FBContent.BE_TYPE_FRAMED_TANK.value(), FramedTankRenderer::new);
+        BlockEntityRenderers.register(beRenderers(), FBContent.BE_TYPE_FRAMED_BANNER.value(), FramedBannerRenderer::new);
     }
 
     private static void registerBlockColors()

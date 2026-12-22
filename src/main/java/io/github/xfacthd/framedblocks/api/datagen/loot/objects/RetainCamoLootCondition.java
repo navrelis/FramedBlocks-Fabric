@@ -21,6 +21,9 @@ public final class RetainCamoLootCondition implements LootItemCondition
     private RetainCamoLootCondition() { }
 
     @Override
+    public void validate(net.minecraft.world.level.storage.loot.ValidationContext context) { }
+
+    @Override
     @Nullable
     public Boolean constantValue(ConstantConditionEvaluationContext context)
     {

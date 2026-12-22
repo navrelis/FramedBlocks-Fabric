@@ -113,7 +113,7 @@ public final class FluidCamoContent extends CamoContent<FluidCamoContent>
     @Override
     public boolean shouldDisplayFluidOverlay(BlockAndLightGetter level, BlockPos pos, FluidState fluidState)
     {
-        return !fluidState.getType().isSame(fluid);
+        return fluidState.getType() != fluid;
     }
 
     @Override

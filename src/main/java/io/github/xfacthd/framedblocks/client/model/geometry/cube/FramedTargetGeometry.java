@@ -76,7 +76,7 @@ public class FramedTargetGeometry extends Geometry
         @Override
         public void appendTintValues(ItemStack stack, IntList tints)
         {
-            tints.add(stack.getOrDefault(FBContent.DC_TYPE_TARGET_COLOR.value(), FramedTargetBlockEntity.DEFAULT_COLOR).getTextColor());
+            tints.add(net.minecraft.client.renderer.blockentity.AbstractSignRenderer.BRIGHT_TEXT_COLORS.pick(stack.getOrDefault(FBContent.DC_TYPE_TARGET_COLOR.value(), FramedTargetBlockEntity.DEFAULT_COLOR)));
         }
     }
 }

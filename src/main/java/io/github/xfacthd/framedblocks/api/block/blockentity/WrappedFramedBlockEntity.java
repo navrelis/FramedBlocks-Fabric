@@ -1,6 +1,6 @@
 package io.github.xfacthd.framedblocks.api.block.blockentity;
 
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.nbt.CompoundTag;
@@ -41,7 +41,7 @@ public final class WrappedFramedBlockEntity extends FramedBlockEntity
         super.onLoadInternal();
     }
 
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries, Function<HolderLookup.Provider, CompoundTag> superTagWriter)
+    public CompoundTag getUpdateTag(HolderGetter.Provider registries, Function<HolderGetter.Provider, CompoundTag> superTagWriter)
     {
         suppressSave = true;
         CompoundTag tag = superTagWriter.apply(registries);

@@ -1,11 +1,11 @@
 package io.github.xfacthd.framedblocks.common.config;
 
-import fuzs.forgeconfigapiport.fabric.api.v5.ConfigRegistry;
-import fuzs.forgeconfigapiport.fabric.api.v5.ModConfigEvents;
+import fuzs.forgeconfigapiport.fabric.api.v6.ConfigRegistry;
+import fuzs.forgeconfigapiport.fabric.api.v6.ModConfigEvents;
 import io.github.xfacthd.framedblocks.api.util.ConfigView;
 import io.github.xfacthd.framedblocks.api.util.FramedConstants;
 import io.github.xfacthd.framedblocks.api.util.Utils;
-import net.neoforged.fml.config.ModConfig;
+import fuzs.forgeconfigapiport.fabric.fml.config.ModConfig;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 public final class ServerConfig
@@ -58,7 +58,7 @@ public final class ServerConfig
     {
         ModConfigEvents.loading(FramedConstants.MOD_ID).register(ServerConfig::onConfigReloaded);
         ModConfigEvents.reloading(FramedConstants.MOD_ID).register(ServerConfig::onConfigReloaded);
-        ConfigRegistry.INSTANCE.register(FramedConstants.MOD_ID, ModConfig.Type.SERVER, SPEC);
+        ConfigRegistry.INSTANCE.register(FramedConstants.MOD_ID, ModConfig.Type.SYNCED, SPEC);
     }
 
     static
@@ -133,7 +133,7 @@ public final class ServerConfig
 
     private static void onConfigReloaded(ModConfig config)
     {
-        if (config.getType() == ModConfig.Type.SERVER && config.getSpec() == SPEC)
+        if (config.getType() == ModConfig.Type.SYNCED && config.getSpec() == SPEC)
         {
             allowBlockEntities = ALLOW_BLOCK_ENTITIES_VALUE.get();
             enableIntangibility = ENABLE_INTANGIBILITY_VALUE.get();

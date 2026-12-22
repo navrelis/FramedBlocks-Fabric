@@ -5,7 +5,8 @@ import io.github.xfacthd.framedblocks.api.util.Utils;
 import io.github.xfacthd.framedblocks.platform.client.RenderStateData;
 import io.github.xfacthd.framedblocks.platform.event.ModEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelExtractionContext;
-import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelSubmitContext;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelExtractionEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.state.level.BlockOutlineRenderState;
@@ -37,8 +38,8 @@ public final class WorldRenderBridge
 
     public static void init()
     {
-        LevelRenderEvents.AFTER_BLOCK_OUTLINE_EXTRACTION.register(WorldRenderBridge::onAfterBlockOutlineExtraction);
-        LevelRenderEvents.END_EXTRACTION.register(WorldRenderBridge::onEndExtraction);
+        LevelExtractionEvents.AFTER_BLOCK_OUTLINE_EXTRACTION.register(WorldRenderBridge::onAfterBlockOutlineExtraction);
+        LevelExtractionEvents.END_EXTRACTION.register(WorldRenderBridge::onEndExtraction);
         LevelRenderEvents.COLLECT_SUBMITS.register(WorldRenderBridge::onCollectSubmits);
         LevelRenderEvents.BEFORE_BLOCK_OUTLINE.register(WorldRenderBridge::onBeforeBlockOutline);
     }
@@ -74,7 +75,7 @@ public final class WorldRenderBridge
         ModEvents.post(new ExtractLevelRenderStateEvent(context.levelState(), context.deltaTracker()));
     }
 
-    private static void onCollectSubmits(LevelRenderContext context)
+    private static void onCollectSubmits(LevelSubmitContext context)
     {
         ModEvents.post(new RenderLevelStageEvent.CollectSubmits(context.levelState(), context.poseStack(), context.submitNodeCollector()));
     }
@@ -82,7 +83,7 @@ public final class WorldRenderBridge
     /**
      * Called by Fabric when the block outline is submitted
      */
-    private static boolean onBeforeBlockOutline(LevelRenderContext context, BlockOutlineRenderState outlineState)
+    private static boolean onBeforeBlockOutline(LevelSubmitContext context, BlockOutlineRenderState outlineState)
     {
         LevelRenderState levelRenderState = context.levelState();
         List<ExtractBlockOutlineRenderStateEvent.CustomBlockOutlineRenderer> renderers = RenderStateData.get(levelRenderState, OUTLINE_RENDERERS_KEY);

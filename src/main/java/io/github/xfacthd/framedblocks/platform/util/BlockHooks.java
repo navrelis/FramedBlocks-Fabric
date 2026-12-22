@@ -199,7 +199,7 @@ public final class BlockHooks
         }
         if (state.getBlock() instanceof BeaconBeamBlock beamBlock)
         {
-            return beamBlock.getColor().getTextureDiffuseColor();
+            return Integer.valueOf(beamBlock.getColor());
         }
         return null;
     }

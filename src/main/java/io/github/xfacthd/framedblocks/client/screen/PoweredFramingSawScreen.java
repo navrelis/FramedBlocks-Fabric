@@ -17,7 +17,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.renderer.Rect2i;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
@@ -98,11 +98,13 @@ public class PoweredFramingSawScreen extends AbstractContainerScreen<PoweredFram
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick)
+    public void extractBackground(GuiGraphicsExtractor graphics)
     {
-        super.extractBackground(graphics, mouseX, mouseY, partialTick);
+        super.extractBackground(graphics);
+        int mouseX = (int) minecraft.mouseHandler.getScaledXPos(minecraft.getWindow());
+        int mouseY = (int) minecraft.mouseHandler.getScaledYPos(minecraft.getWindow());
 
-        graphics.blit(RenderPipelines.GUI_TEXTURED, BACKGROUND, leftPos, topPos, 0, 0, imageWidth, imageHeight, 256, 256);
+        graphics.blit(GuiPipeline.TEXTURED, BACKGROUND, leftPos, topPos, 0, 0, imageWidth, imageHeight, 256, 256);
 
         int tx = leftPos + TITLE_TARGETBLOCK_X - font.width(TITLE_TARGETBLOCK);
         int ty = topPos + TITLE_TARGETBLOCK_Y;
@@ -139,7 +141,7 @@ public class PoweredFramingSawScreen extends AbstractContainerScreen<PoweredFram
                 {
                     int ax = leftPos + additiveSlot.x;
                     int ay = topPos + additiveSlot.y;
-                    graphics.blit(RenderPipelines.GUI_TEXTURED, BACKGROUND, ax, ay, CROSS_U, CROSS_V, CROSS_SIZE, CROSS_SIZE, 256, 256);
+                    graphics.blit(GuiPipeline.TEXTURED, BACKGROUND, ax, ay, CROSS_U, CROSS_V, CROSS_SIZE, CROSS_SIZE, 256, 256);
                 }
                 else if (!additiveSlot.hasItem())
                 {
@@ -157,7 +159,7 @@ public class PoweredFramingSawScreen extends AbstractContainerScreen<PoweredFram
                 if (progress > 0F)
                 {
                     int width = Math.round(PROGRESS_WIDTH * progress);
-                    graphics.blit(RenderPipelines.GUI_TEXTURED, BACKGROUND, leftPos + PROGRESS_X, topPos + PROGRESS_Y, PROGRESS_U, PROGRESS_V, width, PROGRESS_HEIGHT, 256, 256);
+                    graphics.blit(GuiPipeline.TEXTURED, BACKGROUND, leftPos + PROGRESS_X, topPos + PROGRESS_Y, PROGRESS_U, PROGRESS_V, width, PROGRESS_HEIGHT, 256, 256);
                 }
             }
         }
@@ -194,7 +196,7 @@ public class PoweredFramingSawScreen extends AbstractContainerScreen<PoweredFram
         float energy = (float) menu.getEnergy() / (float) menu.getEnergyCapacity();
         int height = (int) (energy * ENERGY_HEIGHT);
         int y = topPos + ENERGY_Y + (ENERGY_HEIGHT - height);
-        graphics.blit(RenderPipelines.GUI_TEXTURED, BACKGROUND, leftPos + ENERGY_X, y, ENERGY_U, ENERGY_V + (ENERGY_HEIGHT - height), ENERGY_WIDTH, height, 256, 256);
+        graphics.blit(GuiPipeline.TEXTURED, BACKGROUND, leftPos + ENERGY_X, y, ENERGY_U, ENERGY_V + (ENERGY_HEIGHT - height), ENERGY_WIDTH, height, 256, 256);
 
         int minX = leftPos + ENERGY_X;
         int minY = topPos + ENERGY_Y;
@@ -225,14 +227,19 @@ public class PoweredFramingSawScreen extends AbstractContainerScreen<PoweredFram
     }
 
     @Override
-    protected void extractTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY)
+    public void extractRenderState(GuiGraphicsExtractor graphics)
     {
-        if (menu.getCarried().isEmpty() && hoveredSlot != null && hoveredSlot.hasItem())
-        {
-            renderHoveredItemTooltip(graphics, mouseX, mouseY, hoveredSlot.getItem());
-            return;
-        }
+        super.extractRenderState(graphics);
+        extractCustomTooltips(graphics, (int) minecraft.mouseHandler.getScaledXPos(minecraft.getWindow()), (int) minecraft.mouseHandler.getScaledYPos(minecraft.getWindow()));
+    }
 
+    private boolean isHoveringArea(int x, int y, int w, int h, int mouseX, int mouseY)
+    {
+        return mouseX >= leftPos + x && mouseX < leftPos + x + w && mouseY >= topPos + y && mouseY < topPos + y + h;
+    }
+
+    private void extractCustomTooltips(GuiGraphicsExtractor graphics, int mouseX, int mouseY)
+    {
         if (statusTooltipArea.contains(mouseX, mouseY))
         {
             graphics.setTooltipForNextFrame(font, statusTooltip, Optional.empty(), mouseX, mouseY);

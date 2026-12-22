@@ -108,7 +108,7 @@ public final class FramedHopperBlockEntity extends HopperBlockEntity implements 
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries)
+    public CompoundTag getUpdateTag(net.minecraft.core.HolderGetter.Provider registries)
     {
         return delegate.getUpdateTag(registries, super::getUpdateTag);
     }

@@ -49,7 +49,7 @@ public class FramedTargetBlockEntity extends FramedBlockEntity
 
     public int getOverlayColor()
     {
-        return overlayColor.getTextColor();
+        return net.minecraft.client.renderer.blockentity.AbstractSignRenderer.BRIGHT_TEXT_COLORS.pick(overlayColor);
     }
 
     @Override

@@ -53,9 +53,6 @@ public final class SplitCamoLootFunction extends LootItemConditionalFunction
     }
 
     @Override
-    protected void validateCustom(ValidationContext context) { }
-
-    @Override
     public MapCodec<SplitCamoLootFunction> codec()
     {
         return MAP_CODEC;
@@ -76,9 +73,6 @@ public final class SplitCamoLootFunction extends LootItemConditionalFunction
         }
 
         @Override
-    protected void validateCustom(ValidationContext context) { }
-
-    @Override
         protected Builder getThis()
         {
             return this;
