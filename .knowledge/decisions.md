@@ -129,3 +129,4 @@ S23: CurseForge 1.1.3 tags restricted to 1.21.1 (jar range ~1.21.1 expands to 1.
 - S25: tags = file version on the commit that set it, pushed for the released files; 1.0.0 for 1.21.1 (version 10.5.3-fabric.1 in the build) has no tag yet: it is unclear which commit was uploaded. 2.0.0 tags are pushed with the uploads.
 - S25: user paused the 8 unfinished ports (1.19.2, 1.20.4, 1.21.4, 1.21.5, 1.21.8, 26.2, 26.3, 26.4); work and uploads cover only the 10 green versions. Paused workers commit WIP and stay unarchived for a later resume.
 - S25: every version keeps framed_floor_board and framed_wall_board next to framed_board (where it exists), so 1.21.1 worlds upgraded to newer versions keep those blocks.
+- S26: Opus was requested for the 26.3 port, but the app applied the default model.

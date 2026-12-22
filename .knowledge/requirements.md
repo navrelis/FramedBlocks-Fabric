@@ -72,3 +72,4 @@ Defaults taken without asking (from earlier answers): one branch `mc/<ver>` per 
 - Release all versions as 2.0.0 (`2.0.0+mc<ver>`) on CurseForge, after the LGPL fixes are in each branch.
 - Upstream author declined involvement: credit him, but nothing may imply he takes part or endorses the port. Keep the GitHub contributor history (no history rewrite).
 - 2026-12-22 (user): add the missing blocks to the seven unreleased versions (1.19.3, 1.19.4, 1.20.1, 1.20.2, 1.20.4, 1.21.10, 1.21.11) and upload 2.0.0 of each to CurseForge once working.
+- 2026-12-22 (user): resume the paused ports 26.3 and 26.4.
