@@ -2,8 +2,6 @@ package io.github.xfacthd.framedblocks.gametest.cmdtests;
 
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.BoolArgumentType;
-import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import net.minecraft.ChatFormatting;
@@ -61,7 +59,7 @@ public final class SpecialTestCommand
                         .executes(async(RecipeCollisions.NAME, RecipeCollisions::checkForRecipeCollisions))
                 )
                 .then(Commands.literal("chunkban")
-                        .then(Commands.argument("confirm", StringArgumentType.string())
+                        .then(Commands.argument("confirm", net.minecraft.commands.arguments.StringArgument.string())
                                 .then(Commands.argument("state", BlockStateArgument.block())
                                         .executes(ctx -> ChunkBanTest.startChunkBanTest(ctx, true))
                                 )
@@ -72,8 +70,8 @@ public final class SpecialTestCommand
                         .executes(BlockStateInfo::dumpBlockStateInfo)
                 )
                 .then(Commands.literal("benchmark_cube")
-                        .then(Commands.argument("overlays", BoolArgumentType.bool())
-                                .then(Commands.argument("confirm", StringArgumentType.string())
+                        .then(Commands.argument("overlays", net.minecraft.commands.arguments.BooleanArgument.bool())
+                                .then(Commands.argument("confirm", net.minecraft.commands.arguments.StringArgument.string())
                                         .executes(ModelBenchmarkCube::buildBenchmarkCube)
                                 )
                         )
