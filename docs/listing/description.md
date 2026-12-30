@@ -8,6 +8,10 @@ A community port of [FramedBlocks](https://github.com/XFactHD/FramedBlocks) to F
 
 FramedBlocks adds "framed" versions of many block shapes: slabs, panels, slopes, stairs, corner pieces, pillars, double and checkered variants and more, plus functional blocks such as doors, trapdoors, gates, signs, chests, hoppers, tanks, rails and item frames. The registry holds 269 blocks (over 230 framed shapes, 232 of them with an item of their own).
 
+## Fixed in 2.0.1
+
+On Minecraft 26.3 and 26.4, block camos in worlds last saved on Minecraft 26.2 or older load again instead of being lost. A world that 2.0.0 has already saved again after the upgrade needs a backup from before the upgrade. The files for the other Minecraft versions have no changes.
+
 ## New in 2.0.0
 
 2.0.0 brings the full set of 269 blocks to more Minecraft versions: 1.20.6, 1.21.1, 1.21.3, 26.1 and 26.2, with more coming. The 26.x versions have 4 blocks more: the Framed Board, the Framed Copper Torch (standing and wall) and the Framed Copper Lantern. Each file is tagged `2.0.0+mc<version>` in the source repository.
