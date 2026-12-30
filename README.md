@@ -12,6 +12,7 @@ FramedBlocks Fabric is a port of [FramedBlocks](https://github.com/XFactHD/Frame
 
 The following is taken from the registered content of this port.
 
+- **Fixed in 2.0.1:** Block camos in worlds last saved on Minecraft 26.2 or older load again instead of being lost. A world that 2.0.0 has already saved again after the upgrade needs a backup from before the upgrade.
 - **Over 230 framed block shapes.** Shapes include cubes, slabs, panels, slopes, stairs, corner and prism pieces, pillars, slope edges, slope panel/slab corners, pyramids, checkered and layered variants, collapsible blocks and double blocks.
 - **Functional blocks:** doors, iron doors, trapdoors, gates, fences, walls, ladders, levers, buttons, pressure plates, signs and hanging signs, torches, lanterns, flower pots, item frames, bookshelves, chests, hoppers, secret storage, tanks, bars, panes, a lightning rod, a target block, a bouncy cube, a redstone block, rails and rail slopes.
 - **Camouflage ("camo").** Right-click a framed block with a suitable block item to apply that block's appearance (the framed block also takes over the sound of the camo block). Fluids can also be applied as a camo. Blocks with block entities and untagged non-solid blocks are rejected. A Framed Hammer removes the camo again. Whether the camo item is consumed is a server config option.
